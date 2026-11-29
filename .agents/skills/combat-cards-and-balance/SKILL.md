@@ -5,13 +5,14 @@ description: Guides changes to combat physics, projectiles, stamina economy, Wit
 
 # Combat, Cards & Balance (`omega_strikers_roguelite`)
 
-Use this skill when editing `crates/os_core/`, `assets/data/*.json`, AI decision-making, or adding Striker ability kits. Search with `rg -n` and read targeted 80–150 line ranges first (`ai.rs` and `physics.rs` are 2,000+ lines).
+Use this skill when editing `crates/os_core/`, `assets/data/*.json`, AI decision-making, or adding Striker ability kits. Search with `rg -n` and read targeted 80–150 line ranges first (`ai/`, `physics/`, `cards.rs`).
 
 ## Module Landmarks (`crates/os_core/src/`)
+- `blueprint.rs`, `strikers/{mod,juliette,dubu,kai,estelle,era,x}.rs` — `MoveBlueprint` composable mechanics and per-Striker vertical card/status/choreography/test registrations.
 - `cards.rs` & `archetype_cards.rs` — `CardId`, `CardEffect`, `MoveTag`, `10` / `25` / `50` stamina tiers, Striker archetype paths & unlock tiers.
 - `stats.rs` & `roster.rs` — 5 base stats (`Resilience`, `Power`, `Endurance`, `Speed`, `Wit`), `FocusOrder`, `StatusKind`, `DerivedStats`, canonical rosters (`Dubu`, `Estelle`, `Juliette` vs `Era`, `Kai`, `X`), 10-card starter/archetype decks.
-- `physics.rs`, `arena.rs`, `match_sim.rs` — fixed-step simulation, Core phasing, projectile swept-segment collision, barriers/creations, KO & goal timers.
-- `ai.rs` — Striker decision logic, multi-step Wit prediction/passing/combos, projectile ballistic intercept (`1.0x`), Focus Order nudging.
+- `physics/{mod,combat,strikes,projectiles,step}.rs`, `arena.rs`, `match_sim.rs` — fixed-step simulation, Core phasing, projectile swept-segment collision, barriers/creations, KO & goal timers.
+- `ai/{mod,prediction,steering,windup,execution,scoring,juliette,dubu,kai,estelle,era,x}.rs` — Striker decision logic, multi-step Wit prediction/passing/combos, projectile ballistic intercept (`1.0x`), Focus Order nudging, and per-Striker AI modules.
 - `data_db.rs` — `load_or_init_data_dir(dir)` runtime loader/sync for `assets/data/`.
 
 ## Data Sync Checklist (Critical)
@@ -58,7 +59,7 @@ Use this skill when editing `crates/os_core/`, `assets/data/*.json`, AI decision
   - `X` (*Planned*): `Berserker`, `Slayer`, `Nemesis`
 
 ## New Kit Checklist & Verification (PowerShell 5.1)
-When adding a new Striker kit: update `cards.rs`, `archetype_cards.rs`, `roster.rs`, `stats.rs` (any new `StatusKind`), `arena.rs`, `physics.rs`, `ai.rs`, `editor.rs` (Move Inspector + Lab hitboxes), `pixel_art.rs` / `bake_pixel_assets.rs` (`--sync-data-json`), plus load `striker-animations-and-pixel-art` and `vfx-rendering-and-screenshots`.
+When adding a new Striker kit: prefer `MoveBlueprint` + `crates/os_core/src/strikers/<slug>.rs`, `crates/os_core/src/ai/<slug>.rs`, `crates/os_core/tests/match_suites/<slug>.rs`, and `crates/os_client/src/strikers/<slug>.rs`, plus any new `StatusKind` (`stats.rs`) / custom mechanics (`arena.rs`, `physics/`), Move Lab custom wiring (`editor/`, `arena_view/lab_gizmos.rs`), props (`assets/sprites/props/<slug>.png` via `bin/bake_pixel_assets/`), and `--sync-striker <slug>` (`--sync-data-json` on merge); load `striker-animations-and-pixel-art` and `vfx-rendering-and-screenshots`.
 
 ```powershell
 $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"

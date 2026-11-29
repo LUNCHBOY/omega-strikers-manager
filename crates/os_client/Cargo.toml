@@ -9,7 +9,7 @@ path = "src/main.rs"
 
 [[bin]]
 name = "bake_pixel_assets"
-path = "src/bin/bake_pixel_assets.rs"
+path = "src/bin/bake_pixel_assets/main.rs"
 
 [dependencies]
 os_core = { path = "../os_core" }

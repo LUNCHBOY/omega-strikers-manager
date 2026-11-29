@@ -19,34 +19,34 @@ Use this skill whenever implementing or replacing a Striker's archetype kits (e.
 - Update `ARCHETYPE_NAMES`, `UNLOCK_TIERS`, `path_unlock_tiers`, `CARD_IDS`, `builtin_template`, and `builtin_card_def` inside your Striker's own module (`crates/os_core/src/strikers/<slug>.rs`) — `archetype_cards.rs` and `roster.rs` dispatch there automatically.
 - Ensure all 3 archetype paths produce balanced 10-card Slay-the-Spire multi-copy preset decks (`build_ten_card_from_path`) and remove obsolete placeholder paths once complete.
 
-### Step 3: Statuses & Pixel Status Icons (`stats.rs`, `pixel_art.rs`, `bake_pixel_assets.rs`)
+### Step 3: Statuses & Pixel Status Icons (`stats.rs`, `pixel_art.rs`, `bin/bake_pixel_assets/`)
 If the kit adds any new `StatusKind`:
-1. Add the variant, metadata, `icon_slug()`, and `StatusKind::ALL` entry in `crates/os_core/src/stats.rs` (`pixel_art.rs::status_icons` and `editor.rs::status_combo` consume `StatusKind::ALL` dynamically — no fixed array lengths or duplicate lists to update!).
-2. Generate pixel-art icon(s) with `image-generator` and quantize via `bake_pixel_assets.rs` (`32x32` grid -> `96x96` `FilterType::Nearest`, `>= 60` opaque px) into `assets/ui/icons/status_<slug>.png`.
+1. Add the variant, metadata, `icon_slug()`, and `StatusKind::ALL` entry in `crates/os_core/src/stats.rs` (`pixel_art.rs::status_icons` and `editor/effect_inspector.rs::status_combo` consume `StatusKind::ALL` dynamically — no fixed array lengths or duplicate lists to update!).
+2. Generate pixel-art icon(s) with `image-generator` and quantize via `crates/os_client/src/bin/bake_pixel_assets/status_icons.rs` (`32x32` grid -> `96x96` `FilterType::Nearest`, `>= 60` opaque px) into `assets/ui/icons/status_<slug>.png`.
 
-### Step 4: Arena Entities & Stepped Physics (`crates/os_core/src/arena.rs`, `physics.rs`)
-- Implement custom ground zones, creations (prisms, mines, barriers, rings), dashes/leaps, or burst shots (`PendingBurstShot`) only when `MoveBlueprint` cannot express them.
+### Step 4: Arena Entities & Stepped Physics (`crates/os_core/src/arena.rs`, `physics/`)
+- Implement custom ground zones, creations (prisms, mines, barriers, rings), dashes/leaps, or burst shots (`PendingBurstShot`) only when `MoveBlueprint` cannot express them (`physics/{combat,strikes,projectiles,step}.rs`).
 - Preserve core invariants: Core phases through Striker bodies (no player body-blocking), projectile swept-segment collision, Core impulse strictly along the attack's direction vector, Burn disabling passive health regen, and `Combust` resolving remaining Burn tick damage *before* knockback.
 
 ### Step 5: Autonomous AI Scoring & Combo Sequencing (`crates/os_core/src/ai/<slug>.rs`)
-- `CardEffect::Blueprint(MoveBlueprint)` handles standard reach, windup, targeting, and execution in `crates/os_core/src/ai/mod.rs` automatically.
-- Author ALL per-Striker AI behavior in your character's isolated AI module (`crates/os_core/src/ai/<slug>.rs`), leaving shared `ai/mod.rs` free of Striker-specific `CardId` branches:
+- `CardEffect::Blueprint(MoveBlueprint)` handles standard reach, windup, targeting, and execution in `crates/os_core/src/ai/{prediction,windup,execution,scoring}.rs` automatically.
+- Author ALL per-Striker AI behavior in your character's isolated AI module (`crates/os_core/src/ai/<slug>.rs`), leaving shared `ai/{mod,prediction,steering,windup,execution,scoring}.rs` free of Striker-specific `CardId` branches:
   - `should_hold_for_combo` (combo stamina & burn/tempo window reservation)
   - `score_untargeted`, `score_ally_target`, `score_enemy_only_target`, `score_core_candidate`, `score_enemy_candidate`
   - `default_focus_order`, `is_signature_special`, `execute_custom_effect` (if custom `CardEffect`s exist beyond `MoveBlueprint`)
-- Gate finishers (e.g. `Combust`, `Flurry`) on required stacks, hold `take_aim` cards for charge outside emergencies, guard Core hits via `would_blast_core_toward_own_goal`, and respect `FocusOrder` soft nudging (`strategy_target_nudge`). Load `ai-simulation-and-telemetry` if modifying shared steering or intercept math in `ai/mod.rs`.
+- Gate finishers (e.g. `Combust`, `Flurry`) on required stacks, hold `take_aim` cards for charge outside emergencies, guard Core hits via `would_blast_core_toward_own_goal`, and respect `FocusOrder` soft nudging (`strategy_target_nudge`). Load `ai-simulation-and-telemetry` if modifying shared steering or intercept math in `ai/`.
 
 ### Step 6: Reference-Locked `4x10` Animations & Pixel Props (`striker-animations-and-pixel-art`)
 - Generate `Rows 6..9` (`4x4` `#00FF00` sheet) using `image-generator` with **both** `refs/<striker>_ref_clean.png` and pixel crops of `Rows 0..5` as visual inputs.
 - Stitch with one uniform median standing-height scale (`StitchStrikerSheetV2` pattern) while keeping `Rows 0..5` untouched pixel-for-pixel.
 - Save custom creations/props under `assets/sprites/props/<slug>.png` (auto-loaded into `PixelArtAssets::prop_sprites`) as quantized `64x64 -> 256x256 Nearest` pixel sprites (zero primitive shapes).
 
-### Step 7: Unique `MoveChoreography` & Hitbox-Fitted VFX (`crates/os_client/src/strikers/<slug>.rs`, `vfx.rs`, `arena_view.rs`)
+### Step 7: Unique `MoveChoreography` & Hitbox-Fitted VFX (`crates/os_client/src/strikers/<slug>.rs`, `vfx.rs`, `arena_view/`)
 - Add every new `CardId` to `move_choreography` and `telegraph_style` in `crates/os_client/src/strikers/<slug>.rs` with a unique 4-frame `frames` sequence (`r < 10, c < 4`), `BodyMotion`, `beam_idx`, `telegraph_idx`, and archetype-consistent palette.
-- Add styled ~50% opacity floor telegraphs and hitbox-fitted shader VFX (`anime_vfx.wgsl`) directly on cast hitboxes or lingering zones — zero character-centered pixel bursts and zero floating arena text.
+- Add styled ~50% opacity floor telegraphs and hitbox-fitted shader VFX (`anime_vfx.wgsl`, `arena_view/{telegraphs,cast_vfx,telegraph_primitives}.rs`) directly on cast hitboxes or lingering zones — zero character-centered pixel bursts and zero floating arena text.
 
-### Step 8: Move Lab & Inspector Wiring (`crates/os_client/src/editor.rs`, `arena_view.rs`)
-- `CardEffect::Blueprint` and `StatusKind::ALL` already wire cleanly into `editor.rs` (`Move Lab`) and `arena_view.rs` (`draw_lab_blueprint_and_hitboxes` / windups). Only edit `editor.rs` / `arena_view.rs` if you added a bespoke `CardEffect` variant.
+### Step 8: Move Lab & Inspector Wiring (`crates/os_client/src/editor/`, `arena_view/lab_gizmos.rs`)
+- `CardEffect::Blueprint` and `StatusKind::ALL` already wire cleanly into `editor/{mod,panels,effect_inspector}.rs` (`Move Lab`) and `arena_view/lab_gizmos.rs` (`draw_lab_blueprint_and_hitboxes` / windups). Only edit `editor/` / `arena_view/` if you added a bespoke `CardEffect` variant.
 
 ### Step 9: Runtime JSON Sync (`assets/data/strikers/<slug>.json`)
 Stop running `os_client`, then sync your Striker's isolated JSON file from Rust builtins (using `$env:CARGO_TARGET_DIR = "target_<slug>"` if another Striker session is building concurrently):
@@ -59,7 +59,7 @@ cargo run -p os_client --bin bake_pixel_assets -- --sync-striker <slug>
 Run `cargo run -p os_client --bin bake_pixel_assets -- --sync-data-json` as well when finalizing across multiple Strikers.
 
 ### Step 10: Full Verification Suite (PowerShell 5.1)
-1. Add unit + 3-match live combo simulation tests in `crates/os_core/tests/match_tests.rs` verifying every move fires cleanly.
+1. Add unit + 3-match live combo simulation tests in `crates/os_core/tests/match_suites/<slug>.rs` (wired via `crates/os_core/tests/match_tests.rs`) verifying every move fires cleanly.
 2. Run core & client checks, rebuild both debug and release `os_client`, and inspect `OS_UI_SHOWCASE` + `OS_SCREENSHOT_PATH` screenshots via `read_file`:
 ```powershell
 $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"

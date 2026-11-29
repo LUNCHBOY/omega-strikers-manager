@@ -4412,15 +4412,15 @@
   },
   {
     "id": "DubuDoubleTumble",
-    "name": "Double Tumble",
+    "name": "Power Strike",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "RushPlay",
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "StrikePlay",
     "tags": [
-      "Mobility"
+      "Strike"
     ],
     "target_rule": "CoreOrCharacter",
     "stamina_cost": 25.0,
@@ -4429,42 +4429,50 @@
     "draw_on_play": 0,
     "effects": [
       {
-        "GainRollMomentum": {
-          "stacks": 2.0,
-          "duration": 4.5
-        }
-      },
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.5
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 295.0,
-          "speed": 820.0,
-          "damage": 100.0,
-          "knockback": 320.0,
-          "core_speed": 900.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 2,
+        "MeleeStrike": {
+          "range": 145.0,
+          "half_width": 60.0,
+          "damage": 135.0,
+          "knockback": 310.0,
+          "core_speed": 820.0,
+          "is_radial": false,
+          "strike_mod": {
+            "hits": 1,
             "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
+            "bonus_dmg_per_burn": 0.0,
+            "bonus_kb_per_burn": 0.0,
+            "splash_burn_radius": 0.0,
+            "splash_burn_stacks": 0.0,
+            "refund_stam_if_burned": 0.0,
+            "draw_next_if_burned": 0,
+            "bonus_dmg_per_combo": 0.0,
+            "guard_on_hit": 0.0,
+            "post_combo_threshold": 0,
+            "post_guard": 0.0,
+            "post_draw_next": 0,
+            "close_range_mult": 0.0,
+            "missing_hp_mult": 0.0,
+            "lifesteal": 0.0,
+            "per_slayer_dmg": 0.0,
+            "per_slayer_kb": 0.0,
+            "grant_extra_slayer_on_ko": false,
+            "per_buffed_ally_dmg": 0.0,
+            "guard_dmg_scale": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "long_range_mult": 0.0,
+            "chill_on_hit": 0.0,
+            "front_arc_180": false,
+            "combust_on_hit": false,
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
-            "swap_stance_after": false
+            "resonance_in_offense": false,
+            "uncancellable_in_defense": false
           }
         }
       }
     ],
     "exhausts": false,
-    "summary": "Gain 1 Dodge, 2 Roll Momentum, and double tumble."
+    "summary": "Hard strike on Core or rival."
   },
   {
     "id": "DubuBowlingBall",

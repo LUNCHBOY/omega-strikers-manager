@@ -13,7 +13,7 @@
   "max_kb_speed_base": 860.0,
   "max_kb_speed_staggered": 1250.0,
   "guard_max_kb_reduction": 0.55,
-  "burn_dps_per_stack": 15.0,
+  "burn_max_hp_pct_per_stack": 2.0,
   "burn_max_stacks": 6.0,
   "burn_regen_mult": 0.0,
   "wildfire_splash_damage": 20.0,

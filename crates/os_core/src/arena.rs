@@ -819,6 +819,9 @@ impl StrikerEntity {
     }
 
     pub fn add_status(&mut self, kind: StatusKind, duration: f32, potency: f32) {
+        if kind.is_negative_status() && self.has_status(StatusKind::StatusImmune) {
+            return;
+        }
         if kind == StatusKind::PerformancePressure {
             let _ = self.add_performance_pressure(potency, duration);
             return;
@@ -842,7 +845,11 @@ impl StrikerEntity {
     /// At 3 stacks without `KingsPlan`, triggers `Breakdown`, clears queued moves, and assigns the nearest safe corner.
     /// Returns `true` if a Breakdown was triggered.
     pub fn add_performance_pressure(&mut self, stacks: f32, duration: f32) -> bool {
-        if stacks <= 0.0 || self.is_ko() || self.has_status(StatusKind::Breakdown) {
+        if stacks <= 0.0
+            || self.is_ko()
+            || self.has_status(StatusKind::Breakdown)
+            || self.has_status(StatusKind::StatusImmune)
+        {
             return false;
         }
         let old_max = self.derived().max_stagger.max(1.0);
@@ -890,7 +897,7 @@ impl StrikerEntity {
     }
 
     pub fn add_burn(&mut self, stacks: f32, duration: f32) {
-        if stacks <= 0.0 {
+        if stacks <= 0.0 || self.has_status(StatusKind::StatusImmune) {
             return;
         }
         let max_stacks = crate::data_db::physics_config().burn_max_stacks;
@@ -928,7 +935,11 @@ impl StrikerEntity {
 
     /// Adds Chill stacks (-10% move speed per stack); converts into 5s `Frozen` once `threshold` (5 normal, 4 with AbsoluteZero) is reached.
     pub fn add_chill(&mut self, stacks: f32, duration: f32, freeze_threshold: f32) -> bool {
-        if stacks <= 0.0 || self.has_status(StatusKind::Unstoppable) || self.has_status(StatusKind::Frozen) {
+        if stacks <= 0.0
+            || self.has_status(StatusKind::Unstoppable)
+            || self.has_status(StatusKind::Frozen)
+            || self.has_status(StatusKind::StatusImmune)
+        {
             return false;
         }
         let max_chill = freeze_threshold.max(5.0);
@@ -998,6 +1009,52 @@ impl StrikerEntity {
             return true;
         }
         false
+    }
+
+    /// Adds `stacks` of Unbreakable (capped at 3). Each stack negates an incoming attack.
+    pub fn add_unbreakable(&mut self, stacks: u32, duration: f32) -> u32 {
+        if stacks == 0 {
+            return self.status_stacks(StatusKind::Unbreakable).round() as u32;
+        }
+        if let Some(existing) = self
+            .statuses
+            .iter_mut()
+            .find(|s| s.kind == StatusKind::Unbreakable)
+        {
+            existing.potency = (existing.potency + stacks as f32).min(3.0);
+            existing.remaining = existing.remaining.max(duration);
+            existing.potency.round() as u32
+        } else {
+            let init = (stacks as f32).min(3.0);
+            self.statuses.push(StatusEffect {
+                kind: StatusKind::Unbreakable,
+                remaining: duration,
+                potency: init,
+            });
+            init.round() as u32
+        }
+    }
+
+    /// Consumes one Unbreakable stack to negate an incoming attack, returning true if consumed.
+    pub fn consume_one_unbreakable(&mut self) -> bool {
+        if let Some(pos) = self.statuses.iter().position(|s| {
+            s.kind == StatusKind::Unbreakable && s.remaining > 0.0 && s.potency >= 0.5
+        }) {
+            self.statuses[pos].potency -= 1.0;
+            if self.statuses[pos].potency < 0.5 {
+                self.statuses.remove(pos);
+            }
+            return true;
+        }
+        false
+    }
+
+    /// Cleanses all negative status effects on this Striker and grants `StatusImmune`.
+    pub fn activate_status_immunity_and_cleanse(&mut self, duration: f32) {
+        self.statuses.retain(|s| !s.kind.is_negative_status());
+        self.frozen_break_hp = 0.0;
+        self.hitstun_timer = 0.0;
+        self.add_status(StatusKind::StatusImmune, duration, 1.0);
     }
 
     /// Adds `stacks` of Tempo (up to 8), refreshing decay timer, returning the new integer stack count.

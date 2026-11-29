@@ -76,10 +76,141 @@
   },
   "cards": [
     {
+      "id": "Bamboozle",
+      "name": "Bamboozle",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Wall"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnCreation": {
+            "radius": 54.0,
+            "duration": 4.8
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Drop a blocking Tofu barrier near target."
+    },
+    {
+      "id": "Slipperiest",
+      "name": "Slipperiest",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 1.0,
+            "duration": 4.5
+          }
+        },
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.2
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 265.0,
+            "speed": 780.0,
+            "damage": 135.0,
+            "knockback": 325.0,
+            "core_speed": 870.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 2.0,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Roll through target gaining 1 Dodge, Haste & Roll Momentum."
+    },
+    {
+      "id": "Somersault",
+      "name": "Somersault",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Wall"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 1.0,
+            "duration": 4.5
+          }
+        },
+        {
+          "LeapSlam": {
+            "radius": 98.0,
+            "damage": 225.0,
+            "knockback": 460.0,
+            "core_speed": 880.0,
+            "spawn_creation": true,
+            "burn_aoe": 0.0,
+            "ignite_core": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Aerial roll-slam onto target and drop a Tofu barrier."
+    },
+    {
       "id": "DubuSpicySoondubu",
       "name": "Spicy Soondubu",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -111,7 +242,7 @@
       "id": "DubuSoupySoondubu",
       "name": "Soupy Soondubu",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -142,7 +273,7 @@
       "id": "DubuWallOfTofu",
       "name": "Wall of Tofu",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -176,7 +307,7 @@
       "id": "DubuTofuSmash",
       "name": "Tofu Smash",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -211,7 +342,7 @@
       "id": "DubuTofuToss",
       "name": "Tofu Toss",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -243,7 +374,7 @@
       "id": "DubuSpicyRamen",
       "name": "Spicy Ramen",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -275,7 +406,7 @@
       "id": "DubuDoublePortion",
       "name": "Scalding Broth",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -321,7 +452,7 @@
       "id": "DubuAromaSteam",
       "name": "Hearty Aroma",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -360,7 +491,7 @@
       "id": "DubuHeartyFeast",
       "name": "Five-Star Feast",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -395,38 +526,10 @@
       "summary": "Serve 2 Supercharge Feasts and drop a Soup Pot barrier."
     },
     {
-      "id": "Bamboozle",
-      "name": "Bamboozle",
-      "owner": {
-        "Striker": "Goalie"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "DefensePlay",
-      "tags": [
-        "Wall"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnCreation": {
-            "radius": 54.0,
-            "duration": 4.8
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Drop a blocking Tofu barrier near target."
-    },
-    {
       "id": "DubuFortress",
       "name": "Tofu Fortress",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -462,7 +565,7 @@
       "id": "DubuHeavyLadle",
       "name": "Heavy Ladle",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -527,7 +630,7 @@
       "id": "DubuGreatWall",
       "name": "Great Wall",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -569,7 +672,7 @@
       "id": "DubuUnbreakable",
       "name": "Unbreakable",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -647,7 +750,7 @@
       "id": "DubuQuickRoll",
       "name": "Quick Roll",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -694,73 +797,10 @@
       "summary": "Draw 1. Quick roll reducing future roll Stamina cost."
     },
     {
-      "id": "Slipperiest",
-      "name": "Slipperiest",
-      "owner": {
-        "Striker": "Goalie"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RushPlay",
-      "tags": [
-        "Mobility"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 10.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "GainRollMomentum": {
-            "stacks": 1.0,
-            "duration": 4.5
-          }
-        },
-        {
-          "GainDodge": {
-            "charges": 1,
-            "duration": 3.2
-          }
-        },
-        {
-          "DashHit": {
-            "distance": 265.0,
-            "speed": 780.0,
-            "damage": 135.0,
-            "knockback": 325.0,
-            "core_speed": 870.0,
-            "shield_self": false,
-            "dash_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "ignite_core": false,
-              "spin_core": false,
-              "combo_payoff_min": 0,
-              "phase_through": false,
-              "stop_on_first_hit": false,
-              "tempo_gain_on_hit": 0,
-              "tempo_self_draw_req": 0,
-              "swap_stance_after": false
-            }
-          }
-        },
-        {
-          "ApplySelfStatus": {
-            "status": "Haste",
-            "duration": 2.0,
-            "potency": 1.0
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Roll through target gaining 1 Dodge, Haste & Roll Momentum."
-    },
-    {
       "id": "DubuBounceRoll",
       "name": "Belly Bounce",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",
@@ -814,50 +854,10 @@
       "summary": "Rolling tackle gaining Guard and Roll Momentum."
     },
     {
-      "id": "Somersault",
-      "name": "Somersault",
-      "owner": {
-        "Striker": "Goalie"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RushPlay",
-      "tags": [
-        "Mobility",
-        "Wall"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "GainRollMomentum": {
-            "stacks": 1.0,
-            "duration": 4.5
-          }
-        },
-        {
-          "LeapSlam": {
-            "radius": 98.0,
-            "damage": 225.0,
-            "knockback": 460.0,
-            "core_speed": 880.0,
-            "spawn_creation": true,
-            "burn_aoe": 0.0,
-            "ignite_core": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Aerial roll-slam onto target and drop a Tofu barrier."
-    },
-    {
       "id": "DubuBowlingBall",
       "name": "Tofu Juggernaut",
       "owner": {
-        "Striker": "Goalie"
+        "Striker": "Striker"
       },
       "striker_hint": "Dubu",
       "origin": "Signature",

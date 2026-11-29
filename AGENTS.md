@@ -2,10 +2,10 @@
 
 ## Core Workflow Standards
 - **Apply requests literally**: Never invent unrequested mechanics (e.g., cast regen delays, artificial hand limits, extra telegraph lines/chrome, or generic teleports on grounded martial fighters). Present concise tradeoffs when tuning options are requested.
-- **Targeted reads only**: Large modules (`ai/mod.rs`, `physics.rs`, `arena_view.rs`, `hud.rs`, `bake_pixel_assets.rs`) span 2,000–5,200 lines. Search with `rg -n` first and read 80–150 line ranges around symbols.
+- **Targeted reads only**: Large files (`arena.rs`, `cards.rs`, `vfx.rs`, etc.) span ~1,000–1,750 lines; monolithic subsystems are split into focused module directories (`ai/`, `physics/`, `match_suites/`, `arena_view/`, `hud/`, `editor/`, `bin/bake_pixel_assets/`). Search with `rg -n` first and read 80–150 line ranges around symbols.
 - **Synced JSON overrides & parallel Striker isolation**:
   - `os_core::data_db::load_or_init_data_dir` reads/syncs `assets/data/strikers/<slug>.json`, `assets/data/common_cards.json`, and compatibility mirrors `strikers.json` / `cards.json`.
-  - Author Striker kits cleanly in per-Striker vertical files (`crates/os_core/src/strikers/<slug>.rs`, `crates/os_core/src/ai/<slug>.rs`, `crates/os_client/src/strikers/<slug>.rs`, `assets/data/strikers/<slug>.json`) and prefer composable `CardEffect::Blueprint(MoveBlueprint)` (`crates/os_core/src/blueprint.rs`) + dynamic `StatusKind::ALL` / `assets/sprites/props/<slug>.png` so concurrent Striker sessions do not collide on `cards.rs`, `archetype_cards.rs`, `roster.rs`, `ai/mod.rs`, `vfx.rs`, `pixel_art.rs`, `arena_view.rs`, or `editor.rs`.
+  - Author Striker kits cleanly in per-Striker vertical files (`crates/os_core/src/strikers/<slug>.rs`, `crates/os_core/src/ai/<slug>.rs`, `crates/os_core/tests/match_suites/<slug>.rs`, `crates/os_client/src/strikers/<slug>.rs`, `assets/data/strikers/<slug>.json`) and prefer composable `CardEffect::Blueprint(MoveBlueprint)` (`crates/os_core/src/blueprint.rs`) + dynamic `StatusKind::ALL` / `assets/sprites/props/<slug>.png` so concurrent Striker sessions do not collide on `cards.rs`, `archetype_cards.rs`, `roster.rs`, `ai/`, `physics/`, `vfx.rs`, `pixel_art.rs`, `arena_view/`, or `editor/`.
   - When running parallel builds across Striker sessions, set a Striker-scoped target dir (`$env:CARGO_TARGET_DIR = "target_<slug>"`) and sync only your Striker JSON (`cargo run -p os_client --bin bake_pixel_assets -- --sync-striker <slug>`); run `--sync-data-json` when merging.
 - **Workspace skills**:
   - `.agents/skills/new-striker-kit-workflow/SKILL.md` — 10-step end-to-end playbook when adding a Striker's 3-archetype kit
@@ -16,9 +16,9 @@
   - `.agents/skills/ui-hud-and-editor/SKILL.md` — `hud.rs` broadcast UI, `persona_ui.wgsl`, `editor.rs` Move Lab, `campaign.rs` progression
 
 ## Crate & File Map
-- **`crates/os_core/src/`**: `blueprint.rs`, `strikers/{mod,juliette,dubu,kai,estelle,era,x}.rs`, `ai/{mod,juliette,dubu,kai,estelle,era,x}.rs`, `cards.rs`, `archetype_cards.rs`, `stats.rs`, `roster.rs`, `awakenings.rs`, `physics.rs`, `arena.rs`, `match_sim.rs`, `campaign.rs`, `data_db.rs`, `lib.rs`
-- **`crates/os_core/tests/`**: `match_tests.rs`, `sim_telemetry.rs`, `balance_sweep.rs`
-- **`crates/os_client/src/`**: `main.rs`, `state.rs`, `interactions.rs`, `arena_view.rs`, `vfx.rs`, `strikers/{mod,juliette,dubu,kai,estelle,era,x}.rs`, `hud.rs`, `editor.rs`, `pixel_art.rs`, `theme.rs`, `ui_style.rs`, `bin/bake_pixel_assets.rs`
+- **`crates/os_core/src/`**: `blueprint.rs`, `strikers/{mod,juliette,dubu,kai,estelle,era,x}.rs`, `ai/{mod,prediction,steering,windup,execution,scoring,juliette,dubu,kai,estelle,era,x}.rs`, `physics/{mod,combat,strikes,projectiles,step}.rs`, `cards.rs`, `archetype_cards.rs`, `stats.rs`, `roster.rs`, `awakenings.rs`, `arena.rs`, `match_sim.rs`, `campaign.rs`, `data_db.rs`, `lib.rs`
+- **`crates/os_core/tests/`**: `match_tests.rs`, `match_suites/{core_sim,core_ai_goalie,juliette,dubu,kai,estelle,era,x}.rs`, `sim_telemetry.rs`, `balance_sweep.rs`
+- **`crates/os_client/src/`**: `main.rs`, `state.rs`, `interactions.rs`, `arena_view/{mod,world_sync,striker_sync,lab_gizmos,telegraph_primitives,telegraphs,cast_vfx}.rs`, `vfx.rs`, `strikers/{mod,juliette,dubu,kai,estelle,era,x}.rs`, `hud/{mod,layout,match_hud,club_hub,modals}.rs`, `editor/{mod,panels,effect_inspector}.rs`, `pixel_art.rs`, `theme.rs`, `ui_style.rs`, `bin/bake_pixel_assets/{main,quantize,strikers_and_ui,status_icons,arena_and_props}.rs`
 - **`assets/`**: `arena/ahten_pitch.png`, `data/{cards,common_cards,physics,strikers}.json`, `data/strikers/<slug>.json`, `shaders/{anime_vfx,persona_ui}.wgsl`, `sprites/*.png`, `sprites/props/*.png`, `ui/{busts_hd,plates,icons}/*.png`, `fonts/`
 
 ## Visual Reference & Canonical Rosters

@@ -409,10 +409,14 @@ pub enum StatusKind {
     SpicyHeat,
     /// Dubu Soupy Soondubu buff: halves reactive Evade stamina cost for 5s.
     SoupyBroth,
+    /// Dubu Iron Wall stack: each stack negates 1 incoming attack (max 3).
+    Unbreakable,
+    /// Immune to negative status effects (e.g. from Dubu Rolly Poly Unstoppable).
+    StatusImmune,
 }
 
 impl StatusKind {
-    pub const ALL: [StatusKind; 33] = [
+    pub const ALL: [StatusKind; 35] = [
         StatusKind::Staggered,
         StatusKind::Evading,
         StatusKind::Haste,
@@ -446,6 +450,8 @@ impl StatusKind {
         StatusKind::Fed,
         StatusKind::SpicyHeat,
         StatusKind::SoupyBroth,
+        StatusKind::Unbreakable,
+        StatusKind::StatusImmune,
     ];
 
     pub fn index(self) -> usize {
@@ -490,7 +496,27 @@ impl StatusKind {
             StatusKind::Fed => "fed",
             StatusKind::SpicyHeat => "spicy_heat",
             StatusKind::SoupyBroth => "soupy_broth",
+            StatusKind::Unbreakable => "unbreakable",
+            StatusKind::StatusImmune => "status_immune",
         }
+    }
+
+    pub fn is_negative_status(self) -> bool {
+        matches!(
+            self,
+            StatusKind::Staggered
+                | StatusKind::Slowed
+                | StatusKind::Marked
+                | StatusKind::Burn
+                | StatusKind::Chill
+                | StatusKind::Frozen
+                | StatusKind::Shrunk
+                | StatusKind::Hexed
+                | StatusKind::NemesisMarked
+                | StatusKind::Grappled
+                | StatusKind::PerformancePressure
+                | StatusKind::Breakdown
+        )
     }
 
     pub fn is_stackable(self) -> bool {
@@ -505,6 +531,7 @@ impl StatusKind {
                 | StatusKind::TakeAim
                 | StatusKind::PerformancePressure
                 | StatusKind::Fed
+                | StatusKind::Unbreakable
         )
     }
 
@@ -514,35 +541,37 @@ impl StatusKind {
             StatusKind::Frozen => 1,
             StatusKind::Breakdown => 2,
             StatusKind::Grappled => 3,
-            StatusKind::Untargetable => 4,
-            StatusKind::CounterStance => 5,
-            StatusKind::KingsPlan => 6,
-            StatusKind::PerformancePressure => 7,
-            StatusKind::Burn => 8,
-            StatusKind::SpicyHeat => 9,
-            StatusKind::SoupyBroth => 10,
-            StatusKind::Fed => 11,
-            StatusKind::TakeAim => 12,
-            StatusKind::Tempo => 13,
-            StatusKind::Resonance => 14,
-            StatusKind::OffenseStance => 15,
-            StatusKind::DefenseStance => 16,
-            StatusKind::Chill => 17,
-            StatusKind::DodgeCharges => 18,
-            StatusKind::Unstoppable => 19,
-            StatusKind::Supercharged => 20,
-            StatusKind::Shielded => 21,
-            StatusKind::Empowered => 22,
-            StatusKind::CoreDynamo => 23,
-            StatusKind::WildfireAura => 24,
-            StatusKind::RollMomentum => 25,
-            StatusKind::Marked => 26,
-            StatusKind::NemesisMarked => 27,
-            StatusKind::Hexed => 28,
-            StatusKind::Shrunk => 29,
-            StatusKind::Haste => 30,
-            StatusKind::Slowed => 31,
-            StatusKind::Evading => 32,
+            StatusKind::StatusImmune => 4,
+            StatusKind::Unbreakable => 5,
+            StatusKind::Untargetable => 6,
+            StatusKind::CounterStance => 7,
+            StatusKind::KingsPlan => 8,
+            StatusKind::PerformancePressure => 9,
+            StatusKind::Burn => 10,
+            StatusKind::SpicyHeat => 11,
+            StatusKind::SoupyBroth => 12,
+            StatusKind::Fed => 13,
+            StatusKind::TakeAim => 14,
+            StatusKind::Tempo => 15,
+            StatusKind::Resonance => 16,
+            StatusKind::OffenseStance => 17,
+            StatusKind::DefenseStance => 18,
+            StatusKind::Chill => 19,
+            StatusKind::DodgeCharges => 20,
+            StatusKind::Unstoppable => 21,
+            StatusKind::Supercharged => 22,
+            StatusKind::Shielded => 23,
+            StatusKind::Empowered => 24,
+            StatusKind::CoreDynamo => 25,
+            StatusKind::WildfireAura => 26,
+            StatusKind::RollMomentum => 27,
+            StatusKind::Marked => 28,
+            StatusKind::NemesisMarked => 29,
+            StatusKind::Hexed => 30,
+            StatusKind::Shrunk => 31,
+            StatusKind::Haste => 32,
+            StatusKind::Slowed => 33,
+            StatusKind::Evading => 34,
         }
     }
 }

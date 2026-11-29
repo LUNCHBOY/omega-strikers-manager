@@ -5,11 +5,11 @@ description: Guides VFX shaders, z-layering, 1:1 arena alignment, pitch ceremoni
 
 # VFX, Arena Alignment & Screenshot Verification (`omega_strikers_roguelite`)
 
-Use this skill when editing `crates/os_client/src/vfx.rs`, `arena_view.rs`, `assets/shaders/anime_vfx.wgsl`, telegraphs, pitch ceremonies, or capturing verification screenshots. For HUD panels, `persona_ui.wgsl`, `editor.rs` inspectors, or `campaign.rs`, use `ui-hud-and-editor`.
+Use this skill when editing `crates/os_client/src/vfx.rs`, `crates/os_client/src/arena_view/`, `assets/shaders/anime_vfx.wgsl`, telegraphs, pitch ceremonies, or capturing verification screenshots. For HUD panels, `persona_ui.wgsl`, `editor/` inspectors, or `campaign.rs`, use `ui-hud-and-editor`.
 
 ## Module Landmarks
 - `crates/os_client/src/vfx.rs` & `assets/shaders/anime_vfx.wgsl` — custom VFX shader kinds, `TelegraphStyle`, telegraph pool (`TELEGRAPH_POOL_CAP = 192`), hitstop & ceremony timers.
-- `crates/os_client/src/arena_view.rs` — `ahten_pitch.png` alignment, z-layers, Striker sprite rendering, status badges (`MAX_STATUS_SLOTS = 6`), Move Lab hitbox gizmos (`draw_lab_blueprint_and_hitboxes`).
+- `crates/os_client/src/arena_view/{mod,world_sync,striker_sync,lab_gizmos,telegraph_primitives,telegraphs,cast_vfx}.rs` — `ahten_pitch.png` alignment, z-layers, Striker sprite rendering, status badges (`MAX_STATUS_SLOTS = 6`), Move Lab hitbox gizmos (`draw_lab_blueprint_and_hitboxes`), telegraph/cast VFX emitters.
 - `crates/os_client/src/state.rs` & `main.rs` — `OS_UI_SHOWCASE` scenes, `OS_SCREENSHOT_PATH` capture loop, `resolve_assets_dir`.
 
 ## Visual, Shader & Arena Standards

@@ -5,20 +5,20 @@ description: Maps the modular crates/os_core/src/ai/{mod,juliette,dubu,kai,estel
 
 # AI Decision Engine & Telemetry (`omega_strikers_roguelite`)
 
-`crates/os_core/src/ai/` is split into a shared tactical engine (`mod.rs`, ~5,100 lines) and 6 isolated per-Striker AI modules (`juliette.rs`, `dubu.rs`, `kai.rs`, `estelle.rs`, `era.rs`, `x.rs`). Edit character-specific combo pacing, stamina reservation, target scoring, focus orders, signature ultimates, and custom `CardEffect` execution directly in `crates/os_core/src/ai/<slug>.rs`. Jump directly to the functions below instead of reading the whole `mod.rs` file.
+`crates/os_core/src/ai/` is split into a modular shared tactical engine (`mod.rs`, `prediction.rs`, `steering.rs`, `windup.rs`, `execution.rs`, `scoring.rs`) and 6 isolated per-Striker AI modules (`juliette.rs`, `dubu.rs`, `kai.rs`, `estelle.rs`, `era.rs`, `x.rs`). Edit character-specific combo pacing, stamina reservation, target scoring, focus orders, signature ultimates, and custom `CardEffect` execution directly in `crates/os_core/src/ai/<slug>.rs`. Jump directly to the module and symbol below instead of reading across every file.
 
 ## Module & Section Map (`crates/os_core/src/ai/`)
 - **Per-Striker AI Modules (`ai/{juliette,dubu,kai,estelle,era,x}.rs`)**:
   - Combo stamina & window reservation (`should_hold_for_combo`)
   - `score_untargeted`, `score_ally_target`, `score_enemy_only_target`, `score_core_candidate`, `score_enemy_candidate`
   - `default_focus_order`, `is_signature_special`, `prefers_ko_flank`, `on_windup_started`, `execute_custom_effect`
-- **Shared Engine (`crates/os_core/src/ai/mod.rs`)**:
-  - Trajectory Prediction & Ballistic Intercepts: `predict_core_pos`, `predict_core_pos_bouncing`, `predict_core_trajectory`, `predict_striker_pos`, `predict_ability_aim_pos` (`1.0x` lead), `solve_arena_core_intercept`, `card_has_movement_effect`, `goalie_movement_intercept`
-  - Cast Reach, Target Resolution & Wall KOs: `is_target_in_cast_reach`, `resolve_move_target`, `nearest_ko_wall_dir`
-  - Steering, Role Positioning, Passing & Core Shots: `compute_striker_ai`, `default_role_target`, `wrap_behind_core_pocket`, `ray_segment_clear_of_enemies`, `evaluate_tactical_pass_dir`, `choose_best_core_shot_dir`
-  - Autonomous Deck Tick, Focus Orders & Teammate Combos: `tick_autonomous_striker_deck`, `strategy_target_nudge`, `score_teammate_combo_synergy`, `is_signature_special`, `card_windup_tier_and_secs`
-  - Armed Windup Execution & Generic Card Effects: `try_trigger_armed_cards`, `flush_remaining_armed_cards`, `execute_striker_card_in_lab`, `take_aim_multipliers`, `execute_striker_card_inner`
-  - Coach Huddle AI, Own-Goal Guards & Candidate Scoring: `plan_opponent_huddle`, `would_blast_core_toward_own_goal`, `choose_best_card_target_for_striker_with_charge`, `score_enemy_candidate_for_striker`, `choose_target_and_score_inner`
+- **Shared Engine (`crates/os_core/src/ai/{mod,prediction,steering,windup,execution,scoring}.rs`)**:
+  - `mod.rs`: Shared types, `predict_core_pos`, Focus Order defaults & per-Striker dispatch helpers
+  - `prediction.rs`: Trajectory Prediction & Ballistic Intercepts (`predict_core_pos_bouncing`, `predict_core_trajectory`, `predict_striker_pos`, `predict_ability_aim_pos` (`1.0x` lead), `solve_arena_core_intercept`, `card_has_movement_effect`, `goalie_movement_intercept`, `is_target_in_cast_reach`, `resolve_move_target`, `nearest_ko_wall_dir`)
+  - `steering.rs`: Steering, Role Positioning, Passing & Core Shots (`compute_striker_ai`, `default_role_target`, `wrap_behind_core_pocket`, `ray_segment_clear_of_enemies`, `evaluate_tactical_pass_dir`, `choose_best_core_shot_dir`)
+  - `windup.rs`: Autonomous Deck Tick, Focus Orders & Teammate Combos (`tick_autonomous_striker_deck`, `strategy_target_nudge`, `score_teammate_combo_synergy`, `is_signature_special`, `card_windup_tier_and_secs`)
+  - `execution.rs`: Armed Windup Execution & Generic Card Effects (`try_trigger_armed_cards`, `flush_remaining_armed_cards`, `execute_striker_card_in_lab`, `take_aim_multipliers`, `execute_striker_card_inner`)
+  - `scoring.rs`: Coach Huddle AI, Own-Goal Guards & Candidate Scoring (`plan_opponent_huddle`, `would_blast_core_toward_own_goal`, `choose_best_card_target_for_striker_with_charge`, `score_enemy_candidate_for_striker`, `choose_target_and_score_inner`)
 
 ## AI Behavioral Invariants & Common Pitfalls
 1. **Combo Sequencing**: Never score stack-consuming finishers (`Combust`, `Flurry`) high on `0`-stack targets, and avoid long dash moves overshooting targets out of melee follow-up range.
