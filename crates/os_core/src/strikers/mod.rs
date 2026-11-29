@@ -95,35 +95,6 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> Option<CardDef> {
         .or_else(|| x::builtin_card_def(id, owner))
 }
 
-/// Optional per-Striker override hook for AI enemy target scoring.
-/// Returning `Some(score)` short-circuits `ai::score_enemy_candidate_for_striker`.
-pub fn score_enemy_candidate_hook(
-    arena: &crate::arena::ArenaState,
-    caster: &crate::arena::StrikerEntity,
-    def: &CardDef,
-    target: &crate::arena::StrikerEntity,
-    take_aim_charge: f32,
-) -> Option<Option<f32>> {
-    match caster.id {
-        StrikerId::Juliette => {
-            juliette::score_enemy_candidate_hook(arena, caster, def, target, take_aim_charge)
-        }
-        StrikerId::Dubu => {
-            dubu::score_enemy_candidate_hook(arena, caster, def, target, take_aim_charge)
-        }
-        StrikerId::Kai => {
-            kai::score_enemy_candidate_hook(arena, caster, def, target, take_aim_charge)
-        }
-        StrikerId::Estelle => {
-            estelle::score_enemy_candidate_hook(arena, caster, def, target, take_aim_charge)
-        }
-        StrikerId::Era => {
-            era::score_enemy_candidate_hook(arena, caster, def, target, take_aim_charge)
-        }
-        StrikerId::X => x::score_enemy_candidate_hook(arena, caster, def, target, take_aim_charge),
-    }
-}
-
 pub fn build_ten_card_from_path(p: &[CardId]) -> Vec<CardId> {
     if p.len() == 4 {
         vec![p[0], p[0], p[0], p[1], p[1], p[1], p[2], p[2], p[3], p[3]]

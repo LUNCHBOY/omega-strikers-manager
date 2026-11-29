@@ -28,10 +28,13 @@ If the kit adds any new `StatusKind`:
 - Implement custom ground zones, creations (prisms, mines, barriers, rings), dashes/leaps, or burst shots (`PendingBurstShot`) only when `MoveBlueprint` cannot express them.
 - Preserve core invariants: Core phases through Striker bodies (no player body-blocking), projectile swept-segment collision, Core impulse strictly along the attack's direction vector, Burn disabling passive health regen, and `Combust` resolving remaining Burn tick damage *before* knockback.
 
-### Step 5: Autonomous AI Scoring & Combo Sequencing (`crates/os_core/src/strikers/<slug>.rs`, `ai.rs`)
-- `CardEffect::Blueprint(MoveBlueprint)` handles standard reach, windup, targeting, and execution in `ai.rs` automatically.
-- Implement per-Striker enemy/combo scoring overrides inside `score_enemy_candidate_hook` in `crates/os_core/src/strikers/<slug>.rs` (or load `ai-simulation-and-telemetry` if modifying shared `ai.rs` mechanics).
-- Gate finishers (e.g. `Combust`, `Flurry`) on required stacks, hold `take_aim` cards for charge outside emergencies, guard Core hits via `would_blast_core_toward_own_goal`, and respect `FocusOrder` soft nudging (`strategy_target_nudge`).
+### Step 5: Autonomous AI Scoring & Combo Sequencing (`crates/os_core/src/ai/<slug>.rs`)
+- `CardEffect::Blueprint(MoveBlueprint)` handles standard reach, windup, targeting, and execution in `crates/os_core/src/ai/mod.rs` automatically.
+- Author ALL per-Striker AI behavior in your character's isolated AI module (`crates/os_core/src/ai/<slug>.rs`), leaving shared `ai/mod.rs` free of Striker-specific `CardId` branches:
+  - `should_hold_for_combo` (combo stamina & burn/tempo window reservation)
+  - `score_untargeted`, `score_ally_target`, `score_enemy_only_target`, `score_core_candidate`, `score_enemy_candidate`
+  - `default_focus_order`, `is_signature_special`, `execute_custom_effect` (if custom `CardEffect`s exist beyond `MoveBlueprint`)
+- Gate finishers (e.g. `Combust`, `Flurry`) on required stacks, hold `take_aim` cards for charge outside emergencies, guard Core hits via `would_blast_core_toward_own_goal`, and respect `FocusOrder` soft nudging (`strategy_target_nudge`). Load `ai-simulation-and-telemetry` if modifying shared steering or intercept math in `ai/mod.rs`.
 
 ### Step 6: Reference-Locked `4x10` Animations & Pixel Props (`striker-animations-and-pixel-art`)
 - Generate `Rows 6..9` (`4x4` `#00FF00` sheet) using `image-generator` with **both** `refs/<striker>_ref_clean.png` and pixel crops of `Rows 0..5` as visual inputs.

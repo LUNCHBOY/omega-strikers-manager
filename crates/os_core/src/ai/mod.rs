@@ -1,9 +1,17 @@
+pub mod dubu;
+pub mod era;
+pub mod estelle;
+pub mod juliette;
+pub mod kai;
+pub mod x;
+
+pub use estelle::find_prism_bank_aim;
+
 use glam::Vec2;
 
 use crate::arena::{
-    ArenaState, BeamFlash, BeamStyle, CoreState, Creation, DashMotion, EventTag, FireTrailPatch,
-    FireWallLine, IgnitionZone, LeapMotion, PendingBurstShot, PendingLandingShot, Projectile,
-    QueuedCard, ReflectionPrism, SimEvent, StealthMine, TofuDish, ARENA_HALF_H, ARENA_HALF_W,
+    ArenaState, BeamFlash, BeamStyle, CoreState, Creation, DashMotion, EventTag, LeapMotion,
+    PendingBurstShot, Projectile, QueuedCard, SimEvent, TofuDish, ARENA_HALF_H, ARENA_HALF_W,
     GOAL_GATE_SLIDE_DURATION, GOAL_HALF_H,
 };
 use crate::awakenings::AwakeningId;
@@ -930,7 +938,7 @@ fn default_role_target(
 
     // KO hunters / X / ExploitOpening flankers pressure nearby vulnerable enemies,
     // except a primary chaser right on the Core clears/shoots first instead of walking past it.
-    let should_flank = s.id == StrikerId::X
+    let should_flank = prefers_ko_flank_for_striker(s)
         || s.focus_order == FocusOrder::KoHunt
         || (!is_primary_chaser && exploit_target.is_some());
     if should_flank && (!is_primary_chaser || core.pos.distance(s.pos) > 155.0) {
@@ -943,7 +951,7 @@ fn default_role_target(
                     && !e.is_ko()
                     && e.pos.distance(s.pos) < search_r
                     && core.pos.x * fwd > -340.0
-                    && (s.id == StrikerId::X
+                    && (prefers_ko_flank_for_striker(s)
                         || s.focus_order == FocusOrder::KoHunt
                         || exploit_target == Some(e.role)
                         || e.has_status(StatusKind::NemesisMarked))
@@ -1115,7 +1123,7 @@ fn wrap_behind_core_pocket(
     }
 }
 
-fn ray_segment_clear_of_enemies(
+pub(crate) fn ray_segment_clear_of_enemies(
     arena: &ArenaState,
     enemy: TeamSide,
     from: Vec2,
@@ -1723,65 +1731,16 @@ pub fn tick_autonomous_striker_deck(
         .map(|st| st.remaining)
         .unwrap_or(0.0);
     let regen_rate = arena.strikers[striker_idx].derived().stamina_regen_per_step / 1.32;
-    let flurry_hand_cost: Option<f32> = if inf_stam {
-        None
-    } else {
-        hand_snapshot
-            .iter()
-            .filter_map(|c| {
-                let d = c.def();
-                if d.min_tempo_to_cast >= 3 {
-                    let ec = effective_stamina_cost_in_arena(arena, striker_idx, &d);
-                    if ec >= 35.0 { Some(ec) } else { None }
-                } else {
-                    None
-                }
-            })
-            .reduce(f32::min)
+    let pacing_ctx = DeckPacingCtx {
+        arena,
+        striker_idx,
+        inf_stam,
+        cur_stam,
+        cur_tempo,
+        tempo_remaining,
+        regen_rate,
+        hand_snapshot: &hand_snapshot,
     };
-    let has_cheap_tempo_builder = hand_snapshot.iter().any(|c| {
-        let d = c.def();
-        d.tags.contains(&MoveTag::Tempo)
-            && d.min_tempo_to_cast == 0
-            && effective_stamina_cost_in_arena(arena, striker_idx, &d) <= 12.0
-    });
-    let s_pos = arena.strikers[striker_idx].pos;
-    let combust_hand_info: Option<(f32, f32, f32)> = if inf_stam {
-        None
-    } else {
-        hand_snapshot
-            .iter()
-            .filter_map(|c| {
-                let d = c.def();
-                let reach_pad = match d.id {
-                    CardId::JulietteCombustionKick => Some((440.0_f32, 0.50_f32)),
-                    CardId::KaiInfernus => Some((880.0_f32, 0.85_f32)),
-                    _ => None,
-                };
-                reach_pad.and_then(|(reach, pad)| {
-                    let ec = effective_stamina_cost_in_arena(arena, striker_idx, &d);
-                    if ec >= 35.0 {
-                        Some((ec, reach, pad))
-                    } else {
-                        None
-                    }
-                })
-            })
-            .min_by(|a, b| a.0.total_cmp(&b.0))
-    };
-    let burned_enemy_rem: Option<f32> = combust_hand_info.and_then(|(_, reach, _)| {
-        arena
-            .strikers
-            .iter()
-            .filter(|e| e.team != side && !e.is_ko() && e.pos.distance(s_pos) <= reach)
-            .filter_map(|e| {
-                e.statuses
-                    .iter()
-                    .find(|st| st.kind == StatusKind::Burn && st.potency >= 0.9 && st.remaining > 0.25)
-                    .map(|st| st.remaining)
-            })
-            .reduce(f32::max)
-    });
 
     let mut chosen: Option<(
         u64,
@@ -1813,70 +1772,8 @@ pub fn tick_autonomous_striker_deck(
         ) else {
             continue;
         };
-        // Once at Tempo >= 2 while holding Flurry (40–50), reserve stamina for Flurry:
-        // build Tempo 2 -> 3 cheaply, then coast on passive regen whenever Tempo >= 3 will last until Flurry cost.
-        let secs_at_tempo_3 = if cur_tempo >= 3 {
-            tempo_remaining + (cur_tempo - 3) as f32 * 3.8
-        } else {
-            0.0
-        };
-        if let Some(flurry_cost) = flurry_hand_cost {
-            if def.min_tempo_to_cast < 3 {
-                let will_afford_before_expiry = cur_tempo >= 3
-                    && (cur_stam + (secs_at_tempo_3 - 0.50).max(0.0) * regen_rate
-                        >= flurry_cost);
-                let build_or_refresh_tempo = if cur_tempo == 0 {
-                    (eff_cost <= 12.0)
-                        || (eff_cost <= 26.0 && (cur_stam >= 46.0 || !has_cheap_tempo_builder))
-                } else if cur_tempo < 3 {
-                    (eff_cost <= 12.0)
-                        || (!has_cheap_tempo_builder && eff_cost <= 26.0 && cur_stam >= 38.0)
-                } else if cur_tempo == 3
-                    && cur_stam < flurry_cost - 10.0
-                    && eff_cost <= 12.0
-                    && cur_stam >= 20.0
-                {
-                    // Build 1 buffer stack (Tempo = 4) when still >= 2.4s from 50 stamina so a stray projectile hit (4 -> 3) keeps Flurry unlocked
-                    true
-                } else {
-                    !will_afford_before_expiry
-                        && secs_at_tempo_3 < 1.50
-                        && ((eff_cost <= 12.0)
-                            || (!has_cheap_tempo_builder
-                                && eff_cost <= 26.0
-                                && cur_stam >= 38.0))
-                };
-                if !build_or_refresh_tempo && score < 12.10 {
-                    continue;
-                }
-            }
-        } else if !inf_stam
-            && cur_tempo >= 2
-            && score < 10.60
-            && ((def.id == CardId::JulietteTempoKick && cur_stam < 44.0)
-                || (def.id == CardId::JulietteTempoPunch
-                    && cur_tempo >= 3
-                    && secs_at_tempo_3 >= 1.50
-                    && cur_stam < 38.0))
-        {
+        if should_hold_for_combo(arena.strikers[striker_idx].id, &pacing_ctx, &def, eff_cost, score) {
             continue;
-        }
-        if let (Some((combust_cost, _, flight_pad)), Some(burn_rem)) =
-            (combust_hand_info, burned_enemy_rem)
-        {
-            if !matches!(
-                def.id,
-                CardId::JulietteCombustionKick | CardId::KaiInfernus
-            ) {
-                let will_afford_before_burn_ends =
-                    cur_stam + (burn_rem - flight_pad).max(0.0) * regen_rate >= combust_cost;
-                let refresh_burn_cheap = !will_afford_before_burn_ends
-                    && eff_cost <= 12.0
-                    && burn_rem < flight_pad + 1.15;
-                if !refresh_burn_cheap && score < 12.10 {
-                    continue;
-                }
-            }
         }
         // Preserve emergency reactive Evade Stamina unless a high-impact Scoring/KO/Save opportunity or cheap Tempo starter is open
         let phys_ev = crate::data_db::physics_config();
@@ -2201,35 +2098,12 @@ fn score_teammate_combo_synergy(
 /// - `Tier 1 (0.34s)` for standard targeted/offensive moves with floor telegraphs.
 /// - `Tier 2 (0.46s)` for heavy signature moves (`stamina_cost >= 24`) triggering anime Super-Freeze.
 pub fn is_signature_special(id: CardId) -> bool {
-    matches!(
-        id,
-        CardId::JulietteFlurry
-            | CardId::JulietteSlamDown
-            | CardId::JulietteFirePrison
-            | CardId::KaiInfernus
-            | CardId::KaiSalvo
-            | CardId::GigaBlast
-            | CardId::CrystalThorns
-            | CardId::MagicMaelstrom
-            | CardId::XMaximus
-            | CardId::DubuHeartyFeast
-            | CardId::DubuUnbreakable
-            | CardId::DubuBowlingBall
-            | CardId::KaiPyroclasm
-            | CardId::KaiGrandFinale
-            | CardId::KaiSupernova
-            | CardId::EstelleHorizonLance
-            | CardId::EstelleShatterLance
-            | CardId::EstelleStarlightDrive
-            | CardId::EstelleFanOfIce
-            | CardId::EstelleTrueShot
-            | CardId::EraAscension
-            | CardId::EraMonarchStorm
-            | CardId::EraAbyssalVortex
-            | CardId::XUndyingRage
-            | CardId::XApexSlayer
-            | CardId::XVendettaDriver
-    )
+    juliette::is_signature_special(id)
+        || dubu::is_signature_special(id)
+        || kai::is_signature_special(id)
+        || estelle::is_signature_special(id)
+        || era::is_signature_special(id)
+        || x::is_signature_special(id)
 }
 
 pub fn card_windup_tier_and_secs(def: &crate::cards::CardDef, role: RoleSlot) -> (u8, f32) {
@@ -2706,11 +2580,7 @@ pub fn try_trigger_armed_cards(
         arena.strikers[striker_idx].windup_take_aim_charge =
             arena.strikers[striker_idx].queued_take_aim_charge;
         arena.strikers[striker_idx].queued_take_aim_charge = 0.0;
-        if armed.card_id == CardId::JulietteForcePalm
-            && arena.strikers[striker_idx].has_status(StatusKind::DefenseStance)
-        {
-            arena.strikers[striker_idx].add_status(StatusKind::Unstoppable, windup + 0.18, 1.0);
-        }
+        on_windup_started_for_striker(&mut arena.strikers[striker_idx], armed.card_id, windup);
         events.push(SimEvent {
             step: step_num,
             message: String::new(),
@@ -2981,7 +2851,29 @@ fn execute_striker_card_inner(
         (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0))
     };
 
+    let exec_ctx = CastExecCtx {
+        side,
+        slot,
+        caster_idx,
+        caster_pos,
+        raw_t,
+        pred_t,
+        cast_dir,
+        mob_mult,
+        fwd,
+        own_goal,
+        target,
+        aim_override,
+        is_lab_call,
+        card_id,
+        active_take_aim,
+        step_num,
+        radius: derived.radius,
+    };
     for effect in def.effects {
+        let Some(effect) = execute_striker_card_effect(arena, &exec_ctx, effect, events) else {
+            continue;
+        };
         match effect {
             CardEffect::ApplySelfStatus {
                 status,
@@ -3337,11 +3229,8 @@ fn execute_striker_card_inner(
                 } else {
                     raw_t
                 };
-                let bank_pt = if card_id == CardId::EstelleChargedShot && !is_lab_call {
-                    find_prism_bank_aim(arena, side, caster_pos, beam_aim)
-                } else {
-                    None
-                };
+                let (bank_pt, ignore_reflector) =
+                    beam_refract_aim_for_striker(arena, &exec_ctx, beam_aim);
                 let dir = (bank_pt.unwrap_or(beam_aim) - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
                 physics::fire_charged_or_laser_beam(
                     arena,
@@ -3361,7 +3250,7 @@ fn execute_striker_card_inner(
                         per_buffed_ally_dmg,
                         ..Default::default()
                     },
-                    card_id == CardId::EstelleChargedShot,
+                    ignore_reflector,
                     step_num,
                     events,
                 );
@@ -3622,12 +3511,7 @@ fn execute_striker_card_inner(
                 );
                 let leap_dist = caster_pos.distance(dest);
                 let duration = (leap_dist / 960.0).clamp(0.20, 0.30);
-                let apex_height =
-                    if matches!(card_id, CardId::JulietteSlamDown | CardId::XVendettaDriver) {
-                        126.0
-                    } else {
-                        108.0
-                    };
+                let apex_height = leap_apex_height_for_striker(card_id);
                 if leap_dist > 4.0 {
                     arena.strikers[caster_idx].facing = (dest - caster_pos).normalize();
                 }
@@ -3654,133 +3538,6 @@ fn execute_striker_card_inner(
                         None
                     },
                 });
-            }
-            CardEffect::GainRollMomentum { stacks, duration } => {
-                arena.strikers[caster_idx].add_roll_momentum(stacks, duration);
-            }
-            CardEffect::MarkNemesis { duration } => {
-                for st in &mut arena.strikers {
-                    if st.team != side {
-                        st.statuses.retain(|s| s.kind != StatusKind::NemesisMarked);
-                    }
-                }
-                if let MoveTarget::Striker { team, slot: ts } = target {
-                    if team != side && !arena.striker(team, ts).is_ko() {
-                        arena
-                            .striker_mut(team, ts)
-                            .add_status(StatusKind::NemesisMarked, duration, 1.0);
-                    }
-                } else if let Some(rival_slot) = RoleSlot::ALL
-                    .into_iter()
-                    .filter(|r| !arena.striker(side.opposite(), *r).is_ko())
-                    .min_by(|a, b| {
-                        let da = arena.striker(side.opposite(), *a).pos.distance_squared(caster_pos);
-                        let db = arena.striker(side.opposite(), *b).pos.distance_squared(caster_pos);
-                        da.partial_cmp(&db).unwrap()
-                    })
-                {
-                    arena
-                        .striker_mut(side.opposite(), rival_slot)
-                        .add_status(StatusKind::NemesisMarked, duration, 1.0);
-                }
-            }
-            CardEffect::SpawnTofuDish {
-                count,
-                heal_stagger,
-                restore_stamina,
-                grant_wildfire,
-                grant_supercharge,
-            } => {
-                let anchor = if matches!(target, MoveTarget::Striker { team, .. } if team == side) {
-                    caster_pos.lerp(raw_t, 0.75)
-                } else {
-                    caster_pos + Vec2::new(fwd * 95.0, 0.0)
-                };
-                for i in 0..count {
-                    let y_off = if count <= 1 {
-                        0.0
-                    } else {
-                        (i as f32 - (count - 1) as f32 * 0.5) * 60.0
-                    };
-                    let pos = Vec2::new(
-                        (anchor.x + i as f32 * fwd * 20.0)
-                            .clamp(-ARENA_HALF_W + 70.0, ARENA_HALF_W - 70.0),
-                        (anchor.y + y_off).clamp(-ARENA_HALF_H + 65.0, ARENA_HALF_H - 65.0),
-                    );
-                    let id = arena.alloc_id();
-                    arena.tofu_dishes.push(TofuDish {
-                        id,
-                        team: side,
-                        pos,
-                        radius: 28.0,
-                        heal_stagger,
-                        restore_stamina,
-                        grant_wildfire,
-                        grant_supercharge,
-                        remaining: 8.5,
-                        soondubu_kind: None,
-                        start_pos: pos,
-                        flight_elapsed: 0.0,
-                        flight_duration: 0.0,
-                    });
-                }
-            }
-            CardEffect::SpawnButterflies {
-                count,
-                damage,
-                core_speed,
-                slow_on_hit,
-                ally_shield,
-            } => {
-                let base_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let origin = caster_pos + base_dir * 30.0;
-                let base_angle = base_dir.y.atan2(base_dir.x);
-                for i in 0..count {
-                    let offset = if count <= 1 {
-                        0.0
-                    } else {
-                        (i as f32 - (count - 1) as f32 * 0.5) * (0.65 / (count - 1) as f32)
-                    };
-                    let ang = base_angle + offset;
-                    let dir = Vec2::new(ang.cos(), ang.sin());
-                    let id = arena.alloc_id();
-                    arena.projectiles.push(Projectile {
-                        id,
-                        card_id,
-                        owner_team: side,
-                        owner_slot: slot,
-                        pos: origin,
-                        vel: dir * 560.0,
-                        radius: 14.0,
-                        remaining: 1.45,
-                        damage,
-                        knockback: 260.0,
-                        core_speed,
-                        pierce_players: false,
-                        slow_on_hit,
-                        spin_overcharge: false,
-                        refund_stam_on_core: 0.0,
-                        homing_strength: 5.5,
-                        ally_shield_on_pass: ally_shield,
-                        chill_stacks: 0.0,
-                        apply_shrunk_hex: false,
-                        burn_stacks: 0.0,
-                        curve_spin: 0.0,
-                        explode_radius: 0.0,
-                        combust_on_hit: false,
-                        empowered_snipe: false,
-                        apply_mark_duration: 0.0,
-                        seeks_marked: false,
-                        assigned_mark_target: None,
-                        stun_duration: 0.0,
-                        stop_core_dead: false,
-                        pierce_core: false,
-                        hit_core: false,
-                        split_wall_ids: Vec::new(),
-                        buffed_allies: Vec::new(),
-                        hit_enemies: Vec::new(),
-                    });
-                }
             }
             CardEffect::AmplifyTeamBuffs {
                 extra_duration,
@@ -3852,11 +3609,6 @@ fn execute_striker_card_inner(
                 }
                 arena.core.record_touch(side, slot, true);
             }
-            CardEffect::SelfSacrificeStaggerPct(pct) => {
-                let max_stag = arena.strikers[caster_idx].derived().max_stagger;
-                let s = &mut arena.strikers[caster_idx];
-                s.stagger = (s.stagger - max_stag * pct).max(40.0);
-            }
             CardEffect::StepBackFromEnemies(dist) => {
                 let threat_pos = arena
                     .strikers
@@ -3897,1280 +3649,6 @@ fn execute_striker_card_inner(
                     swap_stance_on_land: false,
                     track_target: None,
                 });
-            }
-            CardEffect::SpawnFireRing {
-                radius,
-                thickness,
-                duration,
-                slam_damage,
-                slam_knockback,
-                burn_on_cross,
-            } => {
-                physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    cast_dir,
-                    radius * 0.72,
-                    radius * 0.72,
-                    slam_damage,
-                    slam_knockback,
-                    820.0,
-                    true,
-                    StrikeMod {
-                        burn_on_hit: 1.0,
-                        ..Default::default()
-                    },
-                    step_num,
-                    events,
-                );
-                let ring_id = arena.alloc_id();
-                arena.fire_rings.push(crate::arena::FireRingZone {
-                    id: ring_id,
-                    owner_team: side,
-                    owner_slot: slot,
-                    center: caster_pos,
-                    radius,
-                    thickness,
-                    remaining: duration,
-                    max_duration: duration,
-                    burn_on_cross,
-                    hit_cooldowns: Vec::new(),
-                });
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos,
-                    width: radius * 2.0,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.28,
-                    max_duration: 0.28,
-                });
-            }
-            CardEffect::TempoFlurry {
-                flurry_range,
-                flurry_half_width,
-                flurry_hits,
-                flurry_damage,
-                flurry_knockback,
-                kick_radius,
-                kick_damage,
-                kick_knockback,
-                core_speed,
-            } => {
-                let dir = (pred_t - caster_pos).normalize_or(cast_dir);
-                let flurry_hit = physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    dir,
-                    flurry_range,
-                    flurry_half_width,
-                    flurry_damage,
-                    flurry_knockback,
-                    core_speed * 0.88,
-                    false,
-                    StrikeMod {
-                        hits: flurry_hits,
-                        ..Default::default()
-                    },
-                    step_num,
-                    events,
-                );
-                if flurry_hit {
-                    arena.strikers[caster_idx].add_tempo(1);
-                }
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos + dir * flurry_range,
-                    width: flurry_half_width,
-                    team: side,
-                    style: BeamStyle::MeleeSlash,
-                    card_id: Some(card_id),
-                    remaining: 0.28,
-                    max_duration: 0.28,
-                });
-                let roundhouse_hit = physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    dir,
-                    kick_radius,
-                    kick_radius,
-                    kick_damage,
-                    kick_knockback,
-                    core_speed,
-                    true,
-                    StrikeMod::default(),
-                    step_num,
-                    events,
-                );
-                if roundhouse_hit {
-                    arena.strikers[caster_idx].add_tempo(1);
-                }
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos,
-                    width: kick_radius * 2.0,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.32,
-                    max_duration: 0.32,
-                });
-            }
-            CardEffect::JudoGrapple {
-                range,
-                throw_damage,
-                throw_knockback,
-                hold_damage,
-                hold_duration,
-            } => {
-                arena.strikers[caster_idx].ensure_weight_stance();
-                let in_offense = arena.strikers[caster_idx].has_status(StatusKind::OffenseStance);
-                let grab_idx = match target {
-                    MoveTarget::Striker { team, slot: ts } if team != side => arena
-                        .striker_index(team, ts)
-                        .filter(|&ei| {
-                            let st = &arena.strikers[ei];
-                            !st.is_ko()
-                                && st.pos.distance(caster_pos)
-                                    <= range + st.derived().radius + 22.0
-                        }),
-                    _ => None,
-                }
-                .or_else(|| {
-                    (0..arena.strikers.len())
-                        .filter(|&ei| {
-                            let st = &arena.strikers[ei];
-                            st.team != side
-                                && !st.is_ko()
-                                && st.pos.distance(caster_pos)
-                                    <= range + st.derived().radius + 22.0
-                        })
-                        .min_by(|&a, &b| {
-                            arena.strikers[a]
-                                .pos
-                                .distance_squared(caster_pos)
-                                .partial_cmp(&arena.strikers[b].pos.distance_squared(caster_pos))
-                                .unwrap_or(std::cmp::Ordering::Equal)
-                        })
-                });
-                let grapple_to = if let Some(ei) = grab_idx {
-                    let e_rad = arena.strikers[ei].derived().radius;
-                    let c_rad = derived.radius;
-                    if in_offense {
-                        let throw_dir = if let Some(aim) = aim_override {
-                            (aim - caster_pos).normalize_or(cast_dir)
-                        } else {
-                            let (wall_dir, _) = nearest_ko_wall_dir(arena.strikers[ei].pos);
-                            wall_dir
-                        };
-                        let toss_origin = caster_pos + throw_dir * (c_rad + e_rad + 10.0);
-                        arena.strikers[ei].pos = Vec2::new(
-                            toss_origin.x.clamp(-ARENA_HALF_W + e_rad, ARENA_HALF_W - e_rad),
-                            toss_origin.y.clamp(-ARENA_HALF_H + e_rad, ARENA_HALF_H - e_rad),
-                        );
-                        arena.strikers[caster_idx].facing = throw_dir;
-                        physics::apply_hit_to_striker(
-                            arena,
-                            ei,
-                            Some((side, slot)),
-                            throw_damage,
-                            throw_knockback,
-                            throw_dir,
-                            false,
-                            step_num,
-                            events,
-                        );
-                    } else {
-                        let hold_dir = (arena.strikers[ei].pos - caster_pos).normalize_or(cast_dir);
-                        let clinch_pos = caster_pos + hold_dir * (c_rad + e_rad + 4.0);
-                        arena.strikers[ei].pos = Vec2::new(
-                            clinch_pos.x.clamp(-ARENA_HALF_W + e_rad, ARENA_HALF_W - e_rad),
-                            clinch_pos.y.clamp(-ARENA_HALF_H + e_rad, ARENA_HALF_H - e_rad),
-                        );
-                        arena.strikers[ei].vel = Vec2::ZERO;
-                        arena.strikers[ei].knockback_vel = Vec2::ZERO;
-                        if physics::apply_hit_to_striker(
-                            arena,
-                            ei,
-                            Some((side, slot)),
-                            hold_damage,
-                            0.0,
-                            hold_dir,
-                            false,
-                            step_num,
-                            events,
-                        ) {
-                            arena.strikers[ei].add_status(
-                                StatusKind::Grappled,
-                                hold_duration,
-                                1.0,
-                            );
-                            arena.strikers[ei].interrupt_armed_moves();
-                            let pinned_name = arena.strikers[ei].name.clone();
-                            let pinned_pos = arena.strikers[ei].pos;
-                            events.push(SimEvent {
-                                step: step_num,
-                                message: format!("{} is GRAPPLED!", pinned_name),
-                                world_pos: Some(pinned_pos),
-                                tag: EventTag::Info,
-                            });
-                            arena.strikers[caster_idx].add_guard(60.0);
-                        }
-                    }
-                    arena.strikers[ei].pos
-                } else {
-                    caster_pos + cast_dir * range
-                };
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: grapple_to,
-                    width: 46.0,
-                    team: side,
-                    style: BeamStyle::MeleeSlash,
-                    card_id: Some(card_id),
-                    remaining: 0.28,
-                    max_duration: 0.28,
-                });
-                let entered = arena.strikers[caster_idx].swap_weight_stance();
-                events.push(SimEvent {
-                    step: step_num,
-                    message: if entered == StatusKind::OffenseStance {
-                        "STANCE: OFFENSE".to_string()
-                    } else {
-                        "STANCE: DEFENSE".to_string()
-                    },
-                    world_pos: Some(caster_pos),
-                    tag: EventTag::StanceSwitched {
-                        team: side,
-                        slot,
-                        offense: entered == StatusKind::OffenseStance,
-                    },
-                });
-            }
-            CardEffect::StartBlazingTrail {
-                duration,
-                haste_potency,
-                trail_radius,
-                segment_lifetime,
-                burn_stacks,
-            } => {
-                let s = &mut arena.strikers[caster_idx];
-                s.add_status(StatusKind::Haste, duration, haste_potency);
-                s.blazing_trail_remaining = duration;
-                s.blazing_trail_radius = trail_radius;
-                s.blazing_trail_seg_life = segment_lifetime;
-                s.blazing_trail_burn = burn_stacks;
-                s.last_trail_pos = caster_pos;
-                let pid = arena.alloc_id();
-                arena.fire_trails.push(FireTrailPatch {
-                    id: pid,
-                    owner_team: side,
-                    owner_slot: slot,
-                    pos: caster_pos,
-                    radius: trail_radius,
-                    remaining: segment_lifetime,
-                    max_duration: segment_lifetime,
-                    burn_stacks,
-                });
-            }
-            CardEffect::SpawnIgnitionZone {
-                max_cast_range,
-                radius,
-                fuse_delay,
-                active_duration,
-                damage,
-                knockback,
-                core_speed,
-                burn_stacks,
-            } => {
-                let delta = pred_t - caster_pos;
-                let raw_zone = if delta.length() > max_cast_range {
-                    caster_pos + delta.normalize_or(Vec2::new(fwd, 0.0)) * max_cast_range
-                } else {
-                    pred_t
-                };
-                let center = Vec2::new(
-                    raw_zone
-                        .x
-                        .clamp(-ARENA_HALF_W + 60.0, ARENA_HALF_W - 60.0),
-                    raw_zone
-                        .y
-                        .clamp(-ARENA_HALF_H + 60.0, ARENA_HALF_H - 60.0),
-                );
-                let zid = arena.alloc_id();
-                arena.ignition_zones.push(IgnitionZone {
-                    id: zid,
-                    owner_team: side,
-                    owner_slot: slot,
-                    center,
-                    cast_dir: (center - caster_pos).normalize_or(Vec2::new(fwd, 0.0)),
-                    radius,
-                    fuse_remaining: fuse_delay,
-                    fuse_duration: fuse_delay,
-                    linger_remaining: active_duration,
-                    linger_duration: active_duration,
-                    ignited: false,
-                    damage,
-                    knockback,
-                    core_speed,
-                    burn_stacks,
-                    hit_enemies: Vec::new(),
-                });
-            }
-            CardEffect::SpawnFireWall {
-                forward_offset,
-                half_length,
-                thickness,
-                duration,
-            } => {
-                let normal = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let tangent = Vec2::new(-normal.y, normal.x);
-                let center = Vec2::new(
-                    (caster_pos.x + normal.x * forward_offset)
-                        .clamp(-ARENA_HALF_W + 36.0, ARENA_HALF_W - 36.0),
-                    (caster_pos.y + normal.y * forward_offset)
-                        .clamp(-ARENA_HALF_H + 36.0, ARENA_HALF_H - 36.0),
-                );
-                let id = arena.alloc_id();
-                arena.fire_walls.push(FireWallLine {
-                    id,
-                    owner_team: side,
-                    owner_slot: slot,
-                    center,
-                    normal,
-                    p0: center - tangent * half_length,
-                    p1: center + tangent * half_length,
-                    thickness,
-                    remaining: duration,
-                    max_duration: duration,
-                });
-            }
-            CardEffect::AerialSalvo {
-                leap_duration,
-                apex_height,
-                bolt_speed,
-                bolt_radius,
-                bolt_lifetime,
-                bolt_damage,
-                bolt_knockback,
-                core_speed,
-            } => {
-                let base_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                arena.strikers[caster_idx].add_status(
-                    StatusKind::Untargetable,
-                    leap_duration,
-                    1.0,
-                );
-                arena.strikers[caster_idx].active_leap = Some(LeapMotion {
-                    card_id,
-                    start_pos: caster_pos,
-                    end_pos: caster_pos,
-                    elapsed: 0.0,
-                    duration: leap_duration,
-                    apex_height,
-                    radius: 0.0,
-                    damage: 0.0,
-                    knockback: 0.0,
-                    core_speed: 0.0,
-                    spawn_creation: false,
-                    burn_aoe: 0.0,
-                    ignite_core: false,
-                    slam_on_land: false,
-                    swap_stance_on_land: false,
-                    track_target: None,
-                });
-                let lat = crate::cards::aerial_salvo_lateral_offset(
-                    arena.strikers[caster_idx].derived().radius,
-                    bolt_radius,
-                );
-                for (delay, lateral_offset) in [
-                    (leap_duration * 0.36, lat),
-                    (leap_duration * 0.50, -lat),
-                ] {
-                    arena.strikers[caster_idx]
-                        .pending_burst_shots
-                        .push(PendingBurstShot {
-                            delay,
-                            card_id,
-                            target,
-                            base_dir,
-                            angle_offset: 0.0,
-                            speed: bolt_speed,
-                            radius: bolt_radius,
-                            lifetime: bolt_lifetime,
-                            damage: bolt_damage,
-                            knockback: bolt_knockback,
-                            core_speed,
-                            pierce_players: false,
-                            slow_on_hit: false,
-                            burn_stacks: 0.0,
-                            chill_stacks: 0.0,
-                            apply_shrunk_hex: false,
-                            homing_strength: 0.0,
-                            ally_shield_on_pass: 0.0,
-                            curve_spin: 0.0,
-                            explode_radius: 0.0,
-                            combust_on_hit: false,
-                            lateral_offset,
-                            ignore_airborne_cancel: true,
-                            seeks_marked: false,
-                            assigned_mark_target: None,
-                            stun_duration: 0.0,
-                            stop_core_dead: false,
-                        });
-                }
-            }
-            CardEffect::ShoutAllyPressure {
-                radius,
-                stacks,
-                duration,
-            } => {
-                if card_id != CardId::KaiGetOff {
-                    arena.beams.push(BeamFlash {
-                        from: caster_pos,
-                        to: caster_pos,
-                        width: radius * 2.0,
-                        team: side,
-                        style: BeamStyle::ShockRing,
-                        card_id: Some(card_id),
-                        remaining: 0.24,
-                        max_duration: 0.24,
-                    });
-                }
-                let suppress_ally_pressure =
-                    arena.strikers[caster_idx].has_status(StatusKind::KingsPlan);
-                if !suppress_ally_pressure {
-                    for ai_idx in 0..arena.strikers.len() {
-                        if ai_idx == caster_idx
-                            || arena.strikers[ai_idx].team != side
-                            || arena.strikers[ai_idx].is_ko()
-                            || arena.strikers[ai_idx].has_status(StatusKind::Breakdown)
-                        {
-                            continue;
-                        }
-                        let a_rad = arena.strikers[ai_idx].derived().radius;
-                        if arena.strikers[ai_idx].pos.distance(caster_pos) <= radius + a_rad {
-                            let ally_name = arena.strikers[ai_idx].name.clone();
-                            let ally_slot = arena.strikers[ai_idx].role;
-                            let ally_pos = arena.strikers[ai_idx].pos;
-                            if arena.strikers[ai_idx].add_performance_pressure(stacks, duration) {
-                                events.push(SimEvent {
-                                    step: step_num,
-                                    message: format!("{} CRACKED UNDER PRESSURE!", ally_name),
-                                    world_pos: Some(ally_pos),
-                                    tag: EventTag::PressureBreakdown {
-                                        team: side,
-                                        slot: ally_slot,
-                                    },
-                                });
-                            }
-                        }
-                    }
-                }
-            }
-            CardEffect::ActivateKingsPlan {
-                duration,
-                self_pressure_stacks,
-            } => {
-                arena.strikers[caster_idx]
-                    .statuses
-                    .retain(|st| st.kind != StatusKind::Breakdown);
-                arena.strikers[caster_idx].add_status(StatusKind::KingsPlan, duration, 1.0);
-                let _ = arena.strikers[caster_idx]
-                    .add_performance_pressure(self_pressure_stacks, duration);
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos,
-                    width: 220.0,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.24,
-                    max_duration: 0.24,
-                });
-                events.push(SimEvent {
-                    step: step_num,
-                    message: "KING'S PLAN!".to_string(),
-                    world_pos: Some(caster_pos),
-                    tag: EventTag::KingsPlanActivated { team: side, slot },
-                });
-            }
-            CardEffect::WarpChargedShot {
-                warp_range,
-                beam_range,
-                beam_half_width,
-                damage,
-                knockback,
-                core_speed,
-                aim_windup,
-            } => {
-                let max_warp = warp_range * mob_mult;
-                let nearest_threat = arena
-                    .strikers
-                    .iter()
-                    .filter(|e| e.team != side && !e.is_ko() && !e.is_untargetable())
-                    .map(|e| (e.pos, e.pos.distance(caster_pos)))
-                    .min_by(|a, b| a.1.total_cmp(&b.1));
-                let desired_dest = if is_lab_call {
-                    let delta = pred_t - caster_pos;
-                    if delta.length() > 24.0 {
-                        caster_pos + delta.normalize() * (max_warp * 0.78).min(delta.length() * 0.65)
-                    } else {
-                        caster_pos + Vec2::new(fwd * max_warp * 0.75, 0.0)
-                    }
-                } else if let Some((t_pos, _)) = nearest_threat.filter(|(_, d)| *d < 175.0) {
-                    let away = (caster_pos - t_pos).normalize_or(Vec2::new(-fwd, 0.0));
-                    caster_pos + (away * 0.75 + Vec2::new(-fwd * 0.25, 0.0)).normalize_or(away) * max_warp
-                } else {
-                    let to_t = (raw_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                    let flank_y = if caster_pos.y >= 0.0 { -1.0 } else { 1.0 };
-                    let ideal = if raw_t.distance(caster_pos) < 340.0 {
-                        caster_pos + Vec2::new(-to_t.x * 0.45, flank_y * 0.88).normalize() * (max_warp * 0.85)
-                    } else {
-                        caster_pos + (to_t * 0.72 + Vec2::new(0.0, flank_y * 0.68)).normalize() * (max_warp * 0.85)
-                    };
-                    let delta = ideal - caster_pos;
-                    if delta.length() > max_warp {
-                        caster_pos + delta.normalize() * max_warp
-                    } else {
-                        ideal
-                    }
-                };
-                let dest = Vec2::new(
-                    desired_dest.x.clamp(-ARENA_HALF_W + 44.0, ARENA_HALF_W - 44.0),
-                    desired_dest.y.clamp(-ARENA_HALF_H + 44.0, ARENA_HALF_H - 44.0),
-                );
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: dest,
-                    width: 22.0,
-                    team: side,
-                    style: BeamStyle::BlinkTrace,
-                    card_id: Some(card_id),
-                    remaining: 0.28,
-                    max_duration: 0.28,
-                });
-                arena.strikers[caster_idx].pos = dest;
-                let bank_pt = if !is_lab_call {
-                    find_prism_bank_aim(arena, side, dest, pred_t)
-                } else {
-                    None
-                };
-                let shoot_dir = (bank_pt.unwrap_or(pred_t) - dest).normalize_or(Vec2::new(fwd, 0.0));
-                arena.strikers[caster_idx].facing = shoot_dir;
-                arena.strikers[caster_idx].pending_landing_shot = Some(PendingLandingShot {
-                    remaining_aim: aim_windup,
-                    total_aim: aim_windup,
-                    target,
-                    aim_dir: shoot_dir,
-                    range: beam_range,
-                    half_width: beam_half_width,
-                    damage,
-                    knockback,
-                    core_speed,
-                    take_aim_charge: active_take_aim,
-                });
-            }
-            CardEffect::SpawnReflectionPrism {
-                max_cast_range,
-                radius,
-                duration,
-            } => {
-                let raw_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let dest_raw = if pred_t.distance(caster_pos) <= max_cast_range && pred_t.distance(caster_pos) >= 95.0 {
-                    if is_lab_call {
-                        pred_t
-                    } else {
-                        caster_pos.lerp(pred_t, 0.45)
-                    }
-                } else {
-                    caster_pos + raw_dir * (max_cast_range * 0.58)
-                };
-                let dest = Vec2::new(
-                    dest_raw.x.clamp(-ARENA_HALF_W + 70.0, ARENA_HALF_W - 70.0),
-                    dest_raw.y.clamp(-ARENA_HALF_H + 65.0, ARENA_HALF_H - 65.0),
-                );
-                let u_in = (dest - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let goal_pt = Vec2::new(fwd * (ARENA_HALF_W - 60.0), 0.0);
-                let mut u_out = if !is_lab_call && raw_t.distance(dest) > 75.0 {
-                    (raw_t - dest).normalize_or((goal_pt - dest).normalize_or(u_in))
-                } else {
-                    (goal_pt - dest).normalize_or(u_in)
-                };
-                if u_in.dot(u_out) > 0.92 {
-                    let sign = if dest.y >= 0.0 { -1.0 } else { 1.0 };
-                    let ang = u_in.y.atan2(u_in.x) + sign * 0.66;
-                    u_out = Vec2::new(ang.cos(), ang.sin());
-                }
-                let facet_normal = (u_out - u_in).normalize_or(Vec2::new(-u_in.y, u_in.x));
-                let friendly_prisms: Vec<u32> = arena
-                    .reflection_prisms
-                    .iter()
-                    .filter(|p| p.owner_team == side)
-                    .map(|p| p.id)
-                    .collect();
-                if friendly_prisms.len() >= 2 {
-                    let drop_id = friendly_prisms[0];
-                    arena.reflection_prisms.retain(|p| p.id != drop_id);
-                }
-                let pid = arena.alloc_id();
-                arena.reflection_prisms.push(ReflectionPrism {
-                    id: pid,
-                    owner_team: side,
-                    owner_slot: slot,
-                    pos: dest,
-                    facet_normal,
-                    out_dir: u_out,
-                    radius,
-                    remaining: duration,
-                    max_duration: duration,
-                });
-                arena.beams.push(BeamFlash {
-                    from: dest,
-                    to: dest,
-                    width: radius * 2.2,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.24,
-                    max_duration: 0.24,
-                });
-            }
-            CardEffect::SpawnStealthMine {
-                max_cast_range,
-                trigger_radius,
-                blast_radius,
-                stealth_fade_secs,
-                duration,
-                damage,
-                knockback,
-                core_speed,
-            } => {
-                let dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let raw_dist = caster_pos.distance(pred_t);
-                let dest_raw = if raw_dist <= max_cast_range {
-                    pred_t
-                } else {
-                    caster_pos + dir * max_cast_range
-                };
-                let dest = Vec2::new(
-                    dest_raw.x.clamp(-ARENA_HALF_W + 48.0, ARENA_HALF_W - 48.0),
-                    dest_raw.y.clamp(-ARENA_HALF_H + 48.0, ARENA_HALF_H - 48.0),
-                );
-                let friendly_mines: Vec<u32> = arena
-                    .stealth_mines
-                    .iter()
-                    .filter(|m| m.owner_team == side)
-                    .map(|m| m.id)
-                    .collect();
-                if friendly_mines.len() >= 3 {
-                    let drop_id = friendly_mines[0];
-                    arena.stealth_mines.retain(|m| m.id != drop_id);
-                }
-                let mid = arena.alloc_id();
-                arena.stealth_mines.push(StealthMine {
-                    id: mid,
-                    owner_team: side,
-                    owner_slot: slot,
-                    pos: dest,
-                    trigger_radius,
-                    blast_radius,
-                    damage,
-                    knockback,
-                    core_speed,
-                    elapsed: 0.0,
-                    stealth_fade_secs,
-                    remaining: duration,
-                });
-                arena.beams.push(BeamFlash {
-                    from: dest,
-                    to: dest,
-                    width: trigger_radius * 2.0,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.22,
-                    max_duration: 0.22,
-                });
-            }
-            CardEffect::IceDualWarp {
-                warp_range,
-                aoe_radius,
-                damage,
-                knockback,
-                core_speed,
-                chill_stacks,
-            } => {
-                let face_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    face_dir,
-                    aoe_radius,
-                    aoe_radius,
-                    damage,
-                    knockback,
-                    core_speed,
-                    true,
-                    StrikeMod {
-                        chill_on_hit: chill_stacks,
-                        ..Default::default()
-                    },
-                    step_num,
-                    events,
-                );
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos,
-                    width: aoe_radius * 2.0,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.26,
-                    max_duration: 0.26,
-                });
-
-                let max_warp = warp_range * mob_mult;
-                let ideal = if target == MoveTarget::Core {
-                    let shot_dir =
-                        choose_best_core_shot_dir(arena, side, slot, arena.core.pos, own_goal);
-                    raw_t - shot_dir * 85.0
-                } else {
-                    raw_t
-                };
-                let delta = ideal - caster_pos;
-                let dest_raw = if delta.length() > max_warp {
-                    caster_pos + delta.normalize_or(face_dir) * max_warp
-                } else {
-                    ideal
-                };
-                let dest = Vec2::new(
-                    dest_raw.x.clamp(-ARENA_HALF_W + 44.0, ARENA_HALF_W - 44.0),
-                    dest_raw.y.clamp(-ARENA_HALF_H + 44.0, ARENA_HALF_H - 44.0),
-                );
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: dest,
-                    width: 22.0,
-                    team: side,
-                    style: BeamStyle::BlinkTrace,
-                    card_id: Some(card_id),
-                    remaining: 0.26,
-                    max_duration: 0.26,
-                });
-                arena.strikers[caster_idx].pos = dest;
-                let land_dir = (dest - caster_pos).normalize_or(face_dir);
-                physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    land_dir,
-                    aoe_radius,
-                    aoe_radius,
-                    damage,
-                    knockback,
-                    core_speed,
-                    true,
-                    StrikeMod {
-                        chill_on_hit: chill_stacks,
-                        ..Default::default()
-                    },
-                    step_num,
-                    events,
-                );
-                arena.beams.push(BeamFlash {
-                    from: dest,
-                    to: dest,
-                    width: aoe_radius * 2.0,
-                    team: side,
-                    style: BeamStyle::ShockRing,
-                    card_id: Some(card_id),
-                    remaining: 0.28,
-                    max_duration: 0.28,
-                });
-            }
-            CardEffect::FanOfIceVolley {
-                waves,
-                shards_per_wave,
-                wave_interval,
-                spread_rad,
-                speed,
-                radius,
-                lifetime,
-                damage,
-                knockback,
-                core_speed,
-                chill_stacks,
-            } => {
-                let base_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let origin = caster_pos + base_dir * 32.0;
-                let base_angle = base_dir.y.atan2(base_dir.x);
-                let n = shards_per_wave.max(1);
-                for w in 0..waves.max(1) {
-                    for k in 0..n {
-                        let offset = if n == 1 {
-                            0.0
-                        } else {
-                            (k as f32 - (n - 1) as f32 * 0.5) * (spread_rad / (n - 1) as f32)
-                        };
-                        if w == 0 {
-                            let ang = base_angle + offset;
-                            let dir = Vec2::new(ang.cos(), ang.sin());
-                            let id = arena.alloc_id();
-                            arena.projectiles.push(Projectile {
-                                id,
-                                card_id,
-                                owner_team: side,
-                                owner_slot: slot,
-                                pos: origin,
-                                vel: dir * speed,
-                                radius,
-                                remaining: lifetime,
-                                damage,
-                                knockback,
-                                core_speed,
-                                pierce_players: false,
-                                slow_on_hit: false,
-                                spin_overcharge: false,
-                                refund_stam_on_core: 0.0,
-                                homing_strength: 0.0,
-                                ally_shield_on_pass: 0.0,
-                                chill_stacks,
-                                apply_shrunk_hex: false,
-                                burn_stacks: 0.0,
-                                curve_spin: 0.0,
-                                explode_radius: 0.0,
-                                combust_on_hit: false,
-                                empowered_snipe: false,
-                                apply_mark_duration: 0.0,
-                                seeks_marked: false,
-                                assigned_mark_target: None,
-                                stun_duration: 0.0,
-                                stop_core_dead: false,
-                                pierce_core: false,
-                                hit_core: false,
-                                split_wall_ids: Vec::new(),
-                                buffed_allies: Vec::new(),
-                                hit_enemies: Vec::new(),
-                            });
-                        } else {
-                            arena.strikers[caster_idx]
-                                .pending_burst_shots
-                                .push(PendingBurstShot {
-                                    delay: w as f32 * wave_interval,
-                                    card_id,
-                                    target,
-                                    base_dir,
-                                    angle_offset: offset,
-                                    speed,
-                                    radius,
-                                    lifetime,
-                                    damage,
-                                    knockback,
-                                    core_speed,
-                                    pierce_players: false,
-                                    slow_on_hit: false,
-                                    burn_stacks: 0.0,
-                                    chill_stacks,
-                                    apply_shrunk_hex: false,
-                                    homing_strength: 0.0,
-                                    ally_shield_on_pass: 0.0,
-                                    curve_spin: 0.0,
-                                    explode_radius: 0.0,
-                                    combust_on_hit: false,
-                                    lateral_offset: 0.0,
-                                    ignore_airborne_cancel: false,
-                                    seeks_marked: false,
-                                    assigned_mark_target: None,
-                                    stun_duration: 0.0,
-                                    stop_core_dead: false,
-                                });
-                        }
-                    }
-                }
-            }
-            CardEffect::FrostLanceStab {
-                range,
-                half_width,
-                damage,
-                knockback,
-                frozen_knockback,
-                core_speed,
-            } => {
-                let dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                physics::execute_frost_lance_stab(
-                    arena,
-                    caster_idx,
-                    card_id,
-                    dir,
-                    range,
-                    half_width,
-                    damage,
-                    knockback,
-                    frozen_knockback,
-                    core_speed,
-                    step_num,
-                    events,
-                );
-            }
-            CardEffect::MarkingShot {
-                speed,
-                radius,
-                lifetime,
-                damage,
-                knockback,
-                core_speed,
-                mark_duration,
-            } => {
-                let dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let id = arena.alloc_id();
-                arena.projectiles.push(Projectile {
-                    id,
-                    card_id,
-                    owner_team: side,
-                    owner_slot: slot,
-                    pos: caster_pos + dir * 32.0,
-                    vel: dir * speed,
-                    radius,
-                    remaining: lifetime,
-                    damage,
-                    knockback,
-                    core_speed,
-                    pierce_players: false,
-                    slow_on_hit: false,
-                    spin_overcharge: false,
-                    refund_stam_on_core: 0.0,
-                    homing_strength: 0.0,
-                    ally_shield_on_pass: 0.0,
-                    chill_stacks: 0.0,
-                    apply_shrunk_hex: false,
-                    burn_stacks: 0.0,
-                    curve_spin: 0.0,
-                    explode_radius: 0.0,
-                    combust_on_hit: false,
-                    empowered_snipe: false,
-                    apply_mark_duration: mark_duration,
-                    seeks_marked: false,
-                    assigned_mark_target: None,
-                    stun_duration: 0.0,
-                    stop_core_dead: false,
-                    pierce_core: false,
-                    hit_core: false,
-                    split_wall_ids: Vec::new(),
-                    buffed_allies: Vec::new(),
-                    hit_enemies: Vec::new(),
-                });
-            }
-            CardEffect::MarkSeekingBolts {
-                count,
-                burst_interval,
-                speed,
-                radius,
-                lifetime,
-                damage,
-                knockback,
-                core_speed,
-                stun_duration,
-                stop_core_dead,
-            } => {
-                let marked = arena.marked_targets_for(side, caster_pos);
-                let base_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let first_mt = marked.first().copied();
-                let first_dir = if let Some((_, mt_pos)) = first_mt {
-                    (mt_pos - caster_pos).normalize_or(base_dir)
-                } else {
-                    base_dir
-                };
-                arena.strikers[caster_idx].facing = first_dir;
-                let id = arena.alloc_id();
-                arena.projectiles.push(Projectile {
-                    id,
-                    card_id,
-                    owner_team: side,
-                    owner_slot: slot,
-                    pos: caster_pos + first_dir * 30.0,
-                    vel: first_dir * speed,
-                    radius,
-                    remaining: lifetime,
-                    damage,
-                    knockback,
-                    core_speed,
-                    pierce_players: false,
-                    slow_on_hit: false,
-                    spin_overcharge: false,
-                    refund_stam_on_core: 0.0,
-                    homing_strength: 11.0,
-                    ally_shield_on_pass: 0.0,
-                    chill_stacks: 0.0,
-                    apply_shrunk_hex: false,
-                    burn_stacks: 0.0,
-                    curve_spin: 0.0,
-                    explode_radius: 0.0,
-                    combust_on_hit: false,
-                    empowered_snipe: false,
-                    apply_mark_duration: 0.0,
-                    seeks_marked: true,
-                    assigned_mark_target: first_mt.map(|(mt, _)| mt),
-                    stun_duration,
-                    stop_core_dead,
-                    pierce_core: false,
-                    hit_core: false,
-                    split_wall_ids: Vec::new(),
-                    buffed_allies: Vec::new(),
-                    hit_enemies: Vec::new(),
-                });
-                for i in 1..count {
-                    let assigned_mt = (!marked.is_empty()).then(|| marked[i as usize % marked.len()].0);
-                    arena.strikers[caster_idx]
-                        .pending_burst_shots
-                        .push(PendingBurstShot {
-                            delay: i as f32 * burst_interval.max(0.06),
-                            card_id,
-                            target,
-                            base_dir,
-                            angle_offset: 0.0,
-                            speed,
-                            radius,
-                            lifetime,
-                            damage,
-                            knockback,
-                            core_speed,
-                            pierce_players: false,
-                            slow_on_hit: false,
-                            burn_stacks: 0.0,
-                            chill_stacks: 0.0,
-                            apply_shrunk_hex: false,
-                            homing_strength: 11.0,
-                            ally_shield_on_pass: 0.0,
-                            curve_spin: 0.0,
-                            explode_radius: 0.0,
-                            combust_on_hit: false,
-                            lateral_offset: 0.0,
-                            ignore_airborne_cancel: false,
-                            seeks_marked: true,
-                            assigned_mark_target: assigned_mt,
-                            stun_duration,
-                            stop_core_dead,
-                        });
-                }
-            }
-            CardEffect::TrueShotVolley {
-                speed,
-                radius,
-                lifetime,
-                damage,
-                knockback,
-                core_speed,
-            } => {
-                let marked = arena.marked_targets_for(side, caster_pos);
-                let base_dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                if marked.is_empty() {
-                    let id = arena.alloc_id();
-                    arena.projectiles.push(Projectile {
-                        id,
-                        card_id,
-                        owner_team: side,
-                        owner_slot: slot,
-                        pos: caster_pos + base_dir * 34.0,
-                        vel: base_dir * speed,
-                        radius,
-                        remaining: lifetime,
-                        damage,
-                        knockback,
-                        core_speed,
-                        pierce_players: true,
-                        slow_on_hit: false,
-                        spin_overcharge: false,
-                        refund_stam_on_core: 0.0,
-                        homing_strength: 11.0,
-                        ally_shield_on_pass: 0.0,
-                        chill_stacks: 0.0,
-                        apply_shrunk_hex: false,
-                        burn_stacks: 0.0,
-                        curve_spin: 0.0,
-                        explode_radius: 0.0,
-                        combust_on_hit: false,
-                        empowered_snipe: false,
-                        apply_mark_duration: 0.0,
-                        seeks_marked: true,
-                        assigned_mark_target: None,
-                        stun_duration: 0.0,
-                        stop_core_dead: false,
-                        pierce_core: true,
-                        hit_core: false,
-                        split_wall_ids: Vec::new(),
-                        buffed_allies: Vec::new(),
-                        hit_enemies: Vec::new(),
-                    });
-                } else {
-                    for (mt_id, mt_pos) in marked {
-                        let shot_dir = (mt_pos - caster_pos).normalize_or(base_dir);
-                        let id = arena.alloc_id();
-                        arena.projectiles.push(Projectile {
-                            id,
-                            card_id,
-                            owner_team: side,
-                            owner_slot: slot,
-                            pos: caster_pos + shot_dir * 34.0,
-                            vel: shot_dir * speed,
-                            radius,
-                            remaining: lifetime,
-                            damage,
-                            knockback,
-                            core_speed,
-                            pierce_players: true,
-                            slow_on_hit: false,
-                            spin_overcharge: false,
-                            refund_stam_on_core: 0.0,
-                            homing_strength: 11.0,
-                            ally_shield_on_pass: 0.0,
-                            chill_stacks: 0.0,
-                            apply_shrunk_hex: false,
-                            burn_stacks: 0.0,
-                            curve_spin: 0.0,
-                            explode_radius: 0.0,
-                            combust_on_hit: false,
-                            empowered_snipe: false,
-                            apply_mark_duration: 0.0,
-                            seeks_marked: true,
-                            assigned_mark_target: Some(mt_id),
-                            stun_duration: 0.0,
-                            stop_core_dead: false,
-                            pierce_core: true,
-                            hit_core: false,
-                            split_wall_ids: Vec::new(),
-                            buffed_allies: Vec::new(),
-                            hit_enemies: Vec::new(),
-                        });
-                    }
-                }
-            }
-            CardEffect::ThrowSoondubu {
-                range,
-                bowl_radius,
-                duration,
-                kind,
-            } => {
-                let target_pt = if aim_override.is_some()
-                    || matches!(target, MoveTarget::Striker { team, .. } if team == side)
-                {
-                    raw_t
-                } else {
-                    caster_pos + Vec2::new(fwd * 140.0, 0.0)
-                };
-                let delta = target_pt - caster_pos;
-                let clamped = if delta.length() > range {
-                    caster_pos + delta.normalize() * range
-                } else {
-                    target_pt
-                };
-                let dest = Vec2::new(
-                    clamped.x.clamp(-ARENA_HALF_W + 65.0, ARENA_HALF_W - 65.0),
-                    clamped.y.clamp(-ARENA_HALF_H + 65.0, ARENA_HALF_H - 65.0),
-                );
-                let id = arena.alloc_id();
-                arena.tofu_dishes.push(TofuDish {
-                    id,
-                    team: side,
-                    pos: dest,
-                    radius: bowl_radius,
-                    remaining: duration,
-                    heal_stagger: 0.0,
-                    restore_stamina: 0.0,
-                    grant_wildfire: false,
-                    grant_supercharge: false,
-                    soondubu_kind: Some(kind),
-                    start_pos: caster_pos,
-                    flight_elapsed: 0.0,
-                    flight_duration: 0.20,
-                });
-            }
-            CardEffect::SpawnTofuWall {
-                range,
-                block_count,
-                block_radius,
-                spacing,
-                duration,
-                heal_amount,
-            } => {
-                let dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
-                let raw_dist = (pred_t - caster_pos).length();
-                let dist = raw_dist.clamp(85.0, range);
-                let raw_center = caster_pos + dir * dist;
-                let center = Vec2::new(
-                    raw_center.x.clamp(-ARENA_HALF_W + 60.0, ARENA_HALF_W - 60.0),
-                    raw_center.y.clamp(-ARENA_HALF_H + 60.0, ARENA_HALF_H - 60.0),
-                );
-                let perp = Vec2::new(-dir.y, dir.x);
-                let cnt = block_count.max(1);
-                for i in 0..cnt {
-                    let off = (i as f32 - (cnt - 1) as f32 * 0.5) * spacing;
-                    let bpos = center + perp * off;
-                    let bpos = Vec2::new(
-                        bpos.x.clamp(-ARENA_HALF_W + block_radius + 8.0, ARENA_HALF_W - block_radius - 8.0),
-                        bpos.y.clamp(-ARENA_HALF_H + block_radius + 8.0, ARENA_HALF_H - block_radius - 8.0),
-                    );
-                    let id = arena.alloc_id();
-                    arena.creations.push(Creation {
-                        id,
-                        owner_team: side,
-                        owner_slot: slot,
-                        pos: bpos,
-                        radius: block_radius,
-                        remaining: duration,
-                        is_tofu_block: true,
-                        edible_heal: heal_amount,
-                        age: 0.0,
-                    });
-                }
-            }
-            CardEffect::TofuSmashDouble {
-                range,
-                half_width,
-                first_damage,
-                first_knockback,
-                second_damage,
-                second_knockback,
-                second_delay,
-                core_speed,
-            } => {
-                let dir = (pred_t - caster_pos).normalize_or(cast_dir);
-                let _ = physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    dir,
-                    range,
-                    half_width,
-                    first_damage,
-                    first_knockback,
-                    core_speed * 0.88,
-                    false,
-                    StrikeMod::default(),
-                    step_num,
-                    events,
-                );
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos + dir * range,
-                    width: half_width,
-                    team: side,
-                    style: BeamStyle::MeleeSlash,
-                    card_id: Some(card_id),
-                    remaining: 0.24,
-                    max_duration: 0.24,
-                });
-                arena.strikers[caster_idx]
-                    .pending_melee_swings
-                    .push(crate::arena::PendingMeleeSwing {
-                        delay: second_delay.max(0.06),
-                        card_id,
-                        dir,
-                        range,
-                        half_width,
-                        damage: second_damage,
-                        knockback: second_knockback,
-                        core_speed,
-                    });
             }
             CardEffect::Blueprint(bp) => {
                 if bp.guard_gain > 0.0 {
@@ -5543,28 +4021,8 @@ pub fn plan_opponent_huddle(arena: &mut ArenaState, huddle: &mut CoachHuddleStat
         let s = arena.striker_mut(side, r);
         s.focus_order = match r {
             RoleSlot::Goalie => FocusOrder::Defensive,
-            RoleSlot::Midfield => match s.id {
-                StrikerId::X => FocusOrder::KoHunt,
-                _ => FocusOrder::Combos,
-            },
-            RoleSlot::Striker => match s.id {
-                StrikerId::X => FocusOrder::KoHunt,
-                StrikerId::Juliette => {
-                    let is_tempo_brawler = s
-                        .personal_deck
-                        .hand
-                        .iter()
-                        .chain(s.personal_deck.draw_pile.iter())
-                        .chain(s.personal_deck.discard_pile.iter())
-                        .any(|c| c.id == CardId::JulietteTempoPunch);
-                    if is_tempo_brawler {
-                        FocusOrder::Combos
-                    } else {
-                        FocusOrder::Balanced
-                    }
-                }
-                _ => FocusOrder::Scoring,
-            },
+            RoleSlot::Midfield => striker_default_focus_order(s, r).unwrap_or(FocusOrder::Combos),
+            RoleSlot::Striker => striker_default_focus_order(s, r).unwrap_or(FocusOrder::Scoring),
         };
     }
 
@@ -5802,128 +4260,6 @@ fn would_blast_core_toward_own_goal(
     }
 }
 
-fn ally_pressure_context(
-    arena: &ArenaState,
-    side: TeamSide,
-    caster_role: RoleSlot,
-    caster_pos: Vec2,
-    radius: f32,
-) -> (usize, bool, bool, bool) {
-    let mut in_range = 0usize;
-    let mut any_under_two = false;
-    let mut any_at_two = false;
-    let mut goalie_at_two = false;
-    for s in &arena.strikers {
-        if s.team != side || s.role == caster_role || s.is_ko() || s.has_status(StatusKind::Breakdown) {
-            continue;
-        }
-        let stacks = s.status_stacks(StatusKind::PerformancePressure);
-        let rad = s.derived().radius;
-        if s.pos.distance(caster_pos) <= radius + rad {
-            in_range += 1;
-            if stacks >= 2.0 {
-                any_at_two = true;
-                if s.role == RoleSlot::Goalie {
-                    goalie_at_two = true;
-                }
-            } else {
-                any_under_two = true;
-            }
-        }
-    }
-    (in_range, any_under_two, any_at_two, goalie_at_two)
-}
-
-fn shot_caller_shout_adjustment(
-    arena: &ArenaState,
-    caster: &crate::arena::StrikerEntity,
-    radius: f32,
-) -> f32 {
-    if caster.has_status(StatusKind::KingsPlan) {
-        return 0.0;
-    }
-    let (_, any_under_two, any_at_two, goalie_at_two) =
-        ally_pressure_context(arena, caster.team, caster.role, caster.pos, radius);
-    let mut delta = if any_under_two { 0.22 } else { 0.0 };
-    if goalie_at_two {
-        delta -= 2.60;
-    } else if any_at_two {
-        let holds_kings_plan = caster
-            .personal_deck
-            .hand
-            .iter()
-            .any(|c| c.id == CardId::KaiKingsPlan);
-        delta -= if holds_kings_plan { 1.80 } else { 0.35 };
-    }
-    delta
-}
-
-/// Returns a friendly `ReflectionPrism` position if firing from `caster_pos` into that prism
-/// refracts cleanly into `target_pos` (or unlocks a longer/unblocked angle).
-pub fn find_prism_bank_aim(
-    arena: &ArenaState,
-    side: TeamSide,
-    caster_pos: Vec2,
-    target_pos: Vec2,
-) -> Option<Vec2> {
-    let direct_dist = caster_pos.distance(target_pos);
-    let mut best: Option<(Vec2, f32)> = None;
-    for p in &arena.reflection_prisms {
-        if p.owner_team != side || p.remaining <= 0.0 {
-            continue;
-        }
-        let d1 = caster_pos.distance(p.pos);
-        if !(45.0..=920.0).contains(&d1) {
-            continue;
-        }
-        let u_in = (p.pos - caster_pos) / d1;
-        let bent = (u_in - 2.0 * u_in.dot(p.facet_normal) * p.facet_normal).normalize_or(p.out_dir);
-        let rel = target_pos - p.pos;
-        let d2 = rel.dot(bent);
-        let leg2_cap = (1920.0 - d1).max(960.0);
-        if d2 < 24.0 || d2 > leg2_cap {
-            continue;
-        }
-        let perp = (rel - bent * d2).length();
-        if perp <= 34.0 {
-            let need_range = direct_dist > 910.0;
-            let direct_screened = !ray_segment_clear_of_enemies(
-                arena,
-                side.opposite(),
-                caster_pos,
-                target_pos,
-                10.0,
-            );
-            if need_range || direct_screened || perp <= 22.0 {
-                if best.is_none_or(|b| perp < b.1) {
-                    best = Some((p.pos, perp));
-                }
-            }
-        }
-    }
-    best.map(|(pt, _)| pt)
-}
-
-fn has_aligned_fire_wall(
-    arena: &ArenaState,
-    side: TeamSide,
-    caster_pos: Vec2,
-    target_pos: Vec2,
-) -> bool {
-    let dir = (target_pos - caster_pos).normalize_or(Vec2::ZERO);
-    if dir.length_squared() < 1e-4 {
-        return false;
-    }
-    let target_dist = (target_pos - caster_pos).dot(dir);
-    arena.fire_walls.iter().any(|w| {
-        w.owner_team == side
-            && w.remaining > 0.35
-            && w.center.distance(caster_pos) < 340.0
-            && dir.dot(w.normal) > 0.45
-            && target_dist > (w.center - caster_pos).dot(dir)
-    })
-}
-
 /// Selects the best legal target and composite score for an autonomous Striker card play.
 /// Evaluates both `MoveTarget::Core` and valid enemy `MoveTarget::Striker` candidates,
 /// applies the caster's `FocusOrder` strategy nudge, teammate combo synergy, and `ExploitOpening`
@@ -5965,590 +4301,18 @@ fn score_enemy_candidate_for_striker(
     let is_imm_ko = wall_dist < 130.0 || e.has_status(StatusKind::Staggered);
     let imm_ko_score = 10.85 + (1.0 - (wall_dist / 400.0).min(1.0)) * 0.15;
 
-    if let Some(res) =
-        crate::strikers::score_enemy_candidate_hook(arena, caster, def, e, take_aim_charge)
+    let ctx = EnemyScoreCtx {
+        enemy,
+        dist_e,
+        wall_dist,
+        stag_pct,
+        burn,
+        is_imm_ko,
+        imm_ko_score,
+    };
+    if let Some(res) = score_enemy_candidate_by_striker(arena, caster, def, e, take_aim_charge, &ctx)
     {
         return res;
-    }
-
-    if caster.id == StrikerId::Juliette {
-        match def.id {
-            CardId::JulietteCombustionKick => {
-                if dist_e > 365.0 {
-                    return None;
-                }
-                if burn > 0.0 {
-                    let burn_scale = burn.min(5.0) * 0.38;
-                    let finish_bonus = (1.0 - stag_pct) * 0.50;
-                    let wall_bonus = if wall_dist < 190.0 { 0.35 } else { 0.0 };
-                    let combust_score = 10.15 + burn_scale + finish_bonus + wall_bonus;
-                    return Some(if is_imm_ko {
-                        combust_score.max(imm_ko_score + 0.25)
-                    } else {
-                        combust_score
-                    });
-                }
-                let has_burn_builder = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(
-                        c.id,
-                        CardId::JulietteFirePunch
-                            | CardId::JulietteFireSurge
-                            | CardId::JulietteFirePrison
-                    )
-                });
-                if has_burn_builder {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                if dist_e <= 260.0 && (wall_dist < 210.0 || stag_pct < 0.55) {
-                    return Some(8.85 + (1.0 - stag_pct) * 0.25);
-                }
-                return if dist_e <= 260.0 { Some(8.25) } else { None };
-            }
-            CardId::JulietteFirePunch | CardId::JulietteFireSurge => {
-                let (reach, pri_s) = if def.id == CardId::JulietteFirePunch {
-                    (295.0, 8.85)
-                } else {
-                    (380.0, 8.95)
-                };
-                if dist_e > reach {
-                    return None;
-                }
-                let has_combust_kick = caster
-                    .personal_deck
-                    .hand
-                    .iter()
-                    .any(|c| c.id == CardId::JulietteCombustionKick);
-                let combo_setup = if has_combust_kick && burn < 2.0 { 0.55 } else { 0.0 };
-                let base = if is_imm_ko {
-                    imm_ko_score
-                } else {
-                    let stack_bonus = if burn >= 1.0 && burn < 5.0 {
-                        0.24
-                    } else if burn < 1.0 {
-                        0.08
-                    } else {
-                        0.0
-                    };
-                    let finish_bonus = (1.0 - stag_pct) * 0.35;
-                    let prox_bonus = (1.0 - (dist_e / reach).min(1.0)) * 0.06;
-                    pri_s + stack_bonus + finish_bonus + prox_bonus + combo_setup
-                };
-                return Some(base);
-            }
-            CardId::JulietteFlurry => {
-                let cur_tempo = caster.status_stacks(StatusKind::Tempo).round() as u32;
-                if cur_tempo < 3 || dist_e > 385.0 {
-                    return None;
-                }
-                let cluster = arena
-                    .strikers
-                    .iter()
-                    .filter(|other| {
-                        other.team == enemy && !other.is_ko() && other.pos.distance(e.pos) < 165.0
-                    })
-                    .count();
-                let mut base = if is_imm_ko {
-                    imm_ko_score.max(10.90)
-                } else {
-                    10.15
-                };
-                if cluster >= 2 {
-                    base += 0.45;
-                }
-                return Some(base);
-            }
-            CardId::JulietteTempoPunch | CardId::JulietteTempoKick => {
-                let reach = if def.id == CardId::JulietteTempoPunch {
-                    215.0
-                } else {
-                    390.0
-                };
-                if dist_e > reach {
-                    return None;
-                }
-                let base = if is_imm_ko {
-                    imm_ko_score
-                } else if def.id == CardId::JulietteTempoPunch {
-                    // In melee range, 10-stamina Tempo Punch always outscores 25-stamina Tempo Kick
-                    9.12 + (1.0 - (dist_e / reach).min(1.0)) * 0.10
-                } else if dist_e > 195.0 {
-                    // Out of punch range, Tempo Kick serves as gap-closer dash
-                    8.98 + (1.0 - (dist_e / reach).min(1.0)) * 0.08
-                } else {
-                    8.82 + (1.0 - (dist_e / reach).min(1.0)) * 0.06
-                };
-                return Some(base);
-            }
-            CardId::JulietteForcePalm | CardId::JulietteDashKick | CardId::JulietteSlamDown => {
-                let in_offense = caster.has_status(StatusKind::OffenseStance);
-                if e.has_status(StatusKind::Grappled) && dist_e <= 250.0 {
-                    let g_score = match def.id {
-                        CardId::JulietteSlamDown => 9.85,
-                        CardId::JulietteForcePalm => 9.75,
-                        _ => 9.50,
-                    };
-                    return Some(g_score);
-                }
-                if def.id == CardId::JulietteForcePalm {
-                    let reach = if in_offense { 285.0 } else { 240.0 };
-                    if dist_e > reach {
-                        return None;
-                    }
-                    if is_imm_ko {
-                        return Some(imm_ko_score);
-                    }
-                    if in_offense {
-                        let res_bonus = if !e.has_status(StatusKind::Resonance) {
-                            0.20
-                        } else {
-                            0.0
-                        };
-                        return Some(8.88 + res_bonus);
-                    }
-                    let urgent = e.windup_card.is_some()
-                        || e.active_dash.is_some()
-                        || dist_e < 150.0;
-                    return Some(if urgent { 9.20 } else { 8.68 });
-                } else {
-                    let reach = if def.id == CardId::JulietteDashKick {
-                        380.0
-                    } else {
-                        420.0
-                    };
-                    if dist_e > reach {
-                        return None;
-                    }
-                    if is_imm_ko {
-                        return Some(imm_ko_score);
-                    }
-                    let base_s = if def.id == CardId::JulietteDashKick {
-                        8.82
-                    } else {
-                        9.05
-                    };
-                    let self_low =
-                        caster.stagger / caster.derived().max_stagger.max(1.0) < 0.45;
-                    let tgt_low = stag_pct < 0.55;
-                    let bonus = if (in_offense && self_low) || (!in_offense && tgt_low) {
-                        0.32
-                    } else {
-                        0.0
-                    };
-                    return Some(base_s + bonus);
-                }
-            }
-            _ => {}
-        }
-    }
-
-    if caster.id == StrikerId::Estelle {
-        let chill_stacks = e.status_stacks(StatusKind::Chill);
-        let is_frozen = e.has_status(StatusKind::Frozen);
-        match def.id {
-            CardId::EstelleChargedShot => {
-                let reach = if find_prism_bank_aim(arena, caster.team, caster.pos, e.pos).is_some()
-                {
-                    1750.0
-                } else {
-                    960.0
-                };
-                if dist_e > reach {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                if take_aim_charge < 55.0 {
-                    return None;
-                }
-                let prism_banked =
-                    find_prism_bank_aim(arena, caster.team, caster.pos, e.pos).is_some();
-                if !prism_banked
-                    && take_aim_charge < 99.5
-                    && stag_pct > 0.48
-                    && caster.stamina < caster.derived().max_stamina - 4.0
-                {
-                    return None;
-                }
-                let charge_bonus = if take_aim_charge >= 99.5 {
-                    0.95
-                } else {
-                    (take_aim_charge / 100.0) * 0.45
-                };
-                let prism_bonus = if prism_banked { 0.55 } else { 0.0 };
-                return Some(8.85 + charge_bonus + prism_bonus + (1.0 - stag_pct) * 0.30);
-            }
-            CardId::EstelleWarpShot => {
-                if dist_e > 1250.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let threaten = arena.strikers.iter().any(|t| {
-                    t.team == enemy
-                        && !t.is_ko()
-                        && !t.is_untargetable()
-                        && t.pos.distance(caster.pos) < 200.0
-                });
-                let hold_thresh = if threaten { 50.0 } else { 72.0 };
-                if take_aim_charge < hold_thresh && caster.stamina < caster.derived().max_stamina - 4.0 {
-                    return None;
-                }
-                let charge_bonus = (take_aim_charge / 100.0) * 0.55;
-                let peel_bonus = if threaten { 0.45 } else { 0.0 };
-                return Some(8.92 + charge_bonus + peel_bonus + (1.0 - stag_pct) * 0.25);
-            }
-            CardId::EstelleReflectionPrism => {
-                if dist_e > 1200.0 {
-                    return None;
-                }
-                let has_prism_near = arena
-                    .reflection_prisms
-                    .iter()
-                    .any(|p| p.owner_team == caster.team && p.remaining > 1.2);
-                if has_prism_near {
-                    return None;
-                }
-                let has_charged = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(c.id, CardId::EstelleChargedShot | CardId::EstelleWarpShot)
-                });
-                return Some(if has_charged { 9.28 } else { 8.70 });
-            }
-            CardId::EstelleMine => {
-                if dist_e > 360.0 {
-                    return None;
-                }
-                let mine_already_near = arena.stealth_mines.iter().any(|m| {
-                    m.owner_team == caster.team && m.pos.distance(caster.pos) < 160.0
-                });
-                if mine_already_near {
-                    return None;
-                }
-                let urgency = if dist_e < 210.0 { 0.45 } else { 0.0 };
-                return Some(8.95 + urgency);
-            }
-            CardId::EstelleFrigidBeam => {
-                if dist_e > 960.0 || is_frozen {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let chill_bonus = chill_stacks.min(4.0) * 0.22;
-                return Some(9.05 + chill_bonus + (1.0 - stag_pct) * 0.22);
-            }
-            CardId::EstelleIceWarp => {
-                if dist_e > 460.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let close_threat = dist_e < 215.0;
-                let chill_bonus = if !is_frozen { chill_stacks.min(4.0) * 0.20 } else { 0.0 };
-                let bonus = if close_threat { 0.42 } else { 0.10 };
-                return Some(9.02 + bonus + chill_bonus);
-            }
-            CardId::EstelleFanOfIce => {
-                if dist_e > 1650.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let cluster = arena
-                    .strikers
-                    .iter()
-                    .filter(|o| o.team == enemy && !o.is_ko() && o.pos.distance(e.pos) < 220.0)
-                    .count();
-                let chill_bonus = if !is_frozen && chill_stacks >= 1.0 { 0.35 } else { 0.0 };
-                let cluster_bonus = if cluster >= 2 { 0.45 } else { 0.0 };
-                return Some(9.20 + chill_bonus + cluster_bonus + (1.0 - stag_pct) * 0.25);
-            }
-            CardId::EstelleFrostLance => {
-                if dist_e > 290.0 {
-                    return None;
-                }
-                if is_frozen {
-                    return Some(10.55 + if wall_dist < 220.0 { 0.45 } else { 0.0 });
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                if dist_e <= 205.0 {
-                    return Some(8.98 + if wall_dist < 180.0 { 0.28 } else { 0.0 });
-                }
-                return Some(7.40);
-            }
-            CardId::EstelleMarkingShot => {
-                if dist_e > 640.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let is_marked = e.has_status(StatusKind::Marked);
-                let has_mark_followup = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(
-                        c.id,
-                        CardId::EstelleKnockbackBolts
-                            | CardId::EstelleStunBolts
-                            | CardId::EstelleTrueShot
-                    )
-                });
-                if !is_marked {
-                    let bonus = if has_mark_followup { 0.55 } else { 0.15 };
-                    return Some(9.20 + bonus);
-                }
-                return Some(8.10);
-            }
-            CardId::EstelleKnockbackBolts => {
-                if dist_e > 640.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let is_marked = e.has_status(StatusKind::Marked);
-                let wall_bonus = if wall_dist < 230.0 { 0.30 } else { 0.0 };
-                if is_marked {
-                    return Some(9.38 + wall_bonus + (1.0 - stag_pct) * 0.22);
-                }
-                return Some(8.72 + wall_bonus);
-            }
-            CardId::EstelleStunBolts => {
-                if dist_e > 640.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let is_marked = e.has_status(StatusKind::Marked);
-                let wall_bonus = if wall_dist < 230.0 { 0.30 } else { 0.0 };
-                if is_marked {
-                    return Some(9.58 + wall_bonus + (1.0 - stag_pct) * 0.25);
-                }
-                return Some(8.88 + wall_bonus);
-            }
-            CardId::EstelleTrueShot => {
-                if dist_e > 1800.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let marked_cnt = arena.marked_targets_for(caster.team, caster.pos).len();
-                let mark_bonus = 0.50 * (marked_cnt as f32).min(3.0);
-                return Some(9.25 + mark_bonus + (1.0 - stag_pct) * 0.25);
-            }
-            _ => {}
-        }
-    }
-
-    if caster.id == StrikerId::Dubu {
-        match def.id {
-            CardId::DubuTofuSmash => {
-                if dist_e > 215.0 {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let spicy_bonus = if caster.has_status(StatusKind::SpicyHeat) {
-                    0.35
-                } else {
-                    0.0
-                };
-                let wall_bonus = if wall_dist < 220.0 { 0.25 } else { 0.0 };
-                return Some(9.22 + spicy_bonus + wall_bonus + (1.0 - stag_pct) * 0.22);
-            }
-            CardId::DubuWallOfTofu => {
-                if dist_e > 400.0 {
-                    return None;
-                }
-                let existing_blocks = arena
-                    .creations
-                    .iter()
-                    .any(|c| c.owner_team == caster.team && c.is_tofu_block && c.remaining > 1.0);
-                if existing_blocks {
-                    return None;
-                }
-                let fwd = caster.team.forward_x();
-                if e.pos.x * fwd < -210.0 {
-                    return Some(9.18 + (1.0 - stag_pct) * 0.15);
-                }
-                return None;
-            }
-            _ => {}
-        }
-    }
-
-    if caster.id == StrikerId::Kai {
-        match def.id {
-            CardId::KaiInfernus => {
-                if dist_e > 880.0 {
-                    return None;
-                }
-                let e_burn_rem = e
-                    .statuses
-                    .iter()
-                    .find(|st| st.kind == StatusKind::Burn && st.potency >= 0.9)
-                    .map(|st| st.remaining)
-                    .unwrap_or(0.0);
-                let has_burn_builder = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(
-                        c.id,
-                        CardId::KaiFireBarrage
-                            | CardId::KaiIgnitionZone
-                            | CardId::KaiBlazingPace
-                    )
-                });
-                if burn >= 0.9 && e_burn_rem >= (0.20 + dist_e / 1100.0) {
-                    let burn_scale = burn.min(5.0) * 0.42;
-                    let finish_bonus = (1.0 - stag_pct) * 0.45;
-                    let wall_bonus = if wall_dist < 190.0 { 0.35 } else { 0.0 };
-                    return Some(9.95 + burn_scale + finish_bonus + wall_bonus);
-                }
-                if burn >= 0.9
-                    && e_burn_rem < 0.35 + dist_e / 1400.0
-                    && caster
-                        .personal_deck
-                        .hand
-                        .iter()
-                        .any(|c| c.id == CardId::KaiFireBarrage)
-                {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                if has_burn_builder {
-                    return None;
-                }
-                if dist_e <= 720.0 && (wall_dist < 210.0 || stag_pct < 0.55) {
-                    return Some(8.75 + (1.0 - stag_pct) * 0.25);
-                }
-                return if dist_e <= 720.0 { Some(8.20) } else { None };
-            }
-            CardId::KaiFireBarrage => {
-                let reach = 500.0_f32;
-                if dist_e > reach {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let stack_bonus = if burn < 5.0 { 0.28 } else { 0.0 };
-                let finish_bonus = (1.0 - stag_pct) * 0.35;
-                let prox_bonus = (1.0 - (dist_e / reach).min(1.0)) * 0.08;
-                return Some(8.92 + stack_bonus + finish_bonus + prox_bonus);
-            }
-            CardId::KaiIgnitionZone => {
-                let reach = 510.0_f32;
-                if dist_e > reach {
-                    return None;
-                }
-                let zone_already_here = arena.ignition_zones.iter().any(|z| {
-                    z.owner_team == caster.team && !z.ignited && z.center.distance(e.pos) < 95.0
-                });
-                if zone_already_here {
-                    return None;
-                }
-                let cluster = arena
-                    .strikers
-                    .iter()
-                    .filter(|other| {
-                        other.team == enemy && !other.is_ko() && other.pos.distance(e.pos) < 130.0
-                    })
-                    .count();
-                let stack_bonus = if burn < 5.0 { 0.24 } else { 0.0 };
-                let cluster_bonus = if cluster >= 2 { 0.40 } else { 0.0 };
-                return Some(9.04 + stack_bonus + cluster_bonus + (1.0 - stag_pct) * 0.25);
-            }
-            CardId::KaiFireWall => {
-                let reach = 980.0_f32;
-                if dist_e > reach {
-                    return None;
-                }
-                let wall_already_near = arena.fire_walls.iter().any(|w| {
-                    w.owner_team == caster.team
-                        && w.remaining > 0.8
-                        && w.center.distance(caster.pos) < 260.0
-                });
-                if wall_already_near {
-                    return None;
-                }
-                let has_follow_up_shot = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(c.id, CardId::KaiMarksmanBolt | CardId::KaiSalvo)
-                }) || caster.stamina >= 35.0;
-                return Some(if has_follow_up_shot { 9.32 } else { 8.75 });
-            }
-            CardId::KaiMarksmanBolt => {
-                let reach = 1180.0_f32;
-                if dist_e > reach {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let aligned_wall =
-                    has_aligned_fire_wall(arena, caster.team, caster.pos, e.pos);
-                let hold_threshold = if aligned_wall { 72.0 } else { 99.5 };
-                if take_aim_charge < 58.0 {
-                    return None;
-                }
-                if take_aim_charge < hold_threshold
-                    && stag_pct > 0.45
-                    && caster.stamina < caster.derived().max_stamina - 4.0
-                {
-                    return None;
-                }
-                let charge_bonus = if take_aim_charge >= 99.5 {
-                    0.95
-                } else {
-                    (take_aim_charge / 100.0) * 0.45
-                };
-                let wall_bonus = if aligned_wall { 0.45 } else { 0.0 };
-                return Some(8.65 + charge_bonus + wall_bonus + (1.0 - stag_pct) * 0.30);
-            }
-            CardId::KaiSalvo => {
-                let reach = 1650.0_f32;
-                if dist_e > reach {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let aligned_wall =
-                    has_aligned_fire_wall(arena, caster.team, caster.pos, e.pos);
-                let wall_bonus = if aligned_wall { 0.50 } else { 0.0 };
-                let evade_threat = arena.strikers.iter().any(|threat| {
-                    threat.team == enemy
-                        && !threat.is_ko()
-                        && !threat.is_untargetable()
-                        && threat.pos.distance(caster.pos) < 210.0
-                });
-                let evade_bonus = if evade_threat { 0.38 } else { 0.0 };
-                let finish_bonus = if stag_pct < 0.55 { 0.30 } else { 0.0 };
-                return Some((9.15_f32 + wall_bonus + evade_bonus + finish_bonus).min(9.85));
-            }
-            CardId::KaiCalledShot => {
-                let reach = 540.0_f32;
-                if dist_e > reach {
-                    return None;
-                }
-                if is_imm_ko {
-                    return Some(imm_ko_score);
-                }
-                let adj = shot_caller_shout_adjustment(arena, caster, 380.0);
-                return Some(8.92 + (1.0 - stag_pct) * 0.28 + adj);
-            }
-            _ => {}
-        }
     }
 
     if def.tags.contains(&MoveTag::Combust) && burn > 0.0 && dist_e < 290.0 {
@@ -6558,15 +4322,8 @@ fn score_enemy_candidate_for_striker(
     let is_brawl_card = def.tags.contains(&MoveTag::Berserker)
         || def.tags.contains(&MoveTag::Slayer)
         || def.tags.contains(&MoveTag::Nemesis)
-        || matches!(
-            def.id,
-            CardId::BodyCheck
-                | CardId::BellRinger
-                | CardId::BullRush
-                | CardId::JulietteCombustionKick
-                | CardId::JulietteFlurry
-                | CardId::JulietteSlamDown
-        );
+        || matches!(def.id, CardId::BodyCheck | CardId::BellRinger | CardId::BullRush)
+        || is_character_brawl_card(caster.id, def.id);
 
     if is_brawl_card {
         if dist_e > 420.0 {
@@ -6707,150 +4464,8 @@ fn choose_target_and_score_inner(
                         return None;
                     }
                 }
-                if def.id == CardId::JulietteFirePrison {
-                    let enemies_inside = arena
-                        .strikers
-                        .iter()
-                        .filter(|e| {
-                            e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 162.0
-                        })
-                        .count();
-                    let ring_already_here = arena.fire_rings.iter().any(|r| {
-                        r.owner_team == side && r.center.distance(caster.pos) < 160.0
-                    });
-                    if enemies_inside == 0
-                        || ring_already_here
-                        || would_blast_core_toward_own_goal(
-                            arena,
-                            side,
-                            caster.pos,
-                            def,
-                            caster.pos + Vec2::new(fwd * 140.0, 0.0),
-                            MoveTarget::None,
-                        )
-                    {
-                        return None;
-                    }
-                    let multi_enemies = arena
-                        .strikers
-                        .iter()
-                        .filter(|e| {
-                            e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 175.0
-                        })
-                        .count();
-                    let base = if multi_enemies >= 2 { 9.35 } else { 9.05 };
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, base)));
-                }
-                if def.id == CardId::JulietteTempoCounter {
-                    let cur_tempo = caster.status_stacks(StatusKind::Tempo).round() as u32;
-                    if cur_tempo < 2 || caster.has_status(StatusKind::CounterStance) {
-                        return None;
-                    }
-                    let threat_nearby = arena.strikers.iter().any(|e| {
-                        e.team == enemy
-                            && !e.is_ko()
-                            && e.pos.distance(caster.pos) < 205.0
-                            && (e.windup_card.is_some()
-                                || e.active_dash.is_some()
-                                || e.strike_cooldown < 0.35
-                                || e.pos.distance(caster.pos) < 140.0)
-                    });
-                    if !threat_nearby {
-                        return None;
-                    }
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, 9.75)));
-                }
-                if def.id == CardId::KaiBlazingPace {
-                    if caster.blazing_trail_remaining > 0.35 {
-                        return None;
-                    }
-                    let near_enemy_420 = arena
-                        .strikers
-                        .iter()
-                        .any(|e| e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 420.0);
-                    let near_core = caster.pos.distance(arena.core.pos) < 420.0;
-                    if !near_enemy_420 && !near_core {
-                        return None;
-                    }
-                    let close_enemy = arena
-                        .strikers
-                        .iter()
-                        .any(|e| e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 240.0);
-                    let base = if close_enemy { 9.12 } else { 8.92 };
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, base)));
-                }
-                if def.id == CardId::KaiSprint {
-                    if caster.has_status(StatusKind::Haste) {
-                        return None;
-                    }
-                    let near_enemy_650 = arena.strikers.iter().any(|e| {
-                        e.team == enemy
-                            && !e.is_ko()
-                            && !e.is_untargetable()
-                            && e.pos.distance(caster.pos) < 650.0
-                    });
-                    let near_core = caster.pos.distance(arena.core.pos) < 650.0;
-                    if !near_enemy_650 && !near_core {
-                        return None;
-                    }
-                    let close_or_contested = caster.pos.distance(arena.core.pos) < 280.0
-                        || arena.strikers.iter().any(|e| {
-                            e.team == enemy
-                                && !e.is_ko()
-                                && !e.is_untargetable()
-                                && e.pos.distance(caster.pos) < 280.0
-                        });
-                    let base = if close_or_contested { 9.10 } else { 8.85 };
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, base)));
-                }
-                if def.id == CardId::KaiKingsPlan {
-                    if caster.has_status(StatusKind::KingsPlan) {
-                        return None;
-                    }
-                    let near_enemy_or_core = caster.pos.distance(arena.core.pos) < 620.0
-                        || arena.strikers.iter().any(|e| {
-                            e.team == enemy
-                                && !e.is_ko()
-                                && !e.is_untargetable()
-                                && e.pos.distance(caster.pos) < 620.0
-                        });
-                    if !near_enemy_or_core {
-                        return None;
-                    }
-                    let (_, _, any_at_two, _) =
-                        ally_pressure_context(arena, side, slot, caster.pos, 410.0);
-                    let base = if any_at_two { 9.95 } else { 9.38 };
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, base)));
-                }
-                if def.id == CardId::KaiPickUpThePace {
-                    let kings_plan = caster.has_status(StatusKind::KingsPlan);
-                    let (in_range, _, _, _) =
-                        ally_pressure_context(arena, side, slot, caster.pos, 410.0);
-                    if caster.has_status(StatusKind::Haste) && (kings_plan || in_range == 0) {
-                        return None;
-                    }
-                    let near_enemy_or_core = caster.pos.distance(arena.core.pos) < 520.0
-                        || arena.strikers.iter().any(|e| {
-                            e.team == enemy
-                                && !e.is_ko()
-                                && !e.is_untargetable()
-                                && e.pos.distance(caster.pos) < 520.0
-                        });
-                    if in_range == 0 && !near_enemy_or_core {
-                        return None;
-                    }
-                    let base = 9.12_f32 + shot_caller_shout_adjustment(arena, caster, 410.0);
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, base)));
-                }
-                if def.id == CardId::KaiGetOff {
-                    let base = 9.20_f32 + shot_caller_shout_adjustment(arena, caster, 260.0);
-                    return Some((MoveTarget::None, score_candidate(MoveTarget::None, base)));
-                }
-                if def.id == CardId::EstelleHyperAccel
-                    && (caster.pos.distance(arena.core.pos) > 260.0
-                        || caster.has_status(StatusKind::CoreDynamo))
-                {
-                    return None;
+                if let Some(res) = score_untargeted_for_striker(arena, side, enemy, fwd, slot, caster, def) {
+                    return res.map(|base| (MoveTarget::None, score_candidate(MoveTarget::None, base)));
                 }
             }
             let base = match def.id {
@@ -6860,10 +4475,9 @@ fn choose_target_and_score_inner(
                 CardId::DefensiveFormation if core_danger => 8.7,
                 CardId::DefensiveFormation => 7.1,
                 CardId::TacticalPress => 8.1,
-                CardId::FlutterFly => 8.2,
-                CardId::EstelleHyperAccel | CardId::KaiFlameTempo => 7.5,
-                CardId::KaiBlazingPace => 8.95,
-                CardId::JulietteFirePrison => 8.5,
+                _ if untargeted_fallback_base_for_striker(def.id).is_some() => {
+                    untargeted_fallback_base_for_striker(def.id).unwrap()
+                }
                 CardId::Brace => {
                     if let Some(slot) = striker_idx_opt
                         .map(|si| arena.strikers[si].role)
@@ -6893,77 +4507,16 @@ fn choose_target_and_score_inner(
                     CardOwner::Striker(s) => Some(s),
                     CardOwner::Manager => None,
                 });
-            if matches!(
-                def.id,
-                CardId::DubuSpicySoondubu | CardId::DubuSoupySoondubu
+            if let Some(res) = score_ally_target_for_striker(
+                arena,
+                side,
+                enemy,
+                caster_slot,
+                def,
+                &check_reach,
+                &score_candidate,
             ) {
-                let c_pos = caster_slot
-                    .map(|cs| arena.striker(side, cs).pos)
-                    .unwrap_or(Vec2::ZERO);
-                let mut best: Option<(MoveTarget, f32)> = None;
-                for r in RoleSlot::ALL {
-                    let ally = arena.striker(side, r);
-                    if ally.is_ko() || !ally.can_eat_food() {
-                        continue;
-                    }
-                    let tgt = MoveTarget::Striker { team: side, slot: r };
-                    if caster_slot.is_some_and(|cs| !check_reach(cs, tgt)) {
-                        continue;
-                    }
-                    let near_enemy_or_core = ally.pos.distance(arena.core.pos) < 360.0
-                        || arena.strikers.iter().any(|e| {
-                            e.team == enemy
-                                && !e.is_ko()
-                                && !e.is_untargetable()
-                                && e.pos.distance(ally.pos) < 360.0
-                        });
-                    let base = if def.id == CardId::DubuSpicySoondubu {
-                        if ally.has_status(StatusKind::SpicyHeat)
-                            || ally.stagger < ally.derived().max_stagger * 0.30
-                        {
-                            continue;
-                        }
-                        if Some(r) != caster_slot {
-                            if near_enemy_or_core {
-                                9.45
-                            } else {
-                                9.15
-                            }
-                        } else if near_enemy_or_core {
-                            8.92
-                        } else {
-                            7.40
-                        }
-                    } else {
-                        if ally.has_status(StatusKind::SoupyBroth) {
-                            continue;
-                        }
-                        let pressured = nearest_ko_wall_dir(ally.pos).1 < 220.0
-                            || arena.strikers.iter().any(|e| {
-                                e.team == enemy
-                                    && !e.is_ko()
-                                    && !e.is_untargetable()
-                                    && e.pos.distance(ally.pos) < 250.0
-                            });
-                        if Some(r) != caster_slot {
-                            if pressured {
-                                9.42
-                            } else {
-                                9.08
-                            }
-                        } else if pressured {
-                            8.88
-                        } else {
-                            7.35
-                        }
-                    };
-                    let dist_pen = (ally.pos.distance(c_pos) / 480.0).min(1.0) * 0.08;
-                    let sc = score_candidate(tgt, base - dist_pen);
-                    if best.is_none_or(|(_, bs)| sc > bs) {
-                        best = Some((tgt, sc));
-                    }
-                }
-                return best;
+                return res;
             }
             let slot = if def.id == CardId::SecondWind {
                 RoleSlot::ALL
@@ -7026,9 +4579,7 @@ fn choose_target_and_score_inner(
                     if !check_reach(c_slot, tgt) {
                         continue;
                     }
-                    if def.id == CardId::JulietteGrapple && c_pos.distance(target_e.pos) > 245.0 {
-                        continue;
-                    }
+
                     if would_blast_core_toward_own_goal(
                         arena,
                         side,
@@ -7041,17 +4592,13 @@ fn choose_target_and_score_inner(
                     }
                 }
                 let stag_pct = target_e.stagger / target_e.derived().max_stagger.max(1.0);
-                let base = if def.id == CardId::JulietteGrapple {
-                    let in_offense = caster_slot.is_some_and(|c_slot| {
-                        arena.striker(side, c_slot).has_status(StatusKind::OffenseStance)
-                    });
-                    if !in_offense {
-                        9.15
-                    } else if nearest_ko_wall_dir(target_e.pos).1 < 195.0 || stag_pct < 0.55 {
-                        9.35
-                    } else {
-                        8.65
-                    }
+                let base = if let Some(custom_res) =
+                    score_enemy_only_target_for_striker(arena, side, caster_slot, def, target_e)
+                {
+                    let Some(sc) = custom_res else {
+                        continue;
+                    };
+                    sc
                 } else if def.id == CardId::ExploitOpening {
                     8.4
                 } else if stag_pct < 0.55 || target_e.has_status(StatusKind::Staggered) {
@@ -7092,25 +4639,7 @@ fn choose_target_and_score_inner(
             }
 
             let caster = arena.striker(side, slot);
-            if def.id == CardId::KaiFireWall
-                && arena.fire_walls.iter().any(|w| {
-                    w.owner_team == side && w.remaining > 0.8 && w.center.distance(caster.pos) < 260.0
-                })
-            {
-                return None;
-            }
-            if def.id == CardId::EstelleReflectionPrism
-                && arena.reflection_prisms.iter().any(|p| {
-                    p.owner_team == side && p.remaining > 1.2 && p.pos.distance(caster.pos) < 320.0
-                })
-            {
-                return None;
-            }
-            if def.id == CardId::EstelleMine
-                && arena.stealth_mines.iter().any(|m| {
-                    m.owner_team == side && m.pos.distance(caster.pos) < 160.0
-                })
-            {
+            if veto_core_or_character_for_striker(arena, side, caster, def) {
                 return None;
             }
             let dist_core = caster.pos.distance(arena.core.pos);
@@ -7130,8 +4659,8 @@ fn choose_target_and_score_inner(
                     .effects
                     .iter()
                     .any(|e| matches!(e, CardEffect::BlinkAndShoot { .. }));
-            let core_forward_shot_ok = if def.id == CardId::EstelleStunBolts
-                && (core_danger || arena.core.vel.x * fwd < -160.0)
+            let core_forward_shot_ok =
+                if allow_backward_core_projectile_for_striker(arena, caster.id, def, fwd, core_danger)
             {
                 true
             } else if is_projectile_shot {
@@ -7149,44 +4678,20 @@ fn choose_target_and_score_inner(
             let mut candidates: Vec<(MoveTarget, f32)> = Vec::with_capacity(4);
 
             // 1. Evaluate MoveTarget::Core candidate
-            let skip_core_for_combust = (def.id == CardId::JulietteCombustionKick
-                && !open_goal
-                && (caster.personal_deck.hand.iter().any(|c| {
-                    matches!(
-                        c.id,
-                        CardId::JulietteFirePunch
-                            | CardId::JulietteFireSurge
-                            | CardId::JulietteFirePrison
-                    )
-                }) || (!core_danger
-                    && arena.strikers.iter().any(|e| {
-                        e.team == enemy
-                            && !e.is_ko()
-                            && e.status_stacks(StatusKind::Burn) > 0.0
-                            && e.pos.distance(caster.pos) < 360.0
-                    }))))
-                || (def.id == CardId::KaiInfernus
-                    && !open_goal
-                    && !core_danger
-                    && ((caster.personal_deck.hand.iter().any(|c| {
-                        matches!(
-                            c.id,
-                            CardId::KaiFireBarrage
-                                | CardId::KaiBlazingPace
-                                | CardId::KaiIgnitionZone
-                        )
-                    }) && arena.strikers.iter().any(|e| {
-                        e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 780.0
-                    })) || arena.strikers.iter().any(|e| {
-                        e.team == enemy
-                            && !e.is_ko()
-                            && e.status_stacks(StatusKind::Burn) >= 0.9
-                            && e.pos.distance(caster.pos) <= 880.0
-                    })));
-            let aligned_wall_core =
-                has_aligned_fire_wall(arena, side, caster.pos, arena.core.pos)
-                    || (def.id == CardId::EstelleChargedShot
-                        && find_prism_bank_aim(arena, side, caster.pos, arena.core.pos).is_some());
+            let core_ctx = CoreScoreCtx {
+                arena,
+                side,
+                slot,
+                fwd,
+                caster,
+                dist_core,
+                open_goal,
+                core_in_offense,
+                core_danger,
+                take_aim_charge,
+            };
+            let skip_core_for_combust = should_skip_core_candidate_for_striker(&core_ctx, def);
+            let aligned_wall_core = has_special_aligned_core_setup(arena, side, caster, def);
             let skip_core_for_take_aim = def.take_aim
                 && !open_goal
                 && !core_danger
@@ -7200,120 +4705,29 @@ fn choose_target_and_score_inner(
                 && !skip_core_for_take_aim
                 && check_reach(slot, MoveTarget::Core)
             {
-                let mut core_base: f32 = if def.id == CardId::KaiFireWall {
-                    let has_follow_up_shot = caster.personal_deck.hand.iter().any(|c| {
-                        matches!(c.id, CardId::KaiMarksmanBolt | CardId::KaiSalvo)
-                    }) || caster.stamina >= 24.0;
-                    if dist_core < 980.0 && (has_follow_up_shot || core_in_offense || open_goal) {
-                        9.32
-                    } else if dist_core < 980.0 {
-                        8.75
+                let mut core_base: f32 =
+                    if let Some(custom_core) = score_core_candidate_for_striker(&core_ctx, def) {
+                        custom_core
                     } else {
-                        5.40
-                    }
-                } else if def.id == CardId::EstelleReflectionPrism {
-                    let has_charged = caster.personal_deck.hand.iter().any(|c| {
-                        matches!(c.id, CardId::EstelleChargedShot | CardId::EstelleWarpShot)
-                    }) || caster.stamina >= 24.0;
-                    if dist_core < 980.0 && (has_charged || core_in_offense || open_goal) {
-                        9.26
-                    } else if dist_core < 980.0 {
-                        8.70
-                    } else {
-                        5.40
-                    }
-                } else if def.id == CardId::DubuWallOfTofu {
-                    let has_tofu_wall = arena.creations.iter().any(|c| {
-                        c.owner_team == side && c.is_tofu_block && c.remaining > 1.0
-                    });
-                    if has_tofu_wall {
-                        4.50
-                    } else if core_danger
-                        && dist_core < 400.0
-                        && (arena.core.pos.x - caster.pos.x) * fwd > -45.0
-                    {
-                        10.35
-                    } else if dist_core < 400.0
-                        && arena.core.pos.x * fwd < 120.0
-                        && (arena.core.pos.x - caster.pos.x) * fwd > -35.0
-                    {
-                        9.55
-                    } else {
-                        5.20
-                    }
-                } else if def.id == CardId::EstelleMarkingShot {
-                    let core_marked = arena.core.is_marked_for(side);
-                    let has_followup = caster.personal_deck.hand.iter().any(|c| {
-                        matches!(
-                            c.id,
-                            CardId::EstelleKnockbackBolts
-                                | CardId::EstelleStunBolts
-                                | CardId::EstelleTrueShot
-                        )
-                    });
-                    if dist_core < 615.0 {
-                        if !core_marked && has_followup {
-                            9.35
-                        } else if !core_marked {
-                            8.95
-                        } else {
-                            8.25
+                        match def.category {
+                            CardCategory::StrikePlay => {
+                                if dist_core < 270.0 { 8.80 } else { 6.20 }
+                            }
+                            CardCategory::TempoPlay => {
+                                if dist_core < 290.0 { 8.75 } else { 6.30 }
+                            }
+                            CardCategory::RushPlay => {
+                                if dist_core < 420.0 { 8.55 } else { 6.60 }
+                            }
+                            CardCategory::RangedPlay => {
+                                if dist_core < 680.0 { 8.40 } else { 6.10 }
+                            }
+                            CardCategory::DefensePlay => {
+                                if arena.core.pos.x * fwd < 0.0 { 8.40 } else { 5.40 }
+                            }
+                            _ => 6.40,
                         }
-                    } else {
-                        5.80
-                    }
-                } else if def.id == CardId::EstelleStunBolts {
-                    let core_marked = arena.core.is_marked_for(side);
-                    let threat_core =
-                        arena.core.vel.length() > 450.0 && arena.core.vel.x * fwd < -160.0;
-                    if dist_core < 615.0 && (core_danger || threat_core) {
-                        11.15
-                    } else if dist_core < 615.0 && core_marked {
-                        9.15
-                    } else if dist_core < 615.0 {
-                        8.40
-                    } else {
-                        5.80
-                    }
-                } else if def.id == CardId::EstelleTrueShot {
-                    let marked_cnt = arena.marked_targets_for(side, caster.pos).len();
-                    if dist_core < 1800.0 && marked_cnt >= 1 {
-                        9.50 + 0.45 * (marked_cnt as f32).min(3.0)
-                    } else if dist_core < 1800.0 {
-                        8.75
-                    } else {
-                        5.80
-                    }
-                } else if def.id == CardId::DubuTofuSmash {
-                    if dist_core < 215.0 {
-                        if core_danger || open_goal {
-                            11.55
-                        } else {
-                            9.35
-                        }
-                    } else {
-                        6.10
-                    }
-                } else {
-                    match def.category {
-                        CardCategory::StrikePlay => {
-                            if dist_core < 270.0 { 8.80 } else { 6.20 }
-                        }
-                        CardCategory::TempoPlay => {
-                            if dist_core < 290.0 { 8.75 } else { 6.30 }
-                        }
-                        CardCategory::RushPlay => {
-                            if dist_core < 420.0 { 8.55 } else { 6.60 }
-                        }
-                        CardCategory::RangedPlay => {
-                            if dist_core < 680.0 { 8.40 } else { 6.10 }
-                        }
-                        CardCategory::DefensePlay => {
-                            if arena.core.pos.x * fwd < 0.0 { 8.40 } else { 5.40 }
-                        }
-                        _ => 6.40,
-                    }
-                };
+                    };
                 if slot == RoleSlot::Goalie
                     && !core_danger
                     && caster.strike_cooldown <= 0.18
@@ -7349,24 +4763,17 @@ fn choose_target_and_score_inner(
                 {
                     core_base = core_base.max(11.60);
                 }
-                let max_shot_dist = match def.id {
-                    CardId::KaiSalvo | CardId::EstelleFanOfIce | CardId::EstelleTrueShot => 1650.0,
-                    CardId::KaiMarksmanBolt
-                    | CardId::EstelleChargedShot
-                    | CardId::EstelleFrigidBeam => 960.0,
-                    CardId::EstelleWarpShot => 1220.0,
-                    CardId::EstelleMarkingShot
-                    | CardId::EstelleKnockbackBolts
-                    | CardId::EstelleStunBolts => 615.0,
-                    _ if matches!(def.category, CardCategory::RangedPlay) => 640.0,
-                    _ if matches!(
-                        def.effects.first(),
-                        Some(CardEffect::MeleeStrike { .. } | CardEffect::FrostLanceStab { .. })
-                    ) =>
-                    {
-                        210.0
-                    }
-                    _ => 440.0,
+                let max_shot_dist = if let Some(d) = max_core_shot_dist_for_striker(caster.id, def.id) {
+                    d
+                } else if matches!(def.category, CardCategory::RangedPlay) {
+                    640.0
+                } else if matches!(
+                    def.effects.first(),
+                    Some(CardEffect::MeleeStrike { .. } | CardEffect::FrostLanceStab { .. })
+                ) {
+                    210.0
+                } else {
+                    440.0
                 };
                 if open_goal
                     && matches!(
@@ -7379,8 +4786,9 @@ fn choose_target_and_score_inner(
                     && dist_core < max_shot_dist
                 {
                     core_base = core_base.max(11.35);
+                } else if custom_offense_core_override_for_striker(&core_ctx, def, &mut core_base) {
+                    // handled in Striker AI module
                 } else if core_in_offense
-                    && caster.id != StrikerId::Juliette
                     && matches!(
                         def.category,
                         CardCategory::RangedPlay
@@ -7391,25 +4799,6 @@ fn choose_target_and_score_inner(
                     && dist_core < max_shot_dist
                 {
                     core_base = core_base.max(9.50);
-                } else if caster.id == StrikerId::Juliette
-                    && dist_core < 215.0
-                    && (core_in_offense || arena.core.pos.x * fwd < -190.0)
-                    && matches!(
-                        def.id,
-                        CardId::JulietteFirePunch
-                            | CardId::JulietteFireSurge
-                            | CardId::JulietteTempoKick
-                            | CardId::JulietteForcePalm
-                            | CardId::JulietteDashKick
-                    )
-                {
-                    core_base = core_base.max(9.40);
-                } else if def.id == CardId::JulietteFlurry
-                    && dist_core < 215.0
-                    && core_in_offense
-                    && caster.status_stacks(StatusKind::Tempo).round() as u32 >= 3
-                {
-                    core_base = core_base.max(9.85);
                 }
                 if def.take_aim {
                     core_base += if take_aim_charge >= 99.5 {
@@ -7418,14 +4807,7 @@ fn choose_target_and_score_inner(
                         (take_aim_charge / 100.0) * 0.45
                     };
                 }
-                if aligned_wall_core
-                    && matches!(def.id, CardId::KaiMarksmanBolt | CardId::KaiSalvo)
-                {
-                    core_base += if def.id == CardId::KaiSalvo { 0.50 } else { 0.45 };
-                }
-                if def.id == CardId::KaiCalledShot {
-                    core_base += shot_caller_shout_adjustment(arena, caster, 380.0);
-                }
+                adjust_core_score_post_for_striker(&core_ctx, def, &mut core_base);
                 candidates.push((MoveTarget::Core, core_base));
             }
 
@@ -7456,5 +4838,295 @@ fn choose_target_and_score_inner(
                 .map(|(t, base)| (t, score_candidate(t, base)))
                 .max_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal))
         }
+    }
+}
+
+pub(crate) struct DeckPacingCtx<'a> {
+    pub arena: &'a ArenaState,
+    pub striker_idx: usize,
+    pub inf_stam: bool,
+    pub cur_stam: f32,
+    pub cur_tempo: u32,
+    pub tempo_remaining: f32,
+    pub regen_rate: f32,
+    pub hand_snapshot: &'a [crate::cards::CardInstance],
+}
+
+#[allow(dead_code)]
+pub(crate) struct CoreScoreCtx<'a> {
+    pub arena: &'a ArenaState,
+    pub side: TeamSide,
+    pub slot: RoleSlot,
+    pub fwd: f32,
+    pub caster: &'a crate::arena::StrikerEntity,
+    pub dist_core: f32,
+    pub open_goal: bool,
+    pub core_in_offense: bool,
+    pub core_danger: bool,
+    pub take_aim_charge: f32,
+}
+
+pub(crate) struct EnemyScoreCtx {
+    pub enemy: TeamSide,
+    pub dist_e: f32,
+    pub wall_dist: f32,
+    pub stag_pct: f32,
+    pub burn: f32,
+    pub is_imm_ko: bool,
+    pub imm_ko_score: f32,
+}
+
+pub(crate) struct CastExecCtx {
+    pub side: TeamSide,
+    pub slot: RoleSlot,
+    pub caster_idx: usize,
+    pub caster_pos: Vec2,
+    pub raw_t: Vec2,
+    pub pred_t: Vec2,
+    pub cast_dir: Vec2,
+    pub mob_mult: f32,
+    pub fwd: f32,
+    pub own_goal: Vec2,
+    pub target: MoveTarget,
+    pub aim_override: Option<Vec2>,
+    pub is_lab_call: bool,
+    pub card_id: CardId,
+    pub active_take_aim: f32,
+    pub step_num: u32,
+    pub radius: f32,
+}
+
+fn prefers_ko_flank_for_striker(s: &crate::arena::StrikerEntity) -> bool {
+    match s.id {
+        StrikerId::X => x::prefers_ko_flank(),
+        _ => false,
+    }
+}
+
+fn striker_default_focus_order(
+    s: &crate::arena::StrikerEntity,
+    role: RoleSlot,
+) -> Option<FocusOrder> {
+    match s.id {
+        StrikerId::Juliette => juliette::default_focus_order(s, role),
+        StrikerId::X => x::default_focus_order(role),
+        _ => None,
+    }
+}
+
+fn on_windup_started_for_striker(
+    s: &mut crate::arena::StrikerEntity,
+    card_id: CardId,
+    windup: f32,
+) {
+    if s.id == StrikerId::Juliette {
+        juliette::on_windup_started(s, card_id, windup);
+    }
+}
+
+fn should_hold_for_combo(
+    id: StrikerId,
+    ctx: &DeckPacingCtx,
+    def: &crate::cards::CardDef,
+    eff_cost: f32,
+    score: f32,
+) -> bool {
+    match id {
+        StrikerId::Juliette => juliette::should_hold_for_combo(ctx, def, eff_cost, score),
+        StrikerId::Kai => kai::should_hold_for_combo(ctx, def, eff_cost, score),
+        _ => false,
+    }
+}
+
+fn leap_apex_height_for_striker(card_id: CardId) -> f32 {
+    juliette::leap_apex_height(card_id)
+        .or_else(|| x::leap_apex_height(card_id))
+        .unwrap_or(108.0)
+}
+
+fn beam_refract_aim_for_striker(
+    arena: &ArenaState,
+    ctx: &CastExecCtx,
+    beam_aim: Vec2,
+) -> (Option<Vec2>, bool) {
+    estelle::beam_refract_aim(arena, ctx, beam_aim)
+}
+
+fn execute_striker_card_effect(
+    arena: &mut ArenaState,
+    ctx: &CastExecCtx,
+    effect: CardEffect,
+    events: &mut Vec<SimEvent>,
+) -> Option<CardEffect> {
+    let effect = juliette::execute_custom_effect(arena, ctx, effect, events)?;
+    let effect = dubu::execute_custom_effect(arena, ctx, effect, events)?;
+    let effect = kai::execute_custom_effect(arena, ctx, effect, events)?;
+    let effect = estelle::execute_custom_effect(arena, ctx, effect, events)?;
+    let effect = era::execute_custom_effect(arena, ctx, effect, events)?;
+    x::execute_custom_effect(arena, ctx, effect, events)
+}
+
+fn score_enemy_candidate_by_striker(
+    arena: &ArenaState,
+    caster: &crate::arena::StrikerEntity,
+    def: &crate::cards::CardDef,
+    e: &crate::arena::StrikerEntity,
+    take_aim_charge: f32,
+    ctx: &EnemyScoreCtx,
+) -> Option<Option<f32>> {
+    match caster.id {
+        StrikerId::Juliette => {
+            juliette::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx)
+        }
+        StrikerId::Estelle => {
+            estelle::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx)
+        }
+        StrikerId::Dubu => dubu::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
+        StrikerId::Kai => kai::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
+        StrikerId::Era => era::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
+        StrikerId::X => x::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
+    }
+}
+
+fn is_character_brawl_card(id: StrikerId, card_id: CardId) -> bool {
+    match id {
+        StrikerId::Juliette => juliette::is_brawl_card(card_id),
+        _ => false,
+    }
+}
+
+fn score_untargeted_for_striker(
+    arena: &ArenaState,
+    side: TeamSide,
+    enemy: TeamSide,
+    fwd: f32,
+    slot: RoleSlot,
+    caster: &crate::arena::StrikerEntity,
+    def: &crate::cards::CardDef,
+) -> Option<Option<f32>> {
+    match caster.id {
+        StrikerId::Juliette => juliette::score_untargeted(arena, side, enemy, fwd, caster, def),
+        StrikerId::Kai => kai::score_untargeted(arena, side, enemy, slot, caster, def),
+        StrikerId::Estelle => estelle::score_untargeted(arena, caster, def),
+        _ => None,
+    }
+}
+
+fn untargeted_fallback_base_for_striker(id: CardId) -> Option<f32> {
+    juliette::untargeted_fallback_base(id)
+        .or_else(|| kai::untargeted_fallback_base(id))
+        .or_else(|| estelle::untargeted_fallback_base(id))
+        .or_else(|| era::untargeted_fallback_base(id))
+}
+
+fn score_ally_target_for_striker(
+    arena: &ArenaState,
+    side: TeamSide,
+    enemy: TeamSide,
+    caster_slot: Option<RoleSlot>,
+    def: &crate::cards::CardDef,
+    check_reach: &dyn Fn(RoleSlot, MoveTarget) -> bool,
+    score_candidate: &dyn Fn(MoveTarget, f32) -> f32,
+) -> Option<Option<(MoveTarget, f32)>> {
+    dubu::score_ally_target(
+        arena,
+        side,
+        enemy,
+        caster_slot,
+        def,
+        check_reach,
+        score_candidate,
+    )
+}
+
+fn score_enemy_only_target_for_striker(
+    arena: &ArenaState,
+    side: TeamSide,
+    caster_slot: Option<RoleSlot>,
+    def: &crate::cards::CardDef,
+    target_e: &crate::arena::StrikerEntity,
+) -> Option<Option<f32>> {
+    juliette::score_enemy_only_target(arena, side, caster_slot, def, target_e)
+}
+
+fn veto_core_or_character_for_striker(
+    arena: &ArenaState,
+    side: TeamSide,
+    caster: &crate::arena::StrikerEntity,
+    def: &crate::cards::CardDef,
+) -> bool {
+    match caster.id {
+        StrikerId::Kai => kai::veto_core_or_character(arena, side, caster, def),
+        StrikerId::Estelle => estelle::veto_core_or_character(arena, side, caster, def),
+        _ => false,
+    }
+}
+
+fn allow_backward_core_projectile_for_striker(
+    arena: &ArenaState,
+    id: StrikerId,
+    def: &crate::cards::CardDef,
+    fwd: f32,
+    core_danger: bool,
+) -> bool {
+    match id {
+        StrikerId::Estelle => estelle::allow_backward_core_projectile(arena, def, fwd, core_danger),
+        _ => false,
+    }
+}
+
+fn should_skip_core_candidate_for_striker(ctx: &CoreScoreCtx, def: &crate::cards::CardDef) -> bool {
+    match ctx.caster.id {
+        StrikerId::Juliette => juliette::should_skip_core_candidate(ctx, def),
+        StrikerId::Kai => kai::should_skip_core_candidate(ctx, def),
+        _ => false,
+    }
+}
+
+fn has_special_aligned_core_setup(
+    arena: &ArenaState,
+    side: TeamSide,
+    caster: &crate::arena::StrikerEntity,
+    def: &crate::cards::CardDef,
+) -> bool {
+    kai::has_aligned_fire_wall(arena, side, caster.pos, arena.core.pos)
+        || estelle::has_aligned_core_setup(arena, side, caster.pos, def)
+}
+
+fn score_core_candidate_for_striker(ctx: &CoreScoreCtx, def: &crate::cards::CardDef) -> Option<f32> {
+    match ctx.caster.id {
+        StrikerId::Kai => kai::score_core_candidate(ctx, def),
+        StrikerId::Estelle => estelle::score_core_candidate(ctx, def),
+        StrikerId::Dubu => dubu::score_core_candidate(ctx, def),
+        _ => None,
+    }
+}
+
+fn max_core_shot_dist_for_striker(id: StrikerId, card_id: CardId) -> Option<f32> {
+    match id {
+        StrikerId::Kai => kai::max_core_shot_dist(card_id),
+        StrikerId::Estelle => estelle::max_core_shot_dist(card_id),
+        _ => None,
+    }
+}
+
+fn custom_offense_core_override_for_striker(
+    ctx: &CoreScoreCtx,
+    def: &crate::cards::CardDef,
+    core_base: &mut f32,
+) -> bool {
+    match ctx.caster.id {
+        StrikerId::Juliette => juliette::adjust_core_score_post(ctx, def, core_base),
+        _ => false,
+    }
+}
+
+fn adjust_core_score_post_for_striker(
+    ctx: &CoreScoreCtx,
+    def: &crate::cards::CardDef,
+    core_base: &mut f32,
+) {
+    if ctx.caster.id == StrikerId::Kai {
+        kai::adjust_core_score_post(ctx, def, core_base);
     }
 }

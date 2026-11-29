@@ -634,13 +634,3 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> Option<CardDef> {
     };
     Some(def)
 }
-
-pub fn score_enemy_candidate_hook(
-    _arena: &crate::arena::ArenaState,
-    _caster: &crate::arena::StrikerEntity,
-    _def: &CardDef,
-    _target: &crate::arena::StrikerEntity,
-    _take_aim_charge: f32,
-) -> Option<Option<f32>> {
-    None
-}
