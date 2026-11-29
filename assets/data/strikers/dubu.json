@@ -1,0 +1,908 @@
+{
+  "striker": {
+    "id": "Dubu",
+    "name": "Dubu",
+    "title": "The Endearing Defender",
+    "archetype": "Wall Goalie",
+    "preferred_role": "Goalie",
+    "base_stats": {
+      "resilience": 90.0,
+      "power": 56.0,
+      "endurance": 76.0,
+      "speed": 45.0,
+      "wit": 68.0,
+      "radius": 37.0
+    },
+    "color_rgb": [
+      245,
+      138,
+      44
+    ],
+    "starter_cards": [
+      "DubuSpicySoondubu",
+      "DubuSpicySoondubu",
+      "DubuSpicySoondubu",
+      "DubuSoupySoondubu",
+      "DubuSoupySoondubu",
+      "DubuTofuSmash",
+      "DubuTofuSmash",
+      "DubuWallOfTofu",
+      "Bamboozle",
+      "DubuQuickRoll"
+    ],
+    "archetype_names": [
+      "Master Chef",
+      "Iron Wall",
+      "Rolly"
+    ],
+    "archetype_decks": [
+      [
+        "DubuSpicySoondubu",
+        "DubuSpicySoondubu",
+        "DubuSpicySoondubu",
+        "DubuSoupySoondubu",
+        "DubuSoupySoondubu",
+        "DubuTofuSmash",
+        "DubuTofuSmash",
+        "DubuTofuSmash",
+        "DubuWallOfTofu",
+        "DubuWallOfTofu"
+      ],
+      [
+        "Bamboozle",
+        "Bamboozle",
+        "Bamboozle",
+        "DubuFortress",
+        "DubuFortress",
+        "DubuHeavyLadle",
+        "DubuHeavyLadle",
+        "DubuGreatWall",
+        "DubuGreatWall",
+        "DubuUnbreakable"
+      ],
+      [
+        "DubuQuickRoll",
+        "DubuQuickRoll",
+        "DubuQuickRoll",
+        "Slipperiest",
+        "Slipperiest",
+        "DubuBounceRoll",
+        "DubuBounceRoll",
+        "Somersault",
+        "Somersault",
+        "DubuBowlingBall"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "DubuSpicySoondubu",
+      "name": "Spicy Soondubu",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Chef",
+        "Burn",
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ThrowSoondubu": {
+            "range": 420.0,
+            "bowl_radius": 30.0,
+            "duration": 9.0,
+            "kind": "Spicy"
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Throw Spicy Soondubu. Eater takes 1 Burn but deals +1 Burn on attacks for 5s."
+    },
+    {
+      "id": "DubuSoupySoondubu",
+      "name": "Soupy Soondubu",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Chef",
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ThrowSoondubu": {
+            "range": 420.0,
+            "bowl_radius": 30.0,
+            "duration": 9.0,
+            "kind": "Soupy"
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Throw Soupy Soondubu. Eater has Evade Stamina cost halved for 5s."
+    },
+    {
+      "id": "DubuWallOfTofu",
+      "name": "Wall of Tofu",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Chef",
+        "Wall",
+        "Defense"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnTofuWall": {
+            "range": 380.0,
+            "block_count": 5,
+            "block_radius": 32.0,
+            "spacing": 54.0,
+            "duration": 8.5,
+            "heal_amount": 185.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Drop a wall of giant Tofu blocks blocking movement & Core; allies can eat blocks to heal."
+    },
+    {
+      "id": "DubuTofuSmash",
+      "name": "Tofu Smash",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Chef",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "TofuSmashDouble": {
+            "range": 162.0,
+            "half_width": 68.0,
+            "first_damage": 95.0,
+            "first_knockback": 265.0,
+            "second_damage": 110.0,
+            "second_knockback": 365.0,
+            "second_delay": 0.18,
+            "core_speed": 890.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Whack back and forth 2 times in front of Dubu, knocking opponents back."
+    },
+    {
+      "id": "DubuTofuToss",
+      "name": "Tofu Toss",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Chef",
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "SpawnTofuDish": {
+            "count": 1,
+            "heal_stagger": 165.0,
+            "restore_stamina": 12.0,
+            "grant_wildfire": false,
+            "grant_supercharge": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Serve Tofu healing an ally and boosting Speed."
+    },
+    {
+      "id": "DubuSpicyRamen",
+      "name": "Spicy Ramen",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Chef",
+        "Burn"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnTofuDish": {
+            "count": 1,
+            "heal_stagger": 165.0,
+            "restore_stamina": 12.0,
+            "grant_wildfire": true,
+            "grant_supercharge": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Serve Ramen to an ally: heals & adds Burn aura."
+    },
+    {
+      "id": "DubuDoublePortion",
+      "name": "Scalding Broth",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Chef",
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 680.0,
+            "radius": 28.0,
+            "lifetime": 0.95,
+            "damage": 135.0,
+            "knockback": 290.0,
+            "core_speed": 850.0,
+            "pierce_players": true,
+            "slow_on_hit": true,
+            "burn_stacks": 2.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Splash a wide hot-broth wave that Slows and Burns foes."
+    },
+    {
+      "id": "DubuAromaSteam",
+      "name": "Hearty Aroma",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Chef",
+        "Support"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "RestoreTeamStamina": 12.0
+        },
+        {
+          "AmplifyTeamBuffs": {
+            "extra_duration": 1.0,
+            "team_guard": 95.0,
+            "self_supercharge_if_two": false
+          }
+        },
+        {
+          "HealSelfStagger": {
+            "base": 130.0,
+            "resilience_mult": 1.5
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Team gains +12 Stamina & 95 Guard; Dubu heals Stagger."
+    },
+    {
+      "id": "DubuHeartyFeast",
+      "name": "Five-Star Feast",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Chef",
+        "Support"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnTofuDish": {
+            "count": 2,
+            "heal_stagger": 215.0,
+            "restore_stamina": 16.0,
+            "grant_wildfire": true,
+            "grant_supercharge": true
+          }
+        },
+        {
+          "SpawnCreation": {
+            "radius": 46.0,
+            "duration": 4.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Serve 2 Supercharge Feasts and drop a Soup Pot barrier."
+    },
+    {
+      "id": "Bamboozle",
+      "name": "Bamboozle",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Wall"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnCreation": {
+            "radius": 54.0,
+            "duration": 4.8
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Drop a blocking Tofu barrier near target."
+    },
+    {
+      "id": "DubuFortress",
+      "name": "Tofu Fortress",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Wall",
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Unstoppable",
+            "duration": 3.6,
+            "potency": 1.0
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 165.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Become Unstoppable (immovable) and gain heavy Guard."
+    },
+    {
+      "id": "DubuHeavyLadle",
+      "name": "Heavy Ladle",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Wall",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 180.0,
+            "half_width": 90.0,
+            "damage": 145.0,
+            "knockback": 390.0,
+            "core_speed": 890.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.6,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Heavy strike dealing bonus damage from Dubu's Guard."
+    },
+    {
+      "id": "DubuGreatWall",
+      "name": "Great Wall",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Wall",
+        "Defense"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnCreation": {
+            "radius": 68.0,
+            "duration": 5.5
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Unstoppable",
+            "duration": 3.2,
+            "potency": 1.0
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 150.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Drop a huge Tofu wall. Gain Unstoppable and Guard."
+    },
+    {
+      "id": "DubuUnbreakable",
+      "name": "Unbreakable",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Wall",
+        "Defense"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Unstoppable",
+            "duration": 4.5,
+            "potency": 1.0
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 260.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "MeleeStrike": {
+            "range": 195.0,
+            "half_width": 195.0,
+            "damage": 175.0,
+            "knockback": 540.0,
+            "core_speed": 960.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.75,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain heavy Guard, Unstoppable, and slam nearby foes."
+    },
+    {
+      "id": "DubuQuickRoll",
+      "name": "Quick Roll",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 1.0,
+            "duration": 4.5
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 265.0,
+            "speed": 780.0,
+            "damage": 135.0,
+            "knockback": 325.0,
+            "core_speed": 870.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Quick roll reducing future roll Stamina cost."
+    },
+    {
+      "id": "Slipperiest",
+      "name": "Slipperiest",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 1.0,
+            "duration": 4.5
+          }
+        },
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.2
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 265.0,
+            "speed": 780.0,
+            "damage": 135.0,
+            "knockback": 325.0,
+            "core_speed": 870.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 2.0,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Roll through target gaining 1 Dodge, Haste & Roll Momentum."
+    },
+    {
+      "id": "DubuBounceRoll",
+      "name": "Belly Bounce",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Defense"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 2.0,
+            "duration": 4.5
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 90.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 285.0,
+            "speed": 820.0,
+            "damage": 165.0,
+            "knockback": 410.0,
+            "core_speed": 930.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Rolling tackle gaining Guard and Roll Momentum."
+    },
+    {
+      "id": "Somersault",
+      "name": "Somersault",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Wall"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 1.0,
+            "duration": 4.5
+          }
+        },
+        {
+          "LeapSlam": {
+            "radius": 98.0,
+            "damage": 225.0,
+            "knockback": 460.0,
+            "core_speed": 880.0,
+            "spawn_creation": true,
+            "burn_aoe": 0.0,
+            "ignite_core": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Aerial roll-slam onto target and drop a Tofu barrier."
+    },
+    {
+      "id": "DubuBowlingBall",
+      "name": "Tofu Juggernaut",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Wall"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainRollMomentum": {
+            "stacks": 3.0,
+            "duration": 5.0
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 375.0,
+            "speed": 940.0,
+            "damage": 215.0,
+            "knockback": 560.0,
+            "core_speed": 1120.0,
+            "shield_self": true,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": true,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Long Shielded roll launching a Spin-Overcharge Core."
+    }
+  ]
+}

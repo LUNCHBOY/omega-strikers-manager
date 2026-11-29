@@ -1,0 +1,452 @@
+[
+  {
+    "id": "Juliette",
+    "name": "Juliette",
+    "title": "The Eager Rookie",
+    "archetype": "Brawler Forward",
+    "preferred_role": "Striker",
+    "base_stats": {
+      "resilience": 54.0,
+      "power": 68.0,
+      "endurance": 56.0,
+      "speed": 70.0,
+      "wit": 62.0,
+      "radius": 28.0
+    },
+    "color_rgb": [
+      238,
+      72,
+      58
+    ],
+    "starter_cards": [
+      "JulietteFirePunch",
+      "JulietteFirePunch",
+      "JulietteFirePunch",
+      "JulietteTempoPunch",
+      "JulietteTempoPunch",
+      "JulietteForcePalm",
+      "JulietteForcePalm",
+      "JulietteFireSurge",
+      "JulietteTempoKick",
+      "JulietteDashKick"
+    ],
+    "archetype_names": [
+      "Fire Fist",
+      "Tempo Brawler",
+      "Judoist"
+    ],
+    "archetype_decks": [
+      [
+        "JulietteFirePunch",
+        "JulietteFirePunch",
+        "JulietteFirePunch",
+        "JulietteFireSurge",
+        "JulietteFireSurge",
+        "JulietteFireSurge",
+        "JulietteFirePrison",
+        "JulietteFirePrison",
+        "JulietteCombustionKick",
+        "JulietteCombustionKick"
+      ],
+      [
+        "JulietteTempoPunch",
+        "JulietteTempoPunch",
+        "JulietteTempoPunch",
+        "JulietteTempoKick",
+        "JulietteTempoKick",
+        "JulietteTempoKick",
+        "JulietteTempoCounter",
+        "JulietteTempoCounter",
+        "JulietteFlurry",
+        "JulietteFlurry"
+      ],
+      [
+        "JulietteForcePalm",
+        "JulietteForcePalm",
+        "JulietteForcePalm",
+        "JulietteForcePalm",
+        "JulietteDashKick",
+        "JulietteDashKick",
+        "JulietteGrapple",
+        "JulietteGrapple",
+        "JulietteSlamDown",
+        "JulietteSlamDown"
+      ]
+    ]
+  },
+  {
+    "id": "Dubu",
+    "name": "Dubu",
+    "title": "The Endearing Defender",
+    "archetype": "Wall Goalie",
+    "preferred_role": "Goalie",
+    "base_stats": {
+      "resilience": 90.0,
+      "power": 56.0,
+      "endurance": 76.0,
+      "speed": 45.0,
+      "wit": 68.0,
+      "radius": 37.0
+    },
+    "color_rgb": [
+      245,
+      138,
+      44
+    ],
+    "starter_cards": [
+      "DubuSpicySoondubu",
+      "DubuSpicySoondubu",
+      "DubuSpicySoondubu",
+      "DubuSoupySoondubu",
+      "DubuSoupySoondubu",
+      "DubuTofuSmash",
+      "DubuTofuSmash",
+      "DubuWallOfTofu",
+      "Bamboozle",
+      "DubuQuickRoll"
+    ],
+    "archetype_names": [
+      "Master Chef",
+      "Iron Wall",
+      "Rolly"
+    ],
+    "archetype_decks": [
+      [
+        "DubuSpicySoondubu",
+        "DubuSpicySoondubu",
+        "DubuSpicySoondubu",
+        "DubuSoupySoondubu",
+        "DubuSoupySoondubu",
+        "DubuTofuSmash",
+        "DubuTofuSmash",
+        "DubuTofuSmash",
+        "DubuWallOfTofu",
+        "DubuWallOfTofu"
+      ],
+      [
+        "Bamboozle",
+        "Bamboozle",
+        "Bamboozle",
+        "DubuFortress",
+        "DubuFortress",
+        "DubuHeavyLadle",
+        "DubuHeavyLadle",
+        "DubuGreatWall",
+        "DubuGreatWall",
+        "DubuUnbreakable"
+      ],
+      [
+        "DubuQuickRoll",
+        "DubuQuickRoll",
+        "DubuQuickRoll",
+        "Slipperiest",
+        "Slipperiest",
+        "DubuBounceRoll",
+        "DubuBounceRoll",
+        "Somersault",
+        "Somersault",
+        "DubuBowlingBall"
+      ]
+    ]
+  },
+  {
+    "id": "Kai",
+    "name": "Kai",
+    "title": "The Natural Superstar",
+    "archetype": "Speedy Midfield",
+    "preferred_role": "Midfield",
+    "base_stats": {
+      "resilience": 48.0,
+      "power": 58.0,
+      "endurance": 68.0,
+      "speed": 88.0,
+      "wit": 72.0,
+      "radius": 26.0
+    },
+    "color_rgb": [
+      232,
+      58,
+      148
+    ],
+    "starter_cards": [
+      "KaiFireBarrage",
+      "KaiFireBarrage",
+      "KaiFireBarrage",
+      "KaiBlazingPace",
+      "KaiIgnitionZone",
+      "KaiIgnitionZone",
+      "KaiInfernus",
+      "KaiMarksmanBolt",
+      "KaiMarksmanBolt",
+      "KaiCalledShot"
+    ],
+    "archetype_names": [
+      "Burn",
+      "Sniper",
+      "Shot Caller"
+    ],
+    "archetype_decks": [
+      [
+        "KaiFireBarrage",
+        "KaiFireBarrage",
+        "KaiFireBarrage",
+        "KaiBlazingPace",
+        "KaiBlazingPace",
+        "KaiIgnitionZone",
+        "KaiIgnitionZone",
+        "KaiIgnitionZone",
+        "KaiInfernus",
+        "KaiInfernus"
+      ],
+      [
+        "KaiMarksmanBolt",
+        "KaiMarksmanBolt",
+        "KaiMarksmanBolt",
+        "KaiMarksmanBolt",
+        "KaiFireWall",
+        "KaiFireWall",
+        "KaiSprint",
+        "KaiSprint",
+        "KaiSalvo",
+        "KaiSalvo"
+      ],
+      [
+        "KaiCalledShot",
+        "KaiCalledShot",
+        "KaiCalledShot",
+        "KaiPickUpThePace",
+        "KaiPickUpThePace",
+        "KaiPickUpThePace",
+        "KaiGetOff",
+        "KaiGetOff",
+        "KaiKingsPlan",
+        "KaiKingsPlan"
+      ]
+    ]
+  },
+  {
+    "id": "Estelle",
+    "name": "Estelle",
+    "title": "The Stunning Sniper",
+    "archetype": "Precision Midfield",
+    "preferred_role": "Midfield",
+    "base_stats": {
+      "resilience": 44.0,
+      "power": 60.0,
+      "endurance": 62.0,
+      "speed": 62.0,
+      "wit": 84.0,
+      "radius": 26.0
+    },
+    "color_rgb": [
+      82,
+      192,
+      250
+    ],
+    "starter_cards": [
+      "EstelleChargedShot",
+      "EstelleChargedShot",
+      "EstelleChargedShot",
+      "EstelleWarpShot",
+      "EstelleWarpShot",
+      "EstelleReflectionPrism",
+      "EstelleReflectionPrism",
+      "EstelleMine",
+      "EstelleFrigidBeam",
+      "EstelleMarkingShot"
+    ],
+    "archetype_names": [
+      "Sniper",
+      "Ice Queen",
+      "Reign Archer"
+    ],
+    "archetype_decks": [
+      [
+        "EstelleChargedShot",
+        "EstelleChargedShot",
+        "EstelleChargedShot",
+        "EstelleChargedShot",
+        "EstelleWarpShot",
+        "EstelleWarpShot",
+        "EstelleReflectionPrism",
+        "EstelleReflectionPrism",
+        "EstelleMine",
+        "EstelleMine"
+      ],
+      [
+        "EstelleFrigidBeam",
+        "EstelleFrigidBeam",
+        "EstelleFrigidBeam",
+        "EstelleIceWarp",
+        "EstelleIceWarp",
+        "EstelleIceWarp",
+        "EstelleFrostLance",
+        "EstelleFrostLance",
+        "EstelleFanOfIce",
+        "EstelleFanOfIce"
+      ],
+      [
+        "EstelleMarkingShot",
+        "EstelleMarkingShot",
+        "EstelleMarkingShot",
+        "EstelleKnockbackBolts",
+        "EstelleKnockbackBolts",
+        "EstelleKnockbackBolts",
+        "EstelleStunBolts",
+        "EstelleStunBolts",
+        "EstelleTrueShot",
+        "EstelleTrueShot"
+      ]
+    ]
+  },
+  {
+    "id": "Era",
+    "name": "Era",
+    "title": "The Empowering Enchanter",
+    "archetype": "Mystic Goalie",
+    "preferred_role": "Goalie",
+    "base_stats": {
+      "resilience": 44.0,
+      "power": 58.0,
+      "endurance": 76.0,
+      "speed": 59.0,
+      "wit": 78.0,
+      "radius": 26.0
+    },
+    "color_rgb": [
+      196,
+      78,
+      236
+    ],
+    "starter_cards": [
+      "FlutterFly",
+      "FlutterFly",
+      "FlutterFly",
+      "EraPixieDust",
+      "EraPixieDust",
+      "EraGiantGrowth",
+      "EraGiantGrowth",
+      "EraFlutterBolts",
+      "EraFlutterBolts",
+      "BewitchingBeam"
+    ],
+    "archetype_names": [
+      "Buffer",
+      "Swarm Master",
+      "Dark Magicks"
+    ],
+    "archetype_decks": [
+      [
+        "FlutterFly",
+        "FlutterFly",
+        "FlutterFly",
+        "EraPixieDust",
+        "EraPixieDust",
+        "EraGiantGrowth",
+        "EraGiantGrowth",
+        "EraCovenLink",
+        "EraCovenLink",
+        "EraAscension"
+      ],
+      [
+        "EraFlutterBolts",
+        "EraFlutterBolts",
+        "EraFlutterBolts",
+        "EraSilkCocoon",
+        "EraSilkCocoon",
+        "EraPollenMend",
+        "EraPollenMend",
+        "EraSwarmCloud",
+        "EraSwarmCloud",
+        "EraMonarchStorm"
+      ],
+      [
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "EraShrinkHex",
+        "EraShrinkHex",
+        "EraWickedCurse",
+        "EraWickedCurse",
+        "EraSoulDrain",
+        "EraSoulDrain",
+        "MagicMaelstrom"
+      ]
+    ]
+  },
+  {
+    "id": "X",
+    "name": "X",
+    "title": "The Eccentric Brawler",
+    "archetype": "Heavy Forward",
+    "preferred_role": "Striker",
+    "base_stats": {
+      "resilience": 72.0,
+      "power": 82.0,
+      "endurance": 42.0,
+      "speed": 46.0,
+      "wit": 30.0,
+      "radius": 34.0
+    },
+    "color_rgb": [
+      228,
+      38,
+      108
+    ],
+    "starter_cards": [
+      "BellRinger",
+      "BellRinger",
+      "BellRinger",
+      "XBloodlustChop",
+      "XBloodlustChop",
+      "XRecklessRush",
+      "XRecklessRush",
+      "XTrophyCheck",
+      "XTrophyCheck",
+      "XCallOut"
+    ],
+    "archetype_names": [
+      "Berserker",
+      "Slayer",
+      "Nemesis"
+    ],
+    "archetype_decks": [
+      [
+        "BellRinger",
+        "BellRinger",
+        "BellRinger",
+        "XBloodlustChop",
+        "XBloodlustChop",
+        "XRecklessRush",
+        "XRecklessRush",
+        "XSiphonSlam",
+        "XSiphonSlam",
+        "XUndyingRage"
+      ],
+      [
+        "XTrophyCheck",
+        "XTrophyCheck",
+        "XTrophyCheck",
+        "XCrowdFlex",
+        "XCrowdFlex",
+        "XExecutionLariat",
+        "XExecutionLariat",
+        "XMaximus",
+        "XMaximus",
+        "XApexSlayer"
+      ],
+      [
+        "XCallOut",
+        "XCallOut",
+        "XCallOut",
+        "BullRush",
+        "BullRush",
+        "XGrudgeHook",
+        "XGrudgeHook",
+        "XRelentlessPursuit",
+        "XRelentlessPursuit",
+        "XVendettaDriver"
+      ]
+    ]
+  }
+]

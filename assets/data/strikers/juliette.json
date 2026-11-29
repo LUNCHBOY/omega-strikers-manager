@@ -1,0 +1,645 @@
+{
+  "striker": {
+    "id": "Juliette",
+    "name": "Juliette",
+    "title": "The Eager Rookie",
+    "archetype": "Brawler Forward",
+    "preferred_role": "Striker",
+    "base_stats": {
+      "resilience": 54.0,
+      "power": 68.0,
+      "endurance": 56.0,
+      "speed": 70.0,
+      "wit": 62.0,
+      "radius": 28.0
+    },
+    "color_rgb": [
+      238,
+      72,
+      58
+    ],
+    "starter_cards": [
+      "JulietteFirePunch",
+      "JulietteFirePunch",
+      "JulietteFirePunch",
+      "JulietteTempoPunch",
+      "JulietteTempoPunch",
+      "JulietteForcePalm",
+      "JulietteForcePalm",
+      "JulietteFireSurge",
+      "JulietteTempoKick",
+      "JulietteDashKick"
+    ],
+    "archetype_names": [
+      "Fire Fist",
+      "Tempo Brawler",
+      "Judoist"
+    ],
+    "archetype_decks": [
+      [
+        "JulietteFirePunch",
+        "JulietteFirePunch",
+        "JulietteFirePunch",
+        "JulietteFireSurge",
+        "JulietteFireSurge",
+        "JulietteFireSurge",
+        "JulietteFirePrison",
+        "JulietteFirePrison",
+        "JulietteCombustionKick",
+        "JulietteCombustionKick"
+      ],
+      [
+        "JulietteTempoPunch",
+        "JulietteTempoPunch",
+        "JulietteTempoPunch",
+        "JulietteTempoKick",
+        "JulietteTempoKick",
+        "JulietteTempoKick",
+        "JulietteTempoCounter",
+        "JulietteTempoCounter",
+        "JulietteFlurry",
+        "JulietteFlurry"
+      ],
+      [
+        "JulietteForcePalm",
+        "JulietteForcePalm",
+        "JulietteForcePalm",
+        "JulietteForcePalm",
+        "JulietteDashKick",
+        "JulietteDashKick",
+        "JulietteGrapple",
+        "JulietteGrapple",
+        "JulietteSlamDown",
+        "JulietteSlamDown"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "JulietteFirePunch",
+      "name": "Fire Punch",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 152.0,
+            "half_width": 58.0,
+            "damage": 135.0,
+            "knockback": 260.0,
+            "core_speed": 880.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 1.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Low-cost flame punch. Adds 1 Burn on hit opponent."
+    },
+    {
+      "id": "JulietteFireSurge",
+      "name": "Fire Surge",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "DashHit": {
+            "distance": 240.0,
+            "speed": 960.0,
+            "damage": 155.0,
+            "knockback": 305.0,
+            "core_speed": 910.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 1.0,
+              "ignite_core": true,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": true,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Mid-range surge dash. Phases through hit targets, adding 1 Burn to each."
+    },
+    {
+      "id": "JulietteFirePrison",
+      "name": "Fire Prison",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Burn",
+        "CoreCtrl"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnFireRing": {
+            "radius": 195.0,
+            "thickness": 36.0,
+            "duration": 5.5,
+            "slam_damage": 195.0,
+            "slam_knockback": 310.0,
+            "burn_on_cross": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Ground slam creating a large persistent Fire Ring. Passing it adds 1 Burn."
+    },
+    {
+      "id": "JulietteCombustionKick",
+      "name": "Combustion Kick",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "Burn",
+        "Combust"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 205.0,
+            "half_width": 205.0,
+            "damage": 275.0,
+            "knockback": 555.0,
+            "core_speed": 1080.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 105.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": true,
+              "combust_on_hit": true,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "180° front roundhouse kick [Combust]: detonates all Burn before knockback."
+    },
+    {
+      "id": "JulietteTempoPunch",
+      "name": "Tempo Punch",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Strike",
+        "Tempo",
+        "Combo"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 152.0,
+            "half_width": 58.0,
+            "damage": 135.0,
+            "knockback": 260.0,
+            "core_speed": 880.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 1,
+              "tempo_self_draw_req": 1,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Simple punch. Hit adds +1 Tempo. Tempo 1: draws a copy of itself."
+    },
+    {
+      "id": "JulietteTempoKick",
+      "name": "Tempo Kick",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Tempo",
+        "Combo"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "DashHit": {
+            "distance": 240.0,
+            "speed": 960.0,
+            "damage": 155.0,
+            "knockback": 305.0,
+            "core_speed": 910.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": true,
+              "tempo_gain_on_hit": 1,
+              "tempo_self_draw_req": 2,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Dash kick stopping on first hit. +1 Tempo. Tempo 2: draws a copy of itself."
+    },
+    {
+      "id": "JulietteFlurry",
+      "name": "Flurry",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Strike",
+        "Tempo",
+        "Combo"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 3,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "TempoFlurry": {
+            "flurry_range": 152.0,
+            "flurry_half_width": 62.0,
+            "flurry_hits": 3,
+            "flurry_damage": 60.0,
+            "flurry_knockback": 175.0,
+            "kick_radius": 158.0,
+            "kick_damage": 168.0,
+            "kick_knockback": 450.0,
+            "core_speed": 990.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Req Tempo 3. Flurry + 360° roundhouse finisher (+1 Tempo per part that hits)."
+    },
+    {
+      "id": "JulietteTempoCounter",
+      "name": "Tempo Counter",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Defense",
+        "Tempo"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 2,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "CounterStance",
+            "duration": 2.35,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Req Tempo 2. Boxer block: negates hit and teleports behind attacker."
+    },
+    {
+      "id": "JulietteForcePalm",
+      "name": "Force Palm",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "WeightShift"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 152.0,
+            "half_width": 58.0,
+            "damage": 135.0,
+            "knockback": 260.0,
+            "core_speed": 880.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": true,
+              "uncancellable_in_defense": true
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Offense: plants Resonance AoE bomb. Defense: becomes uncancellable."
+    },
+    {
+      "id": "JulietteDashKick",
+      "name": "Dash Kick",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "WeightShift"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "DashHit": {
+            "distance": 240.0,
+            "speed": 960.0,
+            "damage": 155.0,
+            "knockback": 305.0,
+            "core_speed": 910.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": true,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": true
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Dashing judo kick. Swaps Weight Shift stance after move."
+    },
+    {
+      "id": "JulietteGrapple",
+      "name": "Grapple",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "WeightShift",
+        "Defense"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "JudoGrapple": {
+            "range": 148.0,
+            "throw_damage": 140.0,
+            "throw_knockback": 465.0,
+            "hold_damage": 70.0,
+            "hold_duration": 1.85
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Offense: tosses enemy in chosen direction. Defense: long grapple hold. Swaps stance."
+    },
+    {
+      "id": "JulietteSlamDown",
+      "name": "Slam Down",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Juliette",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Strike",
+        "Mobility",
+        "WeightShift"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "LeapSlam": {
+            "radius": 142.0,
+            "damage": 225.0,
+            "knockback": 465.0,
+            "core_speed": 980.0,
+            "spawn_creation": false,
+            "burn_aoe": 0.0,
+            "ignite_core": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Leap high and slam down in an AoE. Swaps Weight Shift stance after move."
+    }
+  ]
+}

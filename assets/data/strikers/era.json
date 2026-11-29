@@ -1,0 +1,747 @@
+{
+  "striker": {
+    "id": "Era",
+    "name": "Era",
+    "title": "The Empowering Enchanter",
+    "archetype": "Mystic Goalie",
+    "preferred_role": "Goalie",
+    "base_stats": {
+      "resilience": 44.0,
+      "power": 58.0,
+      "endurance": 76.0,
+      "speed": 59.0,
+      "wit": 78.0,
+      "radius": 26.0
+    },
+    "color_rgb": [
+      196,
+      78,
+      236
+    ],
+    "starter_cards": [
+      "FlutterFly",
+      "FlutterFly",
+      "FlutterFly",
+      "EraPixieDust",
+      "EraPixieDust",
+      "EraGiantGrowth",
+      "EraGiantGrowth",
+      "EraFlutterBolts",
+      "EraFlutterBolts",
+      "BewitchingBeam"
+    ],
+    "archetype_names": [
+      "Buffer",
+      "Swarm Master",
+      "Dark Magicks"
+    ],
+    "archetype_decks": [
+      [
+        "FlutterFly",
+        "FlutterFly",
+        "FlutterFly",
+        "EraPixieDust",
+        "EraPixieDust",
+        "EraGiantGrowth",
+        "EraGiantGrowth",
+        "EraCovenLink",
+        "EraCovenLink",
+        "EraAscension"
+      ],
+      [
+        "EraFlutterBolts",
+        "EraFlutterBolts",
+        "EraFlutterBolts",
+        "EraSilkCocoon",
+        "EraSilkCocoon",
+        "EraPollenMend",
+        "EraPollenMend",
+        "EraSwarmCloud",
+        "EraSwarmCloud",
+        "EraMonarchStorm"
+      ],
+      [
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "EraShrinkHex",
+        "EraShrinkHex",
+        "EraWickedCurse",
+        "EraWickedCurse",
+        "EraSoulDrain",
+        "EraSoulDrain",
+        "MagicMaelstrom"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "BewitchingBeam",
+      "name": "Bewitching Beam",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Hex",
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "InstantBeam": {
+            "range": 680.0,
+            "half_width": 32.0,
+            "damage": 155.0,
+            "knockback": 280.0,
+            "core_speed": 850.0,
+            "long_range_mult": 0.0,
+            "chill_stacks": 0.0,
+            "lifesteal": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "per_buffed_ally_dmg": 0.0
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Supercharged",
+            "duration": 3.0,
+            "potency": 0.85,
+            "all_allies": false
+          }
+        },
+        {
+          "ApplyEnemyStatus": {
+            "status": "Slowed",
+            "duration": 2.4,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Supercharge an ally, or hit and Slow an enemy."
+    },
+    {
+      "id": "FlutterFly",
+      "name": "Flutter Fly",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support",
+        "Mobility"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 2.8,
+            "potency": 1.3,
+            "all_allies": true
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 70.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Give your whole team Haste. Era gains Guard."
+    },
+    {
+      "id": "MagicMaelstrom",
+      "name": "Magic Maelstrom",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Hex"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 390.0,
+            "radius": 52.0,
+            "lifetime": 2.0,
+            "damage": 235.0,
+            "knockback": 485.0,
+            "core_speed": 930.0,
+            "pierce_players": true,
+            "slow_on_hit": true,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": true,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Launch a giant piercing Hex vortex."
+    },
+    {
+      "id": "EraPixieDust",
+      "name": "Pixie Dust",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 3.0,
+            "potency": 1.1,
+            "all_allies": false
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Empowered",
+            "duration": 3.0,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Give an ally Haste and Empowered."
+    },
+    {
+      "id": "EraGiantGrowth",
+      "name": "Giant Growth",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Supercharged",
+            "duration": 3.8,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Shielded",
+            "duration": 2.6,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Enlarge an ally with Supercharged and Shielded."
+    },
+    {
+      "id": "EraCovenLink",
+      "name": "Coven Link",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "RestoreTeamStamina": 14.0
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 2.8,
+            "potency": 1.0,
+            "all_allies": true
+          }
+        },
+        {
+          "AmplifyTeamBuffs": {
+            "extra_duration": 1.2,
+            "team_guard": 65.0,
+            "self_supercharge_if_two": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Team gains Haste, Guard, and +14 Stamina."
+    },
+    {
+      "id": "EraAscension",
+      "name": "Mystic Ascension",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Supercharged",
+            "duration": 4.5,
+            "potency": 1.15,
+            "all_allies": false
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Empowered",
+            "duration": 4.5,
+            "potency": 1.15,
+            "all_allies": false
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "DodgeCharges",
+            "duration": 4.5,
+            "potency": 2.0,
+            "all_allies": false
+          }
+        },
+        {
+          "RestoreAllyStamina": {
+            "amount": 14.0,
+            "restore_stagger": 120.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Grant ally Supercharged, Empowered, 2 Dodge & heal."
+    },
+    {
+      "id": "EraFlutterBolts",
+      "name": "Flutter Swarm",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Swarm"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnButterflies": {
+            "count": 3,
+            "damage": 85.0,
+            "core_speed": 780.0,
+            "slow_on_hit": false,
+            "ally_shield": 60.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Launch 3 homing butterflies that Guard passed allies."
+    },
+    {
+      "id": "EraSilkCocoon",
+      "name": "Silk Cocoon",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Swarm",
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "GainGuard": {
+            "base": 135.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.5
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Shielded",
+            "duration": 1.8,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Wrap in silk for 135 Guard, 1 Dodge & Shielded."
+    },
+    {
+      "id": "EraPollenMend",
+      "name": "Pollen Mend",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Swarm",
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "RestoreAllyStamina": {
+            "amount": 15.0,
+            "restore_stagger": 170.0
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 2.6,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Fae pollen heals an ally's Stagger, +15 Stamina & Haste."
+    },
+    {
+      "id": "EraSwarmCloud",
+      "name": "Gale Wing",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Swarm",
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 760.0,
+            "radius": 34.0,
+            "lifetime": 1.25,
+            "damage": 150.0,
+            "knockback": 320.0,
+            "core_speed": 900.0,
+            "pierce_players": true,
+            "slow_on_hit": true,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 75.0,
+            "curve_spin": 420.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Piercing butterfly gust that Guards allies, Slows foes & curves Core."
+    },
+    {
+      "id": "EraMonarchStorm",
+      "name": "Monarch Storm",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Swarm"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnButterflies": {
+            "count": 7,
+            "damage": 72.0,
+            "core_speed": 920.0,
+            "slow_on_hit": true,
+            "ally_shield": 75.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Swarm the pitch with 7 homing Monarch butterflies."
+    },
+    {
+      "id": "EraShrinkHex",
+      "name": "Shrink Hex",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Hex"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyEnemyStatus": {
+            "status": "Shrunk",
+            "duration": 4.0,
+            "potency": 1.0
+          }
+        },
+        {
+          "ApplyEnemyStatus": {
+            "status": "Hexed",
+            "duration": 4.0,
+            "potency": 1.0
+          }
+        },
+        {
+          "InstantBeam": {
+            "range": 720.0,
+            "half_width": 28.0,
+            "damage": 120.0,
+            "knockback": 260.0,
+            "core_speed": 800.0,
+            "long_range_mult": 0.0,
+            "chill_stacks": 0.0,
+            "lifesteal": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "per_buffed_ally_dmg": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Beam that Shrinks and Hexes target (+25% dmg taken)."
+    },
+    {
+      "id": "EraWickedCurse",
+      "name": "Wicked Curse",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Hex"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 780.0,
+            "radius": 22.0,
+            "lifetime": 1.3,
+            "damage": 110.0,
+            "knockback": 240.0,
+            "core_speed": 780.0,
+            "pierce_players": false,
+            "slow_on_hit": true,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": true,
+            "homing_strength": 3.5,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Homing bolt that Shrinks, Hexes & Slows."
+    },
+    {
+      "id": "EraSoulDrain",
+      "name": "Soul Drain",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Hex"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "InstantBeam": {
+            "range": 660.0,
+            "half_width": 34.0,
+            "damage": 150.0,
+            "knockback": 280.0,
+            "core_speed": 820.0,
+            "long_range_mult": 0.0,
+            "chill_stacks": 0.0,
+            "lifesteal": 0.65,
+            "drain_enemy_stamina": 16.0,
+            "per_buffed_ally_dmg": 0.0
+          }
+        },
+        {
+          "GainSelfEnergy": 18.0
+        }
+      ],
+      "exhausts": false,
+      "summary": "Dark tether beam draining 16 Stamina and lifestealing Stagger."
+    },
+    {
+      "id": "EraAbyssalVortex",
+      "name": "Abyssal Vortex",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Hex"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 420.0,
+            "radius": 52.0,
+            "lifetime": 1.9,
+            "damage": 235.0,
+            "knockback": 485.0,
+            "core_speed": 930.0,
+            "pierce_players": true,
+            "slow_on_hit": true,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": true,
+            "homing_strength": 1.6,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Piercing orb that Shrinks, Hexes, and Slows all hit."
+    }
+  ]
+}

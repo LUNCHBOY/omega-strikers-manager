@@ -1,0 +1,1359 @@
+{
+  "striker": {
+    "id": "Kai",
+    "name": "Kai",
+    "title": "The Natural Superstar",
+    "archetype": "Speedy Midfield",
+    "preferred_role": "Midfield",
+    "base_stats": {
+      "resilience": 48.0,
+      "power": 58.0,
+      "endurance": 68.0,
+      "speed": 88.0,
+      "wit": 72.0,
+      "radius": 26.0
+    },
+    "color_rgb": [
+      232,
+      58,
+      148
+    ],
+    "starter_cards": [
+      "KaiFireBarrage",
+      "KaiFireBarrage",
+      "KaiFireBarrage",
+      "KaiBlazingPace",
+      "KaiIgnitionZone",
+      "KaiIgnitionZone",
+      "KaiInfernus",
+      "KaiMarksmanBolt",
+      "KaiMarksmanBolt",
+      "KaiCalledShot"
+    ],
+    "archetype_names": [
+      "Burn",
+      "Sniper",
+      "Shot Caller"
+    ],
+    "archetype_decks": [
+      [
+        "KaiFireBarrage",
+        "KaiFireBarrage",
+        "KaiFireBarrage",
+        "KaiBlazingPace",
+        "KaiBlazingPace",
+        "KaiIgnitionZone",
+        "KaiIgnitionZone",
+        "KaiIgnitionZone",
+        "KaiInfernus",
+        "KaiInfernus"
+      ],
+      [
+        "KaiMarksmanBolt",
+        "KaiMarksmanBolt",
+        "KaiMarksmanBolt",
+        "KaiMarksmanBolt",
+        "KaiFireWall",
+        "KaiFireWall",
+        "KaiSprint",
+        "KaiSprint",
+        "KaiSalvo",
+        "KaiSalvo"
+      ],
+      [
+        "KaiCalledShot",
+        "KaiCalledShot",
+        "KaiCalledShot",
+        "KaiPickUpThePace",
+        "KaiPickUpThePace",
+        "KaiPickUpThePace",
+        "KaiGetOff",
+        "KaiGetOff",
+        "KaiKingsPlan",
+        "KaiKingsPlan"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "KaiFireBarrage",
+      "name": "Fire Barrage",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 3,
+            "spread_rad": 0.0,
+            "burst_interval": 0.1,
+            "speed": 860.0,
+            "radius": 12.0,
+            "lifetime": 0.56,
+            "damage": 37.0,
+            "knockback": 125.0,
+            "core_speed": 755.0,
+            "pierce_players": false,
+            "slow_on_hit": false,
+            "burn_stacks": 1.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Shoot 3 small fireballs. Each adds 1 Burn with low knockback."
+    },
+    {
+      "id": "KaiBlazingPace",
+      "name": "Blazing Pace",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Burn",
+        "Mobility"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "StartBlazingTrail": {
+            "duration": 3.0,
+            "haste_potency": 1.32,
+            "trail_radius": 34.0,
+            "segment_lifetime": 2.4,
+            "burn_stacks": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Sprint forward and leave a fire trail that applies Burn to walkers."
+    },
+    {
+      "id": "KaiIgnitionZone",
+      "name": "Ignition Zone",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnIgnitionZone": {
+            "max_cast_range": 460.0,
+            "radius": 112.0,
+            "fuse_delay": 0.5,
+            "active_duration": 0.38,
+            "damage": 92.0,
+            "knockback": 165.0,
+            "core_speed": 785.0,
+            "burn_stacks": 2.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Create a ground fire zone that ignites after a brief delay, applying Burn."
+    },
+    {
+      "id": "KaiInfernus",
+      "name": "Infernus",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn",
+        "Combust"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 1120.0,
+            "radius": 28.0,
+            "lifetime": 0.82,
+            "damage": 158.0,
+            "knockback": 385.0,
+            "core_speed": 980.0,
+            "pierce_players": false,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 138.0,
+            "combust_on_hit": true
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Fast long-range giant fireball. AoE explosion on impact that Combusts Burn."
+    },
+    {
+      "id": "KaiMarksmanBolt",
+      "name": "Marksman Bolt",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Sniper"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": true,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 1180.0,
+            "radius": 14.0,
+            "lifetime": 0.95,
+            "damage": 110.0,
+            "knockback": 215.0,
+            "core_speed": 880.0,
+            "pierce_players": false,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Sniper [Take Aim 0-100]: Long-range bolt hitting first target. Empowered at 100."
+    },
+    {
+      "id": "KaiFireWall",
+      "name": "Fire Wall",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Sniper",
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnFireWall": {
+            "forward_offset": 88.0,
+            "half_length": 118.0,
+            "thickness": 24.0,
+            "duration": 5.5
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0°, ±30°)."
+    },
+    {
+      "id": "KaiSprint",
+      "name": "Sprint",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Mobility",
+        "Sniper"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 5.2,
+            "potency": 1.32
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Extended Sprint: raises move speed for much longer than standard Haste."
+    },
+    {
+      "id": "KaiSalvo",
+      "name": "Salvo",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Sniper",
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "AerialSalvo": {
+            "leap_duration": 0.58,
+            "apex_height": 96.0,
+            "bolt_speed": 1280.0,
+            "bolt_radius": 16.0,
+            "bolt_lifetime": 1.6,
+            "bolt_damage": 104.0,
+            "bolt_knockback": 240.0,
+            "core_speed": 940.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Leap high, becoming Untargetable, and blast twin bolts across the entire map."
+    },
+    {
+      "id": "KaiCalledShot",
+      "name": "Called Shot",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "ShotCaller",
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 920.0,
+            "radius": 15.0,
+            "lifetime": 0.68,
+            "damage": 110.0,
+            "knockback": 215.0,
+            "core_speed": 880.0,
+            "pierce_players": false,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        },
+        {
+          "ShoutAllyPressure": {
+            "radius": 380.0,
+            "stacks": 1.0,
+            "duration": 7.5
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Fire a mid-range bolt and shout to apply 1 Performance Pressure to nearby allies."
+    },
+    {
+      "id": "KaiPickUpThePace",
+      "name": "Pick Up the Pace",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "ShotCaller",
+        "Mobility",
+        "Support"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 3.0,
+            "potency": 1.32
+          }
+        },
+        {
+          "ShoutAllyPressure": {
+            "radius": 410.0,
+            "stacks": 1.0,
+            "duration": 7.5
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Shout around Kai: gain Haste and apply 1 Performance Pressure to nearby allies."
+    },
+    {
+      "id": "KaiGetOff",
+      "name": "Get Off",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "ShotCaller",
+        "Strike",
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 260.0,
+            "half_width": 260.0,
+            "damage": 128.0,
+            "knockback": 230.0,
+            "core_speed": 885.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        },
+        {
+          "ShoutAllyPressure": {
+            "radius": 260.0,
+            "stacks": 1.0,
+            "duration": 7.5
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Radial pulse that lightly knocks back enemies and applies 1 Performance Pressure to allies inside."
+    },
+    {
+      "id": "KaiKingsPlan",
+      "name": "King's Plan",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "ShotCaller"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ActivateKingsPlan": {
+            "duration": 6.0,
+            "self_pressure_stacks": 3.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain 3 Performance Pressure and Breakdown immunity, but abilities stop pressuring allies."
+    },
+    {
+      "id": "Barrage",
+      "name": "Barrage",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 3,
+            "spread_rad": 0.22,
+            "burst_interval": 0.0,
+            "speed": 800.0,
+            "radius": 15.0,
+            "lifetime": 0.9,
+            "damage": 88.0,
+            "knockback": 180.0,
+            "core_speed": 800.0,
+            "pierce_players": false,
+            "slow_on_hit": false,
+            "burn_stacks": 1.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Fire 3 rapid fireballs inflicting 1 Burn each."
+    },
+    {
+      "id": "BlazingPace",
+      "name": "Blazing Pace",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support",
+        "Mobility"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 2.8,
+            "potency": 1.3
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Empowered",
+            "duration": 2.4,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain major Haste and Empowered."
+    },
+    {
+      "id": "GigaBlast",
+      "name": "Giga Blast",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 980.0,
+            "radius": 30.0,
+            "lifetime": 1.25,
+            "damage": 255.0,
+            "knockback": 510.0,
+            "core_speed": 1020.0,
+            "pierce_players": true,
+            "slow_on_hit": false,
+            "burn_stacks": 4.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Giant piercing hellfire blast (+4 Burn) launching Core."
+    },
+    {
+      "id": "KaiScorchingBolt",
+      "name": "Scorching Bolt",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 960.0,
+            "radius": 17.0,
+            "lifetime": 1.05,
+            "damage": 145.0,
+            "knockback": 260.0,
+            "core_speed": 870.0,
+            "pierce_players": false,
+            "slow_on_hit": true,
+            "burn_stacks": 3.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "High-speed rail firebolt inflicting 3 Burn and Slow."
+    },
+    {
+      "id": "KaiFlameTempo",
+      "name": "Flame Tempo",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Burn",
+        "Mobility"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 2.6,
+            "potency": 1.15
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "WildfireAura",
+            "duration": 4.2,
+            "potency": 2.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Gain Haste and Burn-splashing hits."
+    },
+    {
+      "id": "KaiIgniteBarrage",
+      "name": "Blazing Curve",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn",
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 880.0,
+            "radius": 20.0,
+            "lifetime": 1.15,
+            "damage": 165.0,
+            "knockback": 320.0,
+            "core_speed": 920.0,
+            "pierce_players": false,
+            "slow_on_hit": false,
+            "burn_stacks": 3.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 460.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        },
+        {
+          "ManipulateCore": {
+            "redirect_to_goal": false,
+            "min_speed": 900.0,
+            "curve_spin": 420.0,
+            "accel_duration": 1.4,
+            "overcharge": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Whipping curved fireball (+3 Burn) that bends the Core."
+    },
+    {
+      "id": "KaiPyroclasm",
+      "name": "Pyroclasm",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 980.0,
+            "radius": 30.0,
+            "lifetime": 1.25,
+            "damage": 250.0,
+            "knockback": 500.0,
+            "core_speed": 1020.0,
+            "pierce_players": true,
+            "slow_on_hit": false,
+            "burn_stacks": 4.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 0.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        },
+        {
+          "ManipulateCore": {
+            "redirect_to_goal": false,
+            "min_speed": 0.0,
+            "curve_spin": 0.0,
+            "accel_duration": 1.5,
+            "overcharge": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Piercing inferno wave (+4 Burn) speeding up Core."
+    },
+    {
+      "id": "KaiCallThePlay",
+      "name": "Call the Play",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Empowered",
+            "duration": 3.2,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 3.2,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Give an ally Empowered and Haste."
+    },
+    {
+      "id": "KaiEncorePass",
+      "name": "Encore Pass",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainGuard": {
+            "base": 60.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "SpawnProjectile": {
+            "count": 1,
+            "spread_rad": 0.0,
+            "burst_interval": 0.0,
+            "speed": 920.0,
+            "radius": 22.0,
+            "lifetime": 1.05,
+            "damage": 140.0,
+            "knockback": 270.0,
+            "core_speed": 910.0,
+            "pierce_players": true,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_shrunk_hex": false,
+            "homing_strength": 0.0,
+            "ally_shield_on_pass": 85.0,
+            "curve_spin": 0.0,
+            "explode_radius": 0.0,
+            "combust_on_hit": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Relay bolt granting +85 Guard to passed allies & striking Core."
+    },
+    {
+      "id": "KaiSpotlightRally",
+      "name": "Spotlight Rally",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Empowered",
+            "duration": 3.0,
+            "potency": 1.0,
+            "all_allies": true
+          }
+        },
+        {
+          "AmplifyTeamBuffs": {
+            "extra_duration": 1.2,
+            "team_guard": 75.0,
+            "self_supercharge_if_two": true
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Empower your team. Supercharge if 2+ allies are buffed."
+    },
+    {
+      "id": "KaiGrandFinale",
+      "name": "Grand Finale",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "AmplifyTeamBuffs": {
+            "extra_duration": 1.4,
+            "team_guard": 85.0,
+            "self_supercharge_if_two": true
+          }
+        },
+        {
+          "InstantBeam": {
+            "range": 720.0,
+            "half_width": 38.0,
+            "damage": 195.0,
+            "knockback": 430.0,
+            "core_speed": 990.0,
+            "long_range_mult": 0.0,
+            "chill_stacks": 0.0,
+            "lifesteal": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "per_buffed_ally_dmg": 65.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Extend team buffs and fire a beam scaling with buffed allies."
+    },
+    {
+      "id": "KaiPointBlank",
+      "name": "Point-Blank Fire",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Berserker",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.2
+          }
+        },
+        {
+          "MeleeStrike": {
+            "range": 195.0,
+            "half_width": 85.0,
+            "damage": 155.0,
+            "knockback": 370.0,
+            "core_speed": 870.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.5,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain 1 Dodge. Directional twin-palm fire blast up close."
+    },
+    {
+      "id": "KaiBackstepBurst",
+      "name": "Backstep Burst",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Berserker",
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.5
+          }
+        },
+        {
+          "MeleeStrike": {
+            "range": 190.0,
+            "half_width": 190.0,
+            "damage": 145.0,
+            "knockback": 460.0,
+            "core_speed": 850.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.4,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        },
+        {
+          "StepBackFromEnemies": 120.0
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain 1 Dodge, knock nearby foes away, and flip back."
+    },
+    {
+      "id": "KaiBrawlerCounter",
+      "name": "Showoff Counter",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Berserker",
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainDodge": {
+            "charges": 2,
+            "duration": 3.8
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 120.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "CoreDynamo",
+            "duration": 4.0,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain 2 Dodge, 120 Guard, and Core Dynamo counter-shot."
+    },
+    {
+      "id": "KaiSupernova",
+      "name": "Supernova",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Berserker",
+        "Burn"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.5
+          }
+        },
+        {
+          "MeleeStrike": {
+            "range": 225.0,
+            "half_width": 225.0,
+            "damage": 255.0,
+            "knockback": 580.0,
+            "core_speed": 980.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 2.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.6,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain 1 Dodge and massive close-range nova."
+    },
+    {
+      "id": "KaiBlazingSlide",
+      "name": "Blazing Slide",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Kai",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Berserker",
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "DashHit": {
+            "distance": 275.0,
+            "speed": 880.0,
+            "damage": 145.0,
+            "knockback": 330.0,
+            "core_speed": 890.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 2.0,
+              "ignite_core": false,
+              "spin_core": true,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Slide-dash into close range (+2 Burn) and Spin the Core."
+    }
+  ]
+}

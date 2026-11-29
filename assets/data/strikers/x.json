@@ -1,0 +1,869 @@
+{
+  "striker": {
+    "id": "X",
+    "name": "X",
+    "title": "The Eccentric Brawler",
+    "archetype": "Heavy Forward",
+    "preferred_role": "Striker",
+    "base_stats": {
+      "resilience": 72.0,
+      "power": 82.0,
+      "endurance": 42.0,
+      "speed": 46.0,
+      "wit": 30.0,
+      "radius": 34.0
+    },
+    "color_rgb": [
+      228,
+      38,
+      108
+    ],
+    "starter_cards": [
+      "BellRinger",
+      "BellRinger",
+      "BellRinger",
+      "XBloodlustChop",
+      "XBloodlustChop",
+      "XRecklessRush",
+      "XRecklessRush",
+      "XTrophyCheck",
+      "XTrophyCheck",
+      "XCallOut"
+    ],
+    "archetype_names": [
+      "Berserker",
+      "Slayer",
+      "Nemesis"
+    ],
+    "archetype_decks": [
+      [
+        "BellRinger",
+        "BellRinger",
+        "BellRinger",
+        "XBloodlustChop",
+        "XBloodlustChop",
+        "XRecklessRush",
+        "XRecklessRush",
+        "XSiphonSlam",
+        "XSiphonSlam",
+        "XUndyingRage"
+      ],
+      [
+        "XTrophyCheck",
+        "XTrophyCheck",
+        "XTrophyCheck",
+        "XCrowdFlex",
+        "XCrowdFlex",
+        "XExecutionLariat",
+        "XExecutionLariat",
+        "XMaximus",
+        "XMaximus",
+        "XApexSlayer"
+      ],
+      [
+        "XCallOut",
+        "XCallOut",
+        "XCallOut",
+        "BullRush",
+        "BullRush",
+        "XGrudgeHook",
+        "XGrudgeHook",
+        "XRelentlessPursuit",
+        "XRelentlessPursuit",
+        "XVendettaDriver"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "XBloodlustChop",
+      "name": "Bloodlust Chop",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Berserker",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 175.0,
+            "half_width": 82.0,
+            "damage": 160.0,
+            "knockback": 370.0,
+            "core_speed": 820.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.7,
+              "lifesteal": 0.35,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Heavy chop dealing bonus damage & lifesteal when low."
+    },
+    {
+      "id": "XSiphonSlam",
+      "name": "Siphon Slam",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Berserker"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "LeapSlam": {
+            "radius": 105.0,
+            "damage": 190.0,
+            "knockback": 430.0,
+            "core_speed": 850.0,
+            "spawn_creation": false,
+            "burn_aoe": 0.0,
+            "ignite_core": false
+          }
+        },
+        {
+          "HealSelfStagger": {
+            "base": 145.0,
+            "resilience_mult": 1.8
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Aerial frog-splash slam onto target that heals X's Stagger."
+    },
+    {
+      "id": "XRecklessRush",
+      "name": "Reckless Rush",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Berserker",
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "SelfSacrificeStaggerPct": 0.15
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Empowered",
+            "duration": 2.6,
+            "potency": 1.2
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 2.4,
+            "potency": 1.0
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 290.0,
+            "speed": 830.0,
+            "damage": 190.0,
+            "knockback": 440.0,
+            "core_speed": 860.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Spend 15% Stagger to gain Empowered, Haste & charge."
+    },
+    {
+      "id": "XUndyingRage",
+      "name": "Undying Rage",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Berserker",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainGuard": {
+            "base": 150.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Unstoppable",
+            "duration": 2.0,
+            "potency": 1.0
+          }
+        },
+        {
+          "MeleeStrike": {
+            "range": 205.0,
+            "half_width": 205.0,
+            "damage": 240.0,
+            "knockback": 540.0,
+            "core_speed": 950.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.95,
+              "lifesteal": 0.6,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain Guard, brief Unstoppable & huge lifesteal cleave."
+    },
+    {
+      "id": "XTrophyCheck",
+      "name": "Trophy Check",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Slayer",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 175.0,
+            "half_width": 82.0,
+            "damage": 160.0,
+            "knockback": 370.0,
+            "core_speed": 820.0,
+            "is_radial": false,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 35.0,
+              "per_slayer_kb": 55.0,
+              "grant_extra_slayer_on_ko": true,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Heavy check scaling with Slayer KOs."
+    },
+    {
+      "id": "XCrowdFlex",
+      "name": "Crowd Flex",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Slayer",
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Empowered",
+            "duration": 3.0,
+            "potency": 1.0
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 80.0,
+            "per_combo": 15.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Gain Empowered and Guard."
+    },
+    {
+      "id": "XExecutionLariat",
+      "name": "Execution Lariat",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Slayer",
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "DashHit": {
+            "distance": 290.0,
+            "speed": 830.0,
+            "damage": 190.0,
+            "knockback": 440.0,
+            "core_speed": 860.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Charging clothesline dash with heavy KO knockback."
+    },
+    {
+      "id": "XApexSlayer",
+      "name": "Apex Slayer",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Slayer",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Supercharged",
+            "duration": 3.2,
+            "potency": 1.0
+          }
+        },
+        {
+          "MeleeStrike": {
+            "range": 205.0,
+            "half_width": 205.0,
+            "damage": 240.0,
+            "knockback": 540.0,
+            "core_speed": 950.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 60.0,
+              "per_slayer_kb": 90.0,
+              "grant_extra_slayer_on_ko": true,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Massive cleave scaling with Slayer stacks."
+    },
+    {
+      "id": "XCallOut",
+      "name": "Call Out",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Nemesis"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 1,
+      "effects": [
+        {
+          "MarkNemesis": {
+            "duration": 7.0
+          }
+        },
+        {
+          "ApplySelfStatus": {
+            "status": "Haste",
+            "duration": 2.5,
+            "potency": 1.1
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Draw 1. Mark an enemy as Nemesis and gain Haste."
+    },
+    {
+      "id": "XGrudgeHook",
+      "name": "Grudge Hook",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Nemesis",
+        "Strike"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MarkNemesis": {
+            "duration": 6.5
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 290.0,
+            "speed": 830.0,
+            "damage": 190.0,
+            "knockback": 440.0,
+            "core_speed": 860.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Mark Nemesis and hook charge into them."
+    },
+    {
+      "id": "XRelentlessPursuit",
+      "name": "Relentless Pursuit",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Nemesis",
+        "Mobility"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "GainDodge": {
+            "charges": 1,
+            "duration": 3.5
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 110.0,
+            "per_combo": 0.0
+          }
+        },
+        {
+          "DashHit": {
+            "distance": 290.0,
+            "speed": 830.0,
+            "damage": 190.0,
+            "knockback": 440.0,
+            "core_speed": 860.0,
+            "shield_self": false,
+            "dash_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "ignite_core": false,
+              "spin_core": false,
+              "combo_payoff_min": 0,
+              "phase_through": false,
+              "stop_on_first_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "swap_stance_after": false
+            }
+          }
+        },
+        {
+          "ApplyEnemyStatus": {
+            "status": "Slowed",
+            "duration": 1.8,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Gain 1 Dodge, Guard, sprint & Slow enemy."
+    },
+    {
+      "id": "XVendettaDriver",
+      "name": "Vendetta Driver",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Nemesis",
+        "Strike"
+      ],
+      "target_rule": "EnemyCharacter",
+      "stamina_cost": 50.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MarkNemesis": {
+            "duration": 7.0
+          }
+        },
+        {
+          "LeapSlam": {
+            "radius": 115.0,
+            "damage": 290.0,
+            "knockback": 620.0,
+            "core_speed": 900.0,
+            "spawn_creation": false,
+            "burn_aoe": 0.0,
+            "ignite_core": false
+          }
+        },
+        {
+          "ApplyEnemyStatus": {
+            "status": "Slowed",
+            "duration": 2.2,
+            "potency": 1.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Leap onto Nemesis for heavy smash and Slow."
+    },
+    {
+      "id": "BellRinger",
+      "name": "Bell Ringer",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Berserker",
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "MeleeStrike": {
+            "range": 150.0,
+            "half_width": 150.0,
+            "damage": 230.0,
+            "knockback": 470.0,
+            "core_speed": 870.0,
+            "is_radial": true,
+            "strike_mod": {
+              "hits": 1,
+              "burn_on_hit": 0.0,
+              "bonus_dmg_per_burn": 0.0,
+              "bonus_kb_per_burn": 0.0,
+              "splash_burn_radius": 0.0,
+              "splash_burn_stacks": 0.0,
+              "refund_stam_if_burned": 0.0,
+              "draw_next_if_burned": 0,
+              "bonus_dmg_per_combo": 0.0,
+              "guard_on_hit": 0.0,
+              "post_combo_threshold": 0,
+              "post_guard": 0.0,
+              "post_draw_next": 0,
+              "close_range_mult": 0.0,
+              "missing_hp_mult": 0.0,
+              "lifesteal": 0.0,
+              "per_slayer_dmg": 0.0,
+              "per_slayer_kb": 0.0,
+              "grant_extra_slayer_on_ko": false,
+              "per_buffed_ally_dmg": 0.0,
+              "guard_dmg_scale": 0.0,
+              "drain_enemy_stamina": 0.0,
+              "long_range_mult": 0.0,
+              "chill_on_hit": 0.0,
+              "front_arc_180": false,
+              "combust_on_hit": false,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "resonance_in_offense": false,
+              "uncancellable_in_defense": false
+            }
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Spin cleave hitting all nearby enemies."
+    },
+    {
+      "id": "BullRush",
+      "name": "Bull Rush",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Nemesis",
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "LeapSlam": {
+            "radius": 105.0,
+            "damage": 190.0,
+            "knockback": 430.0,
+            "core_speed": 850.0,
+            "spawn_creation": false,
+            "burn_aoe": 0.0,
+            "ignite_core": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Leap onto target and knock enemies away."
+    },
+    {
+      "id": "XMaximus",
+      "name": "X Maximus!",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "X",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Slayer"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 25.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplySelfStatus": {
+            "status": "Supercharged",
+            "duration": 4.2,
+            "potency": 1.0
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 120.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Grow larger, faster, stronger & gain 120 Guard."
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+[
+  {
+    "id": "DubuDoubleTumble",
+    "name": "Power Strike",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "StrikePlay",
+    "tags": [
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 25.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "MeleeStrike": {
+          "range": 145.0,
+          "half_width": 60.0,
+          "damage": 135.0,
+          "knockback": 310.0,
+          "core_speed": 820.0,
+          "is_radial": false,
+          "strike_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "bonus_dmg_per_burn": 0.0,
+            "bonus_kb_per_burn": 0.0,
+            "splash_burn_radius": 0.0,
+            "splash_burn_stacks": 0.0,
+            "refund_stam_if_burned": 0.0,
+            "draw_next_if_burned": 0,
+            "bonus_dmg_per_combo": 0.0,
+            "guard_on_hit": 0.0,
+            "post_combo_threshold": 0,
+            "post_guard": 0.0,
+            "post_draw_next": 0,
+            "close_range_mult": 0.0,
+            "missing_hp_mult": 0.0,
+            "lifesteal": 0.0,
+            "per_slayer_dmg": 0.0,
+            "per_slayer_kb": 0.0,
+            "grant_extra_slayer_on_ko": false,
+            "per_buffed_ally_dmg": 0.0,
+            "guard_dmg_scale": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "long_range_mult": 0.0,
+            "chill_on_hit": 0.0,
+            "front_arc_180": false,
+            "combust_on_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "resonance_in_offense": false,
+            "uncancellable_in_defense": false
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Hard strike on Core or rival."
+  },
+  {
+    "id": "PowerStrike",
+    "name": "Power Strike",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "StrikePlay",
+    "tags": [
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 25.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "MeleeStrike": {
+          "range": 165.0,
+          "half_width": 60.0,
+          "damage": 175.0,
+          "knockback": 360.0,
+          "core_speed": 810.0,
+          "is_radial": false,
+          "strike_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "bonus_dmg_per_burn": 0.0,
+            "bonus_kb_per_burn": 0.0,
+            "splash_burn_radius": 0.0,
+            "splash_burn_stacks": 0.0,
+            "refund_stam_if_burned": 0.0,
+            "draw_next_if_burned": 0,
+            "bonus_dmg_per_combo": 0.0,
+            "guard_on_hit": 0.0,
+            "post_combo_threshold": 0,
+            "post_guard": 0.0,
+            "post_draw_next": 0,
+            "close_range_mult": 0.0,
+            "missing_hp_mult": 0.0,
+            "lifesteal": 0.0,
+            "per_slayer_dmg": 0.0,
+            "per_slayer_kb": 0.0,
+            "grant_extra_slayer_on_ko": false,
+            "per_buffed_ally_dmg": 0.0,
+            "guard_dmg_scale": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "long_range_mult": 0.0,
+            "chill_on_hit": 0.0,
+            "front_arc_180": false,
+            "combust_on_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "resonance_in_offense": false,
+            "uncancellable_in_defense": false
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Close-range strike."
+  },
+  {
+    "id": "QuickDash",
+    "name": "Quick Dash",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "RushPlay",
+    "tags": [
+      "Mobility"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 25.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "DashHit": {
+          "distance": 245.0,
+          "speed": 740.0,
+          "damage": 110.0,
+          "knockback": 230.0,
+          "core_speed": 770.0,
+          "shield_self": false,
+          "dash_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "ignite_core": false,
+            "spin_core": false,
+            "combo_payoff_min": 0,
+            "phase_through": false,
+            "stop_on_first_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "swap_stance_after": false
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Fast dash toward target."
+  },
+  {
+    "id": "BodyCheck",
+    "name": "Body Check",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "StrikePlay",
+    "tags": [
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 25.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "MeleeStrike": {
+          "range": 150.0,
+          "half_width": 75.0,
+          "damage": 235.0,
+          "knockback": 500.0,
+          "core_speed": 720.0,
+          "is_radial": false,
+          "strike_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "bonus_dmg_per_burn": 0.0,
+            "bonus_kb_per_burn": 0.0,
+            "splash_burn_radius": 0.0,
+            "splash_burn_stacks": 0.0,
+            "refund_stam_if_burned": 0.0,
+            "draw_next_if_burned": 0,
+            "bonus_dmg_per_combo": 0.0,
+            "guard_on_hit": 0.0,
+            "post_combo_threshold": 0,
+            "post_guard": 0.0,
+            "post_draw_next": 0,
+            "close_range_mult": 0.0,
+            "missing_hp_mult": 0.0,
+            "lifesteal": 0.0,
+            "per_slayer_dmg": 0.0,
+            "per_slayer_kb": 0.0,
+            "grant_extra_slayer_on_ko": false,
+            "per_buffed_ally_dmg": 0.0,
+            "guard_dmg_scale": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "long_range_mult": 0.0,
+            "chill_on_hit": 0.0,
+            "front_arc_180": false,
+            "combust_on_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "resonance_in_offense": false,
+            "uncancellable_in_defense": false
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Close-range shove with heavy KO knockback."
+  },
+  {
+    "id": "Brace",
+    "name": "Brace",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "DefensePlay",
+    "tags": [
+      "Defense"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 25.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "GainGuard": {
+          "base": 140.0,
+          "per_combo": 0.0
+        }
+      },
+      {
+        "ApplySelfStatus": {
+          "status": "Shielded",
+          "duration": 2.2,
+          "potency": 1.0
+        }
+      },
+      {
+        "HealSelfStagger": {
+          "base": 110.0,
+          "resilience_mult": 3.2
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Gain Guard, Shielded, and heal Stagger."
+  },
+  {
+    "id": "SnapPass",
+    "name": "Snap Shot",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "RangedPlay",
+    "tags": [],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "SpawnProjectile": {
+          "count": 1,
+          "spread_rad": 0.0,
+          "burst_interval": 0.0,
+          "speed": 860.0,
+          "radius": 15.0,
+          "lifetime": 0.85,
+          "damage": 115.0,
+          "knockback": 200.0,
+          "core_speed": 840.0,
+          "pierce_players": false,
+          "slow_on_hit": false,
+          "burn_stacks": 0.0,
+          "chill_stacks": 0.0,
+          "apply_shrunk_hex": false,
+          "homing_strength": 0.0,
+          "ally_shield_on_pass": 0.0,
+          "curve_spin": 0.0,
+          "explode_radius": 0.0,
+          "combust_on_hit": false
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Fire a fast shot at target."
+  },
+  {
+    "id": "FocusUp",
+    "name": "Focus Up",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "TempoPlay",
+    "tags": [
+      "Combo"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "ApplySelfStatus": {
+          "status": "Empowered",
+          "duration": 2.2,
+          "potency": 1.0
+        }
+      },
+      {
+        "GainGuard": {
+          "base": 45.0,
+          "per_combo": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Gain Empowered and 45 Guard."
+  },
+  {
+    "id": "TacticalPress",
+    "name": "Full-Court Press",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Whole Point: Squad +14% Move Speed, upfield press & +10% Strike Speed."
+  },
+  {
+    "id": "SecondWind",
+    "name": "Conditioning Regimen",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "AllyCharacter",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Whole Point: Ally gets +45% Stamina Regen & -20% Move Stamina Cost."
+  },
+  {
+    "id": "CoachsOverdrive",
+    "name": "Overdrive Tempo",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": true,
+    "summary": "Whole Point: Squad +1 Hand Size (4), -25% Cast Cooldowns & +25% Stam Regen. Exhaust."
+  },
+  {
+    "id": "ExploitOpening",
+    "name": "Target Man-Mark",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "EnemyCharacter",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Whole Point: Mark a rival (+25% Damage & Knockback taken, AI priority)."
+  },
+  {
+    "id": "DefensiveFormation",
+    "name": "Ironclad Box",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Whole Point: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves."
+  },
+  {
+    "id": "PowerPlay",
+    "name": "All-Out Blitz",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Whole Point: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break."
+  }
+]
