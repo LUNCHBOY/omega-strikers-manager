@@ -2,7 +2,9 @@ use glam::Vec2;
 use serde::{Deserialize, Serialize};
 
 use crate::awakenings::AwakeningId;
+use crate::campaign::CoachGender;
 use crate::cards::{build_striker_personal_deck, CardDef, CardId, CardOwner, DeckState, MoveTag, MoveTarget};
+use crate::roguelite::{CoachRelicId, PairBond};
 use crate::roster::{striker_template, StrikerId};
 use crate::stats::{
     BaseStats, DerivedStats, EffectiveStats, FocusOrder, MatchContribution, RoleSlot, StatModifier,
@@ -15,6 +17,78 @@ pub const GOAL_HALF_H: f32 = 175.0;
 pub const CORE_RADIUS: f32 = 22.0;
 pub const GOAL_GATE_UNLOCK_DELAY: f32 = 0.35;
 pub const GOAL_GATE_SLIDE_DURATION: f32 = 0.95;
+pub const COACH_TACTIC_DURATION_SECS: f32 = 8.0;
+pub const COACH_CARD_INTERVAL_SECS: f32 = 12.0;
+pub const COACH_OPENING_INTERVAL_SECS: f32 = 4.0;
+
+const COACH_RAIL_X: f32 = 895.0;
+const COACH_RAIL_TOP_Y: f32 = 496.0;
+const COACH_RAIL_BOT_Y: f32 = -380.0;
+const COACH_RAIL_SIDE_LEN: f32 = COACH_RAIL_TOP_Y - COACH_RAIL_BOT_Y; // 876.0
+const COACH_RAIL_TOP_LEN: f32 = COACH_RAIL_X * 2.0; // 1790.0
+const COACH_RAIL_TOTAL_LEN: f32 = COACH_RAIL_SIDE_LEN * 2.0 + COACH_RAIL_TOP_LEN; // 3542.0
+
+/// Maps arc-length parameter `s` along the 3-edge Player Coach perimeter U-rail to world coordinates.
+pub fn player_coach_rail_point(s: f32) -> Vec2 {
+    let s = s.clamp(0.0, COACH_RAIL_TOTAL_LEN);
+    if s <= COACH_RAIL_SIDE_LEN {
+        Vec2::new(-COACH_RAIL_X, COACH_RAIL_BOT_Y + s)
+    } else if s <= COACH_RAIL_SIDE_LEN + COACH_RAIL_TOP_LEN {
+        let dx = s - COACH_RAIL_SIDE_LEN;
+        Vec2::new(-COACH_RAIL_X + dx, COACH_RAIL_TOP_Y)
+    } else {
+        let dy = s - (COACH_RAIL_SIDE_LEN + COACH_RAIL_TOP_LEN);
+        Vec2::new(COACH_RAIL_X, COACH_RAIL_TOP_Y - dy)
+    }
+}
+
+/// Projects an edge click in arena coordinates onto the Player Coach 3-edge perimeter U-rail.
+/// Returns `Some((rail_s, target_pos))` when the point lies on the stadium edge apron; `None` inside the pitch.
+pub fn project_player_coach_rail(arena_pt: Vec2) -> Option<(f32, Vec2)> {
+    let on_edge = (arena_pt.x.abs() >= ARENA_HALF_W - 55.0
+        || arena_pt.y.abs() >= ARENA_HALF_H - 55.0)
+        && arena_pt.x.abs() <= 980.0
+        && arena_pt.y.abs() <= 580.0;
+    if !on_edge {
+        return None;
+    }
+
+    if arena_pt.y < COACH_RAIL_BOT_Y {
+        if arena_pt.x <= -745.0 {
+            return Some((0.0, Vec2::new(-COACH_RAIL_X, COACH_RAIL_BOT_Y)));
+        }
+        if arena_pt.x >= 745.0 {
+            return Some((
+                COACH_RAIL_TOTAL_LEN,
+                Vec2::new(COACH_RAIL_X, COACH_RAIL_BOT_Y),
+            ));
+        }
+        let px = arena_pt.x.clamp(-880.0, 880.0);
+        let s = COACH_RAIL_SIDE_LEN + (px + COACH_RAIL_X);
+        return Some((s, Vec2::new(px, COACH_RAIL_TOP_Y)));
+    }
+
+    let left_y = arena_pt.y.clamp(COACH_RAIL_BOT_Y, COACH_RAIL_TOP_Y);
+    let left_pt = Vec2::new(-COACH_RAIL_X, left_y);
+    let left_s = left_y - COACH_RAIL_BOT_Y;
+
+    let top_x = arena_pt.x.clamp(-COACH_RAIL_X, COACH_RAIL_X);
+    let top_pt = Vec2::new(top_x, COACH_RAIL_TOP_Y);
+    let top_s = COACH_RAIL_SIDE_LEN + (top_x + COACH_RAIL_X);
+
+    let right_y = arena_pt.y.clamp(COACH_RAIL_BOT_Y, COACH_RAIL_TOP_Y);
+    let right_pt = Vec2::new(COACH_RAIL_X, right_y);
+    let right_s = COACH_RAIL_SIDE_LEN + COACH_RAIL_TOP_LEN + (COACH_RAIL_TOP_Y - right_y);
+
+    let candidates = [(left_s, left_pt), (top_s, top_pt), (right_s, right_pt)];
+    candidates
+        .into_iter()
+        .min_by(|a, b| {
+            a.1.distance_squared(arena_pt)
+                .partial_cmp(&b.1.distance_squared(arena_pt))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
+}
 
 /// Four safe arena corners clear of the KO walls and goal mouths, used during Breakdown.
 pub const SAFE_CORNERS: [Vec2; 4] = [
@@ -242,6 +316,12 @@ pub struct Projectile {
     #[serde(default)]
     pub hit_core: bool,
     #[serde(default)]
+    pub curse_on_hit: u32,
+    #[serde(default)]
+    pub ally_empower_on_pass: u32,
+    #[serde(default)]
+    pub direct_seek_slot: Option<RoleSlot>,
+    #[serde(default)]
     pub split_wall_ids: Vec<u32>,
     pub hit_enemies: Vec<RoleSlot>,
     pub buffed_allies: Vec<RoleSlot>,
@@ -257,6 +337,8 @@ pub struct Creation {
     pub remaining: f32,
     #[serde(default)]
     pub is_tofu_block: bool,
+    #[serde(default)]
+    pub is_rock_tofu: bool,
     #[serde(default)]
     pub edible_heal: f32,
     #[serde(default)]
@@ -355,6 +437,12 @@ pub struct PendingBurstShot {
     pub stun_duration: f32,
     #[serde(default)]
     pub stop_core_dead: bool,
+    #[serde(default)]
+    pub curse_on_hit: u32,
+    #[serde(default)]
+    pub ally_empower_on_pass: u32,
+    #[serde(default)]
+    pub direct_seek_slot: Option<RoleSlot>,
 }
 
 /// Persistent flame barrier line created by Kai's Fire Wall; splits friendly projectiles into 3 (0°, ±30°).
@@ -448,6 +536,20 @@ pub struct PendingMeleeSwing {
     pub damage: f32,
     pub knockback: f32,
     pub core_speed: f32,
+    #[serde(default)]
+    pub is_radial: bool,
+    #[serde(default)]
+    pub step_forward: f32,
+    #[serde(default)]
+    pub beam_style: Option<BeamStyle>,
+    #[serde(default)]
+    pub tempo_on_hit: u32,
+    #[serde(default)]
+    pub shared_flurry_punch_tempo: bool,
+    #[serde(default)]
+    pub lateral_offset: f32,
+    #[serde(default)]
+    pub strike_mod: crate::cards::StrikeMod,
 }
 
 /// Brief post-warp aim hold before Estelle fires Warp Shot's Charged Shot upon landing.
@@ -492,6 +594,16 @@ pub struct DashMotion {
     #[serde(default)]
     pub stop_on_first_hit: bool,
     #[serde(default)]
+    pub stop_core_dead: bool,
+    #[serde(default)]
+    pub grapple_stun_secs: f32,
+    #[serde(default)]
+    pub pinball_bounces_remaining: u8,
+    #[serde(default)]
+    pub pinball_time_remaining: f32,
+    #[serde(default)]
+    pub pinball_cooldowns: Vec<(Option<RoleSlot>, f32)>,
+    #[serde(default)]
     pub tempo_gain_on_hit: u32,
     #[serde(default)]
     pub tempo_self_draw_req: u32,
@@ -499,6 +611,12 @@ pub struct DashMotion {
     pub swap_stance_after: bool,
     #[serde(default)]
     pub granted_tempo: bool,
+    #[serde(default)]
+    pub drag_targets: bool,
+    #[serde(default)]
+    pub dragged_enemies: Vec<(RoleSlot, f32)>,
+    #[serde(default)]
+    pub dragging_core: bool,
     pub hit_enemies: Vec<RoleSlot>,
     pub hit_core: bool,
 }
@@ -506,6 +624,8 @@ pub struct DashMotion {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct LeapMotion {
     pub card_id: CardId,
+    #[serde(default)]
+    pub card_uid: Option<u64>,
     pub start_pos: Vec2,
     pub end_pos: Vec2,
     pub elapsed: f32,
@@ -523,6 +643,12 @@ pub struct LeapMotion {
     pub swap_stance_on_land: bool,
     #[serde(default)]
     pub track_target: Option<MoveTarget>,
+    #[serde(default)]
+    pub tempo_per_hit: u32,
+    #[serde(default)]
+    pub tempo_self_draw_req: u32,
+    #[serde(default)]
+    pub stun_secs: f32,
 }
 
 /// Active entity representing one Striker on the arena.
@@ -642,6 +768,28 @@ pub struct StrikerEntity {
     /// Independent 10s timers for each `StatusKind::Fed` stack currently active on this Striker.
     #[serde(default)]
     pub fed_timers: Vec<f32>,
+    #[serde(default)]
+    pub flurry_punch_tempo_paid: bool,
+    #[serde(default)]
+    pub giant_growth_timer: f32,
+    #[serde(default)]
+    pub headhunter_buff_timer: f32,
+    #[serde(default)]
+    pub headhunter_buff_stacks: f32,
+    #[serde(default)]
+    pub cursed_stat_mask: u8,
+    #[serde(default)]
+    pub swarm_stacks: u32,
+    #[serde(default)]
+    pub swarm_flight_timer: f32,
+    #[serde(default)]
+    pub last_cast_upgraded: bool,
+    #[serde(default)]
+    pub queued_card_upgraded: bool,
+    #[serde(default)]
+    pub windup_card_upgraded: bool,
+    #[serde(default)]
+    pub snap_audible_cd: f32,
     pub contribution: MatchContribution,
 }
 
@@ -721,6 +869,17 @@ impl StrikerEntity {
             pending_landing_shot: None,
             pending_melee_swings: Vec::new(),
             fed_timers: Vec::new(),
+            flurry_punch_tempo_paid: false,
+            giant_growth_timer: 0.0,
+            headhunter_buff_timer: 0.0,
+            headhunter_buff_stacks: 0.0,
+            cursed_stat_mask: 0,
+            swarm_stacks: 0,
+            swarm_flight_timer: 0.0,
+            last_cast_upgraded: false,
+            queued_card_upgraded: false,
+            windup_card_upgraded: false,
+            snap_audible_cd: 0.0,
             contribution: MatchContribution::default(),
         };
         if entity.has_weight_shift_kit() {
@@ -795,8 +954,11 @@ impl StrikerEntity {
         self.statuses.iter().any(|s| s.kind == kind && s.remaining > 0.0)
     }
 
-    /// Instantaneous visual/clearance height above the turf during an aerial Leap or Vault dash.
+    /// Instantaneous visual/clearance height above the turf during an aerial Leap, Vault, or Swarm Flight.
     pub fn airborne_height(&self) -> f32 {
+        if self.swarm_flight_timer > 0.0 {
+            return 58.0;
+        }
         if let Some(ref leap) = self.active_leap {
             let t = (leap.elapsed / leap.duration.max(0.05)).clamp(0.0, 1.0);
             return 4.0 * t * (1.0 - t) * leap.apex_height;
@@ -818,8 +980,15 @@ impl StrikerEntity {
             .fold(0.0_f32, f32::max)
     }
 
+    pub fn curse_blocks_buffs(&self) -> bool {
+        self.has_status(StatusKind::Curse) && self.cursed_stat_mask.count_ones() >= 5
+    }
+
     pub fn add_status(&mut self, kind: StatusKind, duration: f32, potency: f32) {
         if kind.is_negative_status() && self.has_status(StatusKind::StatusImmune) {
+            return;
+        }
+        if kind.is_buff_status() && self.curse_blocks_buffs() {
             return;
         }
         if kind == StatusKind::PerformancePressure {
@@ -849,6 +1018,7 @@ impl StrikerEntity {
             || self.is_ko()
             || self.has_status(StatusKind::Breakdown)
             || self.has_status(StatusKind::StatusImmune)
+            || self.curse_blocks_buffs()
         {
             return false;
         }
@@ -914,7 +1084,7 @@ impl StrikerEntity {
     }
 
     pub fn add_dodge_charges(&mut self, charges: u32, duration: f32) {
-        if charges == 0 {
+        if charges == 0 || self.curse_blocks_buffs() {
             return;
         }
         if let Some(existing) = self
@@ -969,7 +1139,7 @@ impl StrikerEntity {
     }
 
     pub fn add_roll_momentum(&mut self, stacks: f32, duration: f32) {
-        if stacks <= 0.0 {
+        if stacks <= 0.0 || self.curse_blocks_buffs() {
             return;
         }
         if let Some(existing) = self
@@ -1013,7 +1183,7 @@ impl StrikerEntity {
 
     /// Adds `stacks` of Unbreakable (capped at 3). Each stack negates an incoming attack.
     pub fn add_unbreakable(&mut self, stacks: u32, duration: f32) -> u32 {
-        if stacks == 0 {
+        if stacks == 0 || self.curse_blocks_buffs() {
             return self.status_stacks(StatusKind::Unbreakable).round() as u32;
         }
         if let Some(existing) = self
@@ -1051,26 +1221,147 @@ impl StrikerEntity {
 
     /// Cleanses all negative status effects on this Striker and grants `StatusImmune`.
     pub fn activate_status_immunity_and_cleanse(&mut self, duration: f32) {
+        if self.curse_blocks_buffs() {
+            return;
+        }
+        self.cursed_stat_mask = 0;
         self.statuses.retain(|s| !s.kind.is_negative_status());
         self.frozen_break_hp = 0.0;
         self.hitstun_timer = 0.0;
         self.add_status(StatusKind::StatusImmune, duration, 1.0);
     }
 
+    /// Clears all active positive buffs and temporary buff timers on this Striker (triggered at 5 Curse stacks).
+    pub fn clear_all_buffs(&mut self) {
+        self.statuses.retain(|s| !s.kind.is_buff_status());
+        self.fed_timers.clear();
+        self.giant_growth_timer = 0.0;
+        self.headhunter_buff_timer = 0.0;
+        self.headhunter_buff_stacks = 0.0;
+        self.blazing_trail_remaining = 0.0;
+        let d = self.derived();
+        self.stagger = self.stagger.min(d.max_stagger);
+        self.stamina = self.stamina.min(d.max_stamina);
+    }
+
+    /// Era Dark Magicks: adds Curse stacks (up to 5). Each stack randomly picks an uncursed stat (-10%),
+    /// refreshes the entire set's duration, and at 5 stacks clears existing buffs and blocks new ones.
+    pub fn add_curse(&mut self, stacks: u32, duration: f32, rng_state: &mut u64) -> u32 {
+        if stacks == 0 || self.is_ko() || self.has_status(StatusKind::StatusImmune) {
+            return self.cursed_stat_mask.count_ones().min(5);
+        }
+        if !self.has_status(StatusKind::Curse) {
+            self.cursed_stat_mask = 0;
+        }
+        for _ in 0..stacks {
+            let mut avail = [0_u8; 5];
+            let mut n = 0_usize;
+            for b in 0..5_u8 {
+                if (self.cursed_stat_mask & (1 << b)) == 0 {
+                    avail[n] = b;
+                    n += 1;
+                }
+            }
+            if n > 0 {
+                *rng_state = rng_state
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
+                let pick = ((*rng_state >> 33) as usize) % n;
+                self.cursed_stat_mask |= 1 << avail[pick];
+            }
+        }
+        let total = self.cursed_stat_mask.count_ones().min(5);
+        if let Some(existing) = self.statuses.iter_mut().find(|s| s.kind == StatusKind::Curse) {
+            existing.potency = total as f32;
+            existing.remaining = existing.remaining.max(duration);
+        } else {
+            self.statuses.push(StatusEffect {
+                kind: StatusKind::Curse,
+                remaining: duration,
+                potency: total as f32,
+            });
+        }
+        if total >= 5 {
+            self.clear_all_buffs();
+        }
+        let d = self.derived();
+        self.stagger = self.stagger.min(d.max_stagger);
+        self.stamina = self.stamina.min(d.max_stamina);
+        total
+    }
+
+    /// Era Treasured Ally: stacks 1..=3 (+size at 1, +speed at 2, full Stamina refresh at 3; >3 refreshes set).
+    pub fn add_treasured_empower(&mut self, stacks: u32, duration: f32) -> u32 {
+        if stacks == 0 || self.is_ko() || self.curse_blocks_buffs() {
+            return self.status_stacks(StatusKind::TreasuredEmpower).round() as u32;
+        }
+        let prev = self.status_stacks(StatusKind::TreasuredEmpower).round() as u32;
+        let next = (prev + stacks).min(3);
+        if let Some(existing) = self
+            .statuses
+            .iter_mut()
+            .find(|s| s.kind == StatusKind::TreasuredEmpower)
+        {
+            existing.potency = next as f32;
+            existing.remaining = existing.remaining.max(duration);
+        } else {
+            self.statuses.push(StatusEffect {
+                kind: StatusKind::TreasuredEmpower,
+                remaining: duration,
+                potency: next as f32,
+            });
+        }
+        if prev < 3 && next >= 3 {
+            self.stamina = self.derived().max_stamina;
+        }
+        next
+    }
+
+    /// Era Butterfly Master: adds persistent Swarm stacks (capped at 5; adding beyond 5 does nothing) until spent or KO/goal.
+    pub fn add_swarm_stacks(&mut self, stacks: u32) -> u32 {
+        if stacks == 0 || self.is_ko() {
+            return self.swarm_stacks.min(5);
+        }
+        if self.swarm_stacks >= 5 {
+            self.swarm_stacks = 5;
+        } else {
+            self.swarm_stacks = (self.swarm_stacks + stacks).min(5);
+        }
+        if let Some(existing) = self.statuses.iter_mut().find(|s| s.kind == StatusKind::Swarm) {
+            existing.potency = self.swarm_stacks as f32;
+            existing.remaining = 999.0;
+        } else if self.swarm_stacks > 0 {
+            self.statuses.push(StatusEffect {
+                kind: StatusKind::Swarm,
+                remaining: 999.0,
+                potency: self.swarm_stacks as f32,
+            });
+        }
+        self.swarm_stacks
+    }
+
+    /// Consumes all Swarm stacks and clears the Swarm status badge.
+    pub fn take_swarm_stacks(&mut self) -> u32 {
+        let taken = self.swarm_stacks;
+        self.swarm_stacks = 0;
+        self.statuses.retain(|s| s.kind != StatusKind::Swarm);
+        taken
+    }
+
     /// Adds `stacks` of Tempo (up to 8), refreshing decay timer, returning the new integer stack count.
     pub fn add_tempo(&mut self, stacks: u32) -> u32 {
-        if stacks == 0 {
+        if stacks == 0 || self.curse_blocks_buffs() {
             return self.status_stacks(StatusKind::Tempo).round() as u32;
         }
         if let Some(existing) = self.statuses.iter_mut().find(|s| s.kind == StatusKind::Tempo) {
             existing.potency = (existing.potency + stacks as f32).min(8.0);
-            existing.remaining = 5.8;
+            existing.remaining = 6.2;
             existing.potency.round() as u32
         } else {
             let init = (stacks as f32).min(8.0);
             self.statuses.push(StatusEffect {
                 kind: StatusKind::Tempo,
-                remaining: 5.8,
+                remaining: 6.2,
                 potency: init,
             });
             init.round() as u32
@@ -1165,31 +1456,57 @@ impl StrikerEntity {
         had_armed
     }
 
-    pub fn derived(&self) -> DerivedStats {
+    fn collect_all_modifiers(&self) -> Vec<StatModifier> {
         let mut all_mods = self.modifiers.clone();
         for t in &self.traits {
             all_mods.push(t.to_modifier());
         }
-        if self.slayer_stacks > 0 {
-            let stacks = (self.slayer_stacks.min(5)) as f32;
+        if self.headhunter_buff_timer > 0.0 {
+            let delta = 7.0 + 9.5 * self.headhunter_buff_stacks.min(5.0);
             all_mods.push(StatModifier {
-                label: "Slayer".to_string(),
-                resilience_delta: 0.0,
-                power_delta: stacks * 8.0,
-                endurance_delta: 0.0,
-                speed_delta: stacks * 6.0,
-                wit_delta: 0.0,
+                label: "Headhunter".to_string(),
+                resilience_delta: delta,
+                power_delta: delta,
+                endurance_delta: delta,
+                speed_delta: delta,
+                wit_delta: delta,
                 size_mult_delta: 0.0,
             });
         }
+        if self.giant_growth_timer > 0.0 {
+            all_mods.push(StatModifier {
+                label: "Iron Wall".to_string(),
+                resilience_delta: 0.0,
+                power_delta: 0.0,
+                endurance_delta: 0.0,
+                speed_delta: 0.0,
+                wit_delta: 0.0,
+                size_mult_delta: 0.30,
+            });
+        }
+        if self.has_status(StatusKind::Curse) && self.cursed_stat_mask != 0 {
+            let pre = self.base_stats.effective(&all_mods);
+            let m = self.cursed_stat_mask;
+            all_mods.push(StatModifier {
+                label: "Curse".to_string(),
+                resilience_delta: if (m & (1 << 0)) != 0 { -0.10 * pre.resilience } else { 0.0 },
+                power_delta: if (m & (1 << 1)) != 0 { -0.10 * pre.power } else { 0.0 },
+                endurance_delta: if (m & (1 << 2)) != 0 { -0.10 * pre.endurance } else { 0.0 },
+                speed_delta: if (m & (1 << 3)) != 0 { -0.10 * pre.speed } else { 0.0 },
+                wit_delta: if (m & (1 << 4)) != 0 { -0.10 * pre.wit } else { 0.0 },
+                size_mult_delta: 0.0,
+            });
+        }
+        all_mods
+    }
+
+    pub fn derived(&self) -> DerivedStats {
+        let all_mods = self.collect_all_modifiers();
         self.base_stats.derive(&all_mods, &self.statuses, &self.awakenings)
     }
 
     pub fn effective_stats(&self) -> EffectiveStats {
-        let mut all_mods = self.modifiers.clone();
-        for t in &self.traits {
-            all_mods.push(t.to_modifier());
-        }
+        let all_mods = self.collect_all_modifiers();
         self.base_stats
             .effective_with_statuses(&all_mods, &self.statuses)
     }
@@ -1281,11 +1598,138 @@ pub enum EventTag {
     Info,
 }
 
-/// Active Whole-Point Coach Tactic applied at kickoff and lasting until a goal is scored.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+fn default_tactic_duration() -> f32 {
+    COACH_TACTIC_DURATION_SECS
+}
+
+/// Active Timed Coach Tactic applied at kickoff or mid-point for up to `COACH_TACTIC_DURATION_SECS`.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct ActivePointTactic {
     pub card_id: CardId,
     pub target: MoveTarget,
+    #[serde(default = "default_tactic_duration")]
+    pub remaining: f32,
+    #[serde(default = "default_tactic_duration")]
+    pub max_duration: f32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum CoachEmote {
+    Point,
+    Taunt,
+    Frustrated,
+    Cheer,
+}
+
+impl CoachEmote {
+    pub const ALL: [CoachEmote; 4] = [
+        CoachEmote::Point,
+        CoachEmote::Taunt,
+        CoachEmote::Frustrated,
+        CoachEmote::Cheer,
+    ];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            CoachEmote::Point => "Point",
+            CoachEmote::Taunt => "Taunt",
+            CoachEmote::Frustrated => "Frustrated",
+            CoachEmote::Cheer => "Cheer",
+        }
+    }
+
+    pub fn short_badge(self) -> &'static str {
+        match self {
+            CoachEmote::Point => "POINT",
+            CoachEmote::Taunt => "TAUNT",
+            CoachEmote::Frustrated => "FRUST",
+            CoachEmote::Cheer => "CHEER",
+        }
+    }
+
+    pub fn atlas_row(self) -> usize {
+        match self {
+            CoachEmote::Point => 3,
+            CoachEmote::Taunt => 4,
+            CoachEmote::Frustrated => 5,
+            CoachEmote::Cheer => 6,
+        }
+    }
+
+    pub fn bubble_col(self) -> usize {
+        match self {
+            CoachEmote::Point => 0,
+            CoachEmote::Taunt => 1,
+            CoachEmote::Frustrated => 2,
+            CoachEmote::Cheer => 3,
+        }
+    }
+
+    pub fn duration(self) -> f32 {
+        1.65
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoachCommandKind {
+    #[default]
+    None,
+    StrategyCall,
+    PlayTactic,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SidelineCoach {
+    pub team: TeamSide,
+    pub pos: Vec2,
+    pub target_pos: Vec2,
+    pub rail_s: f32,
+    pub target_rail_s: f32,
+    pub vel: Vec2,
+    pub facing_x: f32,
+    pub command_timer: f32,
+    pub command_kind: CoachCommandKind,
+    #[serde(default)]
+    pub active_emote: Option<(CoachEmote, f32)>,
+    #[serde(default)]
+    pub emote_relic_cd: f32,
+}
+
+impl SidelineCoach {
+    pub fn default_player() -> Self {
+        let rail_s = COACH_RAIL_SIDE_LEN + (-220.0 + COACH_RAIL_X);
+        let pos = player_coach_rail_point(rail_s);
+        Self {
+            team: TeamSide::Player,
+            pos,
+            target_pos: pos,
+            rail_s,
+            target_rail_s: rail_s,
+            vel: Vec2::ZERO,
+            facing_x: 1.0,
+            command_timer: 0.0,
+            command_kind: CoachCommandKind::None,
+            active_emote: None,
+            emote_relic_cd: 0.0,
+        }
+    }
+
+    pub fn default_opponent() -> Self {
+        let pos = Vec2::new(220.0, -COACH_RAIL_TOP_Y);
+        Self {
+            team: TeamSide::Opponent,
+            pos,
+            target_pos: pos,
+            rail_s: 220.0,
+            target_rail_s: 220.0,
+            vel: Vec2::ZERO,
+            facing_x: -1.0,
+            command_timer: 0.0,
+            command_kind: CoachCommandKind::None,
+            active_emote: None,
+            emote_relic_cd: 0.0,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -1338,6 +1782,12 @@ pub struct ArenaState {
     pub beams: Vec<BeamFlash>,
     pub player_point_tactic: Option<ActivePointTactic>,
     pub opponent_point_tactic: Option<ActivePointTactic>,
+    #[serde(default)]
+    pub player_coach_gender: CoachGender,
+    #[serde(default = "SidelineCoach::default_player")]
+    pub player_sideline_coach: SidelineCoach,
+    #[serde(default = "SidelineCoach::default_opponent")]
+    pub opponent_sideline_coach: SidelineCoach,
     #[serde(skip)]
     pub last_goal_info: Option<GoalCelebrationInfo>,
     #[serde(skip)]
@@ -1362,6 +1812,18 @@ pub struct ArenaState {
     pub goal_gate_open: [f32; 2],
     #[serde(default)]
     pub goal_gate_unlock_delay: [f32; 2],
+    #[serde(default)]
+    pub player_relics: Vec<CoachRelicId>,
+    #[serde(default)]
+    pub opponent_relics: Vec<CoachRelicId>,
+    #[serde(default)]
+    pub player_bonds: Vec<PairBond>,
+    #[serde(default)]
+    pub opponent_bonds: Vec<PairBond>,
+    #[serde(default)]
+    pub bond_trigger_cooldowns: Vec<(TeamSide, StrikerId, StrikerId, f32)>,
+    #[serde(default)]
+    pub pair_assists: Vec<(StrikerId, StrikerId)>,
 }
 
 impl ArenaState {
@@ -1437,6 +1899,9 @@ impl ArenaState {
             beams: Vec::new(),
             player_point_tactic: None,
             opponent_point_tactic: None,
+            player_coach_gender: CoachGender::Male,
+            player_sideline_coach: SidelineCoach::default_player(),
+            opponent_sideline_coach: SidelineCoach::default_opponent(),
             last_goal_info: None,
             last_ko_info: None,
             hitstop_enabled: false,
@@ -1454,6 +1919,12 @@ impl ArenaState {
             pending_opponent_draws: 0,
             goal_gate_open: [0.0, 0.0],
             goal_gate_unlock_delay: [0.0, 0.0],
+            player_relics: Vec::new(),
+            opponent_relics: Vec::new(),
+            player_bonds: Vec::new(),
+            opponent_bonds: Vec::new(),
+            bond_trigger_cooldowns: Vec::new(),
+            pair_assists: Vec::new(),
         };
         arena.reset_barriers();
         arena
@@ -1512,6 +1983,17 @@ impl ArenaState {
         self.beams.clear();
         self.player_point_tactic = None;
         self.opponent_point_tactic = None;
+        self.player_sideline_coach.vel = Vec2::ZERO;
+        self.player_sideline_coach.command_timer = 0.0;
+        self.player_sideline_coach.command_kind = CoachCommandKind::None;
+        self.player_sideline_coach.active_emote = None;
+        self.player_sideline_coach.emote_relic_cd = 0.0;
+        self.opponent_sideline_coach.vel = Vec2::ZERO;
+        self.opponent_sideline_coach.command_timer = 0.0;
+        self.opponent_sideline_coach.command_kind = CoachCommandKind::None;
+        self.opponent_sideline_coach.active_emote = None;
+        self.opponent_sideline_coach.emote_relic_cd = 0.0;
+        self.bond_trigger_cooldowns.clear();
         self.last_goal_info = None;
         self.last_ko_info = None;
         self.hitstop_remaining = 0.0;
@@ -1566,6 +2048,17 @@ impl ArenaState {
             s.pending_landing_shot = None;
             s.pending_melee_swings.clear();
             s.fed_timers.clear();
+            s.flurry_punch_tempo_paid = false;
+            s.giant_growth_timer = 0.0;
+            s.headhunter_buff_timer = 0.0;
+            s.headhunter_buff_stacks = 0.0;
+            s.cursed_stat_mask = 0;
+            s.swarm_stacks = 0;
+            s.swarm_flight_timer = 0.0;
+            s.last_cast_upgraded = false;
+            s.queued_card_upgraded = false;
+            s.windup_card_upgraded = false;
+            s.snap_audible_cd = 0.0;
             s.blazing_trail_remaining = 0.0;
             s.blazing_trail_radius = 0.0;
             s.blazing_trail_seg_life = 0.0;
@@ -1591,10 +2084,65 @@ impl ArenaState {
         }
     }
 
+    pub fn team_relics(&self, side: TeamSide) -> &[CoachRelicId] {
+        match side {
+            TeamSide::Player => &self.player_relics,
+            TeamSide::Opponent => &self.opponent_relics,
+        }
+    }
+
+    pub fn team_has_relic(&self, side: TeamSide, relic: CoachRelicId) -> bool {
+        self.team_relics(side).contains(&relic)
+    }
+
+    pub fn team_bonds(&self, side: TeamSide) -> &[PairBond] {
+        match side {
+            TeamSide::Player => &self.player_bonds,
+            TeamSide::Opponent => &self.opponent_bonds,
+        }
+    }
+
+    /// Checks whether striker `striker_idx` can currently cast `def` given Stamina, Tempo, and `requires_ko_ally`.
+    pub fn can_striker_cast_card(
+        &self,
+        striker_idx: usize,
+        def: &CardDef,
+        cur_stam: f32,
+        eff_cost: f32,
+        inf_stam: bool,
+    ) -> bool {
+        let s = &self.strikers[striker_idx];
+        if !s.can_cast_card(def, cur_stam, eff_cost, inf_stam) {
+            return false;
+        }
+        if def.requires_ko_ally() {
+            return self.lab_sandbox_mode
+                || self
+                    .strikers
+                    .iter()
+                    .any(|ally| ally.team == s.team && ally.role != s.role && ally.is_ko());
+        }
+        true
+    }
+
     pub fn set_point_tactic(&mut self, side: TeamSide, tactic: Option<ActivePointTactic>) {
         match side {
             TeamSide::Player => self.player_point_tactic = tactic,
             TeamSide::Opponent => self.opponent_point_tactic = tactic,
+        }
+    }
+
+    pub fn sideline_coach(&self, side: TeamSide) -> &SidelineCoach {
+        match side {
+            TeamSide::Player => &self.player_sideline_coach,
+            TeamSide::Opponent => &self.opponent_sideline_coach,
+        }
+    }
+
+    pub fn sideline_coach_mut(&mut self, side: TeamSide) -> &mut SidelineCoach {
+        match side {
+            TeamSide::Player => &mut self.player_sideline_coach,
+            TeamSide::Opponent => &mut self.opponent_sideline_coach,
         }
     }
 

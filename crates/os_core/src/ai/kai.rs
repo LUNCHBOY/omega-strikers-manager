@@ -59,22 +59,27 @@ fn shot_caller_shout_adjustment(
     arena: &ArenaState,
     caster: &crate::arena::StrikerEntity,
     radius: f32,
+    is_pure_buff: bool,
 ) -> f32 {
     if caster.has_status(StatusKind::KingsPlan) {
         return 0.0;
     }
     let (_, any_under_two, any_at_two, goalie_at_two) =
         ally_pressure_context(arena, caster.team, caster.role, caster.pos, radius);
-    let mut delta = if any_under_two { 0.22 } else { 0.0 };
+    let mut delta = if any_under_two { 0.25 } else { 0.0 };
     if goalie_at_two {
-        delta -= 2.60;
+        delta -= if is_pure_buff { 2.40 } else { 0.55 };
     } else if any_at_two {
         let holds_kings_plan = caster
             .personal_deck
             .hand
             .iter()
             .any(|c| c.id == CardId::KaiKingsPlan);
-        delta -= if holds_kings_plan { 1.80 } else { 0.35 };
+        delta -= if is_pure_buff {
+            if holds_kings_plan { 1.60 } else { 0.35 }
+        } else {
+            0.25
+        };
     }
     delta
 }
@@ -102,15 +107,7 @@ pub(crate) fn has_aligned_fire_wall(
 
 
 pub(crate) fn is_signature_special(id: CardId) -> bool {
-    matches!(
-        id,
-        CardId::KaiInfernus
-            | CardId::KaiSalvo
-            | CardId::GigaBlast
-            | CardId::KaiPyroclasm
-            | CardId::KaiGrandFinale
-            | CardId::KaiSupernova
-    )
+    matches!(id, CardId::KaiInfernus | CardId::KaiSalvo)
 }
 
 pub(crate) fn should_hold_for_combo(
@@ -122,8 +119,11 @@ pub(crate) fn should_hold_for_combo(
     if ctx.inf_stam {
         return false;
     }
-    let side = ctx.arena.strikers[ctx.striker_idx].team;
-    let s_pos = ctx.arena.strikers[ctx.striker_idx].pos;
+    let caster = &ctx.arena.strikers[ctx.striker_idx];
+    let side = caster.team;
+    let s_pos = caster.pos;
+
+    // Burn: build Burn stacks with Fire Barrage before Infernus, and avoid freezing hand on 1-stack Burn
     let combust_cost = ctx
         .hand_snapshot
         .iter()
@@ -131,14 +131,14 @@ pub(crate) fn should_hold_for_combo(
             let d = c.def();
             if d.id == CardId::KaiInfernus {
                 let ec = effective_stamina_cost_in_arena(ctx.arena, ctx.striker_idx, &d);
-                if ec >= 35.0 { Some(ec) } else { None }
+                if ec >= 22.0 { Some(ec) } else { None }
             } else {
                 None
             }
         })
         .reduce(f32::min);
     if let Some(c_cost) = combust_cost {
-        if let Some(burn_rem) = ctx
+        let best_burn = ctx
             .arena
             .strikers
             .iter()
@@ -147,23 +147,73 @@ pub(crate) fn should_hold_for_combo(
                 e.statuses
                     .iter()
                     .find(|st| st.kind == StatusKind::Burn && st.potency >= 0.9 && st.remaining > 0.25)
-                    .map(|st| st.remaining)
+                    .map(|st| (st.potency, st.remaining))
             })
-            .reduce(f32::max)
-        {
-            if def.id != CardId::KaiInfernus {
-                let flight_pad = 0.85;
-                let will_afford_before_burn_ends =
-                    ctx.cur_stam + (burn_rem - flight_pad).max(0.0) * ctx.regen_rate >= c_cost;
-                let refresh_burn_cheap = !will_afford_before_burn_ends
-                    && eff_cost <= 12.0
-                    && burn_rem < flight_pad + 1.15;
-                if !refresh_burn_cheap && score < 12.10 {
+            .max_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.total_cmp(&b.1)));
+        if let Some((max_burn, burn_rem)) = best_burn {
+            if def.id == CardId::KaiInfernus {
+                let has_barrage = ctx.hand_snapshot.iter().any(|c| c.id == CardId::KaiFireBarrage);
+                let enemy_in_barrage = ctx
+                    .arena
+                    .strikers
+                    .iter()
+                    .any(|e| e.team != side && !e.is_ko() && e.pos.distance(s_pos) <= 760.0);
+                if score < 10.70
+                    && max_burn < 2.0
+                    && has_barrage
+                    && enemy_in_barrage
+                    && ctx.cur_stam >= eff_cost + 10.0
+                {
                     return true;
+                }
+            } else if score < 9.60 {
+                let is_fire_barrage_builder =
+                    def.id == CardId::KaiFireBarrage && max_burn < 3.0 && ctx.cur_stam >= c_cost + eff_cost - 3.0;
+                if !is_fire_barrage_builder
+                    && eff_cost > 12.0
+                    && max_burn >= 2.0
+                    && ctx.cur_stam >= c_cost - 12.0
+                    && ctx.cur_stam < c_cost + eff_cost - 4.0
+                {
+                    let flight_pad = 0.85;
+                    let will_afford_before_burn_ends =
+                        ctx.cur_stam + (burn_rem - flight_pad).max(0.0) * ctx.regen_rate >= c_cost;
+                    if will_afford_before_burn_ends || ctx.cur_stam >= c_cost - 6.0 {
+                        return true;
+                    }
                 }
             }
         }
     }
+
+    // Sniper: place Fire Wall before Salvo when both are ready and not an open shot
+    if def.id == CardId::KaiSalvo && score < 9.50 && !ctx.arena.is_goal_open(side.opposite()) {
+        let has_active_wall = ctx.arena.fire_walls.iter().any(|w| {
+            w.owner_team == side && w.remaining > 0.6 && w.center.distance(s_pos) < 340.0
+        });
+        let has_wall_card = ctx.hand_snapshot.iter().any(|c| c.id == CardId::KaiFireWall);
+        if !has_active_wall && has_wall_card && ctx.cur_stam >= eff_cost + 24.0 {
+            return true;
+        }
+    }
+
+    // Shot Caller: activate King's Plan BEFORE shouts when teammates are already pressured
+    if !caster.has_status(StatusKind::KingsPlan)
+        && matches!(
+            def.id,
+            CardId::KaiPickUpThePace | CardId::KaiCalledShot | CardId::KaiGetOff
+        )
+        && score < 10.50
+        && ctx.hand_snapshot.iter().any(|c| c.id == CardId::KaiKingsPlan)
+        && ctx.cur_stam >= eff_cost + 20.0
+    {
+        let (_, any_under_two, any_at_two, _) =
+            ally_pressure_context(ctx.arena, side, caster.role, s_pos, 410.0);
+        if any_under_two || any_at_two {
+            return true;
+        }
+    }
+
     false
 }
 
@@ -176,22 +226,22 @@ pub(crate) fn score_untargeted(
     def: &CardDef,
 ) -> Option<Option<f32>> {
     if def.id == CardId::KaiBlazingPace {
-        if caster.blazing_trail_remaining > 0.35 {
+        if caster.blazing_trail_remaining > 0.35 || caster.stamina < 34.0 {
             return Some(None);
         }
-        let near_enemy_420 = arena
+        let near_enemy_260 = arena
             .strikers
             .iter()
-            .any(|e| e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 420.0);
-        let near_core = caster.pos.distance(arena.core.pos) < 420.0;
-        if !near_enemy_420 && !near_core {
+            .any(|e| e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 260.0);
+        let near_core_300 = caster.pos.distance(arena.core.pos) < 300.0;
+        if !near_enemy_260 && !near_core_300 {
             return Some(None);
         }
         let close_enemy = arena
             .strikers
             .iter()
-            .any(|e| e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 240.0);
-        return Some(Some(if close_enemy { 9.12 } else { 8.92 }));
+            .any(|e| e.team == enemy && !e.is_ko() && e.pos.distance(caster.pos) < 190.0);
+        return Some(Some(if close_enemy { 9.15 } else { 8.95 }));
     }
     if def.id == CardId::KaiSprint {
         if caster.has_status(StatusKind::Haste) {
@@ -231,7 +281,7 @@ pub(crate) fn score_untargeted(
             return Some(None);
         }
         let (_, _, any_at_two, _) = ally_pressure_context(arena, side, slot, caster.pos, 410.0);
-        return Some(Some(if any_at_two { 9.95 } else { 9.38 }));
+        return Some(Some(if any_at_two { 9.55 } else { 9.05 }));
     }
     if def.id == CardId::KaiPickUpThePace {
         let kings_plan = caster.has_status(StatusKind::KingsPlan);
@@ -249,20 +299,49 @@ pub(crate) fn score_untargeted(
         if in_range == 0 && !near_enemy_or_core {
             return Some(None);
         }
-        return Some(Some(9.12_f32 + shot_caller_shout_adjustment(arena, caster, 410.0)));
+        return Some(Some(8.95_f32 + shot_caller_shout_adjustment(arena, caster, 410.0, true)));
     }
     if def.id == CardId::KaiGetOff {
-        return Some(Some(9.20_f32 + shot_caller_shout_adjustment(arena, caster, 260.0)));
+        return Some(Some(9.05_f32 + shot_caller_shout_adjustment(arena, caster, 260.0, false)));
     }
     None
 }
 
 pub(crate) fn untargeted_fallback_base(id: CardId) -> Option<f32> {
     match id {
-        CardId::KaiFlameTempo => Some(7.5),
         CardId::KaiBlazingPace => Some(8.95),
         _ => None,
     }
+}
+
+fn is_kai_projectile_card(id: CardId) -> bool {
+    matches!(
+        id,
+        CardId::KaiMarksmanBolt
+            | CardId::KaiSalvo
+            | CardId::KaiFireBarrage
+            | CardId::KaiInfernus
+            | CardId::KaiCalledShot
+            | CardId::SnapPass
+    )
+}
+
+fn has_ready_projectile_for_firewall(caster: &StrikerEntity) -> bool {
+    let has_proj_in_deck = caster
+        .personal_deck
+        .hand
+        .iter()
+        .chain(caster.personal_deck.draw_pile.iter())
+        .chain(caster.personal_deck.discard_pile.iter())
+        .any(|c| is_kai_projectile_card(c.id));
+    if !has_proj_in_deck {
+        return true;
+    }
+    caster
+        .personal_deck
+        .hand
+        .iter()
+        .any(|c| is_kai_projectile_card(c.id) && (!c.def().take_aim || c.take_aim_charge >= 55.0))
 }
 
 pub(crate) fn veto_core_or_character(
@@ -271,11 +350,25 @@ pub(crate) fn veto_core_or_character(
     caster: &StrikerEntity,
     def: &CardDef,
 ) -> bool {
-    def.id == CardId::KaiFireWall
-        && arena
-            .fire_walls
-            .iter()
-            .any(|w| w.owner_team == side && w.remaining > 0.8 && w.center.distance(caster.pos) < 260.0)
+    if def.id != CardId::KaiFireWall {
+        return false;
+    }
+    let wall_near = arena
+        .fire_walls
+        .iter()
+        .any(|w| w.owner_team == side && w.remaining > 0.8 && w.center.distance(caster.pos) < 260.0);
+    if wall_near {
+        return true;
+    }
+    if !arena.lab_sandbox_mode {
+        if !has_ready_projectile_for_firewall(caster) {
+            return true;
+        }
+        if !arena.infinite_stamina_sandbox && caster.stamina < 34.0 {
+            return true;
+        }
+    }
+    false
 }
 
 pub(crate) fn should_skip_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> bool {
@@ -303,19 +396,54 @@ pub(crate) fn should_skip_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> b
 
 pub(crate) fn score_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> Option<f32> {
     if def.id == CardId::KaiFireWall {
-        let has_follow_up_shot = ctx
-            .caster
-            .personal_deck
-            .hand
-            .iter()
-            .any(|c| matches!(c.id, CardId::KaiMarksmanBolt | CardId::KaiSalvo))
-            || ctx.caster.stamina >= 24.0;
-        return Some(if ctx.dist_core < 980.0 && (has_follow_up_shot || ctx.core_in_offense || ctx.open_goal) {
-            9.32
+        let has_follow_up_shot = has_ready_projectile_for_firewall(ctx.caster);
+        return Some(if ctx.dist_core < 980.0 && has_follow_up_shot {
+            9.05
+        } else if ctx.dist_core < 980.0 && (ctx.core_in_offense || ctx.open_goal) {
+            8.65
         } else if ctx.dist_core < 980.0 {
-            8.75
+            8.20
         } else {
             5.40
+        });
+    }
+    if def.id == CardId::KaiMarksmanBolt {
+        return Some(if ctx.dist_core < 1150.0 {
+            if ctx.open_goal || ctx.core_danger {
+                10.65
+            } else if ctx.core_in_offense {
+                9.85
+            } else {
+                9.35
+            }
+        } else {
+            5.80
+        });
+    }
+    if def.id == CardId::KaiSalvo {
+        return Some(if ctx.dist_core < 1650.0 {
+            if ctx.open_goal || ctx.core_danger {
+                10.75
+            } else if ctx.core_in_offense {
+                9.95
+            } else {
+                9.45
+            }
+        } else {
+            5.80
+        });
+    }
+    if def.id == CardId::KaiCalledShot {
+        return Some(if ctx.dist_core < 950.0 {
+            if ctx.open_goal || ctx.core_danger {
+                10.45
+            } else if ctx.core_in_offense {
+                9.75
+            } else {
+                9.25
+            }
+        } else {
+            5.80
         });
     }
     None
@@ -324,7 +452,8 @@ pub(crate) fn score_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> Option<
 pub(crate) fn max_core_shot_dist(id: CardId) -> Option<f32> {
     match id {
         CardId::KaiSalvo => Some(1650.0),
-        CardId::KaiMarksmanBolt => Some(960.0),
+        CardId::KaiMarksmanBolt => Some(1150.0),
+        CardId::KaiCalledShot => Some(950.0),
         _ => None,
     }
 }
@@ -336,11 +465,16 @@ pub(crate) fn adjust_core_score_post(ctx: &CoreScoreCtx, def: &CardDef, core_bas
         ctx.caster.pos,
         ctx.arena.core.pos,
     );
-    if aligned_wall_core && matches!(def.id, CardId::KaiMarksmanBolt | CardId::KaiSalvo) {
-        *core_base += if def.id == CardId::KaiSalvo { 0.50 } else { 0.45 };
+    if aligned_wall_core
+        && matches!(
+            def.id,
+            CardId::KaiMarksmanBolt | CardId::KaiFireBarrage | CardId::KaiSalvo
+        )
+    {
+        *core_base += 0.85;
     }
     if def.id == CardId::KaiCalledShot {
-        *core_base += shot_caller_shout_adjustment(ctx.arena, ctx.caster, 380.0);
+        *core_base += shot_caller_shout_adjustment(ctx.arena, ctx.caster, 380.0, false);
     }
 }
 
@@ -409,7 +543,7 @@ pub(crate) fn score_enemy_candidate(
                 return Some(if dist_e <= 720.0 { Some(8.20) } else { None });
             }
             CardId::KaiFireBarrage => {
-                let reach = 500.0_f32;
+                let reach = 780.0_f32;
                 if dist_e > reach {
                     return Some(None);
                 }
@@ -419,7 +553,12 @@ pub(crate) fn score_enemy_candidate(
                 let stack_bonus = if burn < 5.0 { 0.28 } else { 0.0 };
                 let finish_bonus = (1.0 - stag_pct) * 0.35;
                 let prox_bonus = (1.0 - (dist_e / reach).min(1.0)) * 0.08;
-                return Some(Some(8.92 + stack_bonus + finish_bonus + prox_bonus));
+                let wall_bonus = if has_aligned_fire_wall(arena, caster.team, caster.pos, e.pos) {
+                    0.70
+                } else {
+                    0.0
+                };
+                return Some(Some(8.92 + stack_bonus + finish_bonus + prox_bonus + wall_bonus));
             }
             CardId::KaiIgnitionZone => {
                 let reach = 510.0_f32;
@@ -456,10 +595,8 @@ pub(crate) fn score_enemy_candidate(
                 if wall_already_near {
                     return Some(None);
                 }
-                let has_follow_up_shot = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(c.id, CardId::KaiMarksmanBolt | CardId::KaiSalvo)
-                }) || caster.stamina >= 35.0;
-                return Some(Some(if has_follow_up_shot { 9.32 } else { 8.75 }));
+                let has_follow_up_shot = has_ready_projectile_for_firewall(caster);
+                return Some(Some(if has_follow_up_shot { 9.05 } else { 8.35 }));
             }
             CardId::KaiMarksmanBolt => {
                 let reach = 1180.0_f32;
@@ -471,12 +608,12 @@ pub(crate) fn score_enemy_candidate(
                 }
                 let aligned_wall =
                     has_aligned_fire_wall(arena, caster.team, caster.pos, e.pos);
-                let hold_threshold = if aligned_wall { 72.0 } else { 99.5 };
+                let hold_threshold = 72.0;
                 if take_aim_charge < 58.0 {
                     return Some(None);
                 }
                 if take_aim_charge < hold_threshold
-                    && stag_pct > 0.45
+                    && stag_pct > 0.55
                     && caster.stamina < caster.derived().max_stamina - 4.0
                 {
                     return Some(None);
@@ -486,10 +623,17 @@ pub(crate) fn score_enemy_candidate(
                 } else {
                     (take_aim_charge / 100.0) * 0.45
                 };
-                let wall_bonus = if aligned_wall { 0.45 } else { 0.0 };
+                let wall_bonus = if aligned_wall { 0.75 } else { 0.0 };
                 return Some(Some(8.65 + charge_bonus + wall_bonus + (1.0 - stag_pct) * 0.30));
             }
             CardId::KaiSalvo => {
+                let fwd = caster.team.forward_x();
+                if caster.role == RoleSlot::Goalie
+                    && (e.pos.x * fwd > -340.0 || dist_e > 360.0)
+                    && (arena.core.pos.x * fwd < 80.0 || arena.core.vel.x * fwd < -80.0)
+                {
+                    return Some(None);
+                }
                 let reach = 1650.0_f32;
                 if dist_e > reach {
                     return Some(None);
@@ -499,7 +643,7 @@ pub(crate) fn score_enemy_candidate(
                 }
                 let aligned_wall =
                     has_aligned_fire_wall(arena, caster.team, caster.pos, e.pos);
-                let wall_bonus = if aligned_wall { 0.50 } else { 0.0 };
+                let wall_bonus = if aligned_wall { 0.80 } else { 0.0 };
                 let evade_threat = arena.strikers.iter().any(|threat| {
                     threat.team == enemy
                         && !threat.is_ko()
@@ -508,18 +652,18 @@ pub(crate) fn score_enemy_candidate(
                 });
                 let evade_bonus = if evade_threat { 0.38 } else { 0.0 };
                 let finish_bonus = if stag_pct < 0.55 { 0.30 } else { 0.0 };
-                return Some(Some((9.15_f32 + wall_bonus + evade_bonus + finish_bonus).min(9.85)));
+                return Some(Some(9.15_f32 + wall_bonus + evade_bonus + finish_bonus));
             }
             CardId::KaiCalledShot => {
-                let reach = 540.0_f32;
+                let reach = 640.0_f32;
                 if dist_e > reach {
                     return Some(None);
                 }
                 if is_imm_ko {
                     return Some(Some(imm_ko_score));
                 }
-                let adj = shot_caller_shout_adjustment(arena, caster, 380.0);
-                return Some(Some(8.92 + (1.0 - stag_pct) * 0.28 + adj));
+                let adj = shot_caller_shout_adjustment(arena, caster, 380.0, false);
+                return Some(Some(9.10 + (1.0 - stag_pct) * 0.28 + adj));
             }
             _ => {}
         }
@@ -563,7 +707,9 @@ pub(crate) fn execute_custom_effect(
             } => {
                 let s = &mut arena.strikers[caster_idx];
                 s.add_status(StatusKind::Haste, duration, haste_potency);
-                s.blazing_trail_remaining = duration;
+                if !s.curse_blocks_buffs() {
+                    s.blazing_trail_remaining = duration;
+                }
                 s.blazing_trail_radius = trail_radius;
                 s.blazing_trail_seg_life = segment_lifetime;
                 s.blazing_trail_burn = burn_stacks;
@@ -670,6 +816,7 @@ pub(crate) fn execute_custom_effect(
                 );
                 arena.strikers[caster_idx].active_leap = Some(LeapMotion {
                     card_id,
+                    card_uid: arena.strikers[caster_idx].last_played_card_uid,
                     start_pos: caster_pos,
                     end_pos: caster_pos,
                     elapsed: 0.0,
@@ -685,6 +832,9 @@ pub(crate) fn execute_custom_effect(
                     slam_on_land: false,
                     swap_stance_on_land: false,
                     track_target: None,
+                    tempo_per_hit: 0,
+                    tempo_self_draw_req: 0,
+                    stun_secs: 0.0,
                 });
                 let lat = crate::cards::aerial_salvo_lateral_offset(
                     arena.strikers[caster_idx].derived().radius,
@@ -724,6 +874,9 @@ pub(crate) fn execute_custom_effect(
                             assigned_mark_target: None,
                             stun_duration: 0.0,
                             stop_core_dead: false,
+                            curse_on_hit: 0,
+                            ally_empower_on_pass: 0,
+                            direct_seek_slot: None,
                         });
                 }
             }

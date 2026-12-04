@@ -2,14 +2,18 @@ use bevy::prelude::*;
 use bevy_egui::EguiContexts;
 use os_core::{MatchPhase, MoveTarget, RoleSlot, TargetRule, TeamSide, ARENA_HALF_H, ARENA_HALF_W};
 
-use crate::arena_view::PitchViewport;
+use crate::arena_view::{PitchViewport, HUD_BOTTOM_DOCK_H, HUD_TOPBAR_H};
 use crate::editor::EditorState;
 use crate::hud::{
-    CancelTargetBtn, CloseDraftBtn, CloseScoreboardBtn, CloseSetupBtn, ClubHubTabBtn, CommitBtn,
-    DeckAddCardBtn, DeckRemoveCardBtn, DeckSelectSlotBtn, DraftChoiceBtn, FocusOrderBtn,
-    HandCardBtn, NextMatchBtn, OpenDraftBtn, OpenEditorBtn, OpenSetupBtn, RematchBtn,
-    RosterTargetBtn, SelectArchetypeBtn, SkipDraftBtn, SpeedBtn, SwapMatchupBtn, TargetChoiceBtn,
-    ToggleAwakeningsBtn, ToggleScoreboardBtn, TrainBondingBtn, TrainStrikerBtn, UndoBtn,
+    BuyShopCoachCardBtn, BuyShopCutBasicBtn, BuyShopRelicBtn, BuyShopUpgradeCardBtn,
+    CancelTargetBtn, CloseDraftBtn, CloseScoreboardBtn, CloseSetupBtn, ClubHubTabBtn,
+    CoachEmoteBtn, CommitBtn, CycleSlotStrikerBtn, CycleWeek1StarterBtn, DeckAddCardBtn,
+    DeckRemoveCardBtn, DeckSelectSlotBtn, DraftChoiceBtn, FocusOrderBtn, HandCardBtn, NextMatchBtn,
+    OpenDraftBtn, OpenEditorBtn, OpenSetupBtn, PlayScheduleCardBtn, RematchBtn, RerollDraftBtn,
+    RosterTargetBtn, SelectArchetypeBtn, SelectScheduleCardBtn, SelectScheduleTargetBtn,
+    ShopSelectSlotBtn, SkipDraftBtn, SpeedBtn, StartNewSeasonBtn, SwapMatchupBtn, SwapRoleSlotBtn,
+    TargetChoiceBtn, ToggleAwakeningsBtn, ToggleCoachGenderBtn, ToggleExhibitionModeBtn,
+    ToggleScoreboardBtn, TrainBondingBtn, TrainStrikerBtn, UndoBtn,
 };
 use crate::state::MatchResource;
 use crate::theme::{ACCENT_GOLD, OS_CARD_HOVER};
@@ -131,12 +135,15 @@ pub fn sync_drill_hover_previews(
 pub fn handle_modal_interactions(
     mut match_res: ResMut<MatchResource>,
     mut editor: ResMut<EditorState>,
+    data_dir: Res<crate::editor::DataDirResource>,
     open_setup_q: Query<&Interaction, (Changed<Interaction>, With<OpenSetupBtn>)>,
     toggle_sb_q: Query<&Interaction, (Changed<Interaction>, With<ToggleScoreboardBtn>)>,
     close_sb_q: Query<&Interaction, (Changed<Interaction>, With<CloseScoreboardBtn>)>,
     open_editor_q: Query<&Interaction, (Changed<Interaction>, With<OpenEditorBtn>)>,
     close_setup_q: Query<&Interaction, (Changed<Interaction>, With<CloseSetupBtn>)>,
     select_arch_q: Query<(&Interaction, &SelectArchetypeBtn), (Changed<Interaction>, With<Button>)>,
+    swap_role_q: Query<(&Interaction, &SwapRoleSlotBtn), (Changed<Interaction>, With<Button>)>,
+    cycle_striker_q: Query<(&Interaction, &CycleSlotStrikerBtn), (Changed<Interaction>, With<Button>)>,
     open_draft_q: Query<&Interaction, (Changed<Interaction>, With<OpenDraftBtn>)>,
     toggle_awk_q: Query<&Interaction, (Changed<Interaction>, With<ToggleAwakeningsBtn>)>,
     draft_choice_q: Query<(&Interaction, &DraftChoiceBtn), (Changed<Interaction>, With<Button>)>,
@@ -145,9 +152,20 @@ pub fn handle_modal_interactions(
 ) {
     for interaction in &open_setup_q {
         if *interaction == Interaction::Pressed {
+            if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+                continue;
+            }
             match_res.scoreboard_open = false;
             match_res.scoreboard_dirty = true;
-            match_res.toggle_setup();
+            if match_res.is_season_mode() {
+                match_res.pending_card_uid = None;
+                match_res.setup_open = false;
+                match_res.draft_open = false;
+                match_res.app_screen = crate::state::AppScreen::Clubhouse;
+                match_res.screen_dirty = true;
+            } else {
+                match_res.toggle_setup();
+            }
         }
     }
     for interaction in &toggle_sb_q {
@@ -168,8 +186,18 @@ pub fn handle_modal_interactions(
             if editor.open {
                 match_res.close_setup();
                 match_res.close_draft();
-            } else if editor.lab_initialized {
-                crate::editor::exit_lab_arena(&mut editor, &mut match_res);
+            } else {
+                if editor.dirty {
+                    if let Err(err) = os_core::save_data_dir(&data_dir.0) {
+                        editor.status_msg = format!("Save err: {}", err);
+                    } else {
+                        editor.dirty = false;
+                        editor.status_msg = "Saved to assets/data/*.json".to_string();
+                    }
+                }
+                if editor.lab_initialized {
+                    crate::editor::exit_lab_arena(&mut editor, &mut match_res);
+                }
             }
         }
     }
@@ -181,6 +209,16 @@ pub fn handle_modal_interactions(
     for (interaction, sbtn) in &select_arch_q {
         if *interaction == Interaction::Pressed {
             match_res.set_striker_archetype(sbtn.team, sbtn.role, sbtn.arch_idx);
+        }
+    }
+    for (interaction, rbtn) in &swap_role_q {
+        if *interaction == Interaction::Pressed {
+            match_res.set_role_for_striker_slot(rbtn.team, rbtn.from_slot, rbtn.to_slot);
+        }
+    }
+    for (interaction, cbtn) in &cycle_striker_q {
+        if *interaction == Interaction::Pressed {
+            match_res.cycle_slot_character(cbtn.team, cbtn.slot, cbtn.delta);
         }
     }
     for (interaction, dbtn) in &draft_choice_q {
@@ -214,6 +252,8 @@ pub fn handle_modal_interactions(
 pub fn handle_club_and_huddle_interactions(
     mut match_res: ResMut<MatchResource>,
     focus_q: Query<(&Interaction, &FocusOrderBtn), (Changed<Interaction>, With<Button>)>,
+    coach_gender_q: Query<&Interaction, (Changed<Interaction>, With<ToggleCoachGenderBtn>)>,
+    coach_emote_q: Query<(&Interaction, &CoachEmoteBtn), (Changed<Interaction>, With<Button>)>,
     hub_tab_q: Query<(&Interaction, &ClubHubTabBtn), (Changed<Interaction>, With<Button>)>,
     train_q: Query<(&Interaction, &TrainStrikerBtn), (Changed<Interaction>, With<Button>)>,
     bond_q: Query<&Interaction, (Changed<Interaction>, With<TrainBondingBtn>)>,
@@ -224,11 +264,31 @@ pub fn handle_club_and_huddle_interactions(
 ) {
     for (interaction, fb) in &focus_q {
         if *interaction == Interaction::Pressed
-            && matches!(match_res.match_state.phase, MatchPhase::CoachHuddle)
+            && matches!(
+                match_res.match_state.phase,
+                MatchPhase::CoachHuddle | MatchPhase::LivePoint { .. }
+            )
             && !match_res.setup_open
             && !match_res.draft_open
+            && !match_res.scoreboard_open
         {
             match_res.set_player_focus(fb.slot, fb.order);
+        }
+    }
+    for interaction in &coach_gender_q {
+        if *interaction == Interaction::Pressed {
+            match_res.toggle_coach_gender();
+        }
+    }
+    for (interaction, ebtn) in &coach_emote_q {
+        if *interaction == Interaction::Pressed
+            && !match_res.setup_open
+            && !match_res.draft_open
+            && !match_res.scoreboard_open
+        {
+            match_res
+                .match_state
+                .trigger_coach_emote(TeamSide::Player, ebtn.0);
         }
     }
     for (interaction, tb) in &hub_tab_q {
@@ -270,6 +330,86 @@ pub fn handle_club_and_huddle_interactions(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
+pub fn handle_season_interactions(
+    mut match_res: ResMut<MatchResource>,
+    sel_sched_q: Query<(&Interaction, &SelectScheduleCardBtn), (Changed<Interaction>, With<Button>)>,
+    sel_tgt_q: Query<(&Interaction, &SelectScheduleTargetBtn), (Changed<Interaction>, With<Button>)>,
+    play_sched_q: Query<(&Interaction, &PlayScheduleCardBtn), (Changed<Interaction>, With<Button>)>,
+    cyc_starter_q: Query<(&Interaction, &CycleWeek1StarterBtn), (Changed<Interaction>, With<Button>)>,
+    buy_relic_q: Query<(&Interaction, &BuyShopRelicBtn), (Changed<Interaction>, With<Button>)>,
+    buy_coach_q: Query<(&Interaction, &BuyShopCoachCardBtn), (Changed<Interaction>, With<Button>)>,
+    shop_slot_q: Query<(&Interaction, &ShopSelectSlotBtn), (Changed<Interaction>, With<Button>)>,
+    buy_upg_q: Query<(&Interaction, &BuyShopUpgradeCardBtn), (Changed<Interaction>, With<Button>)>,
+    buy_cut_q: Query<(&Interaction, &BuyShopCutBasicBtn), (Changed<Interaction>, With<Button>)>,
+    new_season_q: Query<&Interaction, (Changed<Interaction>, With<StartNewSeasonBtn>)>,
+    exhibition_q: Query<&Interaction, (Changed<Interaction>, With<ToggleExhibitionModeBtn>)>,
+    reroll_draft_q: Query<&Interaction, (Changed<Interaction>, With<RerollDraftBtn>)>,
+) {
+    for (interaction, btn) in &sel_sched_q {
+        if *interaction == Interaction::Pressed {
+            match_res.selected_schedule_idx = btn.0;
+            match_res.setup_dirty = true;
+        }
+    }
+    for (interaction, btn) in &sel_tgt_q {
+        if *interaction == Interaction::Pressed {
+            match_res.select_schedule_target(btn.slot_index, btn.role);
+        }
+    }
+    for (interaction, btn) in &play_sched_q {
+        if *interaction == Interaction::Pressed {
+            match_res.choose_selected_turn_event(btn.0);
+        }
+    }
+    for (interaction, btn) in &cyc_starter_q {
+        if *interaction == Interaction::Pressed {
+            match_res.cycle_week1_starter(btn.slot);
+        }
+    }
+    for (interaction, btn) in &buy_relic_q {
+        if *interaction == Interaction::Pressed {
+            match_res.buy_shop_relic(btn.0);
+        }
+    }
+    for (interaction, btn) in &buy_coach_q {
+        if *interaction == Interaction::Pressed {
+            match_res.buy_shop_coach_card(btn.0);
+        }
+    }
+    for (interaction, btn) in &shop_slot_q {
+        if *interaction == Interaction::Pressed {
+            match_res.shop_target_slot = btn.0;
+            match_res.setup_dirty = true;
+        }
+    }
+    for (interaction, btn) in &buy_upg_q {
+        if *interaction == Interaction::Pressed {
+            match_res.buy_shop_upgrade_card(btn.0);
+        }
+    }
+    for (interaction, btn) in &buy_cut_q {
+        if *interaction == Interaction::Pressed {
+            match_res.buy_shop_cut_basic(btn.0);
+        }
+    }
+    for interaction in &new_season_q {
+        if *interaction == Interaction::Pressed {
+            match_res.begin_season_squad_draft();
+        }
+    }
+    for interaction in &exhibition_q {
+        if *interaction == Interaction::Pressed {
+            match_res.exit_to_exhibition_sandbox();
+        }
+    }
+    for interaction in &reroll_draft_q {
+        if *interaction == Interaction::Pressed {
+            match_res.reroll_current_draft();
+        }
+    }
+}
+
 pub fn handle_ui_interactions(
     mut match_res: ResMut<MatchResource>,
     mut ui_mats: ResMut<Assets<PersonaUiMaterial>>,
@@ -303,6 +443,7 @@ pub fn handle_ui_interactions(
                 Without<DraftChoiceBtn>,
                 Without<SkipDraftBtn>,
                 Without<CloseDraftBtn>,
+                Without<ToggleCoachGenderBtn>,
             ),
         ),
     >,
@@ -385,6 +526,7 @@ pub fn handle_ui_interactions(
         if *interaction == Interaction::Pressed
             && !match_res.draft_open
             && !match_res.setup_open
+            && matches!(match_res.match_state.phase, MatchPhase::CoachHuddle)
         {
             match_res.pending_card_uid = None;
             match_res.match_state.commit_huddle_and_kickoff();
@@ -393,8 +535,10 @@ pub fn handle_ui_interactions(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn handle_target_selection_inputs(
     mut match_res: ResMut<MatchResource>,
+    editor: Res<EditorState>,
     mut egui_ctx: EguiContexts,
     keys: Res<ButtonInput<KeyCode>>,
     mouse_btns: Res<ButtonInput<MouseButton>>,
@@ -404,30 +548,72 @@ pub fn handle_target_selection_inputs(
     choice_q: Query<(&Interaction, &TargetChoiceBtn), (Changed<Interaction>, With<Button>)>,
     cancel_q: Query<&Interaction, (Changed<Interaction>, With<CancelTargetBtn>)>,
     roster_q: Query<(&Interaction, &RosterTargetBtn), (Changed<Interaction>, With<Button>)>,
+    all_btns_q: Query<&Interaction, With<Button>>,
 ) {
-    if match_res.draft_open || match_res.setup_open {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch
+        || match_res.draft_open
+        || match_res.setup_open
+        || match_res.scoreboard_open
+        || editor.open
+    {
         return;
     }
+    let can_command = matches!(
+        match_res.match_state.phase,
+        MatchPhase::CoachHuddle | MatchPhase::LivePoint { .. }
+    );
     let Some(pending_uid) = match_res.pending_card_uid else {
         for (interaction, rbtn) in &roster_q {
-            if *interaction == Interaction::Pressed && rbtn.team == TeamSide::Player {
-                // Quick Focus Order cycle when clicking your own topbar chip outside targeting
-                if matches!(match_res.match_state.phase, MatchPhase::CoachHuddle) {
-                    let cur = match_res.player_focus_orders[rbtn.role.index()];
-                    let pos = os_core::FocusOrder::ALL
-                        .iter()
-                        .position(|o| *o == cur)
-                        .unwrap_or(0);
-                    let next =
-                        os_core::FocusOrder::ALL[(pos + 1) % os_core::FocusOrder::ALL.len()];
-                    match_res.set_player_focus(rbtn.role, next);
-                    return;
+            if *interaction == Interaction::Pressed && rbtn.team == TeamSide::Player && can_command {
+                let cur = match_res.player_focus_orders[rbtn.role.index()];
+                let pos = os_core::FocusOrder::ALL
+                    .iter()
+                    .position(|o| *o == cur)
+                    .unwrap_or(0);
+                let next =
+                    os_core::FocusOrder::ALL[(pos + 1) % os_core::FocusOrder::ALL.len()];
+                match_res.set_player_focus(rbtn.role, next);
+                return;
+            }
+        }
+        // Arena-edge click-to-move for Player Sideline Coach during CoachHuddle and LivePoint
+        if can_command
+            && (mouse_btns.just_pressed(MouseButton::Left)
+                || mouse_btns.just_pressed(MouseButton::Right))
+            && !egui_ctx.ctx_mut().wants_pointer_input()
+            && !all_btns_q.iter().any(|i| *i != Interaction::None)
+        {
+            if let (Ok(win), Ok((cam, cam_tf))) = (windows.get_single(), camera_q.get_single()) {
+                if let Some(cursor) = win.cursor_position() {
+                    let dock_visible = !editor.open
+                        && !match_res.setup_open
+                        && !match_res.draft_open
+                        && !match_res.scoreboard_open
+                        && !matches!(match_res.match_state.phase, MatchPhase::MatchOver { .. });
+                    let max_y = if dock_visible {
+                        win.height() - HUD_BOTTOM_DOCK_H
+                    } else {
+                        win.height()
+                    };
+                    if cursor.y > HUD_TOPBAR_H && cursor.y < max_y {
+                        if let Ok(world_pt) = cam.viewport_to_world_2d(cam_tf, cursor) {
+                            let arena_pt = vp.to_arena(world_pt);
+                            if match_res
+                                .match_state
+                                .command_coach_move(TeamSide::Player, arena_pt)
+                            {
+                                let target_pos =
+                                    match_res.match_state.arena.player_sideline_coach.target_pos;
+                                match_res.coach_waypoint = Some((target_pos, 0.75));
+                            }
+                        }
+                    }
                 }
             }
         }
         return;
     };
-    if !matches!(match_res.match_state.phase, MatchPhase::CoachHuddle) {
+    if !can_command {
         match_res.pending_card_uid = None;
         match_res.hand_dirty = true;
         return;
@@ -565,8 +751,12 @@ pub fn handle_keyboard_shortcuts(
     keys: Res<ButtonInput<KeyCode>>,
     mut match_res: ResMut<MatchResource>,
     mut editor: ResMut<EditorState>,
+    data_dir: Res<crate::editor::DataDirResource>,
     mut egui_ctx: EguiContexts,
 ) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        return;
+    }
     let ctx = egui_ctx.ctx_mut();
     if keys.just_pressed(KeyCode::F1) && !ctx.wants_keyboard_input() {
         editor.open = !editor.open;
@@ -575,8 +765,18 @@ pub fn handle_keyboard_shortcuts(
             match_res.scoreboard_dirty = true;
             match_res.close_setup();
             match_res.close_draft();
-        } else if editor.lab_initialized {
-            crate::editor::exit_lab_arena(&mut editor, &mut match_res);
+        } else {
+            if editor.dirty {
+                if let Err(err) = os_core::save_data_dir(&data_dir.0) {
+                    editor.status_msg = format!("Save err: {}", err);
+                } else {
+                    editor.dirty = false;
+                    editor.status_msg = "Saved to assets/data/*.json".to_string();
+                }
+            }
+            if editor.lab_initialized {
+                crate::editor::exit_lab_arena(&mut editor, &mut match_res);
+            }
         }
         return;
     }
@@ -632,18 +832,23 @@ pub fn handle_keyboard_shortcuts(
         return;
     }
 
-    if !matches!(match_res.match_state.phase, MatchPhase::CoachHuddle) {
+    let is_huddle = matches!(match_res.match_state.phase, MatchPhase::CoachHuddle);
+    let can_command = matches!(
+        match_res.match_state.phase,
+        MatchPhase::CoachHuddle | MatchPhase::LivePoint { .. }
+    );
+    if !can_command {
         return;
     }
 
-    if keys.just_pressed(KeyCode::Space) || keys.just_pressed(KeyCode::KeyK) {
+    if is_huddle && (keys.just_pressed(KeyCode::Space) || keys.just_pressed(KeyCode::KeyK)) {
         match_res.pending_card_uid = None;
         match_res.match_state.commit_huddle_and_kickoff();
         match_res.hand_dirty = true;
         return;
     }
 
-    if keys.just_pressed(KeyCode::KeyZ) || keys.just_pressed(KeyCode::Backspace) {
+    if is_huddle && (keys.just_pressed(KeyCode::KeyZ) || keys.just_pressed(KeyCode::Backspace)) {
         match_res.pending_card_uid = None;
         if match_res.match_state.unqueue_coach_card(TeamSide::Player) {
             match_res.hand_dirty = true;
@@ -664,6 +869,20 @@ pub fn handle_keyboard_shortcuts(
             {
                 trigger_hand_card_click(&mut match_res, uid);
             }
+        }
+    }
+
+    let emote_keys = [
+        (KeyCode::Digit4, os_core::CoachEmote::Point),
+        (KeyCode::Digit5, os_core::CoachEmote::Taunt),
+        (KeyCode::Digit6, os_core::CoachEmote::Frustrated),
+        (KeyCode::Digit7, os_core::CoachEmote::Cheer),
+    ];
+    for (kc, emote) in emote_keys {
+        if keys.just_pressed(kc) {
+            match_res
+                .match_state
+                .trigger_coach_emote(TeamSide::Player, emote);
         }
     }
 }

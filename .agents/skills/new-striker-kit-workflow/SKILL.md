@@ -10,7 +10,7 @@ Use this skill whenever implementing or replacing a Striker's archetype kits (e.
 ## 10-Step Execution Checklist
 
 ### Step 1: Spec Audit & Cost Tiers (`crates/os_core/src/strikers/<slug>.rs`, `cards.rs`, `blueprint.rs`)
-- Apply exact stamina tiers: Low -> `10.0`, Medium -> `25.0`, High -> `50.0`.
+- Apply exact stamina tiers: Low -> `10.0`, Medium -> `20.0`, High -> `30.0`.
 - Reuse `CardEffect::Blueprint(MoveBlueprint)` (`crates/os_core/src/blueprint.rs`) and existing shared mechanics when referenced (`Burn` + `combust_on_hit` / `MoveTag::Combust`, `take_aim: true` / `MoveTag::Sniper`, `StatusKind::Tempo`, `Weight Shift` stances, `PerformancePressure`) so common abilities don't require editing `cards.rs`, `ai.rs`, `arena_view.rs`, or `editor.rs`.
 - Allow offensive abilities to target **both** enemy Strikers and `MoveTarget::Core` unless the ability is purely self/ally utility.
 - Never invent unrequested mechanics or off-identity teleports/weapons (e.g., Juliette stays a grounded martial fighter; Estelle casts crystal magic with zero firearms).

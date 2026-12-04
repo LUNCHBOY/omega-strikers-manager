@@ -22,9 +22,9 @@
         "MeleeStrike": {
           "range": 152.0,
           "half_width": 58.0,
-          "damage": 135.0,
-          "knockback": 260.0,
-          "core_speed": 880.0,
+          "damage": 122.0,
+          "knockback": 292.0,
+          "core_speed": 872.0,
           "is_radial": false,
           "strike_mod": {
             "hits": 1,
@@ -56,7 +56,17 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -78,7 +88,7 @@
       "Burn"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -87,9 +97,9 @@
         "DashHit": {
           "distance": 240.0,
           "speed": 960.0,
-          "damage": 155.0,
-          "knockback": 305.0,
-          "core_speed": 910.0,
+          "damage": 142.0,
+          "knockback": 322.0,
+          "core_speed": 902.0,
           "shield_self": false,
           "dash_mod": {
             "hits": 1,
@@ -123,7 +133,7 @@
       "CoreCtrl"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -132,9 +142,9 @@
         "SpawnFireRing": {
           "radius": 195.0,
           "thickness": 36.0,
-          "duration": 5.5,
-          "slam_damage": 195.0,
-          "slam_knockback": 310.0,
+          "duration": 4.5,
+          "slam_damage": 178.0,
+          "slam_knockback": 358.0,
           "burn_on_cross": 1.0
         }
       }
@@ -157,7 +167,7 @@
       "Combust"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -166,15 +176,15 @@
         "MeleeStrike": {
           "range": 205.0,
           "half_width": 205.0,
-          "damage": 275.0,
-          "knockback": 555.0,
-          "core_speed": 1080.0,
+          "damage": 190.0,
+          "knockback": 372.0,
+          "core_speed": 1110.0,
           "is_radial": false,
           "strike_mod": {
             "hits": 1,
             "burn_on_hit": 0.0,
             "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 105.0,
+            "bonus_kb_per_burn": 45.0,
             "splash_burn_radius": 0.0,
             "splash_burn_stacks": 0.0,
             "refund_stam_if_burned": 0.0,
@@ -200,13 +210,23 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
     ],
     "exhausts": false,
-    "summary": "180° front roundhouse kick [Combust]: detonates all Burn before knockback."
+    "summary": "180Â° front roundhouse kick [Combust]: detonates all Burn before knockback."
   },
   {
     "id": "JulietteTempoPunch",
@@ -232,9 +252,9 @@
         "MeleeStrike": {
           "range": 152.0,
           "half_width": 58.0,
-          "damage": 135.0,
-          "knockback": 260.0,
-          "core_speed": 880.0,
+          "damage": 122.0,
+          "knockback": 292.0,
+          "core_speed": 872.0,
           "is_radial": false,
           "strike_mod": {
             "hits": 1,
@@ -266,7 +286,17 @@
             "tempo_gain_on_hit": 1,
             "tempo_self_draw_req": 1,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -289,7 +319,7 @@
       "Combo"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -298,9 +328,9 @@
         "DashHit": {
           "distance": 240.0,
           "speed": 960.0,
-          "damage": 155.0,
-          "knockback": 305.0,
-          "core_speed": 910.0,
+          "damage": 142.0,
+          "knockback": 322.0,
+          "core_speed": 902.0,
           "shield_self": false,
           "dash_mod": {
             "hits": 1,
@@ -335,7 +365,7 @@
       "Combo"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 3,
     "draw_on_play": 0,
@@ -344,18 +374,18 @@
         "TempoFlurry": {
           "flurry_range": 152.0,
           "flurry_half_width": 62.0,
-          "flurry_hits": 3,
-          "flurry_damage": 60.0,
-          "flurry_knockback": 175.0,
+          "flurry_hits": 4,
+          "flurry_damage": 15.0,
+          "flurry_knockback": 34.0,
           "kick_radius": 158.0,
-          "kick_damage": 168.0,
-          "kick_knockback": 450.0,
-          "core_speed": 990.0
+          "kick_damage": 68.0,
+          "kick_knockback": 240.0,
+          "core_speed": 825.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Req Tempo 3. Flurry + 360° roundhouse finisher (+1 Tempo per part that hits)."
+    "summary": "Req Tempo 3. Flurry + 360Â° roundhouse finisher (+1 Tempo per part that hits)."
   },
   {
     "id": "JulietteTempoCounter",
@@ -371,7 +401,7 @@
       "Tempo"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 2,
     "draw_on_play": 0,
@@ -379,7 +409,7 @@
       {
         "ApplySelfStatus": {
           "status": "CounterStance",
-          "duration": 2.35,
+          "duration": 0.88,
           "potency": 1.0
         }
       }
@@ -410,9 +440,9 @@
         "MeleeStrike": {
           "range": 152.0,
           "half_width": 58.0,
-          "damage": 135.0,
-          "knockback": 260.0,
-          "core_speed": 880.0,
+          "damage": 122.0,
+          "knockback": 292.0,
+          "core_speed": 872.0,
           "is_radial": false,
           "strike_mod": {
             "hits": 1,
@@ -444,7 +474,17 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": true,
-            "uncancellable_in_defense": true
+            "uncancellable_in_defense": true,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -466,7 +506,7 @@
       "WeightShift"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -475,9 +515,9 @@
         "DashHit": {
           "distance": 240.0,
           "speed": 960.0,
-          "damage": 155.0,
-          "knockback": 305.0,
-          "core_speed": 910.0,
+          "damage": 142.0,
+          "knockback": 322.0,
+          "core_speed": 902.0,
           "shield_self": false,
           "dash_mod": {
             "hits": 1,
@@ -512,7 +552,7 @@
       "Defense"
     ],
     "target_rule": "EnemyCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -520,10 +560,10 @@
       {
         "JudoGrapple": {
           "range": 148.0,
-          "throw_damage": 140.0,
-          "throw_knockback": 465.0,
-          "hold_damage": 70.0,
-          "hold_duration": 1.85
+          "throw_damage": 160.0,
+          "throw_knockback": 388.0,
+          "hold_damage": 90.0,
+          "hold_duration": 1.65
         }
       }
     ],
@@ -545,7 +585,7 @@
       "WeightShift"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -554,8 +594,8 @@
         "LeapSlam": {
           "radius": 142.0,
           "damage": 225.0,
-          "knockback": 465.0,
-          "core_speed": 980.0,
+          "knockback": 412.0,
+          "core_speed": 1045.0,
           "spawn_creation": false,
           "burn_aoe": 0.0,
           "ignite_core": false
@@ -588,12 +628,12 @@
           "count": 3,
           "spread_rad": 0.0,
           "burst_interval": 0.1,
-          "speed": 860.0,
-          "radius": 12.0,
-          "lifetime": 0.56,
-          "damage": 37.0,
-          "knockback": 125.0,
-          "core_speed": 755.0,
+          "speed": 1680.0,
+          "radius": 14.0,
+          "lifetime": 0.64,
+          "damage": 38.0,
+          "knockback": 116.0,
+          "core_speed": 880.0,
           "pierce_players": false,
           "slow_on_hit": false,
           "burn_stacks": 1.0,
@@ -608,7 +648,7 @@
       }
     ],
     "exhausts": false,
-    "summary": "Shoot 3 small fireballs. Each adds 1 Burn with low knockback."
+    "summary": "Shoot 3 small fast fireballs. Each adds 1 Burn with low knockback."
   },
   {
     "id": "KaiBlazingPace",
@@ -624,15 +664,15 @@
       "Mobility"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "StartBlazingTrail": {
-          "duration": 3.0,
-          "haste_potency": 1.32,
+          "duration": 3.3,
+          "haste_potency": 1.34,
           "trail_radius": 34.0,
           "segment_lifetime": 2.4,
           "burn_stacks": 1.0
@@ -655,20 +695,20 @@
       "Burn"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "SpawnIgnitionZone": {
-          "max_cast_range": 460.0,
-          "radius": 112.0,
-          "fuse_delay": 0.5,
+          "max_cast_range": 500.0,
+          "radius": 122.0,
+          "fuse_delay": 0.44,
           "active_duration": 0.38,
-          "damage": 92.0,
-          "knockback": 165.0,
-          "core_speed": 785.0,
+          "damage": 94.0,
+          "knockback": 182.0,
+          "core_speed": 835.0,
           "burn_stacks": 2.0
         }
       }
@@ -690,7 +730,7 @@
       "Combust"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -700,12 +740,12 @@
           "count": 1,
           "spread_rad": 0.0,
           "burst_interval": 0.0,
-          "speed": 1120.0,
-          "radius": 28.0,
-          "lifetime": 0.82,
-          "damage": 158.0,
-          "knockback": 385.0,
-          "core_speed": 980.0,
+          "speed": 1420.0,
+          "radius": 56.0,
+          "lifetime": 1.1,
+          "damage": 218.0,
+          "knockback": 342.0,
+          "core_speed": 945.0,
           "pierce_players": false,
           "slow_on_hit": false,
           "burn_stacks": 0.0,
@@ -714,13 +754,13 @@
           "homing_strength": 0.0,
           "ally_shield_on_pass": 0.0,
           "curve_spin": 0.0,
-          "explode_radius": 138.0,
+          "explode_radius": 185.0,
           "combust_on_hit": true
         }
       }
     ],
     "exhausts": false,
-    "summary": "Fast long-range giant fireball. AoE explosion on impact that Combusts Burn."
+    "summary": "Fast long-range massive fireball. AoE explosion on impact that Combusts Burn."
   },
   {
     "id": "KaiMarksmanBolt",
@@ -745,12 +785,12 @@
           "count": 1,
           "spread_rad": 0.0,
           "burst_interval": 0.0,
-          "speed": 1180.0,
-          "radius": 14.0,
-          "lifetime": 0.95,
+          "speed": 1850.0,
+          "radius": 18.0,
+          "lifetime": 0.85,
           "damage": 110.0,
-          "knockback": 215.0,
-          "core_speed": 880.0,
+          "knockback": 214.0,
+          "core_speed": 935.0,
           "pierce_players": false,
           "slow_on_hit": false,
           "burn_stacks": 0.0,
@@ -765,7 +805,7 @@
       }
     ],
     "exhausts": false,
-    "summary": "Sniper [Take Aim 0-100]: Long-range bolt hitting first target. Empowered at 100."
+    "summary": "Sniper [Take Aim 0-100]: Long-range high-velocity bolt hitting first target. Empowered at 100."
   },
   {
     "id": "KaiFireWall",
@@ -781,22 +821,22 @@
       "CoreCtrl"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "SpawnFireWall": {
-          "forward_offset": 88.0,
+          "forward_offset": 115.0,
           "half_length": 118.0,
           "thickness": 24.0,
-          "duration": 5.5
+          "duration": 5.7
         }
       }
     ],
     "exhausts": false,
-    "summary": "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0°, ±30°)."
+    "summary": "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0Â°, Â±30Â°)."
   },
   {
     "id": "KaiSprint",
@@ -812,7 +852,7 @@
       "Sniper"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -842,7 +882,7 @@
       "Mobility"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -851,17 +891,17 @@
         "AerialSalvo": {
           "leap_duration": 0.58,
           "apex_height": 96.0,
-          "bolt_speed": 1280.0,
-          "bolt_radius": 16.0,
-          "bolt_lifetime": 1.6,
-          "bolt_damage": 104.0,
-          "bolt_knockback": 240.0,
-          "core_speed": 940.0
+          "bolt_speed": 1400.0,
+          "bolt_radius": 32.0,
+          "bolt_lifetime": 1.45,
+          "bolt_damage": 174.0,
+          "bolt_knockback": 246.0,
+          "core_speed": 955.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Leap high, becoming Untargetable, and blast twin bolts across the entire map."
+    "summary": "Leap high, becoming Untargetable, and blast twin large bolts across the entire map."
   },
   {
     "id": "KaiCalledShot",
@@ -887,12 +927,12 @@
           "count": 1,
           "spread_rad": 0.0,
           "burst_interval": 0.0,
-          "speed": 920.0,
-          "radius": 15.0,
-          "lifetime": 0.68,
+          "speed": 1780.0,
+          "radius": 18.0,
+          "lifetime": 0.78,
           "damage": 110.0,
-          "knockback": 215.0,
-          "core_speed": 880.0,
+          "knockback": 214.0,
+          "core_speed": 985.0,
           "pierce_players": false,
           "slow_on_hit": false,
           "burn_stacks": 0.0,
@@ -907,14 +947,14 @@
       },
       {
         "ShoutAllyPressure": {
-          "radius": 380.0,
+          "radius": 440.0,
           "stacks": 1.0,
-          "duration": 7.5
+          "duration": 8.5
         }
       }
     ],
     "exhausts": false,
-    "summary": "Fire a mid-range bolt and shout to apply 1 Performance Pressure to nearby allies."
+    "summary": "Fire a high-speed bolt and shout to apply 1 Performance Pressure to nearby allies."
   },
   {
     "id": "KaiPickUpThePace",
@@ -931,7 +971,7 @@
       "Support"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -939,15 +979,15 @@
       {
         "ApplySelfStatus": {
           "status": "Haste",
-          "duration": 3.0,
-          "potency": 1.32
+          "duration": 4.4,
+          "potency": 1.4
         }
       },
       {
         "ShoutAllyPressure": {
-          "radius": 410.0,
+          "radius": 470.0,
           "stacks": 1.0,
-          "duration": 7.5
+          "duration": 8.5
         }
       }
     ],
@@ -969,18 +1009,18 @@
       "Defense"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "MeleeStrike": {
-          "range": 260.0,
-          "half_width": 260.0,
-          "damage": 128.0,
-          "knockback": 230.0,
-          "core_speed": 885.0,
+          "range": 280.0,
+          "half_width": 280.0,
+          "damage": 140.0,
+          "knockback": 258.0,
+          "core_speed": 960.0,
           "is_radial": true,
           "strike_mod": {
             "hits": 1,
@@ -1012,15 +1052,25 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       },
       {
         "ShoutAllyPressure": {
-          "radius": 260.0,
+          "radius": 310.0,
           "stacks": 1.0,
-          "duration": 7.5
+          "duration": 8.5
         }
       }
     ],
@@ -1040,397 +1090,20 @@
       "ShotCaller"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "ActivateKingsPlan": {
-          "duration": 6.0,
+          "duration": 6.4,
           "self_pressure_stacks": 3.0
         }
       }
     ],
     "exhausts": false,
     "summary": "Gain 3 Performance Pressure and Breakdown immunity, but abilities stop pressuring allies."
-  },
-  {
-    "id": "Bamboozle",
-    "name": "Bamboozle",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Wall"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnCreation": {
-          "radius": 54.0,
-          "duration": 4.8
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Drop a blocking Tofu barrier near target."
-  },
-  {
-    "id": "Slipperiest",
-    "name": "Slipperiest",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainRollMomentum": {
-          "stacks": 1.0,
-          "duration": 4.5
-        }
-      },
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.2
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 265.0,
-          "speed": 780.0,
-          "damage": 135.0,
-          "knockback": 325.0,
-          "core_speed": 870.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Haste",
-          "duration": 2.0,
-          "potency": 1.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Roll through target gaining 1 Dodge, Haste & Roll Momentum."
-  },
-  {
-    "id": "Somersault",
-    "name": "Somersault",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Mobility",
-      "Wall"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainRollMomentum": {
-          "stacks": 1.0,
-          "duration": 4.5
-        }
-      },
-      {
-        "LeapSlam": {
-          "radius": 98.0,
-          "damage": 225.0,
-          "knockback": 460.0,
-          "core_speed": 880.0,
-          "spawn_creation": true,
-          "burn_aoe": 0.0,
-          "ignite_core": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Aerial roll-slam onto target and drop a Tofu barrier."
-  },
-  {
-    "id": "Barrage",
-    "name": "Barrage",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Burn"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 3,
-          "spread_rad": 0.22,
-          "burst_interval": 0.0,
-          "speed": 800.0,
-          "radius": 15.0,
-          "lifetime": 0.9,
-          "damage": 88.0,
-          "knockback": 180.0,
-          "core_speed": 800.0,
-          "pierce_players": false,
-          "slow_on_hit": false,
-          "burn_stacks": 1.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Fire 3 rapid fireballs inflicting 1 Burn each."
-  },
-  {
-    "id": "BlazingPace",
-    "name": "Blazing Pace",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support",
-      "Mobility"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplySelfStatus": {
-          "status": "Haste",
-          "duration": 2.8,
-          "potency": 1.3
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Empowered",
-          "duration": 2.4,
-          "potency": 1.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain major Haste and Empowered."
-  },
-  {
-    "id": "GigaBlast",
-    "name": "Giga Blast",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Burn"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 980.0,
-          "radius": 30.0,
-          "lifetime": 1.25,
-          "damage": 255.0,
-          "knockback": 510.0,
-          "core_speed": 1020.0,
-          "pierce_players": true,
-          "slow_on_hit": false,
-          "burn_stacks": 4.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Giant piercing hellfire blast (+4 Burn) launching Core."
-  },
-  {
-    "id": "PiercingShot",
-    "name": "Piercing Shot",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Sniper"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 780.0,
-          "half_width": 40.0,
-          "damage": 165.0,
-          "knockback": 340.0,
-          "core_speed": 960.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Snipe target with a long-range crystal beam."
-  },
-  {
-    "id": "RoseWarp",
-    "name": "Rose Warp",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "CoreCtrl",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.5
-        }
-      },
-      {
-        "BlinkAndShoot": {
-          "damage": 145.0,
-          "knockback": 280.0,
-          "core_speed": 950.0,
-          "spin_overcharge": true,
-          "refund_stam_on_core": 5.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain 1 Dodge, teleport near target and shoot."
-  },
-  {
-    "id": "CrystalThorns",
-    "name": "Crystal Thorns",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Freeze"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 3,
-          "spread_rad": 0.3,
-          "burst_interval": 0.0,
-          "speed": 920.0,
-          "radius": 17.0,
-          "lifetime": 1.0,
-          "damage": 135.0,
-          "knockback": 280.0,
-          "core_speed": 940.0,
-          "pierce_players": true,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 1.5,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Fire 3 piercing icy bolts that Chill enemies."
   },
   {
     "id": "BewitchingBeam",
@@ -1442,51 +1115,169 @@
     "origin": "Signature",
     "category": "RangedPlay",
     "tags": [
-      "Hex",
-      "Support"
+      "Hex"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 10.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "InstantBeam": {
-          "range": 680.0,
-          "half_width": 32.0,
-          "damage": 155.0,
-          "knockback": 280.0,
-          "core_speed": 850.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Supercharged",
-          "duration": 3.0,
-          "potency": 0.85,
-          "all_allies": false
-        }
-      },
-      {
-        "ApplyEnemyStatus": {
-          "status": "Slowed",
-          "duration": 2.4,
-          "potency": 1.0
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 460.0,
+            "half_width": 28.0,
+            "damage": 80.0,
+            "knockback": 170.0,
+            "core_speed": 835.0,
+            "is_radial": false,
+            "is_beam": true,
+            "shrink_secs": 4.6,
+            "curse_stacks_on_hit": 1,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Supercharge an ally, or hit and Slow an enemy."
+    "summary": "Medium-range beam: light knockback, Shrinks target, and applies 1 Curse."
   },
   {
-    "id": "FlutterFly",
-    "name": "Flutter Fly",
+    "id": "EraBewitchingPulse",
+    "name": "Bewitching Pulse",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Era",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Hex"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 2,
+            "swing_interval": 0.24,
+            "range": 185.0,
+            "half_width": 185.0,
+            "damage": 69.0,
+            "knockback": 200.0,
+            "core_speed": 825.0,
+            "is_radial": true,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 1,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Pulse twice around Era, knocking back foes and applying 1 Curse each."
+  },
+  {
+    "id": "EraDarkPotents",
+    "name": "Dark Potents",
     "owner": {
       "Striker": "Striker"
     },
@@ -1494,36 +1285,53 @@
     "origin": "Signature",
     "category": "TempoPlay",
     "tags": [
-      "Support",
-      "Mobility"
+      "Hex",
+      "CoreCtrl"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "ApplyAllyStatus": {
-          "status": "Haste",
-          "duration": 2.8,
-          "potency": 1.3,
-          "all_allies": true
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 70.0,
-          "per_combo": 0.0
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.54,
+          "stop_core_on_cast": true,
+          "curse_all_enemies": 1,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Give your whole team Haste. Era gains Guard."
+    "summary": "Channel to halt the Core dead and apply 1 Curse to every enemy."
   },
   {
-    "id": "MagicMaelstrom",
-    "name": "Magic Maelstrom",
+    "id": "EraEvilVortex",
+    "name": "Evil Vortex",
     "owner": {
       "Striker": "Striker"
     },
@@ -1534,49 +1342,83 @@
       "Hex"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 390.0,
-          "radius": 52.0,
-          "lifetime": 2.0,
-          "damage": 235.0,
-          "knockback": 485.0,
-          "core_speed": 930.0,
-          "pierce_players": true,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": true,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
+        "Blueprint": {
+          "projectile": {
+            "count": 1,
+            "burst_interval": 0.0,
+            "spread_rad": 0.0,
+            "speed": 1020.0,
+            "radius": 58.0,
+            "lifetime": 1.55,
+            "damage": 132.0,
+            "knockback": 298.0,
+            "core_speed": 875.0,
+            "pierce_players": true,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_mark_secs": 0.0,
+            "stun_secs": 0.0,
+            "seek_marked": false,
+            "per_marked_target": false,
+            "stop_core_dead": false,
+            "charge_windup_bonus": 0.0,
+            "pierce_core": true,
+            "curse_stacks_on_hit": 1,
+            "ally_empower_on_pass": 0,
+            "scale_radius_per_swarm": 0.0,
+            "scale_dmg_pct_per_swarm": 0.0,
+            "consume_all_swarm": false
+          },
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.54,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Launch a giant piercing Hex vortex."
+    "summary": "Channel and unleash a cross-map storm that knocks back & Curses all hit."
   },
   {
-    "id": "KaiScorchingBolt",
-    "name": "Scorching Bolt",
+    "id": "EraEnchantingBeam",
+    "name": "Enchanting Beam",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Kai",
+    "striker_hint": "Era",
     "origin": "Signature",
     "category": "RangedPlay",
     "tags": [
-      "Burn"
+      "Support"
     ],
     "target_rule": "CoreOrCharacter",
     "stamina_cost": 10.0,
@@ -1585,1260 +1427,1446 @@
     "draw_on_play": 0,
     "effects": [
       {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 960.0,
-          "radius": 17.0,
-          "lifetime": 1.05,
-          "damage": 145.0,
-          "knockback": 260.0,
-          "core_speed": 870.0,
-          "pierce_players": false,
-          "slow_on_hit": true,
-          "burn_stacks": 3.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 460.0,
+            "half_width": 28.0,
+            "damage": 80.0,
+            "knockback": 170.0,
+            "core_speed": 835.0,
+            "is_radial": false,
+            "is_beam": true,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 1,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "High-speed rail firebolt inflicting 3 Burn and Slow."
+    "summary": "Medium-range beam: light knockback and grants 1 Empowered to passed allies."
   },
   {
-    "id": "KaiFlameTempo",
-    "name": "Flame Tempo",
+    "id": "EraEnchantingPulse",
+    "name": "Enchanting Pulse",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Kai",
+    "striker_hint": "Era",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Support"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 2,
+            "swing_interval": 0.24,
+            "range": 185.0,
+            "half_width": 185.0,
+            "damage": 69.0,
+            "knockback": 200.0,
+            "core_speed": 825.0,
+            "is_radial": true,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 1,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Pulse twice around Era, knocking back foes and granting Era & nearby allies +1 Empowered each."
+  },
+  {
+    "id": "EraBrightPotents",
+    "name": "Bright Potents",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Era",
     "origin": "Signature",
     "category": "TempoPlay",
     "tags": [
-      "Burn",
-      "Mobility"
+      "Support",
+      "CoreCtrl"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
+    "draw_on_play": 0,
     "effects": [
       {
-        "ApplySelfStatus": {
-          "status": "Haste",
-          "duration": 2.6,
-          "potency": 1.15
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "WildfireAura",
-          "duration": 4.2,
-          "potency": 2.0
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.5,
+          "stop_core_on_cast": true,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 1,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Draw 1. Gain Haste and Burn-splashing hits."
+    "summary": "Channel to halt the Core dead and grant 1 Empowered to all allies (including Era)."
   },
   {
-    "id": "KaiIgniteBarrage",
-    "name": "Blazing Curve",
+    "id": "EraSacredVortex",
+    "name": "Sacred Vortex",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Kai",
+    "striker_hint": "Era",
     "origin": "Signature",
     "category": "RangedPlay",
     "tags": [
-      "Burn",
+      "Support"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 30.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": {
+            "count": 1,
+            "burst_interval": 0.0,
+            "spread_rad": 0.0,
+            "speed": 1020.0,
+            "radius": 58.0,
+            "lifetime": 1.55,
+            "damage": 132.0,
+            "knockback": 298.0,
+            "core_speed": 875.0,
+            "pierce_players": true,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_mark_secs": 0.0,
+            "stun_secs": 0.0,
+            "seek_marked": false,
+            "per_marked_target": false,
+            "stop_core_dead": false,
+            "charge_windup_bonus": 0.0,
+            "pierce_core": true,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_pass": 1,
+            "scale_radius_per_swarm": 0.0,
+            "scale_dmg_pct_per_swarm": 0.0,
+            "consume_all_swarm": false
+          },
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.54,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Channel and unleash a cross-map storm that knocks back foes & Empowers passed allies."
+  },
+  {
+    "id": "EraButterfly",
+    "name": "Butterfly",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Era",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Swarm"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 208.0,
+            "half_width": 208.0,
+            "damage": 92.0,
+            "knockback": 225.0,
+            "core_speed": 935.0,
+            "is_radial": true,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 1,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Small light AoE knockback around Era and gain +1 Swarm stack."
+  },
+  {
+    "id": "EraSwarmRelease",
+    "name": "Swarm Release",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Era",
+    "origin": "Signature",
+    "category": "RangedPlay",
+    "tags": [
+      "Swarm"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 590.0,
+          "swarm_release_damage": 112.0,
+          "swarm_release_knockback": 290.0,
+          "swarm_release_core_speed": 960.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Consume all Swarm: send 1+Swarm butterflies sequentially at enemies in a large AoE."
+  },
+  {
+    "id": "EraSwarmFlight",
+    "name": "Swarm Flight",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Era",
+    "origin": "Signature",
+    "category": "DefensePlay",
+    "tags": [
+      "Swarm",
+      "Defense"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 1.65,
+          "swarm_flight_per_stack_secs": 0.42
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Fly intangible while still casting abilities (+0.42s per Swarm); +1 Swarm on landing."
+  },
+  {
+    "id": "EraSwarmDestruction",
+    "name": "Swarm Destruction",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Era",
+    "origin": "Signature",
+    "category": "RangedPlay",
+    "tags": [
+      "Swarm"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 30.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": {
+            "count": 1,
+            "burst_interval": 0.0,
+            "spread_rad": 0.0,
+            "speed": 1020.0,
+            "radius": 58.0,
+            "lifetime": 1.55,
+            "damage": 132.0,
+            "knockback": 298.0,
+            "core_speed": 875.0,
+            "pierce_players": true,
+            "slow_on_hit": false,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "apply_mark_secs": 0.0,
+            "stun_secs": 0.0,
+            "seek_marked": false,
+            "per_marked_target": false,
+            "stop_core_dead": false,
+            "charge_windup_bonus": 0.0,
+            "pierce_core": true,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_pass": 0,
+            "scale_radius_per_swarm": 16.0,
+            "scale_dmg_pct_per_swarm": 0.25,
+            "consume_all_swarm": true
+          },
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.54,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Channel and unleash a cross-map storm whose size and damage scale with Swarm stacks (consumes Swarm)."
+  },
+  {
+    "id": "BellRinger",
+    "name": "Bell Ringer",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Berserker",
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 150.0,
+            "half_width": 150.0,
+            "damage": 164.0,
+            "knockback": 385.0,
+            "core_speed": 890.0,
+            "is_radial": true,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.84,
+            "edge_sweetspot_dmg_mult": 1.48,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Circular swing dealing extra edge damage. Blood Rage: knockback scales with missing HP."
+  },
+  {
+    "id": "XFuriousPunch",
+    "name": "Furious Punch",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Berserker",
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 175.0,
+            "half_width": 78.0,
+            "damage": 174.0,
+            "knockback": 340.0,
+            "core_speed": 955.0,
+            "is_radial": false,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.65,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Short-range punch. Blood Rage: gains scaling Lifesteal as HP drops."
+  },
+  {
+    "id": "XBullLunge",
+    "name": "Bull Lunge",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "RushPlay",
+    "tags": [
+      "Berserker",
+      "Mobility"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": {
+            "distance": 235.0,
+            "speed": 840.0,
+            "damage": 155.0,
+            "knockback": 370.0,
+            "core_speed": 900.0,
+            "shield_self": false,
+            "wall_bounce": false,
+            "stop_on_first_hit": false,
+            "stop_core_dead": false,
+            "grapple_stun_secs": 0.0,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "pinball_max_bounces": 0,
+            "pinball_duration": 0.0,
+            "drag_targets": true,
+            "blood_rage_range_mult": 0.84,
+            "headhunter_speed_per_ko": 0.0
+          },
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Short dash dragging hit targets along. Blood Rage: bonus dash range when low HP."
+  },
+  {
+    "id": "XBloodGod",
+    "name": "Blood God",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "TempoPlay",
+    "tags": [
+      "Berserker",
+      "Support"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 30.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": true,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.8,
+          "draw_cards": 4,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Drain 80% max HP (clamped to 1 HP), refill Stamina to full, and draw 4 cards."
+  },
+  {
+    "id": "XChainWhip",
+    "name": "Chain Whip",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Slayer",
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 2,
+            "swing_interval": 0.18,
+            "range": 245.0,
+            "half_width": 56.0,
+            "damage": 74.0,
+            "knockback": 178.0,
+            "core_speed": 765.0,
+            "is_radial": false,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 26.0,
+            "headhunter_range_per_ko": 26.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Twin sequential left/right chain snaps. Headhunter: range increases with KOs."
+  },
+  {
+    "id": "XDeathringer",
+    "name": "Deathringer",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Slayer",
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 150.0,
+            "half_width": 150.0,
+            "damage": 164.0,
+            "knockback": 385.0,
+            "core_speed": 890.0,
+            "is_radial": true,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.1,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.24,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Circular cleave dealing extra edge damage. Headhunter: cast speed scales with KOs."
+  },
+  {
+    "id": "XDeathcharge",
+    "name": "Deathcharge",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "RushPlay",
+    "tags": [
+      "Slayer",
+      "Mobility"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": {
+            "distance": 235.0,
+            "speed": 840.0,
+            "damage": 155.0,
+            "knockback": 370.0,
+            "core_speed": 900.0,
+            "shield_self": false,
+            "wall_bounce": false,
+            "stop_on_first_hit": false,
+            "stop_core_dead": false,
+            "grapple_stun_secs": 0.0,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "pinball_max_bounces": 0,
+            "pinball_duration": 0.0,
+            "drag_targets": true,
+            "blood_rage_range_mult": 0.0,
+            "headhunter_speed_per_ko": 165.0
+          },
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Short dash dragging hit targets along. Headhunter: dash speed scales with KOs."
+  },
+  {
+    "id": "XSlayer",
+    "name": "Slayer",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "TempoPlay",
+    "tags": [
+      "Slayer",
+      "Support"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 30.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 15.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Gain temporary all-stat boosts for 15s scaling with Headhunter KOs."
+  },
+  {
+    "id": "XPull",
+    "name": "Pull",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "StrikePlay",
+    "tags": [
+      "Wall",
       "CoreCtrl"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 880.0,
-          "radius": 20.0,
-          "lifetime": 1.15,
-          "damage": 165.0,
-          "knockback": 320.0,
-          "core_speed": 920.0,
-          "pierce_players": false,
-          "slow_on_hit": false,
-          "burn_stacks": 3.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 460.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      },
-      {
-        "ManipulateCore": {
-          "redirect_to_goal": false,
-          "min_speed": 900.0,
-          "curve_spin": 420.0,
-          "accel_duration": 1.4,
-          "overcharge": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Whipping curved fireball (+3 Burn) that bends the Core."
-  },
-  {
-    "id": "KaiPyroclasm",
-    "name": "Pyroclasm",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Burn"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 980.0,
-          "radius": 30.0,
-          "lifetime": 1.25,
-          "damage": 250.0,
-          "knockback": 500.0,
-          "core_speed": 1020.0,
-          "pierce_players": true,
-          "slow_on_hit": false,
-          "burn_stacks": 4.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      },
-      {
-        "ManipulateCore": {
-          "redirect_to_goal": false,
-          "min_speed": 0.0,
-          "curve_spin": 0.0,
-          "accel_duration": 1.5,
-          "overcharge": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Piercing inferno wave (+4 Burn) speeding up Core."
-  },
-  {
-    "id": "KaiCallThePlay",
-    "name": "Call the Play",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "AllyCharacter",
     "stamina_cost": 10.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "ApplyAllyStatus": {
-          "status": "Empowered",
-          "duration": 3.2,
-          "potency": 1.0,
-          "all_allies": false
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Haste",
-          "duration": 3.2,
-          "potency": 1.0,
-          "all_allies": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Give an ally Empowered and Haste."
-  },
-  {
-    "id": "KaiEncorePass",
-    "name": "Encore Pass",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "GainGuard": {
-          "base": 60.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 920.0,
-          "radius": 22.0,
-          "lifetime": 1.05,
-          "damage": 140.0,
-          "knockback": 270.0,
-          "core_speed": 910.0,
-          "pierce_players": true,
-          "slow_on_hit": false,
-          "burn_stacks": 0.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 85.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Relay bolt granting +85 Guard to passed allies & striking Core."
-  },
-  {
-    "id": "KaiSpotlightRally",
-    "name": "Spotlight Rally",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplyAllyStatus": {
-          "status": "Empowered",
-          "duration": 3.0,
-          "potency": 1.0,
-          "all_allies": true
-        }
-      },
-      {
-        "AmplifyTeamBuffs": {
-          "extra_duration": 1.2,
-          "team_guard": 75.0,
-          "self_supercharge_if_two": true
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 255.0,
+            "half_width": 66.0,
+            "damage": 140.0,
+            "knockback": 90.0,
+            "core_speed": 0.0,
+            "is_radial": false,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.68,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": true,
+            "unbreakable_on_any_hit": 1,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Empower your team. Supercharge if 2+ allies are buffed."
+    "summary": "Grab first target and pull to X (stops Core dead). Hit grants +1 Unstoppable stack."
   },
   {
-    "id": "KaiGrandFinale",
-    "name": "Grand Finale",
+    "id": "XPound",
+    "name": "Pound",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "AmplifyTeamBuffs": {
-          "extra_duration": 1.4,
-          "team_guard": 85.0,
-          "self_supercharge_if_two": true
-        }
-      },
-      {
-        "InstantBeam": {
-          "range": 720.0,
-          "half_width": 38.0,
-          "damage": 195.0,
-          "knockback": 430.0,
-          "core_speed": 990.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 65.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Extend team buffs and fire a beam scaling with buffed allies."
-  },
-  {
-    "id": "KaiPointBlank",
-    "name": "Point-Blank Fire",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
+    "striker_hint": "X",
     "origin": "Signature",
     "category": "StrikePlay",
     "tags": [
-      "Berserker",
+      "Wall",
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.2
-        }
-      },
-      {
-        "MeleeStrike": {
-          "range": 195.0,
-          "half_width": 85.0,
-          "damage": 155.0,
-          "knockback": 370.0,
-          "core_speed": 870.0,
-          "is_radial": false,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.5,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 200.0,
+            "half_width": 80.0,
+            "damage": 188.0,
+            "knockback": 345.0,
+            "core_speed": 935.0,
+            "is_radial": false,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.0,
+            "max_charge_dmg_mult": 1.0,
+            "max_charge_kb_mult": 1.0,
+            "max_charge_core_mult": 1.0,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 148.0,
+            "close_sweetspot_kb_mult": 1.52,
+            "unbreakable_on_close_sweetspot": 1
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Gain 1 Dodge. Directional twin-palm fire blast up close."
+    "summary": "Brutal punch with 1.52x knockback at point-blank; sweetspot grants +1 Unstoppable stack."
   },
   {
-    "id": "KaiBackstepBurst",
-    "name": "Backstep Burst",
+    "id": "XLeap",
+    "name": "Leap",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Kai",
+    "striker_hint": "X",
+    "origin": "Signature",
+    "category": "RushPlay",
+    "tags": [
+      "Wall",
+      "Mobility"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": {
+            "range": 325.0,
+            "radius": 125.0,
+            "apex_height": 112.0,
+            "damage": 188.0,
+            "knockback": 358.0,
+            "core_speed": 950.0,
+            "tempo_per_hit": 0,
+            "tempo_self_draw_req": 0,
+            "stun_secs": 1.1
+          },
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Leap into the air and slam down, stunning targets hit for 1.35s."
+  },
+  {
+    "id": "XIronWall",
+    "name": "Iron Wall",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "X",
     "origin": "Signature",
     "category": "DefensePlay",
     "tags": [
-      "Berserker",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.5
-        }
-      },
-      {
-        "MeleeStrike": {
-          "range": 190.0,
-          "half_width": 190.0,
-          "damage": 145.0,
-          "knockback": 460.0,
-          "core_speed": 850.0,
-          "is_radial": true,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.4,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      },
-      {
-        "StepBackFromEnemies": 120.0
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain 1 Dodge, knock nearby foes away, and flip back."
-  },
-  {
-    "id": "KaiBrawlerCounter",
-    "name": "Showoff Counter",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Berserker",
+      "Wall",
       "Defense"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "GainDodge": {
-          "charges": 2,
-          "duration": 3.8
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 120.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "CoreDynamo",
-          "duration": 4.0,
-          "potency": 1.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain 2 Dodge, 120 Guard, and Core Dynamo counter-shot."
-  },
-  {
-    "id": "KaiSupernova",
-    "name": "Supernova",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Berserker",
-      "Burn"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.5
-        }
-      },
-      {
-        "MeleeStrike": {
-          "range": 225.0,
-          "half_width": 225.0,
-          "damage": 255.0,
-          "knockback": 580.0,
-          "core_speed": 980.0,
-          "is_radial": true,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 2.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.6,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 225.0,
+          "unbreakable_stacks": 3,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 15.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Gain 1 Dodge and massive close-range nova."
-  },
-  {
-    "id": "XBloodlustChop",
-    "name": "Bloodlust Chop",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Berserker",
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MeleeStrike": {
-          "range": 175.0,
-          "half_width": 82.0,
-          "damage": 160.0,
-          "knockback": 370.0,
-          "core_speed": 820.0,
-          "is_radial": false,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.7,
-            "lifesteal": 0.35,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Heavy chop dealing bonus damage & lifesteal when low."
-  },
-  {
-    "id": "XSiphonSlam",
-    "name": "Siphon Slam",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Berserker"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "LeapSlam": {
-          "radius": 105.0,
-          "damage": 190.0,
-          "knockback": 430.0,
-          "core_speed": 850.0,
-          "spawn_creation": false,
-          "burn_aoe": 0.0,
-          "ignite_core": false
-        }
-      },
-      {
-        "HealSelfStagger": {
-          "base": 145.0,
-          "resilience_mult": 1.8
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Aerial frog-splash slam onto target that heals X's Stagger."
-  },
-  {
-    "id": "XRecklessRush",
-    "name": "Reckless Rush",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Berserker",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SelfSacrificeStaggerPct": 0.15
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Empowered",
-          "duration": 2.6,
-          "potency": 1.2
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Haste",
-          "duration": 2.4,
-          "potency": 1.0
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 290.0,
-          "speed": 830.0,
-          "damage": 190.0,
-          "knockback": 440.0,
-          "core_speed": 860.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Spend 15% Stagger to gain Empowered, Haste & charge."
-  },
-  {
-    "id": "XUndyingRage",
-    "name": "Undying Rage",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Berserker",
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainGuard": {
-          "base": 150.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Unstoppable",
-          "duration": 2.0,
-          "potency": 1.0
-        }
-      },
-      {
-        "MeleeStrike": {
-          "range": 205.0,
-          "half_width": 205.0,
-          "damage": 240.0,
-          "knockback": 540.0,
-          "core_speed": 950.0,
-          "is_radial": true,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.95,
-            "lifesteal": 0.6,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain Guard, brief Unstoppable & huge lifesteal cleave."
-  },
-  {
-    "id": "XTrophyCheck",
-    "name": "Trophy Check",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Slayer",
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MeleeStrike": {
-          "range": 175.0,
-          "half_width": 82.0,
-          "damage": 160.0,
-          "knockback": 370.0,
-          "core_speed": 820.0,
-          "is_radial": false,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 35.0,
-            "per_slayer_kb": 55.0,
-            "grant_extra_slayer_on_ko": true,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Heavy check scaling with Slayer KOs."
-  },
-  {
-    "id": "XCrowdFlex",
-    "name": "Crowd Flex",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Slayer",
-      "Defense"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "ApplySelfStatus": {
-          "status": "Empowered",
-          "duration": 3.0,
-          "potency": 1.0
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 80.0,
-          "per_combo": 15.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Gain Empowered and Guard."
-  },
-  {
-    "id": "XExecutionLariat",
-    "name": "Execution Lariat",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Slayer",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "DashHit": {
-          "distance": 290.0,
-          "speed": 830.0,
-          "damage": 190.0,
-          "knockback": 440.0,
-          "core_speed": 860.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Charging clothesline dash with heavy KO knockback."
-  },
-  {
-    "id": "XApexSlayer",
-    "name": "Apex Slayer",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Slayer",
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplySelfStatus": {
-          "status": "Supercharged",
-          "duration": 3.2,
-          "potency": 1.0
-        }
-      },
-      {
-        "MeleeStrike": {
-          "range": 205.0,
-          "half_width": 205.0,
-          "damage": 240.0,
-          "knockback": 540.0,
-          "core_speed": 950.0,
-          "is_radial": true,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 60.0,
-            "per_slayer_kb": 90.0,
-            "grant_extra_slayer_on_ko": true,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Massive cleave scaling with Slayer stacks."
-  },
-  {
-    "id": "XCallOut",
-    "name": "Call Out",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Nemesis"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "MarkNemesis": {
-          "duration": 7.0
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Haste",
-          "duration": 2.5,
-          "potency": 1.1
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Mark an enemy as Nemesis and gain Haste."
-  },
-  {
-    "id": "XGrudgeHook",
-    "name": "Grudge Hook",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Nemesis",
-      "Strike"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MarkNemesis": {
-          "duration": 6.5
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 290.0,
-          "speed": 830.0,
-          "damage": 190.0,
-          "knockback": 440.0,
-          "core_speed": 860.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Mark Nemesis and hook charge into them."
-  },
-  {
-    "id": "XRelentlessPursuit",
-    "name": "Relentless Pursuit",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Nemesis",
-      "Mobility"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.5
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 110.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 290.0,
-          "speed": 830.0,
-          "damage": 190.0,
-          "knockback": 440.0,
-          "core_speed": 860.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      },
-      {
-        "ApplyEnemyStatus": {
-          "status": "Slowed",
-          "duration": 1.8,
-          "potency": 1.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain 1 Dodge, Guard, sprint & Slow enemy."
-  },
-  {
-    "id": "XVendettaDriver",
-    "name": "Vendetta Driver",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Nemesis",
-      "Strike"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MarkNemesis": {
-          "duration": 7.0
-        }
-      },
-      {
-        "LeapSlam": {
-          "radius": 115.0,
-          "damage": 290.0,
-          "knockback": 620.0,
-          "core_speed": 900.0,
-          "spawn_creation": false,
-          "burn_aoe": 0.0,
-          "ignite_core": false
-        }
-      },
-      {
-        "ApplyEnemyStatus": {
-          "status": "Slowed",
-          "duration": 2.2,
-          "potency": 1.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Leap onto Nemesis for heavy smash and Slow."
+    "summary": "Gain 3 Unstoppable stacks and grow +30% in size for 15s, plus 240 Guard."
   },
   {
     "id": "EstelleChargedShot",
@@ -2890,7 +2918,7 @@
       "Mobility"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": true,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -2900,9 +2928,9 @@
           "warp_range": 320.0,
           "beam_range": 960.0,
           "beam_half_width": 30.0,
-          "damage": 125.0,
-          "knockback": 245.0,
-          "core_speed": 920.0,
+          "damage": 230.0,
+          "knockback": 425.0,
+          "core_speed": 1200.0,
           "aim_windup": 0.18
         }
       }
@@ -2924,16 +2952,16 @@
       "CoreCtrl"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "SpawnReflectionPrism": {
-          "max_cast_range": 440.0,
+          "max_cast_range": 520.0,
           "radius": 32.0,
-          "duration": 9.0
+          "duration": 13.0
         }
       }
     ],
@@ -2954,21 +2982,21 @@
       "Defense"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "SpawnStealthMine": {
-          "max_cast_range": 155.0,
-          "trigger_radius": 44.0,
-          "blast_radius": 128.0,
+          "max_cast_range": 360.0,
+          "trigger_radius": 52.0,
+          "blast_radius": 142.0,
           "stealth_fade_secs": 0.65,
           "duration": 14.0,
-          "damage": 145.0,
-          "knockback": 420.0,
-          "core_speed": 880.0
+          "damage": 262.0,
+          "knockback": 465.0,
+          "core_speed": 1140.0
         }
       }
     ],
@@ -3025,7 +3053,7 @@
       "Mobility"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -3033,10 +3061,10 @@
       {
         "IceDualWarp": {
           "warp_range": 320.0,
-          "aoe_radius": 135.0,
-          "damage": 75.0,
-          "knockback": 165.0,
-          "core_speed": 860.0,
+          "aoe_radius": 130.0,
+          "damage": 20.0,
+          "knockback": 62.0,
+          "core_speed": 650.0,
           "chill_stacks": 1.0
         }
       }
@@ -3057,7 +3085,7 @@
       "Freeze"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -3068,18 +3096,18 @@
           "shards_per_wave": 6,
           "wave_interval": 0.22,
           "spread_rad": 0.58,
-          "speed": 1120.0,
-          "radius": 13.0,
-          "lifetime": 1.55,
-          "damage": 38.0,
-          "knockback": 110.0,
-          "core_speed": 860.0,
-          "chill_stacks": 1.0
+          "speed": 1580.0,
+          "radius": 14.0,
+          "lifetime": 1.15,
+          "damage": 11.0,
+          "knockback": 42.0,
+          "core_speed": 665.0,
+          "chill_stacks": 0.44
         }
       }
     ],
     "exhausts": false,
-    "summary": "Fires 2 sequential cross-map fans of 6 ice shards applying 1 Chill each."
+    "summary": "Fires 2 sequential cross-map fans of 6 fast ice shards applying Chill each."
   },
   {
     "id": "EstelleFrostLance",
@@ -3095,7 +3123,7 @@
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -3104,10 +3132,10 @@
         "FrostLanceStab": {
           "range": 195.0,
           "half_width": 24.0,
-          "damage": 145.0,
-          "knockback": 310.0,
-          "frozen_knockback": 660.0,
-          "core_speed": 910.0
+          "damage": 66.0,
+          "knockback": 150.0,
+          "frozen_knockback": 305.0,
+          "core_speed": 650.0
         }
       }
     ],
@@ -3134,18 +3162,18 @@
     "effects": [
       {
         "MarkingShot": {
-          "speed": 960.0,
-          "radius": 15.0,
-          "lifetime": 0.64,
-          "damage": 114.0,
-          "knockback": 225.0,
-          "core_speed": 880.0,
-          "mark_duration": 6.5
+          "speed": 1750.0,
+          "radius": 16.0,
+          "lifetime": 0.56,
+          "damage": 78.0,
+          "knockback": 200.0,
+          "core_speed": 905.0,
+          "mark_duration": 4.3
         }
       }
     ],
     "exhausts": false,
-    "summary": "Fires a crystal arrow that applies Marked to a hit player or Core."
+    "summary": "Fires a fast crystal arrow that applies Marked to a hit player or Core."
   },
   {
     "id": "EstelleKnockbackBolts",
@@ -3167,21 +3195,21 @@
     "effects": [
       {
         "MarkSeekingBolts": {
-          "count": 3,
+          "count": 2,
           "burst_interval": 0.11,
-          "speed": 960.0,
-          "radius": 13.0,
-          "lifetime": 0.64,
-          "damage": 38.0,
-          "knockback": 225.0,
-          "core_speed": 860.0,
+          "speed": 1680.0,
+          "radius": 14.0,
+          "lifetime": 0.56,
+          "damage": 36.0,
+          "knockback": 170.0,
+          "core_speed": 885.0,
           "stun_duration": 0.0,
           "stop_core_dead": false
         }
       }
     ],
     "exhausts": false,
-    "summary": "Fires 3 sequential bolts that seek Marked targets, or fire straight ahead."
+    "summary": "Fires 2 sequential fast bolts that seek Marked targets, or fire straight ahead."
   },
   {
     "id": "EstelleStunBolts",
@@ -3197,28 +3225,28 @@
       "CoreCtrl"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "MarkSeekingBolts": {
-          "count": 3,
+          "count": 2,
           "burst_interval": 0.11,
-          "speed": 960.0,
-          "radius": 13.0,
-          "lifetime": 0.64,
-          "damage": 38.0,
-          "knockback": 225.0,
-          "core_speed": 860.0,
-          "stun_duration": 2.0,
+          "speed": 1680.0,
+          "radius": 14.0,
+          "lifetime": 0.56,
+          "damage": 10.0,
+          "knockback": 122.0,
+          "core_speed": 885.0,
+          "stun_duration": 1.18,
           "stop_core_dead": true
         }
       }
     ],
     "exhausts": false,
-    "summary": "Fires 3 Mark-seeking bolts that Stun hit players for 2s and stop the Core dead."
+    "summary": "Fires 2 fast Mark-seeking bolts that Stun hit players and stop the Core dead."
   },
   {
     "id": "EstelleTrueShot",
@@ -3233,535 +3261,24 @@
       "Marked"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "TrueShotVolley": {
-          "speed": 1340.0,
-          "radius": 18.0,
-          "lifetime": 1.55,
-          "damage": 195.0,
-          "knockback": 560.0,
-          "core_speed": 1080.0
+          "speed": 1450.0,
+          "radius": 36.0,
+          "lifetime": 1.45,
+          "damage": 142.0,
+          "knockback": 332.0,
+          "core_speed": 975.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Charges a full-map piercing shot per Marked target with heavy knockback."
-  },
-  {
-    "id": "EstelleLongshot",
-    "name": "Crystal Longshot",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Sniper"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 900.0,
-          "half_width": 34.0,
-          "damage": 185.0,
-          "knockback": 340.0,
-          "core_speed": 1040.0,
-          "long_range_mult": 0.5,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Long-range sniper beam. Extra power from afar."
-  },
-  {
-    "id": "EstellePinningShard",
-    "name": "Pinning Shard",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Sniper"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "ApplyEnemyStatus": {
-          "status": "Marked",
-          "duration": 3.2,
-          "potency": 1.0
-        }
-      },
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 1040.0,
-          "radius": 15.0,
-          "lifetime": 1.15,
-          "damage": 140.0,
-          "knockback": 260.0,
-          "core_speed": 900.0,
-          "pierce_players": false,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 1.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Fast crystal dart that Marks and Slows target."
-  },
-  {
-    "id": "EstelleOverwatch",
-    "name": "Overwatch",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Sniper",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "StepBackFromEnemies": 125.0
-      },
-      {
-        "GainGuard": {
-          "base": 75.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "InstantBeam": {
-          "range": 920.0,
-          "half_width": 26.0,
-          "damage": 195.0,
-          "knockback": 390.0,
-          "core_speed": 970.0,
-          "long_range_mult": 0.5,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Leap back, gain Guard & snipe target from long range."
-  },
-  {
-    "id": "EstelleHorizonLance",
-    "name": "Horizon Lance",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Sniper"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 1220.0,
-          "half_width": 30.0,
-          "damage": 255.0,
-          "knockback": 520.0,
-          "core_speed": 1180.0,
-          "long_range_mult": 0.75,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Cross-court piercing lance with massive range bonus."
-  },
-  {
-    "id": "EstelleFrostNeedles",
-    "name": "Frost Needles",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Freeze"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 3,
-          "spread_rad": 0.26,
-          "burst_interval": 0.0,
-          "speed": 940.0,
-          "radius": 16.0,
-          "lifetime": 1.05,
-          "damage": 98.0,
-          "knockback": 210.0,
-          "core_speed": 900.0,
-          "pierce_players": false,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 1.5,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Fire 3 ice needles that Chill enemies (4 = Frozen)."
-  },
-  {
-    "id": "EstelleGlacialSnap",
-    "name": "Glacial Snap",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Freeze"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 760.0,
-          "half_width": 36.0,
-          "damage": 155.0,
-          "knockback": 310.0,
-          "core_speed": 1020.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 2.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Cryo beam adding 2 Chill (4 Chill = Frozen)."
-  },
-  {
-    "id": "EstelleFlashFreeze",
-    "name": "Flash Freeze",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Freeze",
-      "Defense"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "GainGuard": {
-          "base": 105.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "StepBackFromEnemies": 70.0
-      },
-      {
-        "InstantBeam": {
-          "range": 480.0,
-          "half_width": 68.0,
-          "damage": 155.0,
-          "knockback": 360.0,
-          "core_speed": 980.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 3.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain Guard, slip back, and blast wide ice (+3 Chill)."
-  },
-  {
-    "id": "EstelleShatterLance",
-    "name": "Shatter Lance",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Freeze"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 880.0,
-          "half_width": 36.0,
-          "damage": 275.0,
-          "knockback": 560.0,
-          "core_speed": 1060.0,
-          "long_range_mult": 0.25,
-          "chill_stacks": 2.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Heavy ice beam that Shatters Frozen targets."
-  },
-  {
-    "id": "EstelleCurveShot",
-    "name": "Prism Curve",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "CoreCtrl"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 940.0,
-          "radius": 18.0,
-          "lifetime": 1.05,
-          "damage": 140.0,
-          "knockback": 250.0,
-          "core_speed": 910.0,
-          "pierce_players": false,
-          "slow_on_hit": false,
-          "burn_stacks": 0.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 480.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      },
-      {
-        "ManipulateCore": {
-          "redirect_to_goal": false,
-          "min_speed": 890.0,
-          "curve_spin": 480.0,
-          "accel_duration": 1.5,
-          "overcharge": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Curving prism bolt that bends the Core around blockers."
-  },
-  {
-    "id": "EstelleHyperAccel",
-    "name": "Hyper Accel",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "CoreCtrl"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "ApplySelfStatus": {
-          "status": "CoreDynamo",
-          "duration": 4.0,
-          "potency": 1.0
-        }
-      },
-      {
-        "ManipulateCore": {
-          "redirect_to_goal": false,
-          "min_speed": 910.0,
-          "curve_spin": 220.0,
-          "accel_duration": 2.2,
-          "overcharge": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Empower next Core shot and accelerate Core."
-  },
-  {
-    "id": "EstellePrismWarp",
-    "name": "Prism Warp",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "CoreCtrl",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "BlinkAndShoot": {
-          "damage": 125.0,
-          "knockback": 245.0,
-          "core_speed": 920.0,
-          "spin_overcharge": true,
-          "refund_stam_on_core": 4.0
-        }
-      },
-      {
-        "ManipulateCore": {
-          "redirect_to_goal": false,
-          "min_speed": 920.0,
-          "curve_spin": 560.0,
-          "accel_duration": 1.8,
-          "overcharge": true
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Teleport near Core and launch piercing Curve shot."
-  },
-  {
-    "id": "EstelleStarlightDrive",
-    "name": "Starlight Drive",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Estelle",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "CoreCtrl"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 720.0,
-          "half_width": 30.0,
-          "damage": 170.0,
-          "knockback": 310.0,
-          "core_speed": 980.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      },
-      {
-        "ManipulateCore": {
-          "redirect_to_goal": true,
-          "min_speed": 980.0,
-          "curve_spin": 480.0,
-          "accel_duration": 2.5,
-          "overcharge": true
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Snap Core toward enemy goal with Curve and Pierce."
+    "summary": "Charges a giant full-map piercing shot per Marked target with heavy knockback."
   },
   {
     "id": "DubuSpicySoondubu",
@@ -3785,9 +3302,9 @@
     "effects": [
       {
         "ThrowSoondubu": {
-          "range": 420.0,
-          "bowl_radius": 30.0,
-          "duration": 9.0,
+          "range": 780.0,
+          "bowl_radius": 36.0,
+          "duration": 10.0,
           "kind": "Spicy"
         }
       }
@@ -3816,9 +3333,9 @@
     "effects": [
       {
         "ThrowSoondubu": {
-          "range": 420.0,
-          "bowl_radius": 30.0,
-          "duration": 9.0,
+          "range": 780.0,
+          "bowl_radius": 36.0,
+          "duration": 10.0,
           "kind": "Soupy"
         }
       }
@@ -3841,19 +3358,19 @@
       "Defense"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "SpawnTofuWall": {
-          "range": 380.0,
+          "range": 520.0,
           "block_count": 5,
-          "block_radius": 32.0,
-          "spacing": 54.0,
-          "duration": 8.5,
-          "heal_amount": 185.0
+          "block_radius": 33.0,
+          "spacing": 56.0,
+          "duration": 5.4,
+          "heal_amount": 94.0
         }
       }
     ],
@@ -3874,21 +3391,21 @@
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
         "TofuSmashDouble": {
-          "range": 162.0,
-          "half_width": 68.0,
-          "first_damage": 95.0,
-          "first_knockback": 265.0,
-          "second_damage": 110.0,
-          "second_knockback": 365.0,
+          "range": 192.0,
+          "half_width": 72.0,
+          "first_damage": 76.0,
+          "first_knockback": 280.0,
+          "second_damage": 84.0,
+          "second_knockback": 380.0,
           "second_delay": 0.18,
-          "core_speed": 890.0
+          "core_speed": 975.0
         }
       }
     ],
@@ -3896,8 +3413,8 @@
     "summary": "Whack back and forth 2 times in front of Dubu, knocking opponents back."
   },
   {
-    "id": "DubuTofuToss",
-    "name": "Tofu Toss",
+    "id": "DubuIronStance",
+    "name": "Iron Stance",
     "owner": {
       "Striker": "Striker"
     },
@@ -3905,185 +3422,210 @@
     "origin": "Signature",
     "category": "DefensePlay",
     "tags": [
-      "Chef",
-      "Support"
+      "Wall",
+      "Defense"
     ],
-    "target_rule": "AllyCharacter",
+    "target_rule": "Untargeted",
     "stamina_cost": 10.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "SpawnTofuDish": {
-          "count": 1,
-          "heal_stagger": 165.0,
-          "restore_stamina": 12.0,
-          "grant_wildfire": false,
-          "grant_supercharge": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Serve Tofu healing an ally and boosting Speed."
-  },
-  {
-    "id": "DubuSpicyRamen",
-    "name": "Spicy Ramen",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Chef",
-      "Burn"
-    ],
-    "target_rule": "AllyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "SpawnTofuDish": {
-          "count": 1,
-          "heal_stagger": 165.0,
-          "restore_stamina": 12.0,
-          "grant_wildfire": true,
-          "grant_supercharge": false
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 88.0,
+          "unbreakable_stacks": 1,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Serve Ramen to an ally: heals & adds Burn aura."
+    "summary": "Sumo leg slam gaining 1 stack of Unbreakable (negates an incoming attack; max 3)."
   },
   {
-    "id": "DubuDoublePortion",
-    "name": "Scalding Broth",
+    "id": "DubuGrapple",
+    "name": "Grapple",
     "owner": {
       "Striker": "Striker"
     },
     "striker_hint": "Dubu",
     "origin": "Signature",
-    "category": "RangedPlay",
+    "category": "RushPlay",
     "tags": [
-      "Chef",
-      "Burn"
+      "Wall",
+      "CoreCtrl"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 680.0,
-          "radius": 28.0,
-          "lifetime": 0.95,
-          "damage": 135.0,
-          "knockback": 290.0,
-          "core_speed": 850.0,
-          "pierce_players": true,
-          "slow_on_hit": true,
-          "burn_stacks": 2.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": {
+            "distance": 275.0,
+            "speed": 910.0,
+            "damage": 132.0,
+            "knockback": 90.0,
+            "core_speed": 0.0,
+            "shield_self": false,
+            "wall_bounce": false,
+            "stop_on_first_hit": true,
+            "stop_core_dead": true,
+            "grapple_stun_secs": 2.7,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "pinball_max_bounces": 0,
+            "pinball_duration": 0.0,
+            "drag_targets": false,
+            "blood_rage_range_mult": 0.0,
+            "headhunter_speed_per_ko": 0.0
+          },
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Splash a wide hot-broth wave that Slows and Burns foes."
+    "summary": "Short-range lunge grappling first foe for a 3s Stun, or stopping the Core dead."
   },
   {
-    "id": "DubuAromaSteam",
-    "name": "Hearty Aroma",
+    "id": "DubuHomerun",
+    "name": "Homerun",
     "owner": {
       "Striker": "Striker"
     },
     "striker_hint": "Dubu",
     "origin": "Signature",
-    "category": "TempoPlay",
+    "category": "StrikePlay",
     "tags": [
-      "Chef",
-      "Support"
+      "Wall",
+      "Strike"
     ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "RestoreTeamStamina": 12.0
-      },
-      {
-        "AmplifyTeamBuffs": {
-          "extra_duration": 1.0,
-          "team_guard": 95.0,
-          "self_supercharge_if_two": false
-        }
-      },
-      {
-        "HealSelfStagger": {
-          "base": 130.0,
-          "resilience_mult": 1.5
+        "Blueprint": {
+          "projectile": null,
+          "melee": {
+            "swings": 1,
+            "swing_interval": 0.16,
+            "range": 226.0,
+            "half_width": 98.0,
+            "damage": 248.0,
+            "knockback": 468.0,
+            "core_speed": 1510.0,
+            "is_radial": false,
+            "is_beam": false,
+            "shrink_secs": 0.0,
+            "curse_stacks_on_hit": 0,
+            "ally_empower_on_hit": 0,
+            "burn_stacks": 0.0,
+            "chill_stacks": 0.0,
+            "stun_secs": 0.0,
+            "apply_mark_secs": 0.0,
+            "windup_charge_max": 0.9,
+            "max_charge_dmg_mult": 1.9,
+            "max_charge_kb_mult": 1.85,
+            "max_charge_core_mult": 1.65,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "alternating_lateral_offset": 0.0,
+            "headhunter_range_per_ko": 0.0,
+            "headhunter_windup_speed_per_ko": 0.0,
+            "pull_first_target": false,
+            "unbreakable_on_any_hit": 0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0
+          },
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Team gains +12 Stamina & 95 Guard; Dubu heals Stagger."
+    "summary": "Wind up a charged tofu-paddle swing; longer windup hits harder up to max charge."
   },
   {
-    "id": "DubuHeartyFeast",
-    "name": "Five-Star Feast",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Chef",
-      "Support"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnTofuDish": {
-          "count": 2,
-          "heal_stagger": 215.0,
-          "restore_stamina": 16.0,
-          "grant_wildfire": true,
-          "grant_supercharge": true
-        }
-      },
-      {
-        "SpawnCreation": {
-          "radius": 46.0,
-          "duration": 4.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Serve 2 Supercharge Feasts and drop a Soup Pot barrier."
-  },
-  {
-    "id": "DubuFortress",
+    "id": "DubuTofuFortress",
     "name": "Tofu Fortress",
     "owner": {
       "Striker": "Striker"
@@ -4095,267 +3637,62 @@
       "Wall",
       "Defense"
     ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 30.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "ApplySelfStatus": {
-          "status": "Unstoppable",
-          "duration": 3.6,
-          "potency": 1.0
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 165.0,
-          "per_combo": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Become Unstoppable (immovable) and gain heavy Guard."
-  },
-  {
-    "id": "DubuHeavyLadle",
-    "name": "Heavy Ladle",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Wall",
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MeleeStrike": {
-          "range": 180.0,
-          "half_width": 90.0,
-          "damage": 145.0,
-          "knockback": 390.0,
-          "core_speed": 890.0,
-          "is_radial": false,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.6,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": {
+            "range": 150.0,
+            "count": 7,
+            "line_spacing": 58.0,
+            "radius": 36.0,
+            "duration": 8.2,
+            "blocks_players": true,
+            "blocks_core": true,
+            "ally_eat_heal": 0.0,
+            "soondubu_kind": null,
+            "bracket_fortress": true,
+            "rock_hard": true
+          },
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Heavy strike dealing bonus damage from Dubu's Guard."
+    "summary": "Drop a `[`-shaped wall of rock-hard inedible Tofu centered around Dubu blocking movement and the Core."
   },
   {
-    "id": "DubuGreatWall",
-    "name": "Great Wall",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Wall",
-      "Defense"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnCreation": {
-          "radius": 68.0,
-          "duration": 5.5
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Unstoppable",
-          "duration": 3.2,
-          "potency": 1.0
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 150.0,
-          "per_combo": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Drop a huge Tofu wall. Gain Unstoppable and Guard."
-  },
-  {
-    "id": "DubuUnbreakable",
-    "name": "Unbreakable",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "DefensePlay",
-    "tags": [
-      "Wall",
-      "Defense"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplySelfStatus": {
-          "status": "Unstoppable",
-          "duration": 4.5,
-          "potency": 1.0
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 260.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "MeleeStrike": {
-          "range": 195.0,
-          "half_width": 195.0,
-          "damage": 175.0,
-          "knockback": 540.0,
-          "core_speed": 960.0,
-          "is_radial": true,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.75,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Gain heavy Guard, Unstoppable, and slam nearby foes."
-  },
-  {
-    "id": "DubuQuickRoll",
-    "name": "Quick Roll",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Dubu",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "GainRollMomentum": {
-          "stacks": 1.0,
-          "duration": 4.5
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 265.0,
-          "speed": 780.0,
-          "damage": 135.0,
-          "knockback": 325.0,
-          "core_speed": 870.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Quick roll reducing future roll Stamina cost."
-  },
-  {
-    "id": "DubuBounceRoll",
-    "name": "Belly Bounce",
+    "id": "DubuRoll",
+    "name": "Roll",
     "owner": {
       "Striker": "Striker"
     },
@@ -4364,119 +3701,70 @@
     "category": "RushPlay",
     "tags": [
       "Mobility",
-      "Defense"
+      "Tempo"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 10.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "GainRollMomentum": {
-          "stacks": 2.0,
-          "duration": 4.5
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 90.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 285.0,
-          "speed": 820.0,
-          "damage": 165.0,
-          "knockback": 410.0,
-          "core_speed": 930.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": false,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Rolling tackle gaining Guard and Roll Momentum."
-  },
-  {
-    "id": "DubuDoubleTumble",
-    "name": "Power Strike",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": null,
-    "origin": "Generic",
-    "category": "StrikePlay",
-    "tags": [
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MeleeStrike": {
-          "range": 145.0,
-          "half_width": 60.0,
-          "damage": 135.0,
-          "knockback": 310.0,
-          "core_speed": 820.0,
-          "is_radial": false,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": {
+            "distance": 315.0,
+            "speed": 940.0,
+            "damage": 50.0,
+            "knockback": 140.0,
+            "core_speed": 890.0,
+            "shield_self": false,
+            "wall_bounce": false,
+            "stop_on_first_hit": true,
+            "stop_core_dead": false,
+            "grapple_stun_secs": 0.0,
+            "tempo_gain_on_hit": 1,
+            "tempo_self_draw_req": 4,
+            "pinball_max_bounces": 0,
+            "pinball_duration": 0.0,
+            "drag_targets": false,
+            "blood_rage_range_mult": 0.0,
+            "headhunter_speed_per_ko": 0.0
+          },
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Hard strike on Core or rival."
+    "summary": "Curl into a ball and roll, stopping at max range or first hit (+1 Tempo on hit; Tempo cost 4)."
   },
   {
-    "id": "DubuBowlingBall",
-    "name": "Tofu Juggernaut",
+    "id": "DubuButtBounce",
+    "name": "Butt Bounce",
     "owner": {
       "Striker": "Striker"
     },
@@ -4485,758 +3773,184 @@
     "category": "RushPlay",
     "tags": [
       "Mobility",
-      "Wall"
+      "Tempo"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "GainRollMomentum": {
-          "stacks": 3.0,
-          "duration": 5.0
-        }
-      },
-      {
-        "DashHit": {
-          "distance": 375.0,
-          "speed": 940.0,
-          "damage": 215.0,
-          "knockback": 560.0,
-          "core_speed": 1120.0,
-          "shield_self": true,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "ignite_core": false,
-            "spin_core": true,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Long Shielded roll launching a Spin-Overcharge Core."
-  },
-  {
-    "id": "EraPixieDust",
-    "name": "Pixie Dust",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "AllyCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "ApplyAllyStatus": {
-          "status": "Haste",
-          "duration": 3.0,
-          "potency": 1.1,
-          "all_allies": false
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Empowered",
-          "duration": 3.0,
-          "potency": 1.0,
-          "all_allies": false
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": {
+            "range": 295.0,
+            "radius": 112.0,
+            "apex_height": 82.0,
+            "damage": 66.0,
+            "knockback": 170.0,
+            "core_speed": 900.0,
+            "tempo_per_hit": 1,
+            "tempo_self_draw_req": 4,
+            "stun_secs": 0.0
+          },
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Draw 1. Give an ally Haste and Empowered."
+    "summary": "Bounce into the air and slam target area; each target hit adds +1 Tempo (Tempo cost 4)."
   },
   {
-    "id": "EraGiantGrowth",
-    "name": "Giant Growth",
+    "id": "DubuRollyUnstoppable",
+    "name": "Unstoppable",
     "owner": {
       "Striker": "Striker"
     },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "AllyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplyAllyStatus": {
-          "status": "Supercharged",
-          "duration": 3.8,
-          "potency": 1.0,
-          "all_allies": false
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Shielded",
-          "duration": 2.6,
-          "potency": 1.0,
-          "all_allies": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Enlarge an ally with Supercharged and Shielded."
-  },
-  {
-    "id": "EraCovenLink",
-    "name": "Coven Link",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "RestoreTeamStamina": 14.0
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Haste",
-          "duration": 2.8,
-          "potency": 1.0,
-          "all_allies": true
-        }
-      },
-      {
-        "AmplifyTeamBuffs": {
-          "extra_duration": 1.2,
-          "team_guard": 65.0,
-          "self_supercharge_if_two": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Team gains Haste, Guard, and +14 Stamina."
-  },
-  {
-    "id": "EraAscension",
-    "name": "Mystic Ascension",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Support"
-    ],
-    "target_rule": "AllyCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplyAllyStatus": {
-          "status": "Supercharged",
-          "duration": 4.5,
-          "potency": 1.15,
-          "all_allies": false
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Empowered",
-          "duration": 4.5,
-          "potency": 1.15,
-          "all_allies": false
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "DodgeCharges",
-          "duration": 4.5,
-          "potency": 2.0,
-          "all_allies": false
-        }
-      },
-      {
-        "RestoreAllyStamina": {
-          "amount": 14.0,
-          "restore_stagger": 120.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Grant ally Supercharged, Empowered, 2 Dodge & heal."
-  },
-  {
-    "id": "EraFlutterBolts",
-    "name": "Flutter Swarm",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Swarm"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnButterflies": {
-          "count": 3,
-          "damage": 85.0,
-          "core_speed": 780.0,
-          "slow_on_hit": false,
-          "ally_shield": 60.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Launch 3 homing butterflies that Guard passed allies."
-  },
-  {
-    "id": "EraSilkCocoon",
-    "name": "Silk Cocoon",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
+    "striker_hint": "Dubu",
     "origin": "Signature",
     "category": "DefensePlay",
     "tags": [
-      "Swarm",
-      "Defense"
-    ],
-    "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "GainGuard": {
-          "base": 135.0,
-          "per_combo": 0.0
-        }
-      },
-      {
-        "GainDodge": {
-          "charges": 1,
-          "duration": 3.5
-        }
-      },
-      {
-        "ApplySelfStatus": {
-          "status": "Shielded",
-          "duration": 1.8,
-          "potency": 1.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Wrap in silk for 135 Guard, 1 Dodge & Shielded."
-  },
-  {
-    "id": "EraPollenMend",
-    "name": "Pollen Mend",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Swarm",
+      "Mobility",
       "Support"
     ],
-    "target_rule": "AllyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "RestoreAllyStamina": {
-          "amount": 15.0,
-          "restore_stagger": 170.0
-        }
-      },
-      {
-        "ApplyAllyStatus": {
-          "status": "Haste",
-          "duration": 2.6,
-          "potency": 1.0,
-          "all_allies": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Fae pollen heals an ally's Stagger, +15 Stamina & Haste."
-  },
-  {
-    "id": "EraSwarmCloud",
-    "name": "Gale Wing",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Swarm",
-      "CoreCtrl"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 760.0,
-          "radius": 34.0,
-          "lifetime": 1.25,
-          "damage": 150.0,
-          "knockback": 320.0,
-          "core_speed": 900.0,
-          "pierce_players": true,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": false,
-          "homing_strength": 0.0,
-          "ally_shield_on_pass": 75.0,
-          "curve_spin": 420.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Piercing butterfly gust that Guards allies, Slows foes & curves Core."
-  },
-  {
-    "id": "EraMonarchStorm",
-    "name": "Monarch Storm",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Swarm"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnButterflies": {
-          "count": 7,
-          "damage": 72.0,
-          "core_speed": 920.0,
-          "slow_on_hit": true,
-          "ally_shield": 75.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Swarm the pitch with 7 homing Monarch butterflies."
-  },
-  {
-    "id": "EraShrinkHex",
-    "name": "Shrink Hex",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Hex"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 10.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "ApplyEnemyStatus": {
-          "status": "Shrunk",
-          "duration": 4.0,
-          "potency": 1.0
-        }
-      },
-      {
-        "ApplyEnemyStatus": {
-          "status": "Hexed",
-          "duration": 4.0,
-          "potency": 1.0
-        }
-      },
-      {
-        "InstantBeam": {
-          "range": 720.0,
-          "half_width": 28.0,
-          "damage": 120.0,
-          "knockback": 260.0,
-          "core_speed": 800.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.0,
-          "drain_enemy_stamina": 0.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Beam that Shrinks and Hexes target (+25% dmg taken)."
-  },
-  {
-    "id": "EraWickedCurse",
-    "name": "Wicked Curse",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Hex"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 1,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 780.0,
-          "radius": 22.0,
-          "lifetime": 1.3,
-          "damage": 110.0,
-          "knockback": 240.0,
-          "core_speed": 780.0,
-          "pierce_players": false,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": true,
-          "homing_strength": 3.5,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Draw 1. Homing bolt that Shrinks, Hexes & Slows."
-  },
-  {
-    "id": "EraSoulDrain",
-    "name": "Soul Drain",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Hex"
-    ],
-    "target_rule": "EnemyCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "InstantBeam": {
-          "range": 660.0,
-          "half_width": 34.0,
-          "damage": 150.0,
-          "knockback": 280.0,
-          "core_speed": 820.0,
-          "long_range_mult": 0.0,
-          "chill_stacks": 0.0,
-          "lifesteal": 0.65,
-          "drain_enemy_stamina": 16.0,
-          "per_buffed_ally_dmg": 0.0
-        }
-      },
-      {
-        "GainSelfEnergy": 18.0
-      }
-    ],
-    "exhausts": false,
-    "summary": "Dark tether beam draining 16 Stamina and lifestealing Stagger."
-  },
-  {
-    "id": "EraAbyssalVortex",
-    "name": "Abyssal Vortex",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Era",
-    "origin": "Signature",
-    "category": "RangedPlay",
-    "tags": [
-      "Hex"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 50.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "SpawnProjectile": {
-          "count": 1,
-          "spread_rad": 0.0,
-          "burst_interval": 0.0,
-          "speed": 420.0,
-          "radius": 52.0,
-          "lifetime": 1.9,
-          "damage": 235.0,
-          "knockback": 485.0,
-          "core_speed": 930.0,
-          "pierce_players": true,
-          "slow_on_hit": true,
-          "burn_stacks": 0.0,
-          "chill_stacks": 0.0,
-          "apply_shrunk_hex": true,
-          "homing_strength": 1.6,
-          "ally_shield_on_pass": 0.0,
-          "curve_spin": 0.0,
-          "explode_radius": 0.0,
-          "combust_on_hit": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Piercing orb that Shrinks, Hexes, and Slows all hit."
-  },
-  {
-    "id": "KaiBlazingSlide",
-    "name": "Blazing Slide",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "Kai",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Berserker",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "DashHit": {
-          "distance": 275.0,
-          "speed": 880.0,
-          "damage": 145.0,
-          "knockback": 330.0,
-          "core_speed": 890.0,
-          "shield_self": false,
-          "dash_mod": {
-            "hits": 1,
-            "burn_on_hit": 2.0,
-            "ignite_core": false,
-            "spin_core": true,
-            "combo_payoff_min": 0,
-            "phase_through": false,
-            "stop_on_first_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "swap_stance_after": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Slide-dash into close range (+2 Burn) and Spin the Core."
-  },
-  {
-    "id": "BellRinger",
-    "name": "Bell Ringer",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "StrikePlay",
-    "tags": [
-      "Berserker",
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MeleeStrike": {
-          "range": 150.0,
-          "half_width": 150.0,
-          "damage": 230.0,
-          "knockback": 470.0,
-          "core_speed": 870.0,
-          "is_radial": true,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Spin cleave hitting all nearby enemies."
-  },
-  {
-    "id": "BullRush",
-    "name": "Bull Rush",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "RushPlay",
-    "tags": [
-      "Nemesis",
-      "Mobility"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "LeapSlam": {
-          "radius": 105.0,
-          "damage": 190.0,
-          "knockback": 430.0,
-          "core_speed": 850.0,
-          "spawn_creation": false,
-          "burn_aoe": 0.0,
-          "ignite_core": false
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Leap onto target and knock enemies away."
-  },
-  {
-    "id": "XMaximus",
-    "name": "X Maximus!",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": "X",
-    "origin": "Signature",
-    "category": "TempoPlay",
-    "tags": [
-      "Slayer"
-    ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
     "effects": [
       {
-        "ApplySelfStatus": {
-          "status": "Supercharged",
-          "duration": 4.2,
-          "potency": 1.0
-        }
-      },
-      {
-        "GainGuard": {
-          "base": 120.0,
-          "per_combo": 0.0
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": null,
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 6.0,
+          "refill_stamina": true,
+          "requires_ko_ally": true,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
         }
       }
     ],
     "exhausts": false,
-    "summary": "Grow larger, faster, stronger & gain 120 Guard."
+    "summary": "Only castable when an ally is KO'd: cleanse all statuses, become Status Immune, and refill Stamina."
+  },
+  {
+    "id": "DubuPinball",
+    "name": "Pinball",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": "Dubu",
+    "origin": "Signature",
+    "category": "RushPlay",
+    "tags": [
+      "Mobility",
+      "Tempo"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 30.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "Blueprint": {
+          "projectile": null,
+          "melee": null,
+          "dash": {
+            "distance": 1250.0,
+            "speed": 950.0,
+            "damage": 66.0,
+            "knockback": 165.0,
+            "core_speed": 920.0,
+            "shield_self": false,
+            "wall_bounce": false,
+            "stop_on_first_hit": false,
+            "stop_core_dead": false,
+            "grapple_stun_secs": 0.0,
+            "tempo_gain_on_hit": 1,
+            "tempo_self_draw_req": 0,
+            "pinball_max_bounces": 3,
+            "pinball_duration": 1.65,
+            "drag_targets": false,
+            "blood_rage_range_mult": 0.0,
+            "headhunter_speed_per_ko": 0.0
+          },
+          "leap": null,
+          "spawn": null,
+          "self_status": null,
+          "ally_status": null,
+          "guard_gain": 0.0,
+          "unbreakable_stacks": 0,
+          "cleanse_status_immune_secs": 0.0,
+          "refill_stamina": false,
+          "requires_ko_ally": false,
+          "self_hp_drain_max_pct": 0.0,
+          "draw_cards": 0,
+          "headhunter_stat_buff_secs": 0.0,
+          "giant_growth_secs": 0.0,
+          "channel_windup_secs": 0.0,
+          "stop_core_on_cast": false,
+          "curse_all_enemies": 0,
+          "empower_all_allies": 0,
+          "add_self_swarm": 0,
+          "swarm_release_aoe_radius": 0.0,
+          "swarm_release_damage": 0.0,
+          "swarm_release_knockback": 0.0,
+          "swarm_release_core_speed": 0.0,
+          "swarm_flight_base_secs": 0.0,
+          "swarm_flight_per_stack_secs": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Full-map ball roll bouncing off up to 3 targets or walls; +1 Tempo per hit."
   },
   {
     "id": "PowerStrike",
@@ -5251,7 +3965,7 @@
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -5294,7 +4008,17 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -5315,7 +4039,7 @@
       "Mobility"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -5359,7 +4083,7 @@
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -5402,7 +4126,17 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -5423,7 +4157,7 @@
       "Defense"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -5472,12 +4206,12 @@
           "count": 1,
           "spread_rad": 0.0,
           "burst_interval": 0.0,
-          "speed": 860.0,
+          "speed": 1600.0,
           "radius": 15.0,
-          "lifetime": 0.85,
+          "lifetime": 0.55,
           "damage": 115.0,
           "knockback": 200.0,
-          "core_speed": 840.0,
+          "core_speed": 860.0,
           "pierce_players": false,
           "slow_on_hit": false,
           "burn_stacks": 0.0,
@@ -5530,6 +4264,152 @@
     "summary": "Gain Empowered and 45 Guard."
   },
   {
+    "id": "BasicSmack",
+    "name": "Smack",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "StrikePlay",
+    "tags": [
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "MeleeStrike": {
+          "range": 120.0,
+          "half_width": 52.0,
+          "damage": 90.0,
+          "knockback": 185.0,
+          "core_speed": 780.0,
+          "is_radial": false,
+          "strike_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "bonus_dmg_per_burn": 0.0,
+            "bonus_kb_per_burn": 0.0,
+            "splash_burn_radius": 0.0,
+            "splash_burn_stacks": 0.0,
+            "refund_stam_if_burned": 0.0,
+            "draw_next_if_burned": 0,
+            "bonus_dmg_per_combo": 0.0,
+            "guard_on_hit": 0.0,
+            "post_combo_threshold": 0,
+            "post_guard": 0.0,
+            "post_draw_next": 0,
+            "close_range_mult": 0.0,
+            "missing_hp_mult": 0.0,
+            "lifesteal": 0.0,
+            "per_slayer_dmg": 0.0,
+            "per_slayer_kb": 0.0,
+            "grant_extra_slayer_on_ko": false,
+            "per_buffed_ally_dmg": 0.0,
+            "guard_dmg_scale": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "long_range_mult": 0.0,
+            "chill_on_hit": 0.0,
+            "front_arc_180": false,
+            "combust_on_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "resonance_in_offense": false,
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Basic low-range melee bump."
+  },
+  {
+    "id": "BasicDash",
+    "name": "Dash",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "RushPlay",
+    "tags": [
+      "Mobility"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "DashHit": {
+          "distance": 195.0,
+          "speed": 780.0,
+          "damage": 85.0,
+          "knockback": 175.0,
+          "core_speed": 780.0,
+          "shield_self": false,
+          "dash_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "ignite_core": false,
+            "spin_core": false,
+            "combo_payoff_min": 0,
+            "phase_through": false,
+            "stop_on_first_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "swap_stance_after": false
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Simple short-range dash."
+  },
+  {
+    "id": "BasicBlock",
+    "name": "Block",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "DefensePlay",
+    "tags": [
+      "Defense"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "GainGuard": {
+          "base": 110.0,
+          "per_combo": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Simple block that adds 110 Guard."
+  },
+  {
     "id": "TacticalPress",
     "name": "Full-Court Press",
     "owner": "Manager",
@@ -5544,7 +4424,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Squad +14% Move Speed, upfield press & +10% Strike Speed."
+    "summary": "8s Tactic: Squad +14% Move Speed, upfield press & +10% Strike Speed."
   },
   {
     "id": "SecondWind",
@@ -5561,7 +4441,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Ally gets +45% Stamina Regen & -20% Move Stamina Cost."
+    "summary": "8s Tactic: Ally gets +45% Stamina Regen & -20% Move Stamina Cost."
   },
   {
     "id": "CoachsOverdrive",
@@ -5578,7 +4458,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": true,
-    "summary": "Whole Point: Squad +1 Hand Size (4), -25% Cast Cooldowns & +25% Stam Regen. Exhaust."
+    "summary": "8s Tactic: Squad +1 Card Draw, -25% Cast Cooldowns & +25% Stam Regen. Exhaust."
   },
   {
     "id": "ExploitOpening",
@@ -5595,7 +4475,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Mark a rival (+25% Damage & Knockback taken, AI priority)."
+    "summary": "8s Tactic: Mark a rival (+25% Damage & Knockback taken, AI priority)."
   },
   {
     "id": "DefensiveFormation",
@@ -5612,7 +4492,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves."
+    "summary": "8s Tactic: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves."
   },
   {
     "id": "PowerPlay",
@@ -5629,6 +4509,125 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break."
+    "summary": "8s Tactic: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break."
+  },
+  {
+    "id": "CoachEmergencyBarrier",
+    "name": "Goal Lock Surge",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Goalie +220 Guard & Unstoppable; Squad +90 Guard, +20% KB Resist & faster saves."
+  },
+  {
+    "id": "CoachTempoSurge",
+    "name": "Blitz Draw",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Squad draws 2 cards, +15 Stamina, +35% Draw Rate & +12% Move Speed."
+  },
+  {
+    "id": "CoachShutdownHex",
+    "name": "Rival Shutdown",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "EnemyCharacter",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Shrunk & Hex target rival (4.5s) +20% Damage/KB taken & -25% Power."
+  },
+  {
+    "id": "CoachBreakaway",
+    "name": "Breakaway Spin",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Spin-boost Core forward; Midfield & Forward gain Haste, CoreDynamo & +14% Shot Speed."
+  },
+  {
+    "id": "DuoTwinBlitz",
+    "name": "Duo: Twin Blitz",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Duo Combo: Bonded attackers gain Haste, Empowered, +15 Stam, twin blitz bolts & +18% Hit Power."
+  },
+  {
+    "id": "DuoCrossfireVolley",
+    "name": "Duo: Crossfire Volley",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Duo Combo: Two allies fire converging crossfire shots at Core/rival & +15% Core Speed."
+  },
+  {
+    "id": "DuoFortressCounter",
+    "name": "Duo: Iron Counter",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Duo Combo: Squad +160 Guard, Shielded, +1 Dodge, shockwave clear & +25% KB Resist."
   }
 ]

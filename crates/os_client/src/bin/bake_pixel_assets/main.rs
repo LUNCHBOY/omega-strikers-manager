@@ -92,6 +92,13 @@ fn root_dir() -> PathBuf {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--overwrite-data-json") {
+        os_core::reset_db_to_defaults();
+        os_core::save_data_dir(&root_dir().join("assets").join("data"))
+            .expect("overwrite data json");
+        println!("Overwrote assets/data JSON files cleanly from Rust builtins!");
+        return;
+    }
     if let Some(pos) = args.iter().position(|a| a == "--sync-striker") {
         let slug = args
             .get(pos + 1)
@@ -105,6 +112,21 @@ fn main() {
             "Synced assets/data/strikers/{}.json!",
             os_core::strikers::striker_slug(id)
         );
+        return;
+    }
+    if let Some(pos) = args.iter().position(|a| a == "--bake-era-icons") {
+        let raw_arg = args
+            .get(pos + 1)
+            .expect("--bake-era-icons requires <raw_image_path>");
+        let out_dir = root_dir().join("assets");
+        bake_era_status_icons(&out_dir, std::path::Path::new(raw_arg));
+        println!("Baked status_curse.png, status_treasured_empower.png & status_swarm.png!");
+        return;
+    }
+    if std::env::args().any(|a| a == "--bake-dubu-kit-assets") {
+        let out_dir = root_dir().join("assets");
+        bake_dubu_kit_assets(&out_dir);
+        println!("Baked status_unbreakable.png, status_status_immune.png, and dubu_rock_tofu_{{player,opponent}}.png!");
         return;
     }
     if let Some(pos) = args.iter().position(|a| a == "--bake-dubu-icons") {
@@ -151,6 +173,12 @@ fn main() {
     }
     if std::env::args().any(|a| a == "--prep-refs") {
         prep_clean_refs();
+        return;
+    }
+    if std::env::args().any(|a| a == "--bake-coaches") {
+        let out_dir = root_dir().join("assets");
+        bake_coaches(&out_dir);
+        println!("Baked coach_male/female/enemy sprite sheets & HD busts!");
         return;
     }
     if std::env::args().any(|a| a == "--bake-anime-ui") {

@@ -44,9 +44,14 @@ pub(super) fn draw_card_effects_telegraphs(
                 ..
             } => {
                 if *is_radial {
+                    let rad_op = if style == vfx::TelegraphStyle::CommandAura {
+                        opacity * 0.36
+                    } else {
+                        opacity
+                    };
                     spawn_aoe_sweep(
                         commands, vp, assets, vfx_mats, style, pri, sec, st.team, st.pos, *range,
-                        prog, opacity, flash_col, elapsed, in_lab, gizmos, z_layer,
+                        prog, rad_op, flash_col, elapsed, in_lab, gizmos, z_layer,
                     );
                 } else if strike_mod.front_arc_180 {
                     spawn_front_arc_telegraph(
@@ -179,48 +184,6 @@ pub(super) fn draw_card_effects_telegraphs(
                     );
                 }
             }
-            CardEffect::BlinkAndShoot { .. } => {
-                let max_warp = 340.0 * mob_mult;
-                let warp_pt = if raw_delta.length() > max_warp {
-                    st.pos + aim_dir * max_warp
-                } else {
-                    aim_pos
-                };
-                let warp_wp = vp.to_world(warp_pt);
-                gizmos.line_2d(
-                    vp.to_world(st.pos),
-                    warp_wp,
-                    sec.with_alpha(if in_lab { 1.0 } else { 0.55 * opacity }),
-                );
-                draw_diamond_reticle(
-                    gizmos,
-                    warp_wp,
-                    (st_rad * 0.85) * s,
-                    sec.with_alpha(if in_lab { 1.0 } else { 0.75 * opacity }),
-                );
-                spawn_corridor_sweep(
-                    commands, vp, assets, vfx_mats, style, pri, sec, st.team, warp_pt, aim_dir,
-                    645.0, 15.0, prog, opacity, flash_col, elapsed, in_lab, gizmos, z_layer,
-                );
-            }
-            CardEffect::SpawnCreation { radius, .. } => {
-                let pt = if raw_delta.length() > 360.0 {
-                    st.pos + aim_dir * 360.0
-                } else {
-                    aim_pos
-                };
-                spawn_aoe_sweep(
-                    commands, vp, assets, vfx_mats, style, pri, sec, st.team, pt, *radius, prog,
-                    opacity, flash_col, elapsed, in_lab, gizmos, z_layer,
-                );
-            }
-            CardEffect::SpawnTofuDish { .. } => {
-                let pt = st.pos + aim_dir * raw_delta.length().min(280.0);
-                spawn_aoe_sweep(
-                    commands, vp, assets, vfx_mats, style, pri, sec, st.team, pt, 28.0, prog,
-                    opacity, flash_col, elapsed, in_lab, gizmos, z_layer,
-                );
-            }
             CardEffect::ThrowSoondubu {
                 range,
                 bowl_radius,
@@ -308,7 +271,12 @@ pub(super) fn draw_card_effects_telegraphs(
                 );
             }
             CardEffect::Blueprint(bp) => {
+                let d_st = st.derived();
+                let missing_hp =
+                    (1.0 - (st.stagger / d_st.max_stagger.max(1.0)).clamp(0.0, 1.0)).max(0.0);
+                let ko_stacks = (st.slayer_stacks.min(5)) as f32;
                 if let Some(ref melee) = bp.melee {
+                    let eff_range = melee.range + melee.headhunter_range_per_ko * ko_stacks;
                     if melee.is_radial {
                         spawn_aoe_sweep(
                             commands,
@@ -320,7 +288,7 @@ pub(super) fn draw_card_effects_telegraphs(
                             sec,
                             st.team,
                             st.pos,
-                            melee.range,
+                            eff_range,
                             prog,
                             opacity,
                             flash_col,
@@ -329,6 +297,53 @@ pub(super) fn draw_card_effects_telegraphs(
                             gizmos,
                             z_layer,
                         );
+                        if melee.edge_sweetspot_dmg_mult > 1.0 {
+                            spawn_aoe_sweep(
+                                commands,
+                                vp,
+                                assets,
+                                vfx_mats,
+                                style,
+                                sec,
+                                pri,
+                                st.team,
+                                st.pos,
+                                eff_range * 0.56,
+                                prog,
+                                opacity * 0.55,
+                                flash_col,
+                                elapsed,
+                                in_lab,
+                                gizmos,
+                                z_layer + 0.01,
+                            );
+                        }
+                    } else if melee.alternating_lateral_offset > 0.0 {
+                        let perp = Vec2::new(-aim_dir.y, aim_dir.x);
+                        for sign in [1.0_f32, -1.0_f32] {
+                            let origin = st.pos + perp * (melee.alternating_lateral_offset * sign);
+                            spawn_corridor_sweep(
+                                commands,
+                                vp,
+                                assets,
+                                vfx_mats,
+                                style,
+                                pri,
+                                sec,
+                                st.team,
+                                origin,
+                                aim_dir,
+                                eff_range,
+                                melee.half_width,
+                                prog,
+                                opacity * 0.85,
+                                flash_col,
+                                elapsed,
+                                in_lab,
+                                gizmos,
+                                z_layer,
+                            );
+                        }
                     } else {
                         spawn_corridor_sweep(
                             commands,
@@ -341,7 +356,7 @@ pub(super) fn draw_card_effects_telegraphs(
                             st.team,
                             st.pos,
                             aim_dir,
-                            melee.range,
+                            eff_range,
                             melee.half_width,
                             prog,
                             opacity,
@@ -351,10 +366,34 @@ pub(super) fn draw_card_effects_telegraphs(
                             gizmos,
                             z_layer,
                         );
+                        if melee.close_sweetspot_dist > 0.0 {
+                            spawn_corridor_sweep(
+                                commands,
+                                vp,
+                                assets,
+                                vfx_mats,
+                                style,
+                                sec,
+                                pri,
+                                st.team,
+                                st.pos,
+                                aim_dir,
+                                melee.close_sweetspot_dist.min(eff_range),
+                                melee.half_width * 0.90,
+                                prog,
+                                (opacity * 1.15).min(0.82),
+                                flash_col,
+                                elapsed,
+                                in_lab,
+                                gizmos,
+                                z_layer + 0.01,
+                            );
+                        }
                     }
                 }
                 if let Some(ref proj) = bp.projectile {
                     let travel = proj.speed * proj.lifetime;
+                    let eff_rad = proj.radius + proj.scale_radius_per_swarm * (st.swarm_stacks as f32);
                     spawn_corridor_sweep(
                         commands,
                         vp,
@@ -367,7 +406,70 @@ pub(super) fn draw_card_effects_telegraphs(
                         st.pos,
                         aim_dir,
                         travel,
-                        proj.radius.max(20.0),
+                        eff_rad.max(20.0),
+                        prog,
+                        opacity,
+                        flash_col,
+                        elapsed,
+                        in_lab,
+                        gizmos,
+                        z_layer,
+                    );
+                }
+                if bp.swarm_release_aoe_radius > 0.0 && prog <= 1.005 {
+                    spawn_aoe_sweep(
+                        commands,
+                        vp,
+                        assets,
+                        vfx_mats,
+                        vfx::TelegraphStyle::CommandAura,
+                        pri,
+                        sec,
+                        st.team,
+                        st.pos,
+                        bp.swarm_release_aoe_radius,
+                        prog,
+                        opacity * 0.28,
+                        flash_col,
+                        elapsed,
+                        in_lab,
+                        gizmos,
+                        z_layer,
+                    );
+                }
+                if bp.stop_core_on_cast {
+                    spawn_aoe_sweep(
+                        commands,
+                        vp,
+                        assets,
+                        vfx_mats,
+                        style,
+                        pri,
+                        sec,
+                        st.team,
+                        arena.core.pos,
+                        88.0,
+                        prog,
+                        opacity,
+                        flash_col,
+                        elapsed,
+                        in_lab,
+                        gizmos,
+                        z_layer,
+                    );
+                }
+                if bp.swarm_flight_base_secs > 0.0 {
+                    spawn_aoe_sweep(
+                        commands,
+                        vp,
+                        assets,
+                        vfx_mats,
+                        style,
+                        pri,
+                        sec,
+                        st.team,
+                        st.pos,
+                        56.0,
                         prog,
                         opacity,
                         flash_col,
@@ -378,6 +480,7 @@ pub(super) fn draw_card_effects_telegraphs(
                     );
                 }
                 if let Some(ref dash) = bp.dash {
+                    let eff_dist = dash.distance * (1.0 + dash.blood_rage_range_mult * missing_hp);
                     spawn_corridor_sweep(
                         commands,
                         vp,
@@ -389,7 +492,7 @@ pub(super) fn draw_card_effects_telegraphs(
                         st.team,
                         st.pos,
                         aim_dir,
-                        dash.distance,
+                        eff_dist * d_st.mobility_range_mult,
                         32.0,
                         prog,
                         opacity,
@@ -400,8 +503,8 @@ pub(super) fn draw_card_effects_telegraphs(
                         z_layer,
                     );
                 }
-                if let Some(ref spawn) = bp.spawn {
-                    let center = st.pos + aim_dir * raw_delta.length().min(spawn.range);
+                if let Some(ref leap) = bp.leap {
+                    let center = st.pos + aim_dir * raw_delta.length().min(leap.range);
                     spawn_aoe_sweep(
                         commands,
                         vp,
@@ -412,7 +515,7 @@ pub(super) fn draw_card_effects_telegraphs(
                         sec,
                         st.team,
                         center,
-                        spawn.radius.max(24.0),
+                        leap.radius.max(36.0),
                         prog,
                         opacity,
                         flash_col,
@@ -421,6 +524,52 @@ pub(super) fn draw_card_effects_telegraphs(
                         gizmos,
                         z_layer,
                     );
+                }
+                if let Some(ref spawn) = bp.spawn {
+                    if spawn.bracket_fortress {
+                        for bpos in os_core::blueprint::tofu_fortress_bracket_positions(st.pos, aim_dir) {
+                            spawn_aoe_sweep(
+                                commands,
+                                vp,
+                                assets,
+                                vfx_mats,
+                                style,
+                                pri,
+                                sec,
+                                st.team,
+                                bpos,
+                                spawn.radius.max(24.0),
+                                prog,
+                                opacity * 0.85,
+                                flash_col,
+                                elapsed,
+                                in_lab,
+                                gizmos,
+                                z_layer,
+                            );
+                        }
+                    } else {
+                        let center = st.pos + aim_dir * raw_delta.length().min(spawn.range);
+                        spawn_aoe_sweep(
+                            commands,
+                            vp,
+                            assets,
+                            vfx_mats,
+                            style,
+                            pri,
+                            sec,
+                            st.team,
+                            center,
+                            spawn.radius.max(24.0),
+                            prog,
+                            opacity,
+                            flash_col,
+                            elapsed,
+                            in_lab,
+                            gizmos,
+                            z_layer,
+                        );
+                    }
                 }
             }
             CardEffect::SpawnButterflies { count, .. } => {
@@ -511,30 +660,6 @@ pub(super) fn draw_card_effects_telegraphs(
                     *trail_radius,
                     prog,
                     opacity * 0.85,
-                    flash_col,
-                    elapsed,
-                    in_lab,
-                    gizmos,
-                    z_layer,
-                );
-            }
-            CardEffect::StepBackFromEnemies(dist) => {
-                let away = -aim_dir;
-                spawn_corridor_sweep(
-                    commands,
-                    vp,
-                    assets,
-                    vfx_mats,
-                    style,
-                    pri,
-                    sec,
-                    st.team,
-                    st.pos,
-                    away,
-                    *dist * mob_mult,
-                    st_rad * 0.75,
-                    prog,
-                    opacity * 0.78,
                     flash_col,
                     elapsed,
                     in_lab,
@@ -664,7 +789,7 @@ pub(super) fn draw_card_effects_telegraphs(
                         st.pos,
                         *radius,
                         prog,
-                        opacity * 0.52,
+                        opacity * 0.26,
                         flash_col,
                         elapsed,
                         in_lab,
@@ -674,25 +799,27 @@ pub(super) fn draw_card_effects_telegraphs(
                 }
             }
             CardEffect::ActivateKingsPlan { .. } => {
-                spawn_aoe_sweep(
-                    commands,
-                    vp,
-                    assets,
-                    vfx_mats,
-                    style,
-                    pri,
-                    sec,
-                    st.team,
-                    st.pos,
-                    110.0,
-                    prog,
-                    opacity * 0.62,
-                    flash_col,
-                    elapsed,
-                    in_lab,
-                    gizmos,
-                    z_layer,
-                );
+                if prog <= 1.005 {
+                    spawn_aoe_sweep(
+                        commands,
+                        vp,
+                        assets,
+                        vfx_mats,
+                        style,
+                        pri,
+                        sec,
+                        st.team,
+                        st.pos,
+                        110.0,
+                        prog,
+                        opacity * 0.28,
+                        flash_col,
+                        elapsed,
+                        in_lab,
+                        gizmos,
+                        z_layer,
+                    );
+                }
             }
             CardEffect::WarpChargedShot {
                 warp_range,

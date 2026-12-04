@@ -1,5 +1,7 @@
 /target/
 /target_*/
 /.worktrees/
+/dist/
 **/*.rs.bk
 *.pdb
+/omega_strikers_roguelite_source.zip

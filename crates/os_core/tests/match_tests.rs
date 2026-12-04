@@ -9,6 +9,8 @@ use os_core::{
     MoveTarget, RoleSlot, StatusKind, StrikerId, TeamSide, TrainingActivity, ARENA_HALF_W,
 };
 
+static DB_TEST_LOCK: std::sync::RwLock<()> = std::sync::RwLock::new(());
+
 fn default_match() -> MatchState {
     MatchState::new_seeded(
         [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],

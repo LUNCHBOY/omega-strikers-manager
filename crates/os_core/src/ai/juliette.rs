@@ -75,6 +75,13 @@ pub(crate) fn should_hold_for_combo(
     if ctx.inf_stam {
         return false;
     }
+    let caster_check = &ctx.arena.strikers[ctx.striker_idx];
+    if caster_check.role == RoleSlot::Goalie
+        && (super::goalie_movement_intercept(ctx.arena, caster_check.team, def).is_some()
+            || ctx.arena.core.pos.x * caster_check.team.forward_x() < -320.0)
+    {
+        return false;
+    }
     let hand_snapshot = ctx.hand_snapshot;
     let cur_stam = ctx.cur_stam;
     let cur_tempo = ctx.cur_tempo;
@@ -87,9 +94,8 @@ pub(crate) fn should_hold_for_combo(
         .iter()
         .filter_map(|c| {
             let d = c.def();
-            if d.min_tempo_to_cast >= 3 {
-                let ec = effective_stamina_cost_in_arena(ctx.arena, ctx.striker_idx, &d);
-                if ec >= 35.0 { Some(ec) } else { None }
+            if d.min_tempo_to_cast >= 3 && d.stamina_cost >= 25.0 {
+                Some(effective_stamina_cost_in_arena(ctx.arena, ctx.striker_idx, &d))
             } else {
                 None
             }
@@ -99,48 +105,59 @@ pub(crate) fn should_hold_for_combo(
         let d = c.def();
         d.tags.contains(&MoveTag::Tempo)
             && d.min_tempo_to_cast == 0
-            && effective_stamina_cost_in_arena(ctx.arena, ctx.striker_idx, &d) <= 12.0
+            && d.stamina_cost <= 12.0
     });
     let secs_at_tempo_3 = if cur_tempo >= 3 {
-        tempo_remaining + (cur_tempo - 3) as f32 * 3.8
+        tempo_remaining + (cur_tempo - 3) as f32 * 4.1
     } else {
         0.0
     };
     if let Some(flurry_cost) = flurry_hand_cost {
-        if def.min_tempo_to_cast < 3 {
+        let caster = &ctx.arena.strikers[ctx.striker_idx];
+        let urgent_counter = def.id == CardId::JulietteTempoCounter
+            && (cur_stam >= flurry_cost + eff_cost - 4.0
+                || ((caster.stagger / caster.derived().max_stagger.max(1.0) < 0.65
+                    || cur_tempo >= 2)
+                    && ctx.arena.strikers.iter().any(|e| {
+                        e.team != side
+                            && !e.is_ko()
+                            && e.pos.distance(s_pos) < 220.0
+                            && (e.windup_card.is_some() || e.active_dash.is_some())
+                    })));
+        if def.min_tempo_to_cast < 3 && !urgent_counter {
             let will_afford_before_expiry = cur_tempo >= 3
                 && (cur_stam + (secs_at_tempo_3 - 0.50).max(0.0) * regen_rate >= flurry_cost);
             let build_or_refresh_tempo = if cur_tempo == 0 {
                 (eff_cost <= 12.0)
-                    || (eff_cost <= 26.0 && (cur_stam >= 46.0 || !has_cheap_tempo_builder))
+                    || (eff_cost <= 21.0 && (cur_stam >= 36.0 || !has_cheap_tempo_builder))
             } else if cur_tempo < 3 {
                 (eff_cost <= 12.0)
-                    || (!has_cheap_tempo_builder && eff_cost <= 26.0 && cur_stam >= 38.0)
-            } else if cur_tempo == 3
-                && cur_stam < flurry_cost - 10.0
-                && eff_cost <= 12.0
-                && cur_stam >= 20.0
-            {
-                true
+                    || (!has_cheap_tempo_builder && eff_cost <= 21.0 && cur_stam >= 28.0)
             } else {
                 !will_afford_before_expiry
-                    && secs_at_tempo_3 < 1.50
+                    && secs_at_tempo_3 < 1.55
                     && ((eff_cost <= 12.0)
-                        || (!has_cheap_tempo_builder && eff_cost <= 26.0 && cur_stam >= 38.0))
+                        || (!has_cheap_tempo_builder && eff_cost <= 21.0 && cur_stam >= 28.0))
             };
             if !build_or_refresh_tempo && score < 12.10 {
                 return true;
             }
         }
-    } else if cur_tempo >= 2
-        && score < 10.60
-        && ((def.id == CardId::JulietteTempoKick && cur_stam < 44.0)
+    } else if cur_tempo >= 2 && score < 10.60 {
+        let flurry_def = crate::cards::card_def(
+            CardId::JulietteFlurry,
+            crate::cards::CardOwner::Striker(ctx.arena.strikers[ctx.striker_idx].role),
+        );
+        let target_flurry_cost =
+            effective_stamina_cost_in_arena(ctx.arena, ctx.striker_idx, &flurry_def).min(22.8);
+        if (def.id == CardId::JulietteTempoKick && cur_stam < target_flurry_cost)
             || (def.id == CardId::JulietteTempoPunch
                 && cur_tempo >= 3
                 && secs_at_tempo_3 >= 1.50
-                && cur_stam < 38.0))
-    {
-        return true;
+                && cur_stam < (target_flurry_cost - 4.0))
+        {
+            return true;
+        }
     }
 
     let combust_cost = hand_snapshot
@@ -149,14 +166,14 @@ pub(crate) fn should_hold_for_combo(
             let d = c.def();
             if d.id == CardId::JulietteCombustionKick {
                 let ec = effective_stamina_cost_in_arena(ctx.arena, ctx.striker_idx, &d);
-                if ec >= 35.0 { Some(ec) } else { None }
+                if ec >= 22.0 { Some(ec) } else { None }
             } else {
                 None
             }
         })
         .reduce(f32::min);
     if let Some(c_cost) = combust_cost {
-        if let Some(burn_rem) = ctx
+        let best_burn = ctx
             .arena
             .strikers
             .iter()
@@ -165,20 +182,56 @@ pub(crate) fn should_hold_for_combo(
                 e.statuses
                     .iter()
                     .find(|st| st.kind == StatusKind::Burn && st.potency >= 0.9 && st.remaining > 0.25)
-                    .map(|st| st.remaining)
+                    .map(|st| (st.potency, st.remaining))
             })
-            .reduce(f32::max)
-        {
-            if def.id != CardId::JulietteCombustionKick {
-                let flight_pad = 0.50;
-                let will_afford_before_burn_ends =
-                    cur_stam + (burn_rem - flight_pad).max(0.0) * regen_rate >= c_cost;
-                let refresh_burn_cheap = !will_afford_before_burn_ends
-                    && eff_cost <= 12.0
-                    && burn_rem < flight_pad + 1.15;
-                if !refresh_burn_cheap && score < 12.10 {
+            .max_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.total_cmp(&b.1)));
+        if let Some((max_burn, burn_rem)) = best_burn {
+            if def.id == CardId::JulietteCombustionKick {
+                let has_punch = hand_snapshot.iter().any(|c| c.id == CardId::JulietteFirePunch);
+                let enemy_in_punch = ctx
+                    .arena
+                    .strikers
+                    .iter()
+                    .any(|e| e.team != side && !e.is_ko() && e.pos.distance(s_pos) <= 175.0);
+                if score < 10.70
+                    && max_burn < 2.0
+                    && has_punch
+                    && enemy_in_punch
+                    && ctx.cur_stam >= eff_cost + 10.0
+                {
                     return true;
                 }
+            } else {
+                let near_two_burn = ctx.arena.strikers.iter().any(|e| {
+                    e.team != side
+                        && !e.is_ko()
+                        && e.pos.distance(s_pos) <= 280.0
+                        && e.status_stacks(StatusKind::Burn) >= 2.0
+                });
+                let allow_fire_punch = def.id == CardId::JulietteFirePunch
+                    && max_burn < 3.0
+                    && cur_stam >= c_cost + eff_cost - 2.0;
+                if !allow_fire_punch && !(score >= 9.75 && !near_two_burn) {
+                    let flight_pad = 0.50;
+                    let will_afford_before_burn_ends =
+                        cur_stam + (burn_rem - flight_pad).max(0.0) * regen_rate >= c_cost;
+                    let refresh_burn_cheap = !will_afford_before_burn_ends
+                        && eff_cost <= 12.0
+                        && burn_rem < flight_pad + 1.15;
+                    if !refresh_burn_cheap && score < 12.10 {
+                        return true;
+                    }
+                }
+            }
+        } else if def.id != CardId::JulietteCombustionKick && score < 12.10 {
+            let has_fire_punch = hand_snapshot.iter().any(|c| c.id == CardId::JulietteFirePunch);
+            if def.id == CardId::JulietteFirePrison {
+                return true;
+            }
+            if def.id == CardId::JulietteFireSurge
+                && (has_fire_punch || cur_stam < (c_cost + eff_cost - 12.0))
+            {
+                return true;
             }
         }
     }
@@ -229,19 +282,23 @@ pub(crate) fn score_untargeted(
         if cur_tempo < 2 || caster.has_status(StatusKind::CounterStance) {
             return Some(None);
         }
-        let threat_nearby = arena.strikers.iter().any(|e| {
+        let active_attack = arena.strikers.iter().any(|e| {
             e.team == enemy
                 && !e.is_ko()
-                && e.pos.distance(caster.pos) < 205.0
-                && (e.windup_card.is_some()
-                    || e.active_dash.is_some()
-                    || e.strike_cooldown < 0.35
-                    || e.pos.distance(caster.pos) < 140.0)
+                && e.pos.distance(caster.pos) < 220.0
+                && (e.windup_card.is_some() || e.active_dash.is_some())
         });
+        let threat_nearby = active_attack
+            || arena.strikers.iter().any(|e| {
+                e.team == enemy
+                    && !e.is_ko()
+                    && e.pos.distance(caster.pos) < 235.0
+                    && (e.strike_cooldown < 0.50 || e.pos.distance(caster.pos) < 165.0)
+            });
         if !threat_nearby {
             return Some(None);
         }
-        return Some(Some(9.75));
+        return Some(Some(if active_attack { 9.72 } else { 9.05 }));
     }
     None
 }
@@ -273,31 +330,47 @@ pub(crate) fn score_enemy_only_target(
             .has_status(StatusKind::OffenseStance)
     });
     let base = if !in_offense {
-        9.15
-    } else if nearest_ko_wall_dir(target_e.pos).1 < 195.0 || stag_pct < 0.55 {
-        9.35
+        8.85
+    } else if nearest_ko_wall_dir(target_e.pos).1 < 210.0 || stag_pct < 0.55 {
+        9.25
     } else {
-        8.65
+        8.35
     };
     Some(Some(base))
 }
 
-pub(crate) fn should_skip_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> bool {
-    let enemy = ctx.side.opposite();
-    def.id == CardId::JulietteCombustionKick
-        && !ctx.open_goal
-        && (ctx.caster.personal_deck.hand.iter().any(|c| {
+fn has_burn_kit(caster: &StrikerEntity) -> bool {
+    caster
+        .personal_deck
+        .hand
+        .iter()
+        .chain(caster.personal_deck.draw_pile.iter())
+        .chain(caster.personal_deck.discard_pile.iter())
+        .any(|c| {
             matches!(
                 c.id,
-                CardId::JulietteFirePunch | CardId::JulietteFireSurge | CardId::JulietteFirePrison
+                CardId::JulietteFirePunch
+                    | CardId::JulietteFireSurge
+                    | CardId::JulietteFirePrison
             )
-        }) || (!ctx.core_danger
-            && ctx.arena.strikers.iter().any(|e| {
+        })
+}
+
+pub(crate) fn should_skip_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> bool {
+    let enemy = ctx.side.opposite();
+    let urgent_goal_save = ctx.core_danger
+        && ((ctx.slot == RoleSlot::Goalie && ctx.dist_core < 260.0)
+            || (ctx.arena.are_barriers_down(ctx.side) && ctx.dist_core < 190.0));
+    def.id == CardId::JulietteCombustionKick
+        && !ctx.open_goal
+        && !urgent_goal_save
+        && (has_burn_kit(ctx.caster)
+            || ctx.arena.strikers.iter().any(|e| {
                 e.team == enemy
                     && !e.is_ko()
                     && e.status_stacks(StatusKind::Burn) > 0.0
                     && e.pos.distance(ctx.caster.pos) < 360.0
-            })))
+            }))
 }
 
 pub(crate) fn adjust_core_score_post(ctx: &CoreScoreCtx, def: &CardDef, core_base: &mut f32) -> bool {
@@ -312,14 +385,14 @@ pub(crate) fn adjust_core_score_post(ctx: &CoreScoreCtx, def: &CardDef, core_bas
                 | CardId::JulietteDashKick
         )
     {
-        *core_base = (*core_base).max(9.40);
+        *core_base = (*core_base).max(9.45);
         true
     } else if def.id == CardId::JulietteFlurry
-        && ctx.dist_core < 215.0
-        && ctx.core_in_offense
+        && ctx.dist_core < 265.0
+        && (ctx.core_in_offense || ctx.open_goal)
         && ctx.caster.status_stacks(StatusKind::Tempo).round() as u32 >= 3
     {
-        *core_base = (*core_base).max(9.85);
+        *core_base = (*core_base).max(10.05);
         true
     } else {
         true
@@ -346,33 +419,35 @@ pub(crate) fn score_enemy_candidate(
     } = ctx;
         match def.id {
             CardId::JulietteCombustionKick => {
-                if dist_e > 365.0 {
+                if dist_e > 350.0 {
                     return Some(None);
                 }
-                if burn > 0.0 {
-                    let burn_scale = burn.min(5.0) * 0.38;
+                let burn_rem = e
+                    .statuses
+                    .iter()
+                    .find(|st| st.kind == StatusKind::Burn && st.potency >= 0.9)
+                    .map(|st| st.remaining)
+                    .unwrap_or(0.0);
+                let min_burn_rem = 0.45 + (dist_e - 150.0).max(0.0) / 360.0;
+                if burn > 0.0 && burn_rem > min_burn_rem {
+                    let burn_scale = burn.min(5.0) * 0.42;
                     let finish_bonus = (1.0 - stag_pct) * 0.50;
                     let wall_bonus = if wall_dist < 190.0 { 0.35 } else { 0.0 };
-                    let combust_score = 10.15 + burn_scale + finish_bonus + wall_bonus;
+                    let combust_score = 10.35 + burn_scale + finish_bonus + wall_bonus;
                     return Some(Some(if is_imm_ko {
                         combust_score.max(imm_ko_score + 0.25)
                     } else {
                         combust_score
                     }));
                 }
-                let has_burn_builder = caster.personal_deck.hand.iter().any(|c| {
-                    matches!(
-                        c.id,
-                        CardId::JulietteFirePunch
-                            | CardId::JulietteFireSurge
-                            | CardId::JulietteFirePrison
-                    )
-                });
-                if has_burn_builder {
+                if dist_e > 255.0 {
                     return Some(None);
                 }
                 if is_imm_ko {
                     return Some(Some(imm_ko_score));
+                }
+                if has_burn_kit(caster) {
+                    return Some(None);
                 }
                 if dist_e <= 260.0 && (wall_dist < 210.0 || stag_pct < 0.55) {
                     return Some(Some(8.85 + (1.0 - stag_pct) * 0.25));
@@ -380,6 +455,12 @@ pub(crate) fn score_enemy_candidate(
                 return Some(if dist_e <= 260.0 { Some(8.25) } else { None });
             }
             CardId::JulietteFirePunch | CardId::JulietteFireSurge => {
+                if def.id == CardId::JulietteFireSurge
+                    && caster.role == RoleSlot::Goalie
+                    && e.pos.x * caster.team.forward_x() > -340.0
+                {
+                    return Some(None);
+                }
                 let (reach, pri_s) = if def.id == CardId::JulietteFirePunch {
                     (295.0, 8.85)
                 } else {
@@ -433,6 +514,12 @@ pub(crate) fn score_enemy_candidate(
                 return Some(Some(base));
             }
             CardId::JulietteTempoPunch | CardId::JulietteTempoKick => {
+                if def.id == CardId::JulietteTempoKick
+                    && caster.role == RoleSlot::Goalie
+                    && e.pos.x * caster.team.forward_x() > -340.0
+                {
+                    return Some(None);
+                }
                 let reach = if def.id == CardId::JulietteTempoPunch {
                     215.0
                 } else {
@@ -458,7 +545,7 @@ pub(crate) fn score_enemy_candidate(
                 let in_offense = caster.has_status(StatusKind::OffenseStance);
                 if e.has_status(StatusKind::Grappled) && dist_e <= 250.0 {
                     let g_score = match def.id {
-                        CardId::JulietteSlamDown => 9.85,
+                        CardId::JulietteSlamDown => 9.65,
                         CardId::JulietteForcePalm => 9.75,
                         _ => 9.50,
                     };
@@ -485,6 +572,12 @@ pub(crate) fn score_enemy_candidate(
                         || dist_e < 150.0;
                     return Some(Some(if urgent { 9.20 } else { 8.68 }));
                 } else {
+                    if matches!(def.id, CardId::JulietteDashKick | CardId::JulietteSlamDown)
+                        && caster.role == RoleSlot::Goalie
+                        && e.pos.x * caster.team.forward_x() > -340.0
+                    {
+                        return Some(None);
+                    }
                     let reach = if def.id == CardId::JulietteDashKick {
                         380.0
                     } else {
@@ -499,17 +592,22 @@ pub(crate) fn score_enemy_candidate(
                     let base_s = if def.id == CardId::JulietteDashKick {
                         8.82
                     } else {
-                        9.05
+                        8.85
                     };
                     let self_low =
                         caster.stagger / caster.derived().max_stagger.max(1.0) < 0.45;
                     let tgt_low = stag_pct < 0.55;
+                    let res_bonus = if e.has_status(StatusKind::Resonance) {
+                        0.50
+                    } else {
+                        0.0
+                    };
                     let bonus = if (in_offense && self_low) || (!in_offense && tgt_low) {
                         0.32
                     } else {
                         0.0
                     };
-                    return Some(Some(base_s + bonus));
+                    return Some(Some(base_s + res_bonus + bonus));
                 }
             }
             _ => {}
@@ -606,6 +704,22 @@ pub(crate) fn execute_custom_effect(
                 core_speed,
             } => {
                 let dir = (pred_t - caster_pos).normalize_or(cast_dir);
+                let caster_rad = arena.strikers[caster_idx].derived().radius;
+                let step_raw = arena.strikers[caster_idx].pos + dir * 18.0;
+                let max_x_fwd = if slot == RoleSlot::Goalie && !is_lab_call {
+                    -185.0
+                } else {
+                    ARENA_HALF_W - caster_rad
+                };
+                arena.strikers[caster_idx].pos = Vec2::new(
+                    (step_raw.x * fwd).clamp(-ARENA_HALF_W + caster_rad, max_x_fwd) * fwd,
+                    step_raw.y.clamp(-ARENA_HALF_H + caster_rad, ARENA_HALF_H - caster_rad),
+                );
+                arena.strikers[caster_idx].facing = dir;
+                arena.strikers[caster_idx].flurry_punch_tempo_paid = false;
+
+                let punch_core_speed = core_speed * 0.55;
+                let punch_pos = arena.strikers[caster_idx].pos;
                 let flurry_hit = physics::execute_melee_with_mod(
                     arena,
                     caster_idx,
@@ -614,55 +728,72 @@ pub(crate) fn execute_custom_effect(
                     flurry_half_width,
                     flurry_damage,
                     flurry_knockback,
-                    core_speed * 0.88,
+                    punch_core_speed,
                     false,
-                    StrikeMod {
-                        hits: flurry_hits,
-                        ..Default::default()
-                    },
-                    step_num,
-                    events,
-                );
-                if flurry_hit {
-                    arena.strikers[caster_idx].add_tempo(1);
-                }
-                arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos + dir * flurry_range,
-                    width: flurry_half_width,
-                    team: side,
-                    style: BeamStyle::MeleeSlash,
-                    card_id: Some(card_id),
-                    remaining: 0.28,
-                    max_duration: 0.28,
-                });
-                let roundhouse_hit = physics::execute_melee_with_mod(
-                    arena,
-                    caster_idx,
-                    dir,
-                    kick_radius,
-                    kick_radius,
-                    kick_damage,
-                    kick_knockback,
-                    core_speed,
-                    true,
                     StrikeMod::default(),
                     step_num,
                     events,
                 );
-                if roundhouse_hit {
+                if flurry_hit {
+                    arena.strikers[caster_idx].flurry_punch_tempo_paid = true;
                     arena.strikers[caster_idx].add_tempo(1);
                 }
                 arena.beams.push(BeamFlash {
-                    from: caster_pos,
-                    to: caster_pos,
-                    width: kick_radius * 2.0,
+                    from: punch_pos,
+                    to: punch_pos + dir * flurry_range,
+                    width: flurry_half_width,
                     team: side,
-                    style: BeamStyle::ShockRing,
+                    style: BeamStyle::MeleeSlash,
                     card_id: Some(card_id),
-                    remaining: 0.32,
-                    max_duration: 0.32,
+                    remaining: 0.14,
+                    max_duration: 0.14,
                 });
+
+                let punch_count = flurry_hits.max(1);
+                let punch_interval = 0.09_f32;
+                for p_i in 1..punch_count {
+                    arena.strikers[caster_idx]
+                        .pending_melee_swings
+                        .push(crate::arena::PendingMeleeSwing {
+                            delay: punch_interval * p_i as f32,
+                            card_id,
+                            dir,
+                            range: flurry_range,
+                            half_width: flurry_half_width,
+                            damage: flurry_damage,
+                            knockback: flurry_knockback,
+                            core_speed: punch_core_speed,
+                            is_radial: false,
+                            step_forward: 18.0,
+                            beam_style: Some(BeamStyle::MeleeSlash),
+                            tempo_on_hit: 1,
+                            shared_flurry_punch_tempo: true,
+                            lateral_offset: 0.0,
+                            strike_mod: Default::default(),
+                        });
+                }
+
+                // Roundhouse kick finisher executes strictly AFTER all sequential punches complete.
+                let kick_delay = punch_interval * punch_count as f32 + 0.04;
+                arena.strikers[caster_idx]
+                    .pending_melee_swings
+                    .push(crate::arena::PendingMeleeSwing {
+                        delay: kick_delay,
+                        card_id,
+                        dir,
+                        range: kick_radius,
+                        half_width: kick_radius,
+                        damage: kick_damage,
+                        knockback: kick_knockback,
+                        core_speed,
+                        is_radial: true,
+                        step_forward: 10.0,
+                        beam_style: Some(BeamStyle::ShockRing),
+                        tempo_on_hit: 1,
+                        shared_flurry_punch_tempo: false,
+                        lateral_offset: 0.0,
+                        strike_mod: Default::default(),
+                    });
             }
             CardEffect::JudoGrapple {
                 range,
@@ -762,7 +893,7 @@ pub(crate) fn execute_custom_effect(
                                 world_pos: Some(pinned_pos),
                                 tag: EventTag::Info,
                             });
-                            arena.strikers[caster_idx].add_guard(60.0);
+                            arena.strikers[caster_idx].add_guard(55.0);
                         }
                     }
                     arena.strikers[ei].pos

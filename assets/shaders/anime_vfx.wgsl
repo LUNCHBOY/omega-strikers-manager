@@ -442,12 +442,12 @@ fn fragment(mesh: VertexOutput) -> @location(0) vec4<f32> {
                 let fade_out = select(1.0, (1.0 - impact_t) * (1.0 - impact_t * 0.55), is_impact);
 
                 if (is_outline) {
-                    alpha = select(0.92, 0.68, is_cmd_aura) * fade_out;
+                    alpha = select(0.92, 0.34, is_cmd_aura) * fade_out;
                     col = mix(p_col, s_col, 0.35);
                 } else if (is_border) {
-                    alpha = select(select(0.92, 0.98, is_impact || sweep_prog > 0.80), 0.72, is_cmd_aura) * fade_out;
+                    alpha = select(select(0.92, 0.98, is_impact || sweep_prog > 0.80), 0.42, is_cmd_aura) * fade_out;
                     col = select(p_col, team_pip_col, compass_pip && rim_dist < 2.6);
-                    if (is_impact && impact_t < 0.38) { col = mix(col, hot, 0.72); }
+                    if (!is_cmd_aura && is_impact && impact_t < 0.38) { col = mix(col, hot, 0.72); }
                 } else if (!is_cmd_aura && !is_ring && !is_preview && !is_impact && sweep_rim < 1.5) {
                     alpha = 0.96;
                     col = mix(s_col, hot, 0.75);
@@ -456,13 +456,13 @@ fn fragment(mesh: VertexOutput) -> @location(0) vec4<f32> {
                     col = select(p_col, s_col, pat_sec);
                     if (is_impact && impact_t < 0.30) { col = mix(col, hot, 0.60); }
                 } else if (is_impact) {
-                    alpha = select(0.52, 0.22, is_cmd_aura) * fade_out;
-                    col = mix(p_col, hot, max(0.0, 1.0 - impact_t * 2.1));
+                    alpha = select(0.52, 0.12, is_cmd_aura) * fade_out;
+                    col = select(mix(p_col, hot, max(0.0, 1.0 - impact_t * 2.1)), p_col, is_cmd_aura);
                 } else if (px_radius <= sweep_px && !is_preview) {
-                    alpha = (0.34 + 0.16 * sweep_prog) * select(1.0, 0.42, is_cmd_aura);
+                    alpha = (0.34 + 0.16 * sweep_prog) * select(1.0, 0.16, is_cmd_aura);
                     col = p_col;
                 } else {
-                    alpha = select(0.22, 0.28, is_preview) * select(1.0, 0.45, is_cmd_aura);
+                    alpha = select(0.22, 0.28, is_preview) * select(1.0, 0.22, is_cmd_aura);
                     col = p_col;
                 }
                 alpha = alpha * opacity_mult;
@@ -738,8 +738,8 @@ fn fragment(mesh: VertexOutput) -> @location(0) vec4<f32> {
                 var fill = 0.0;
                 var tone = 0.0;
 
-                if (rim_dist < 1.2 || (is_front_arc && chord_dist < 1.4)) {
-                    fill = select(0.92, 0.68, style_id == 5); tone = -1.0;
+                if (style_id != 5 && (rim_dist < 1.2 || (is_front_arc && chord_dist < 1.4))) {
+                    fill = 0.92; tone = -1.0;
                 } else if (style_id != 5 && shock_d < 0.065) {
                     fill = 0.95; tone = select(1.0, 3.0, shock_d < 0.032);
                 } else if (nr <= 0.98) {
@@ -799,9 +799,9 @@ fn fragment(mesh: VertexOutput) -> @location(0) vec4<f32> {
                         }
                     } else if (style_id == 5) {
                         // Command Aura: clean perimeter glow + quiet translucent wash, no interior rings/lines
-                        let edge_glow = smoothstep(0.76, 0.98, nr);
-                        fill = 0.16 + 0.56 * edge_glow;
-                        tone = select(0.0, 1.0, nr > 0.90);
+                        let edge_glow = smoothstep(0.84, 0.99, nr);
+                        fill = 0.05 + 0.34 * edge_glow;
+                        tone = select(0.0, 1.0, nr > 0.92);
                     } else {
                         // Arcane Hex: rotating 4-point runic star detonation
                         let star = abs(cos((s_ang + cast_prog * 2.5) * 2.0));

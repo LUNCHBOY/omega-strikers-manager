@@ -6,11 +6,11 @@
     "archetype": "Mystic Goalie",
     "preferred_role": "Goalie",
     "base_stats": {
-      "resilience": 44.0,
-      "power": 58.0,
-      "endurance": 76.0,
+      "resilience": 53.0,
+      "power": 59.0,
+      "endurance": 48.0,
       "speed": 59.0,
-      "wit": 78.0,
+      "wit": 70.0,
       "radius": 26.0
     },
     "color_rgb": [
@@ -19,58 +19,58 @@
       236
     ],
     "starter_cards": [
-      "FlutterFly",
-      "FlutterFly",
-      "FlutterFly",
-      "EraPixieDust",
-      "EraPixieDust",
-      "EraGiantGrowth",
-      "EraGiantGrowth",
-      "EraFlutterBolts",
-      "EraFlutterBolts",
-      "BewitchingBeam"
+      "BewitchingBeam",
+      "BewitchingBeam",
+      "BewitchingBeam",
+      "EraBewitchingPulse",
+      "EraBewitchingPulse",
+      "EraDarkPotents",
+      "EraDarkPotents",
+      "EraEvilVortex",
+      "EraEnchantingBeam",
+      "EraButterfly"
     ],
     "archetype_names": [
-      "Buffer",
-      "Swarm Master",
-      "Dark Magicks"
+      "Dark Magicks",
+      "Treasured Ally",
+      "Butterfly Master"
     ],
     "archetype_decks": [
       [
-        "FlutterFly",
-        "FlutterFly",
-        "FlutterFly",
-        "EraPixieDust",
-        "EraPixieDust",
-        "EraGiantGrowth",
-        "EraGiantGrowth",
-        "EraCovenLink",
-        "EraCovenLink",
-        "EraAscension"
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "EraBewitchingPulse",
+        "EraBewitchingPulse",
+        "EraBewitchingPulse",
+        "EraDarkPotents",
+        "EraDarkPotents",
+        "EraEvilVortex",
+        "EraEvilVortex"
       ],
       [
-        "EraFlutterBolts",
-        "EraFlutterBolts",
-        "EraFlutterBolts",
-        "EraSilkCocoon",
-        "EraSilkCocoon",
-        "EraPollenMend",
-        "EraPollenMend",
-        "EraSwarmCloud",
-        "EraSwarmCloud",
-        "EraMonarchStorm"
+        "EraEnchantingBeam",
+        "EraEnchantingBeam",
+        "EraEnchantingBeam",
+        "EraEnchantingPulse",
+        "EraEnchantingPulse",
+        "EraEnchantingPulse",
+        "EraBrightPotents",
+        "EraBrightPotents",
+        "EraSacredVortex",
+        "EraSacredVortex"
       ],
       [
-        "BewitchingBeam",
-        "BewitchingBeam",
-        "BewitchingBeam",
-        "EraShrinkHex",
-        "EraShrinkHex",
-        "EraWickedCurse",
-        "EraWickedCurse",
-        "EraSoulDrain",
-        "EraSoulDrain",
-        "MagicMaelstrom"
+        "EraButterfly",
+        "EraButterfly",
+        "EraButterfly",
+        "EraSwarmRelease",
+        "EraSwarmRelease",
+        "EraSwarmRelease",
+        "EraSwarmFlight",
+        "EraSwarmFlight",
+        "EraSwarmDestruction",
+        "EraSwarmDestruction"
       ]
     ]
   },
@@ -85,51 +85,169 @@
       "origin": "Signature",
       "category": "RangedPlay",
       "tags": [
-        "Hex",
-        "Support"
+        "Hex"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
+      "stamina_cost": 10.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "InstantBeam": {
-            "range": 680.0,
-            "half_width": 32.0,
-            "damage": 155.0,
-            "knockback": 280.0,
-            "core_speed": 850.0,
-            "long_range_mult": 0.0,
-            "chill_stacks": 0.0,
-            "lifesteal": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "per_buffed_ally_dmg": 0.0
-          }
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "Supercharged",
-            "duration": 3.0,
-            "potency": 0.85,
-            "all_allies": false
-          }
-        },
-        {
-          "ApplyEnemyStatus": {
-            "status": "Slowed",
-            "duration": 2.4,
-            "potency": 1.0
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 460.0,
+              "half_width": 28.0,
+              "damage": 80.0,
+              "knockback": 170.0,
+              "core_speed": 835.0,
+              "is_radial": false,
+              "is_beam": true,
+              "shrink_secs": 4.6,
+              "curse_stacks_on_hit": 1,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Supercharge an ally, or hit and Slow an enemy."
+      "summary": "Medium-range beam: light knockback, Shrinks target, and applies 1 Curse."
     },
     {
-      "id": "FlutterFly",
-      "name": "Flutter Fly",
+      "id": "EraBewitchingPulse",
+      "name": "Bewitching Pulse",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Hex"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 2,
+              "swing_interval": 0.24,
+              "range": 185.0,
+              "half_width": 185.0,
+              "damage": 69.0,
+              "knockback": 200.0,
+              "core_speed": 825.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 1,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Pulse twice around Era, knocking back foes and applying 1 Curse each."
+    },
+    {
+      "id": "EraDarkPotents",
+      "name": "Dark Potents",
       "owner": {
         "Striker": "Striker"
       },
@@ -137,36 +255,53 @@
       "origin": "Signature",
       "category": "TempoPlay",
       "tags": [
-        "Support",
-        "Mobility"
+        "Hex",
+        "CoreCtrl"
       ],
       "target_rule": "Untargeted",
-      "stamina_cost": 25.0,
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "ApplyAllyStatus": {
-            "status": "Haste",
-            "duration": 2.8,
-            "potency": 1.3,
-            "all_allies": true
-          }
-        },
-        {
-          "GainGuard": {
-            "base": 70.0,
-            "per_combo": 0.0
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.54,
+            "stop_core_on_cast": true,
+            "curse_all_enemies": 1,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Give your whole team Haste. Era gains Guard."
+      "summary": "Channel to halt the Core dead and apply 1 Curse to every enemy."
     },
     {
-      "id": "MagicMaelstrom",
-      "name": "Magic Maelstrom",
+      "id": "EraEvilVortex",
+      "name": "Evil Vortex",
       "owner": {
         "Striker": "Striker"
       },
@@ -177,157 +312,245 @@
         "Hex"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 50.0,
+      "stamina_cost": 30.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "SpawnProjectile": {
-            "count": 1,
-            "spread_rad": 0.0,
-            "burst_interval": 0.0,
-            "speed": 390.0,
-            "radius": 52.0,
-            "lifetime": 2.0,
-            "damage": 235.0,
-            "knockback": 485.0,
-            "core_speed": 930.0,
-            "pierce_players": true,
-            "slow_on_hit": true,
-            "burn_stacks": 0.0,
-            "chill_stacks": 0.0,
-            "apply_shrunk_hex": true,
-            "homing_strength": 0.0,
-            "ally_shield_on_pass": 0.0,
-            "curve_spin": 0.0,
-            "explode_radius": 0.0,
-            "combust_on_hit": false
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1020.0,
+              "radius": 58.0,
+              "lifetime": 1.55,
+              "damage": 132.0,
+              "knockback": 298.0,
+              "core_speed": 875.0,
+              "pierce_players": true,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": true,
+              "curse_stacks_on_hit": 1,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.54,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Launch a giant piercing Hex vortex."
+      "summary": "Channel and unleash a cross-map storm that knocks back & Curses all hit."
     },
     {
-      "id": "EraPixieDust",
-      "name": "Pixie Dust",
+      "id": "EraEnchantingBeam",
+      "name": "Enchanting Beam",
       "owner": {
         "Striker": "Striker"
       },
       "striker_hint": "Era",
       "origin": "Signature",
-      "category": "TempoPlay",
+      "category": "RangedPlay",
       "tags": [
         "Support"
       ],
-      "target_rule": "AllyCharacter",
+      "target_rule": "CoreOrCharacter",
       "stamina_cost": 10.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
-      "draw_on_play": 1,
-      "effects": [
-        {
-          "ApplyAllyStatus": {
-            "status": "Haste",
-            "duration": 3.0,
-            "potency": 1.1,
-            "all_allies": false
-          }
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "Empowered",
-            "duration": 3.0,
-            "potency": 1.0,
-            "all_allies": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Draw 1. Give an ally Haste and Empowered."
-    },
-    {
-      "id": "EraGiantGrowth",
-      "name": "Giant Growth",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "TempoPlay",
-      "tags": [
-        "Support"
-      ],
-      "target_rule": "AllyCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "ApplyAllyStatus": {
-            "status": "Supercharged",
-            "duration": 3.8,
-            "potency": 1.0,
-            "all_allies": false
-          }
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "Shielded",
-            "duration": 2.6,
-            "potency": 1.0,
-            "all_allies": false
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 460.0,
+              "half_width": 28.0,
+              "damage": 80.0,
+              "knockback": 170.0,
+              "core_speed": 835.0,
+              "is_radial": false,
+              "is_beam": true,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 1,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Enlarge an ally with Supercharged and Shielded."
+      "summary": "Medium-range beam: light knockback and grants 1 Empowered to passed allies."
     },
     {
-      "id": "EraCovenLink",
-      "name": "Coven Link",
+      "id": "EraEnchantingPulse",
+      "name": "Enchanting Pulse",
       "owner": {
         "Striker": "Striker"
       },
       "striker_hint": "Era",
       "origin": "Signature",
-      "category": "TempoPlay",
+      "category": "StrikePlay",
       "tags": [
         "Support"
       ],
       "target_rule": "Untargeted",
-      "stamina_cost": 25.0,
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "RestoreTeamStamina": 14.0
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "Haste",
-            "duration": 2.8,
-            "potency": 1.0,
-            "all_allies": true
-          }
-        },
-        {
-          "AmplifyTeamBuffs": {
-            "extra_duration": 1.2,
-            "team_guard": 65.0,
-            "self_supercharge_if_two": false
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 2,
+              "swing_interval": 0.24,
+              "range": 185.0,
+              "half_width": 185.0,
+              "damage": 69.0,
+              "knockback": 200.0,
+              "core_speed": 825.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 1,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Team gains Haste, Guard, and +14 Stamina."
+      "summary": "Pulse twice around Era, knocking back foes and granting Era & nearby allies +1 Empowered each."
     },
     {
-      "id": "EraAscension",
-      "name": "Mystic Ascension",
+      "id": "EraBrightPotents",
+      "name": "Bright Potents",
       "owner": {
         "Striker": "Striker"
       },
@@ -335,51 +558,217 @@
       "origin": "Signature",
       "category": "TempoPlay",
       "tags": [
-        "Support"
+        "Support",
+        "CoreCtrl"
       ],
-      "target_rule": "AllyCharacter",
-      "stamina_cost": 50.0,
+      "target_rule": "Untargeted",
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "ApplyAllyStatus": {
-            "status": "Supercharged",
-            "duration": 4.5,
-            "potency": 1.15,
-            "all_allies": false
-          }
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "Empowered",
-            "duration": 4.5,
-            "potency": 1.15,
-            "all_allies": false
-          }
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "DodgeCharges",
-            "duration": 4.5,
-            "potency": 2.0,
-            "all_allies": false
-          }
-        },
-        {
-          "RestoreAllyStamina": {
-            "amount": 14.0,
-            "restore_stagger": 120.0
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.5,
+            "stop_core_on_cast": true,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 1,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Grant ally Supercharged, Empowered, 2 Dodge & heal."
+      "summary": "Channel to halt the Core dead and grant 1 Empowered to all allies (including Era)."
     },
     {
-      "id": "EraFlutterBolts",
-      "name": "Flutter Swarm",
+      "id": "EraSacredVortex",
+      "name": "Sacred Vortex",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1020.0,
+              "radius": 58.0,
+              "lifetime": 1.55,
+              "damage": 132.0,
+              "knockback": 298.0,
+              "core_speed": 875.0,
+              "pierce_players": true,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": true,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 1,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.54,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Channel and unleash a cross-map storm that knocks back foes & Empowers passed allies."
+    },
+    {
+      "id": "EraButterfly",
+      "name": "Butterfly",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Era",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Swarm"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 208.0,
+              "half_width": 208.0,
+              "damage": 92.0,
+              "knockback": 225.0,
+              "core_speed": 935.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 1,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Small light AoE knockback around Era and gain +1 Swarm stack."
+    },
+    {
+      "id": "EraSwarmRelease",
+      "name": "Swarm Release",
       "owner": {
         "Striker": "Striker"
       },
@@ -389,28 +778,50 @@
       "tags": [
         "Swarm"
       ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 10.0,
+      "target_rule": "Untargeted",
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "SpawnButterflies": {
-            "count": 3,
-            "damage": 85.0,
-            "core_speed": 780.0,
-            "slow_on_hit": false,
-            "ally_shield": 60.0
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 590.0,
+            "swarm_release_damage": 112.0,
+            "swarm_release_knockback": 290.0,
+            "swarm_release_core_speed": 960.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Launch 3 homing butterflies that Guard passed allies."
+      "summary": "Consume all Swarm: send 1+Swarm butterflies sequentially at enemies in a large AoE."
     },
     {
-      "id": "EraSilkCocoon",
-      "name": "Silk Cocoon",
+      "id": "EraSwarmFlight",
+      "name": "Swarm Flight",
       "owner": {
         "Striker": "Striker"
       },
@@ -422,120 +833,49 @@
         "Defense"
       ],
       "target_rule": "Untargeted",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 1,
-      "effects": [
-        {
-          "GainGuard": {
-            "base": 135.0,
-            "per_combo": 0.0
-          }
-        },
-        {
-          "GainDodge": {
-            "charges": 1,
-            "duration": 3.5
-          }
-        },
-        {
-          "ApplySelfStatus": {
-            "status": "Shielded",
-            "duration": 1.8,
-            "potency": 1.0
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Draw 1. Wrap in silk for 135 Guard, 1 Dodge & Shielded."
-    },
-    {
-      "id": "EraPollenMend",
-      "name": "Pollen Mend",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "TempoPlay",
-      "tags": [
-        "Swarm",
-        "Support"
-      ],
-      "target_rule": "AllyCharacter",
-      "stamina_cost": 25.0,
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "RestoreAllyStamina": {
-            "amount": 15.0,
-            "restore_stagger": 170.0
-          }
-        },
-        {
-          "ApplyAllyStatus": {
-            "status": "Haste",
-            "duration": 2.6,
-            "potency": 1.0,
-            "all_allies": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Fae pollen heals an ally's Stagger, +15 Stamina & Haste."
-    },
-    {
-      "id": "EraSwarmCloud",
-      "name": "Gale Wing",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "RangedPlay",
-      "tags": [
-        "Swarm",
-        "CoreCtrl"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnProjectile": {
-            "count": 1,
-            "spread_rad": 0.0,
-            "burst_interval": 0.0,
-            "speed": 760.0,
-            "radius": 34.0,
-            "lifetime": 1.25,
-            "damage": 150.0,
-            "knockback": 320.0,
-            "core_speed": 900.0,
-            "pierce_players": true,
-            "slow_on_hit": true,
-            "burn_stacks": 0.0,
-            "chill_stacks": 0.0,
-            "apply_shrunk_hex": false,
-            "homing_strength": 0.0,
-            "ally_shield_on_pass": 75.0,
-            "curve_spin": 420.0,
-            "explode_radius": 0.0,
-            "combust_on_hit": false
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 1.65,
+            "swarm_flight_per_stack_secs": 0.42
           }
         }
       ],
       "exhausts": false,
-      "summary": "Piercing butterfly gust that Guards allies, Slows foes & curves Core."
+      "summary": "Fly intangible while still casting abilities (+0.42s per Swarm); +1 Swarm on landing."
     },
     {
-      "id": "EraMonarchStorm",
-      "name": "Monarch Storm",
+      "id": "EraSwarmDestruction",
+      "name": "Swarm Destruction",
       "owner": {
         "Striker": "Striker"
       },
@@ -546,202 +886,71 @@
         "Swarm"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 50.0,
+      "stamina_cost": 30.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "SpawnButterflies": {
-            "count": 7,
-            "damage": 72.0,
-            "core_speed": 920.0,
-            "slow_on_hit": true,
-            "ally_shield": 75.0
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1020.0,
+              "radius": 58.0,
+              "lifetime": 1.55,
+              "damage": 132.0,
+              "knockback": 298.0,
+              "core_speed": 875.0,
+              "pierce_players": true,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": true,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 16.0,
+              "scale_dmg_pct_per_swarm": 0.25,
+              "consume_all_swarm": true
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.54,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Swarm the pitch with 7 homing Monarch butterflies."
-    },
-    {
-      "id": "EraShrinkHex",
-      "name": "Shrink Hex",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "RangedPlay",
-      "tags": [
-        "Hex"
-      ],
-      "target_rule": "EnemyCharacter",
-      "stamina_cost": 10.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "ApplyEnemyStatus": {
-            "status": "Shrunk",
-            "duration": 4.0,
-            "potency": 1.0
-          }
-        },
-        {
-          "ApplyEnemyStatus": {
-            "status": "Hexed",
-            "duration": 4.0,
-            "potency": 1.0
-          }
-        },
-        {
-          "InstantBeam": {
-            "range": 720.0,
-            "half_width": 28.0,
-            "damage": 120.0,
-            "knockback": 260.0,
-            "core_speed": 800.0,
-            "long_range_mult": 0.0,
-            "chill_stacks": 0.0,
-            "lifesteal": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "per_buffed_ally_dmg": 0.0
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Beam that Shrinks and Hexes target (+25% dmg taken)."
-    },
-    {
-      "id": "EraWickedCurse",
-      "name": "Wicked Curse",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "RangedPlay",
-      "tags": [
-        "Hex"
-      ],
-      "target_rule": "EnemyCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 1,
-      "effects": [
-        {
-          "SpawnProjectile": {
-            "count": 1,
-            "spread_rad": 0.0,
-            "burst_interval": 0.0,
-            "speed": 780.0,
-            "radius": 22.0,
-            "lifetime": 1.3,
-            "damage": 110.0,
-            "knockback": 240.0,
-            "core_speed": 780.0,
-            "pierce_players": false,
-            "slow_on_hit": true,
-            "burn_stacks": 0.0,
-            "chill_stacks": 0.0,
-            "apply_shrunk_hex": true,
-            "homing_strength": 3.5,
-            "ally_shield_on_pass": 0.0,
-            "curve_spin": 0.0,
-            "explode_radius": 0.0,
-            "combust_on_hit": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Draw 1. Homing bolt that Shrinks, Hexes & Slows."
-    },
-    {
-      "id": "EraSoulDrain",
-      "name": "Soul Drain",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "RangedPlay",
-      "tags": [
-        "Hex"
-      ],
-      "target_rule": "EnemyCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "InstantBeam": {
-            "range": 660.0,
-            "half_width": 34.0,
-            "damage": 150.0,
-            "knockback": 280.0,
-            "core_speed": 820.0,
-            "long_range_mult": 0.0,
-            "chill_stacks": 0.0,
-            "lifesteal": 0.65,
-            "drain_enemy_stamina": 16.0,
-            "per_buffed_ally_dmg": 0.0
-          }
-        },
-        {
-          "GainSelfEnergy": 18.0
-        }
-      ],
-      "exhausts": false,
-      "summary": "Dark tether beam draining 16 Stamina and lifestealing Stagger."
-    },
-    {
-      "id": "EraAbyssalVortex",
-      "name": "Abyssal Vortex",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Era",
-      "origin": "Signature",
-      "category": "RangedPlay",
-      "tags": [
-        "Hex"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 50.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnProjectile": {
-            "count": 1,
-            "spread_rad": 0.0,
-            "burst_interval": 0.0,
-            "speed": 420.0,
-            "radius": 52.0,
-            "lifetime": 1.9,
-            "damage": 235.0,
-            "knockback": 485.0,
-            "core_speed": 930.0,
-            "pierce_players": true,
-            "slow_on_hit": true,
-            "burn_stacks": 0.0,
-            "chill_stacks": 0.0,
-            "apply_shrunk_hex": true,
-            "homing_strength": 1.6,
-            "ally_shield_on_pass": 0.0,
-            "curve_spin": 0.0,
-            "explode_radius": 0.0,
-            "combust_on_hit": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Piercing orb that Shrinks, Hexes, and Slows all hit."
+      "summary": "Channel and unleash a cross-map storm whose size and damage scale with Swarm stacks (consumes Swarm)."
     }
   ]
 }

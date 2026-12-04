@@ -1,69 +1,5 @@
 [
   {
-    "id": "DubuDoubleTumble",
-    "name": "Power Strike",
-    "owner": {
-      "Striker": "Striker"
-    },
-    "striker_hint": null,
-    "origin": "Generic",
-    "category": "StrikePlay",
-    "tags": [
-      "Strike"
-    ],
-    "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
-    "take_aim": false,
-    "min_tempo_to_cast": 0,
-    "draw_on_play": 0,
-    "effects": [
-      {
-        "MeleeStrike": {
-          "range": 145.0,
-          "half_width": 60.0,
-          "damage": 135.0,
-          "knockback": 310.0,
-          "core_speed": 820.0,
-          "is_radial": false,
-          "strike_mod": {
-            "hits": 1,
-            "burn_on_hit": 0.0,
-            "bonus_dmg_per_burn": 0.0,
-            "bonus_kb_per_burn": 0.0,
-            "splash_burn_radius": 0.0,
-            "splash_burn_stacks": 0.0,
-            "refund_stam_if_burned": 0.0,
-            "draw_next_if_burned": 0,
-            "bonus_dmg_per_combo": 0.0,
-            "guard_on_hit": 0.0,
-            "post_combo_threshold": 0,
-            "post_guard": 0.0,
-            "post_draw_next": 0,
-            "close_range_mult": 0.0,
-            "missing_hp_mult": 0.0,
-            "lifesteal": 0.0,
-            "per_slayer_dmg": 0.0,
-            "per_slayer_kb": 0.0,
-            "grant_extra_slayer_on_ko": false,
-            "per_buffed_ally_dmg": 0.0,
-            "guard_dmg_scale": 0.0,
-            "drain_enemy_stamina": 0.0,
-            "long_range_mult": 0.0,
-            "chill_on_hit": 0.0,
-            "front_arc_180": false,
-            "combust_on_hit": false,
-            "tempo_gain_on_hit": 0,
-            "tempo_self_draw_req": 0,
-            "resonance_in_offense": false,
-            "uncancellable_in_defense": false
-          }
-        }
-      }
-    ],
-    "exhausts": false,
-    "summary": "Hard strike on Core or rival."
-  },
-  {
     "id": "PowerStrike",
     "name": "Power Strike",
     "owner": {
@@ -76,7 +12,7 @@
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -119,7 +55,17 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -140,7 +86,7 @@
       "Mobility"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -184,7 +130,7 @@
       "Strike"
     ],
     "target_rule": "CoreOrCharacter",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -227,7 +173,17 @@
             "tempo_gain_on_hit": 0,
             "tempo_self_draw_req": 0,
             "resonance_in_offense": false,
-            "uncancellable_in_defense": false
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
           }
         }
       }
@@ -248,7 +204,7 @@
       "Defense"
     ],
     "target_rule": "Untargeted",
-    "stamina_cost": 25.0,
+    "stamina_cost": 20.0,
     "take_aim": false,
     "min_tempo_to_cast": 0,
     "draw_on_play": 0,
@@ -297,12 +253,12 @@
           "count": 1,
           "spread_rad": 0.0,
           "burst_interval": 0.0,
-          "speed": 860.0,
+          "speed": 1600.0,
           "radius": 15.0,
-          "lifetime": 0.85,
+          "lifetime": 0.55,
           "damage": 115.0,
           "knockback": 200.0,
-          "core_speed": 840.0,
+          "core_speed": 860.0,
           "pierce_players": false,
           "slow_on_hit": false,
           "burn_stacks": 0.0,
@@ -355,6 +311,152 @@
     "summary": "Gain Empowered and 45 Guard."
   },
   {
+    "id": "BasicSmack",
+    "name": "Smack",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "StrikePlay",
+    "tags": [
+      "Strike"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "MeleeStrike": {
+          "range": 120.0,
+          "half_width": 52.0,
+          "damage": 90.0,
+          "knockback": 185.0,
+          "core_speed": 780.0,
+          "is_radial": false,
+          "strike_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "bonus_dmg_per_burn": 0.0,
+            "bonus_kb_per_burn": 0.0,
+            "splash_burn_radius": 0.0,
+            "splash_burn_stacks": 0.0,
+            "refund_stam_if_burned": 0.0,
+            "draw_next_if_burned": 0,
+            "bonus_dmg_per_combo": 0.0,
+            "guard_on_hit": 0.0,
+            "post_combo_threshold": 0,
+            "post_guard": 0.0,
+            "post_draw_next": 0,
+            "close_range_mult": 0.0,
+            "missing_hp_mult": 0.0,
+            "lifesteal": 0.0,
+            "per_slayer_dmg": 0.0,
+            "per_slayer_kb": 0.0,
+            "grant_extra_slayer_on_ko": false,
+            "per_buffed_ally_dmg": 0.0,
+            "guard_dmg_scale": 0.0,
+            "drain_enemy_stamina": 0.0,
+            "long_range_mult": 0.0,
+            "chill_on_hit": 0.0,
+            "front_arc_180": false,
+            "combust_on_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "resonance_in_offense": false,
+            "uncancellable_in_defense": false,
+            "blood_rage_lifesteal_max": 0.0,
+            "blood_rage_kb_mult": 0.0,
+            "edge_sweetspot_dmg_mult": 1.0,
+            "close_sweetspot_dist": 0.0,
+            "close_sweetspot_kb_mult": 1.0,
+            "unbreakable_on_close_sweetspot": 0,
+            "stun_on_hit": 0.0,
+            "shrink_secs": 0.0,
+            "curse_on_hit": 0,
+            "ally_empower_on_hit": 0
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Basic low-range melee bump."
+  },
+  {
+    "id": "BasicDash",
+    "name": "Dash",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "RushPlay",
+    "tags": [
+      "Mobility"
+    ],
+    "target_rule": "CoreOrCharacter",
+    "stamina_cost": 20.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "DashHit": {
+          "distance": 195.0,
+          "speed": 780.0,
+          "damage": 85.0,
+          "knockback": 175.0,
+          "core_speed": 780.0,
+          "shield_self": false,
+          "dash_mod": {
+            "hits": 1,
+            "burn_on_hit": 0.0,
+            "ignite_core": false,
+            "spin_core": false,
+            "combo_payoff_min": 0,
+            "phase_through": false,
+            "stop_on_first_hit": false,
+            "tempo_gain_on_hit": 0,
+            "tempo_self_draw_req": 0,
+            "swap_stance_after": false
+          }
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Simple short-range dash."
+  },
+  {
+    "id": "BasicBlock",
+    "name": "Block",
+    "owner": {
+      "Striker": "Striker"
+    },
+    "striker_hint": null,
+    "origin": "Generic",
+    "category": "DefensePlay",
+    "tags": [
+      "Defense"
+    ],
+    "target_rule": "Untargeted",
+    "stamina_cost": 10.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [
+      {
+        "GainGuard": {
+          "base": 110.0,
+          "per_combo": 0.0
+        }
+      }
+    ],
+    "exhausts": false,
+    "summary": "Simple block that adds 110 Guard."
+  },
+  {
     "id": "TacticalPress",
     "name": "Full-Court Press",
     "owner": "Manager",
@@ -369,7 +471,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Squad +14% Move Speed, upfield press & +10% Strike Speed."
+    "summary": "8s Tactic: Squad +14% Move Speed, upfield press & +10% Strike Speed."
   },
   {
     "id": "SecondWind",
@@ -386,7 +488,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Ally gets +45% Stamina Regen & -20% Move Stamina Cost."
+    "summary": "8s Tactic: Ally gets +45% Stamina Regen & -20% Move Stamina Cost."
   },
   {
     "id": "CoachsOverdrive",
@@ -403,7 +505,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": true,
-    "summary": "Whole Point: Squad +1 Hand Size (4), -25% Cast Cooldowns & +25% Stam Regen. Exhaust."
+    "summary": "8s Tactic: Squad +1 Card Draw, -25% Cast Cooldowns & +25% Stam Regen. Exhaust."
   },
   {
     "id": "ExploitOpening",
@@ -420,7 +522,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Mark a rival (+25% Damage & Knockback taken, AI priority)."
+    "summary": "8s Tactic: Mark a rival (+25% Damage & Knockback taken, AI priority)."
   },
   {
     "id": "DefensiveFormation",
@@ -437,7 +539,7 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves."
+    "summary": "8s Tactic: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves."
   },
   {
     "id": "PowerPlay",
@@ -454,6 +556,125 @@
     "draw_on_play": 0,
     "effects": [],
     "exhausts": false,
-    "summary": "Whole Point: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break."
+    "summary": "8s Tactic: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break."
+  },
+  {
+    "id": "CoachEmergencyBarrier",
+    "name": "Goal Lock Surge",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Goalie +220 Guard & Unstoppable; Squad +90 Guard, +20% KB Resist & faster saves."
+  },
+  {
+    "id": "CoachTempoSurge",
+    "name": "Blitz Draw",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Squad draws 2 cards, +15 Stamina, +35% Draw Rate & +12% Move Speed."
+  },
+  {
+    "id": "CoachShutdownHex",
+    "name": "Rival Shutdown",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "EnemyCharacter",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Shrunk & Hex target rival (4.5s) +20% Damage/KB taken & -25% Power."
+  },
+  {
+    "id": "CoachBreakaway",
+    "name": "Breakaway Spin",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "8s Tactic: Spin-boost Core forward; Midfield & Forward gain Haste, CoreDynamo & +14% Shot Speed."
+  },
+  {
+    "id": "DuoTwinBlitz",
+    "name": "Duo: Twin Blitz",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Duo Combo: Bonded attackers gain Haste, Empowered, +15 Stam, twin blitz bolts & +18% Hit Power."
+  },
+  {
+    "id": "DuoCrossfireVolley",
+    "name": "Duo: Crossfire Volley",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Duo Combo: Two allies fire converging crossfire shots at Core/rival & +15% Core Speed."
+  },
+  {
+    "id": "DuoFortressCounter",
+    "name": "Duo: Iron Counter",
+    "owner": "Manager",
+    "striker_hint": null,
+    "origin": "Coach",
+    "category": "CoachTactic",
+    "tags": [],
+    "target_rule": "Untargeted",
+    "stamina_cost": 0.0,
+    "take_aim": false,
+    "min_tempo_to_cast": 0,
+    "draw_on_play": 0,
+    "effects": [],
+    "exhausts": false,
+    "summary": "Duo Combo: Squad +160 Guard, Shielded, +1 Dodge, shockwave clear & +25% KB Resist."
   }
 ]

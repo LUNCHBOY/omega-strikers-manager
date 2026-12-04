@@ -28,6 +28,9 @@ fn baseline_wall_outward_dir(pos: Vec2) -> (Vec2, f32) {
 
 #[test]
 fn run_24_match_telemetry_suite() {
+    let data_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/data");
+    os_core::load_or_init_data_dir(&data_dir).expect("load assets/data");
+
     let lineups = [
         (
             [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
@@ -87,6 +90,7 @@ fn run_24_match_telemetry_suite() {
             seed,
             MatchConfig::default(),
         );
+        m.auto_player_coach = true;
         m.arena.hitstop_enabled = false;
         for (slot_i, &sid) in o_ids.iter().enumerate() {
             m.replace_striker_deck(

@@ -62,6 +62,22 @@ impl RoleSlot {
             RoleSlot::Striker => "Striker",
         }
     }
+
+    pub fn display_role_name(self) -> &'static str {
+        match self {
+            RoleSlot::Goalie => "Goalie",
+            RoleSlot::Midfield => "Midfield",
+            RoleSlot::Striker => "Forward",
+        }
+    }
+
+    pub fn short_role_badge(self) -> &'static str {
+        match self {
+            RoleSlot::Goalie => "GOALIE",
+            RoleSlot::Midfield => "MID",
+            RoleSlot::Striker => "FWD",
+        }
+    }
 }
 
 /// Between-points tactical directive controlling a Striker's real-time card & positioning priority.
@@ -201,7 +217,7 @@ impl BaseStats {
             .map(|s| s.potency)
             .fold(0.0_f32, f32::max);
         if pressure_stacks > 0.0 {
-            let mult = 1.0 + 0.16 * pressure_stacks.clamp(0.0, 3.0);
+            let mult = 1.0 + 0.075 * pressure_stacks.clamp(0.0, 3.0);
             eff.resilience *= mult;
             eff.power *= mult;
             eff.endurance *= mult;
@@ -269,6 +285,15 @@ impl BaseStats {
                     radius_mult -= 0.24;
                     power_bonus_mult -= 0.25;
                 }
+                StatusKind::TreasuredEmpower => {
+                    if s.potency >= 1.0 {
+                        radius_mult += 0.18;
+                        power_bonus_mult += 0.08 * s.potency;
+                    }
+                    if s.potency >= 2.0 {
+                        move_mult += 0.22;
+                    }
+                }
                 StatusKind::Unstoppable => {
                     extra_kb_resist += 0.75;
                     radius_mult += 0.16;
@@ -314,7 +339,7 @@ impl BaseStats {
             mobility_range_mult: ((0.52 + spd * 0.0125) * move_mult.max(0.70) * mob_bonus_mult)
                 .clamp(0.55, 2.45),
             wit_factor,
-            lead_prediction_secs: 0.26 + wit_factor * 0.54,
+            lead_prediction_secs: 0.54,
             steering_accel: 11.5 + wit * 0.19,
             strike_cooldown: (1.30 - wit * 0.0060 - spd * 0.0025).clamp(0.42, 1.30),
             card_draw_interval: (6.40 - wit * 0.023).clamp(2.80, 6.50),
@@ -381,7 +406,7 @@ pub enum StatusKind {
     Unstoppable,
     /// Stackable Dubu Roll Momentum (`potency` = stacks): boosts Dash impact & cuts [Mobility] Stam cost.
     RollMomentum,
-    /// Stackable Juliette Tempo Brawler rhythm stacks (decays 1 stack over time, -1 on hit).
+    /// Stackable Juliette Tempo Brawler rhythm stacks (decays 1 stack over time, -1 on hit; reduces card Stamina costs).
     Tempo,
     /// Juliette Tempo Counter raised boxer guard: negates hit and teleports behind attacker.
     CounterStance,
@@ -413,10 +438,16 @@ pub enum StatusKind {
     Unbreakable,
     /// Immune to negative status effects (e.g. from Dubu Rolly Poly Unstoppable).
     StatusImmune,
+    /// Era Dark Magicks: stacks 1..=5, each stack reduces a unique core stat by 10%; 5 stacks blocks buffs.
+    Curse,
+    /// Era Treasured Ally: stacks 1..=3 (+size at 1, +speed at 2, full Stamina refresh at 3).
+    TreasuredEmpower,
+    /// Era Butterfly Master: stackable Swarm resource powering Swarm Release, Flight & Destruction.
+    Swarm,
 }
 
 impl StatusKind {
-    pub const ALL: [StatusKind; 35] = [
+    pub const ALL: [StatusKind; 38] = [
         StatusKind::Staggered,
         StatusKind::Evading,
         StatusKind::Haste,
@@ -452,6 +483,9 @@ impl StatusKind {
         StatusKind::SoupyBroth,
         StatusKind::Unbreakable,
         StatusKind::StatusImmune,
+        StatusKind::Curse,
+        StatusKind::TreasuredEmpower,
+        StatusKind::Swarm,
     ];
 
     pub fn index(self) -> usize {
@@ -498,6 +532,9 @@ impl StatusKind {
             StatusKind::SoupyBroth => "soupy_broth",
             StatusKind::Unbreakable => "unbreakable",
             StatusKind::StatusImmune => "status_immune",
+            StatusKind::Curse => "curse",
+            StatusKind::TreasuredEmpower => "treasured_empower",
+            StatusKind::Swarm => "swarm",
         }
     }
 
@@ -516,6 +553,30 @@ impl StatusKind {
                 | StatusKind::Grappled
                 | StatusKind::PerformancePressure
                 | StatusKind::Breakdown
+                | StatusKind::Curse
+        )
+    }
+
+    pub fn is_buff_status(self) -> bool {
+        matches!(
+            self,
+            StatusKind::Haste
+                | StatusKind::Shielded
+                | StatusKind::Empowered
+                | StatusKind::Supercharged
+                | StatusKind::WildfireAura
+                | StatusKind::DodgeCharges
+                | StatusKind::CoreDynamo
+                | StatusKind::Unstoppable
+                | StatusKind::RollMomentum
+                | StatusKind::Tempo
+                | StatusKind::CounterStance
+                | StatusKind::KingsPlan
+                | StatusKind::SpicyHeat
+                | StatusKind::SoupyBroth
+                | StatusKind::Unbreakable
+                | StatusKind::StatusImmune
+                | StatusKind::TreasuredEmpower
         )
     }
 
@@ -532,6 +593,9 @@ impl StatusKind {
                 | StatusKind::PerformancePressure
                 | StatusKind::Fed
                 | StatusKind::Unbreakable
+                | StatusKind::Curse
+                | StatusKind::TreasuredEmpower
+                | StatusKind::Swarm
         )
     }
 
@@ -552,14 +616,14 @@ impl StatusKind {
             StatusKind::SoupyBroth => 12,
             StatusKind::Fed => 13,
             StatusKind::TakeAim => 14,
-            StatusKind::Tempo => 15,
+            StatusKind::Tempo | StatusKind::Swarm => 15,
             StatusKind::Resonance => 16,
             StatusKind::OffenseStance => 17,
             StatusKind::DefenseStance => 18,
             StatusKind::Chill => 19,
             StatusKind::DodgeCharges => 20,
             StatusKind::Unstoppable => 21,
-            StatusKind::Supercharged => 22,
+            StatusKind::Supercharged | StatusKind::TreasuredEmpower => 22,
             StatusKind::Shielded => 23,
             StatusKind::Empowered => 24,
             StatusKind::CoreDynamo => 25,
@@ -567,7 +631,7 @@ impl StatusKind {
             StatusKind::RollMomentum => 27,
             StatusKind::Marked => 28,
             StatusKind::NemesisMarked => 29,
-            StatusKind::Hexed => 30,
+            StatusKind::Hexed | StatusKind::Curse => 30,
             StatusKind::Shrunk => 31,
             StatusKind::Haste => 32,
             StatusKind::Slowed => 33,

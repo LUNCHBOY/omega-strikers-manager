@@ -112,11 +112,11 @@ fn personal_decks_coach_huddle_and_autonomous_casting() {
 #[test]
 fn whole_point_coach_tactics_persist_all_point_and_reset_on_kickoff() {
     let mut m = default_match();
-    m.player_coach.deck.hand = vec![CardInstance::new(
-        910,
-        CardId::DefensiveFormation,
-        CardOwner::Manager,
-    )];
+    m.player_coach.deck.hand = vec![
+        CardInstance::new(910, CardId::DefensiveFormation, CardOwner::Manager),
+        CardInstance::new(911, CardId::TacticalPress, CardOwner::Manager),
+        CardInstance::new(912, CardId::PowerPlay, CardOwner::Manager),
+    ];
     m.play_coach_card(TeamSide::Player, 910, MoveTarget::None)
         .unwrap();
     m.commit_huddle_and_kickoff();
@@ -126,16 +126,95 @@ fn whole_point_coach_tactics_persist_all_point_and_reset_on_kickoff() {
         Some(CardId::DefensiveFormation)
     );
     assert!(
+        (m.player_coach.card_cooldown - os_core::COACH_CARD_INTERVAL_SECS).abs() < 0.05,
+        "Playing a Huddle card must start 12s mid-point card cooldown"
+    );
+    assert!(
+        (m.opponent_coach.card_cooldown - os_core::COACH_OPENING_INTERVAL_SECS).abs() < 0.05,
+        "Skipping Huddle card must start 4s opening interval"
+    );
+    assert_eq!(
+        m.player_coach.deck.hand.len(),
+        3,
+        "Playing a Coach card must draw back up to hand limit 3"
+    );
+    assert!(
         m.arena.striker(TeamSide::Player, RoleSlot::Striker).guard >= 120.0,
         "Defensive Formation / Ironclad Box must grant +120 kickoff Guard"
     );
 
-    m.simulate_seconds_headless(4.0);
+    m.simulate_seconds_headless(4.2);
     if matches!(m.phase, MatchPhase::LivePoint { .. }) {
         assert_eq!(
             m.arena.point_tactic(TeamSide::Player).map(|t| t.card_id),
             Some(CardId::DefensiveFormation),
-            "Point tactic must stay active all point until a goal is scored"
+            "Timed Coach tactic must stay active at 4.2s (< 8.0s duration)"
+        );
+        assert!(
+            m.arena.point_tactic(TeamSide::Opponent).is_some(),
+            "Enemy Coach must autonomously play its opening mid-point card after 4.0s"
+        );
+        assert!(
+            m.can_play_coach_card(TeamSide::Player, m.player_coach.deck.hand[0].uid)
+                .is_err(),
+            "Player Coach card must remain on cooldown before 12.0s"
+        );
+    }
+
+    // After 8.0s total live time, DefensiveFormation expires cleanly
+    m.simulate_seconds_headless(4.2);
+    if matches!(m.phase, MatchPhase::LivePoint { .. }) {
+        assert!(
+            m.arena.point_tactic(TeamSide::Player).is_none(),
+            "Coach tactic must expire after 8.0s duration"
+        );
+    }
+
+    // Finish remaining cooldown up to 12.0s, then test live mid-point Coach card, FocusOrder, and Sideline move
+    m.simulate_seconds_headless(4.2);
+    if matches!(m.phase, MatchPhase::LivePoint { .. }) {
+        let uid = m.player_coach.deck.hand[0].uid;
+        let def = m.player_coach.deck.hand[0].def();
+        let tgt = match def.target_rule {
+            os_core::TargetRule::AllyCharacter => MoveTarget::Striker {
+                team: TeamSide::Player,
+                slot: RoleSlot::Striker,
+            },
+            os_core::TargetRule::EnemyCharacter => MoveTarget::Striker {
+                team: TeamSide::Opponent,
+                slot: RoleSlot::Striker,
+            },
+            _ => MoveTarget::None,
+        };
+        assert_eq!(
+            m.play_coach_card(TeamSide::Player, uid, tgt).unwrap(),
+            CardPlayOutcome::ResolvedImmediate
+        );
+        assert_eq!(
+            m.arena.player_sideline_coach.command_kind,
+            os_core::CoachCommandKind::PlayTactic
+        );
+        assert!(m.arena.point_tactic(TeamSide::Player).is_some());
+
+        // Mid-point FocusOrder call triggers StrategyCall
+        m.set_focus_order(TeamSide::Player, RoleSlot::Striker, FocusOrder::KoHunt);
+        assert_eq!(
+            m.arena.striker(TeamSide::Player, RoleSlot::Striker).focus_order,
+            FocusOrder::KoHunt
+        );
+        assert_eq!(
+            m.arena.player_sideline_coach.command_kind,
+            os_core::CoachCommandKind::StrategyCall
+        );
+
+        // Edge click moves Player Sideline Coach smoothly along perimeter rail
+        let start_pos = m.arena.player_sideline_coach.pos;
+        assert!(m.command_coach_move(TeamSide::Player, Vec2::new(400.0, 496.0)));
+        assert!(!m.command_coach_move(TeamSide::Player, Vec2::new(0.0, 0.0)));
+        m.simulate_seconds_headless(0.5);
+        assert!(
+            m.arena.player_sideline_coach.pos.x > start_pos.x + 80.0,
+            "Player sideline coach must glide along top perimeter rail"
         );
     }
 
@@ -148,6 +227,8 @@ fn whole_point_coach_tactics_persist_all_point_and_reset_on_kickoff() {
                 team: TeamSide::Player,
                 slot: RoleSlot::Striker,
             },
+            remaining: os_core::COACH_TACTIC_DURATION_SECS,
+            max_duration: os_core::COACH_TACTIC_DURATION_SECS,
         }),
     );
     let fiery = card_def(CardId::JulietteFirePunch, CardOwner::Striker(RoleSlot::Striker));
@@ -165,6 +246,11 @@ fn whole_point_coach_tactics_persist_all_point_and_reset_on_kickoff() {
     assert_eq!(
         m.arena.striker(TeamSide::Player, RoleSlot::Striker).personal_deck.hand_limit,
         0
+    );
+    assert_eq!(
+        m.arena.striker(TeamSide::Player, RoleSlot::Striker).personal_deck.hand.len(),
+        4,
+        "Kickoff reset must deal 4 cards in hand"
     );
 }
 
@@ -239,6 +325,7 @@ fn barriers_protect_goal_until_both_broken_then_goal_scores() {
     }
     assert!(m.arena.is_goal_open(TeamSide::Opponent));
 
+    m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Goalie).pos = Vec2::new(400.0, 350.0);
     m.arena.core.pos = Vec2::new(ARENA_HALF_W - 24.0, 130.0);
     m.arena.core.vel = Vec2::new(900.0, 0.0);
     let scorer = physics::step_physics(&mut m.arena, 1.0 / 60.0, 1.60, 0.0, 100, &mut events);
@@ -623,7 +710,7 @@ fn hitstun_pauses_on_player_hits_delays_queued_moves_and_cc_cancels_them() {
     m.arena.strikers[est_idx].pos = Vec2::new(35.0, 0.0);
     m.arena.strikers[est_idx].stamina = 0.0; // cannot Stamina Evade
     m.arena.strikers[est_idx].armed_cards.push(ArmedCard {
-        card_id: CardId::PiercingShot,
+        card_id: CardId::EstelleChargedShot,
         target: MoveTarget::Striker {
             team: TeamSide::Player,
             slot: RoleSlot::Striker,
@@ -663,7 +750,7 @@ fn hitstun_pauses_on_player_hits_delays_queued_moves_and_cc_cancels_them() {
     // 3. Stagger-break / Freeze cancels queued armed_cards outright
     m.arena.strikers[est_idx].armed_cards.clear();
     m.arena.strikers[est_idx].armed_cards.push(ArmedCard {
-        card_id: CardId::PiercingShot,
+        card_id: CardId::EstelleChargedShot,
         target: MoveTarget::Core,
     });
     m.arena.strikers[est_idx].hitstun_timer = 0.0;
@@ -985,7 +1072,12 @@ fn every_striker_has_three_archetypes_of_authentic_moves_and_core_resets_on_goal
         for path in 0..3 {
             let expected_per_path = if matches!(
                 id,
-                StrikerId::Juliette | StrikerId::Kai | StrikerId::Estelle | StrikerId::Dubu
+                StrikerId::Juliette
+                    | StrikerId::Kai
+                    | StrikerId::Estelle
+                    | StrikerId::Dubu
+                    | StrikerId::Era
+                    | StrikerId::X
             ) {
                 4
             } else {
@@ -1008,8 +1100,8 @@ fn every_striker_has_three_archetypes_of_authentic_moves_and_core_resets_on_goal
                     assert!(
                         !def.effects
                             .iter()
-                            .any(|e| matches!(e, CardEffect::BlinkAndShoot { .. })),
-                        "Martial fighter Juliette must never cast BlinkAndShoot teleport in {:?}",
+                            .any(|e| matches!(e, CardEffect::WarpChargedShot { .. })),
+                        "Martial fighter Juliette must never cast WarpChargedShot teleport in {:?}",
                         cid
                     );
                 }
@@ -1053,6 +1145,7 @@ fn every_striker_has_three_archetypes_of_authentic_moves_and_core_resets_on_goal
 
 #[test]
 fn data_db_sync_preserves_lab_edits_and_appends_missing_cards() {
+    let _db_guard = DB_TEST_LOCK.write().unwrap_or_else(|e| e.into_inner());
     let dir = std::env::temp_dir().join("os_test_data_db_preserve_lab");
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("create temp data dir");
@@ -1067,6 +1160,20 @@ fn data_db_sync_preserves_lab_edits_and_appends_missing_cards() {
             c.stamina_cost = 15.0;
             if let Some(os_core::CardEffect::SpawnProjectile { damage, .. }) = c.effects.first_mut() {
                 *damage = 777.0;
+            }
+        }
+        if let Some(c) = db.cards.iter_mut().find(|c| c.id == CardId::BewitchingBeam) {
+            if let Some(os_core::CardEffect::Blueprint(bp)) = c.effects.first_mut() {
+                if let Some(m) = bp.melee.as_mut() {
+                    m.damage = 222.0;
+                    m.knockback = 444.0;
+                    m.range = 555.0;
+                }
+            }
+        }
+        if let Some(c) = db.cards.iter_mut().find(|c| c.id == CardId::EraSwarmRelease) {
+            if let Some(os_core::CardEffect::Blueprint(bp)) = c.effects.first_mut() {
+                bp.swarm_release_damage = 333.0;
             }
         }
         if let Some(s) = db.strikers.iter_mut().find(|s| s.id == StrikerId::Estelle) {
@@ -1092,6 +1199,23 @@ fn data_db_sync_preserves_lab_edits_and_appends_missing_cards() {
             assert_eq!(damage, 777.0, "Lab-edited built-in damage must survive reload");
         }
         _ => panic!("Expected SpawnProjectile on SnapPass"),
+    }
+    let beam = os_core::card_def(CardId::BewitchingBeam, CardOwner::Striker(RoleSlot::Goalie));
+    match &beam.effects[0] {
+        os_core::CardEffect::Blueprint(bp) => {
+            let m = bp.melee.as_ref().expect("BewitchingBeam melee");
+            assert_eq!(m.damage, 222.0, "Lab-edited Striker Blueprint damage must survive reload");
+            assert_eq!(m.knockback, 444.0, "Lab-edited Striker Blueprint knockback must survive reload");
+            assert_eq!(m.range, 555.0, "Lab-edited Striker Blueprint range must survive reload");
+        }
+        _ => panic!("Expected Blueprint on BewitchingBeam"),
+    }
+    let rel = os_core::card_def(CardId::EraSwarmRelease, CardOwner::Striker(RoleSlot::Goalie));
+    match &rel.effects[0] {
+        os_core::CardEffect::Blueprint(bp) => {
+            assert_eq!(bp.swarm_release_damage, 333.0, "Lab-edited Blueprint swarm_release_damage must survive reload");
+        }
+        _ => panic!("Expected Blueprint on EraSwarmRelease"),
     }
     assert_eq!(
         os_core::striker_template(StrikerId::Estelle).title,
@@ -1139,41 +1263,135 @@ fn data_db_sync_preserves_lab_edits_and_appends_missing_cards() {
 fn all_moves_use_10_25_50_stamina_tiers_and_strikers_afford_high_cost() {
     use os_core::cards::CardOrigin;
 
-    os_core::reset_db_to_defaults();
+    let _db_guard = DB_TEST_LOCK.read().unwrap_or_else(|e| e.into_inner());
 
-    // Verify all 24 user-specified moves across Juliette and Kai match 10 / 25 / 50 exactly
+    // Verify all user-specified moves match 10 / 20 / 30 stamina tiers exactly
     let expected_user_tiers: &[(CardId, f32)] = &[
         // Juliette Fire Fist
         (CardId::JulietteFirePunch, 10.0),
-        (CardId::JulietteFireSurge, 25.0),
-        (CardId::JulietteFirePrison, 50.0),
-        (CardId::JulietteCombustionKick, 50.0),
+        (CardId::JulietteFireSurge, 20.0),
+        (CardId::JulietteFirePrison, 30.0),
+        (CardId::JulietteCombustionKick, 30.0),
         // Juliette Tempo Brawler
         (CardId::JulietteTempoPunch, 10.0),
-        (CardId::JulietteTempoKick, 25.0),
-        (CardId::JulietteTempoCounter, 25.0),
-        (CardId::JulietteFlurry, 50.0),
+        (CardId::JulietteTempoKick, 20.0),
+        (CardId::JulietteTempoCounter, 20.0),
+        (CardId::JulietteFlurry, 30.0),
         // Juliette Judoist
         (CardId::JulietteForcePalm, 10.0),
-        (CardId::JulietteDashKick, 25.0),
-        (CardId::JulietteGrapple, 25.0),
-        (CardId::JulietteSlamDown, 50.0),
+        (CardId::JulietteDashKick, 20.0),
+        (CardId::JulietteGrapple, 20.0),
+        (CardId::JulietteSlamDown, 30.0),
         // Kai Burn
         (CardId::KaiFireBarrage, 10.0),
-        (CardId::KaiBlazingPace, 25.0),
-        (CardId::KaiIgnitionZone, 25.0),
-        (CardId::KaiInfernus, 50.0),
+        (CardId::KaiBlazingPace, 20.0),
+        (CardId::KaiIgnitionZone, 20.0),
+        (CardId::KaiInfernus, 30.0),
         // Kai Sniper
         (CardId::KaiMarksmanBolt, 10.0),
-        (CardId::KaiFireWall, 25.0),
-        (CardId::KaiSprint, 25.0),
-        (CardId::KaiSalvo, 50.0),
+        (CardId::KaiFireWall, 20.0),
+        (CardId::KaiSprint, 20.0),
+        (CardId::KaiSalvo, 30.0),
         // Kai Shot Caller
         (CardId::KaiCalledShot, 10.0),
-        (CardId::KaiPickUpThePace, 25.0),
-        (CardId::KaiGetOff, 25.0),
-        (CardId::KaiKingsPlan, 25.0),
+        (CardId::KaiPickUpThePace, 20.0),
+        (CardId::KaiGetOff, 20.0),
+        (CardId::KaiKingsPlan, 20.0),
+        // Estelle Marksman / Frost / Illusionist
+        (CardId::EstelleMarkingShot, 10.0),
+        (CardId::EstelleKnockbackBolts, 10.0),
+        (CardId::EstelleStunBolts, 20.0),
+        (CardId::EstelleTrueShot, 30.0),
+        (CardId::EstelleFrigidBeam, 10.0),
+        (CardId::EstelleIceWarp, 20.0),
+        (CardId::EstelleFrostLance, 20.0),
+        (CardId::EstelleFanOfIce, 30.0),
+        (CardId::EstelleChargedShot, 10.0),
+        (CardId::EstelleReflectionPrism, 20.0),
+        (CardId::EstelleMine, 20.0),
+        (CardId::EstelleWarpShot, 20.0),
+        // Dubu Master Chef / Iron Wall / Rolly Poly
+        (CardId::DubuSpicySoondubu, 10.0),
+        (CardId::DubuSoupySoondubu, 10.0),
+        (CardId::DubuTofuSmash, 20.0),
+        (CardId::DubuWallOfTofu, 30.0),
+        (CardId::DubuIronStance, 10.0),
+        (CardId::DubuGrapple, 20.0),
+        (CardId::DubuHomerun, 20.0),
+        (CardId::DubuTofuFortress, 30.0),
+        (CardId::DubuRoll, 10.0),
+        (CardId::DubuButtBounce, 20.0),
+        (CardId::DubuRollyUnstoppable, 20.0),
+        (CardId::DubuPinball, 30.0),
+        // X Berserker / Slayer / Iron Brawler
+        (CardId::XFuriousPunch, 10.0),
+        (CardId::BellRinger, 20.0),
+        (CardId::XBullLunge, 20.0),
+        (CardId::XBloodGod, 30.0),
+        (CardId::XChainWhip, 10.0),
+        (CardId::XDeathringer, 20.0),
+        (CardId::XDeathcharge, 20.0),
+        (CardId::XSlayer, 30.0),
+        (CardId::XPull, 10.0),
+        (CardId::XPound, 20.0),
+        (CardId::XLeap, 20.0),
+        (CardId::XIronWall, 30.0),
+        // Era Dark Magicks / Treasured Ally / Butterfly Master
+        (CardId::BewitchingBeam, 10.0),
+        (CardId::EraBewitchingPulse, 20.0),
+        (CardId::EraDarkPotents, 20.0),
+        (CardId::EraEvilVortex, 30.0),
+        (CardId::EraEnchantingBeam, 10.0),
+        (CardId::EraEnchantingPulse, 20.0),
+        (CardId::EraBrightPotents, 20.0),
+        (CardId::EraSacredVortex, 30.0),
+        (CardId::EraButterfly, 10.0),
+        (CardId::EraSwarmRelease, 20.0),
+        (CardId::EraSwarmFlight, 20.0),
+        (CardId::EraSwarmDestruction, 30.0),
     ];
+
+    // Enforce global >= 1000 px/s projectile speed rule & 2x expensive projectile sizes
+    for &cid in CardId::ALL_BUILTINS {
+        let def = card_def(cid, CardOwner::Striker(RoleSlot::Midfield));
+        for eff in &def.effects {
+            match eff {
+                os_core::cards::CardEffect::SpawnProjectile { speed, radius, .. }
+                | os_core::cards::CardEffect::MarkingShot { speed, radius, .. }
+                | os_core::cards::CardEffect::MarkSeekingBolts { speed, radius, .. }
+                | os_core::cards::CardEffect::TrueShotVolley { speed, radius, .. } => {
+                    assert!(
+                        *speed >= 1000.0,
+                        "Projectile {:?} speed {} must be >= 1000.0",
+                        cid,
+                        speed
+                    );
+                    if cid == CardId::KaiInfernus {
+                        assert_eq!(*radius, 56.0, "Kai Infernus must have 2x radius 56.0");
+                    } else if cid == CardId::EstelleTrueShot {
+                        assert_eq!(*radius, 36.0, "Estelle TrueShot must have 2x radius 36.0");
+                    }
+                }
+                os_core::cards::CardEffect::AerialSalvo {
+                    bolt_speed,
+                    bolt_radius,
+                    ..
+                } => {
+                    assert!(*bolt_speed >= 1000.0, "Kai Salvo speed {} must be >= 1000.0", bolt_speed);
+                    assert_eq!(*bolt_radius, 32.0, "Kai Salvo must have 2x radius 32.0");
+                }
+                os_core::cards::CardEffect::FanOfIceVolley { speed, .. } => {
+                    assert!(*speed >= 1000.0, "FanOfIce speed {} must be >= 1000.0", speed);
+                }
+                os_core::cards::CardEffect::Blueprint(bp) => {
+                    if let Some(ref p) = bp.projectile {
+                        assert!(p.speed >= 1000.0, "Blueprint proj {:?} speed {} >= 1000", cid, p.speed);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
 
     for &(cid, expected) in expected_user_tiers {
         let def = card_def(cid, CardOwner::Striker(RoleSlot::Striker));
@@ -1187,18 +1405,18 @@ fn all_moves_use_10_25_50_stamina_tiers_and_strikers_afford_high_cost() {
         );
     }
 
-    // Verify no non-Manager built-in card is underpriced or off the 10 / 25 / 50 tier scale
+    // Verify no non-Manager built-in card is underpriced or off the 10 / 20 / 30 tier scale
     for &cid in CardId::ALL_BUILTINS {
         let def = card_def(cid, CardOwner::Striker(RoleSlot::Striker));
         if def.origin == CardOrigin::Coach {
             assert_eq!(def.stamina_cost, 0.0, "Coach card {:?} must remain free", cid);
         } else {
             let valid_tier = (def.stamina_cost - 10.0).abs() < 1e-4
-                || (def.stamina_cost - 25.0).abs() < 1e-4
-                || (def.stamina_cost - 50.0).abs() < 1e-4;
+                || (def.stamina_cost - 20.0).abs() < 1e-4
+                || (def.stamina_cost - 30.0).abs() < 1e-4;
             assert!(
                 valid_tier,
-                "Built-in striker card {:?} ({}) must cost 10, 25, or 50 stamina, got {}",
+                "Built-in striker card {:?} ({}) must cost 10, 20, or 30 stamina, got {}",
                 cid,
                 def.name,
                 def.stamina_cost
@@ -1358,6 +1576,8 @@ fn all_moves_use_10_25_50_stamina_tiers_and_strikers_afford_high_cost() {
 fn equivalent_character_base_abilities_share_identical_base_damage_and_knockback() {
     use os_core::CardEffect;
 
+    let _db_guard = DB_TEST_LOCK.read().unwrap_or_else(|e| e.into_inner());
+
     let extract_melee = |cid: CardId| match card_def(cid, CardOwner::Striker(RoleSlot::Striker)).effects[0] {
         CardEffect::MeleeStrike { damage, knockback, core_speed, .. } => (damage, knockback, core_speed),
         _ => panic!("Expected MeleeStrike on {:?}", cid),
@@ -1389,13 +1609,44 @@ fn equivalent_character_base_abilities_share_identical_base_damage_and_knockback
     };
     assert_eq!(kai_bolt_stats(CardId::KaiMarksmanBolt).1, kai_bolt_stats(CardId::KaiCalledShot).1);
     assert_eq!(kai_bolt_stats(CardId::KaiMarksmanBolt).2, kai_bolt_stats(CardId::KaiCalledShot).2);
+
+    // X Bell Ringer & Deathringer share identical base melee stats; Bull Lunge & Deathcharge share identical base dash stats
+    let extract_bp_melee = |cid: CardId| match card_def(cid, CardOwner::Striker(RoleSlot::Striker)).effects[0] {
+        CardEffect::Blueprint(ref bp) => {
+            let m = bp.melee.as_ref().expect("Expected Blueprint melee");
+            (m.range, m.half_width, m.damage, m.knockback, m.core_speed, m.is_radial)
+        }
+        _ => panic!("Expected Blueprint melee on {:?}", cid),
+    };
+    let extract_bp_dash = |cid: CardId| match card_def(cid, CardOwner::Striker(RoleSlot::Striker)).effects[0] {
+        CardEffect::Blueprint(ref bp) => {
+            let d = bp.dash.as_ref().expect("Expected Blueprint dash");
+            (d.distance, d.damage, d.knockback, d.core_speed, d.drag_targets)
+        }
+        _ => panic!("Expected Blueprint dash on {:?}", cid),
+    };
+    assert_eq!(extract_bp_melee(CardId::BellRinger), extract_bp_melee(CardId::XDeathringer));
+    assert_eq!(extract_bp_dash(CardId::XBullLunge), extract_bp_dash(CardId::XDeathcharge));
+
+    // Era Dark Magicks, Treasured Ally & Butterfly Master shared base beams, pulses & vortex storms
+    let extract_bp_proj = |cid: CardId| match card_def(cid, CardOwner::Striker(RoleSlot::Goalie)).effects[0] {
+        CardEffect::Blueprint(ref bp) => {
+            let p = bp.projectile.as_ref().expect("Expected Blueprint projectile");
+            (p.speed, p.radius, p.lifetime, p.damage, p.knockback, p.core_speed, p.pierce_players, p.pierce_core)
+        }
+        _ => panic!("Expected Blueprint projectile on {:?}", cid),
+    };
+    assert_eq!(extract_bp_melee(CardId::BewitchingBeam), extract_bp_melee(CardId::EraEnchantingBeam));
+    assert_eq!(extract_bp_melee(CardId::EraBewitchingPulse), extract_bp_melee(CardId::EraEnchantingPulse));
+    assert_eq!(extract_bp_proj(CardId::EraEvilVortex), extract_bp_proj(CardId::EraSacredVortex));
+    assert_eq!(extract_bp_proj(CardId::EraEvilVortex), extract_bp_proj(CardId::EraSwarmDestruction));
 }
 
 
 
 #[test]
 fn burn_drains_percent_max_hp_across_squishy_and_tank_and_combust_matches() {
-    os_core::reset_db_to_defaults();
+    let _db_guard = DB_TEST_LOCK.read().unwrap_or_else(|e| e.into_inner());
     let mut m = MatchState::new_seeded(
         [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
         [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Kai],
@@ -1458,4 +1709,944 @@ fn burn_drains_percent_max_hp_across_squishy_and_tank_and_combust_matches() {
         dealt,
         expected_combust
     );
+}
+
+#[test]
+fn pre_draft_default_cards_populate_rookie_club_and_draft_gradually_replaces_them() {
+    use os_core::{
+        all_strikers, build_archetype_preset_deck, default_pre_draft_deck, striker_template,
+    };
+
+    let def_deck = default_pre_draft_deck();
+    assert_eq!(def_deck.len(), 10);
+    assert!(def_deck.iter().all(|c| c.is_starter_default()));
+    assert_eq!(
+        def_deck.iter().filter(|&&c| c == CardId::BasicSmack).count(),
+        4
+    );
+    assert_eq!(
+        def_deck.iter().filter(|&&c| c == CardId::BasicDash).count(),
+        3
+    );
+    assert_eq!(
+        def_deck.iter().filter(|&&c| c == CardId::BasicBlock).count(),
+        3
+    );
+
+    // Rookie club starts with default pre-draft cards across all 3 strikers
+    let mut club = ClubRoster::new(
+        "Pre-Draft Rookies",
+        [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
+    );
+    for ps in &club.strikers {
+        assert_eq!(ps.deck, def_deck);
+    }
+
+    // Verify Smack, Dash, and Block costs/effects execute cleanly in simulation
+    let mut m = MatchState::new_from_club(
+        &club,
+        [StrikerId::Era, StrikerId::Kai, StrikerId::X],
+        1337,
+        MatchConfig::default(),
+    );
+    m.commit_huddle_and_kickoff();
+    prepare_deterministic_cast_arena(&mut m);
+    let jul_idx = m.arena.striker_index(TeamSide::Player, RoleSlot::Striker).unwrap();
+    let opp_idx = m.arena.striker_index(TeamSide::Opponent, RoleSlot::Striker).unwrap();
+    m.arena.strikers[opp_idx].stamina = 0.0;
+    m.arena.strikers[jul_idx].pos = Vec2::new(-40.0, 0.0);
+    m.arena.strikers[opp_idx].pos = Vec2::new(40.0, 0.0);
+    let pre_opp_stag = m.arena.strikers[opp_idx].stagger;
+    let mut evs = Vec::new();
+    ai::execute_striker_card_in_lab(
+        &mut m.arena,
+        jul_idx,
+        CardId::BasicBlock,
+        MoveTarget::None,
+        None,
+        1,
+        &mut evs,
+    );
+    assert!(
+        m.arena.strikers[jul_idx].guard >= 109.0,
+        "BasicBlock must grant 110 Guard (got {})",
+        m.arena.strikers[jul_idx].guard
+    );
+    ai::execute_striker_card_in_lab(
+        &mut m.arena,
+        jul_idx,
+        CardId::BasicSmack,
+        MoveTarget::Striker {
+            team: TeamSide::Opponent,
+            slot: RoleSlot::Striker,
+        },
+        None,
+        2,
+        &mut evs,
+    );
+    assert!(m.arena.strikers[opp_idx].stagger < pre_opp_stag);
+    let pre_jul_x = m.arena.strikers[jul_idx].pos.x;
+    ai::execute_striker_card_in_lab(
+        &mut m.arena,
+        jul_idx,
+        CardId::BasicDash,
+        MoveTarget::Core,
+        Some(Vec2::new(140.0, 0.0)),
+        3,
+        &mut evs,
+    );
+    m.simulate_seconds_headless(0.25);
+    assert!(m.arena.strikers[jul_idx].pos.x > pre_jul_x + 40.0);
+
+    // Drafting gradually replaces matching default cards one-by-one until 0 defaults remain
+    let jul = &mut club.strikers[2];
+    let replaced_block = jul.draft_card(CardId::JulietteTempoCounter);
+    assert_eq!(replaced_block, Some(CardId::BasicBlock));
+    assert_eq!(jul.deck.iter().filter(|c| c.is_starter_default()).count(), 9);
+
+    let replaced_dash = jul.draft_card(CardId::JulietteFireSurge);
+    assert_eq!(replaced_dash, Some(CardId::BasicDash));
+    assert_eq!(jul.deck.iter().filter(|c| c.is_starter_default()).count(), 8);
+
+    let picks = [
+        CardId::JulietteFirePunch,
+        CardId::JulietteFirePunch,
+        CardId::JulietteTempoPunch,
+        CardId::JulietteTempoPunch,
+        CardId::JulietteForcePalm,
+        CardId::JulietteForcePalm,
+        CardId::JulietteTempoKick,
+        CardId::JulietteDashKick,
+    ];
+    for p in picks {
+        let old = jul.draft_card(p);
+        assert!(old.is_some_and(|c| c.is_starter_default()));
+    }
+    assert_eq!(jul.deck.len(), 10);
+    assert_eq!(
+        jul.deck.iter().filter(|c| c.is_starter_default()).count(),
+        0,
+        "10 draft picks must gradually replace all 10 default cards"
+    );
+
+    // Ensure Editor / Move Lab archetype & starter test decks do NOT contain default cards
+    for sid in all_strikers() {
+        let tpl = striker_template(sid);
+        assert!(
+            !tpl.starter_cards.iter().any(|c| c.is_starter_default()),
+            "{:?} starter_cards test preset must not contain pre-draft defaults",
+            sid
+        );
+        for arch in 0..3 {
+            let deck = build_archetype_preset_deck(sid, arch);
+            assert!(
+                !deck.iter().any(|c| c.is_starter_default()),
+                "{:?} archetype {} test deck must not contain pre-draft defaults",
+                sid,
+                arch
+            );
+        }
+    }
+}
+
+#[test]
+fn any_striker_can_be_assigned_to_goalie_midfield_or_forward() {
+    assert_eq!(RoleSlot::Goalie.display_role_name(), "Goalie");
+    assert_eq!(RoleSlot::Midfield.display_role_name(), "Midfield");
+    assert_eq!(RoleSlot::Striker.display_role_name(), "Forward");
+    assert_eq!(RoleSlot::Goalie.short_role_badge(), "GOALIE");
+    assert_eq!(RoleSlot::Midfield.short_role_badge(), "MID");
+    assert_eq!(RoleSlot::Striker.short_role_badge(), "FWD");
+    assert_eq!(RoleSlot::Striker.name(), "Striker");
+    assert_eq!(RoleSlot::Striker.short_label(), "S");
+
+    let mut club = ClubRoster::new(
+        "Flex Club",
+        [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
+    );
+    club.striker_mut(RoleSlot::Goalie).level = 3;
+    club.striker_mut(RoleSlot::Goalie).stats.resilience += 12.0;
+    club.striker_mut(RoleSlot::Striker).level = 4;
+    club.striker_mut(RoleSlot::Striker).stats.power += 15.0;
+    let jul_saved_deck = vec![CardId::JulietteFirePunch; 10];
+    club.striker_mut(RoleSlot::Striker).deck = jul_saved_deck.clone();
+
+    club.swap_roles(RoleSlot::Goalie, RoleSlot::Striker);
+    assert_eq!(
+        club.lineup_ids(),
+        [StrikerId::Juliette, StrikerId::Estelle, StrikerId::Dubu]
+    );
+    for (i, slot) in RoleSlot::ALL.iter().enumerate() {
+        assert_eq!(club.strikers[i].role, *slot);
+    }
+    assert_eq!(club.striker(RoleSlot::Goalie).level, 4);
+    assert_eq!(club.striker(RoleSlot::Goalie).deck, jul_saved_deck);
+    assert_eq!(club.striker(RoleSlot::Striker).level, 3);
+
+    // Assign Era into Midfield (replaces Estelle), then swap existing Dubu into Midfield and back
+    club.assign_striker_to_slot(RoleSlot::Midfield, StrikerId::Era);
+    assert_eq!(
+        club.lineup_ids(),
+        [StrikerId::Juliette, StrikerId::Era, StrikerId::Dubu]
+    );
+    club.assign_striker_to_slot(RoleSlot::Midfield, StrikerId::Dubu);
+    assert_eq!(
+        club.lineup_ids(),
+        [StrikerId::Juliette, StrikerId::Dubu, StrikerId::Era]
+    );
+    club.swap_roles(RoleSlot::Midfield, RoleSlot::Striker);
+    assert_eq!(
+        club.lineup_ids(),
+        [StrikerId::Juliette, StrikerId::Era, StrikerId::Dubu]
+    );
+
+    // sync_from_club rebuilds mismatched StrikerEntities in MatchState cleanly
+    let default_club = ClubRoster::new(
+        "Default",
+        [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
+    );
+    let mut m = MatchState::new_from_club(
+        &default_club,
+        [StrikerId::Era, StrikerId::Kai, StrikerId::X],
+        777,
+        MatchConfig::default(),
+    );
+    m.sync_from_club(&club);
+    assert_eq!(
+        m.arena.striker(TeamSide::Player, RoleSlot::Goalie).id,
+        StrikerId::Juliette
+    );
+    assert_eq!(
+        m.arena.striker(TeamSide::Player, RoleSlot::Midfield).id,
+        StrikerId::Era
+    );
+    assert_eq!(
+        m.arena.striker(TeamSide::Player, RoleSlot::Striker).id,
+        StrikerId::Dubu
+    );
+    assert_eq!(
+        m.arena.striker(TeamSide::Player, RoleSlot::Goalie).personal_deck.hand[0].owner,
+        CardOwner::Striker(RoleSlot::Goalie)
+    );
+
+    // swap_team_roles & assign_team_striker retag owners, snap Huddle spawns, and remap queued targets
+    let mut m_swap = MatchState::new_seeded(
+        [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
+        [StrikerId::Era, StrikerId::Kai, StrikerId::X],
+        888,
+        MatchConfig::default(),
+    );
+    m_swap.player_coach.queued_card = Some(os_core::QueuedCard {
+        card_uid: 999,
+        card_id: CardId::SecondWind,
+        owner: CardOwner::Manager,
+        target: MoveTarget::Striker {
+            team: TeamSide::Player,
+            slot: RoleSlot::Goalie,
+        },
+        stamina_cost: 0.0,
+        locked_draw: false,
+    });
+    m_swap.swap_team_roles(TeamSide::Player, RoleSlot::Goalie, RoleSlot::Striker);
+    assert_eq!(
+        m_swap.arena.striker(TeamSide::Player, RoleSlot::Goalie).id,
+        StrikerId::Juliette
+    );
+    assert_eq!(
+        m_swap.arena.striker(TeamSide::Player, RoleSlot::Striker).id,
+        StrikerId::Dubu
+    );
+    assert_eq!(
+        m_swap.arena.striker(TeamSide::Player, RoleSlot::Goalie).pos,
+        os_core::ArenaState::spawn_position(TeamSide::Player, RoleSlot::Goalie)
+    );
+    assert_eq!(
+        m_swap
+            .arena
+            .striker(TeamSide::Player, RoleSlot::Goalie)
+            .personal_deck
+            .hand[0]
+            .owner,
+        CardOwner::Striker(RoleSlot::Goalie)
+    );
+    assert_eq!(
+        m_swap.player_coach.queued_card.as_ref().map(|q| q.target),
+        Some(MoveTarget::Striker {
+            team: TeamSide::Player,
+            slot: RoleSlot::Striker,
+        })
+    );
+    m_swap.assign_team_striker(TeamSide::Player, RoleSlot::Midfield, StrikerId::X, None);
+    assert_eq!(
+        m_swap.arena.striker(TeamSide::Player, RoleSlot::Midfield).id,
+        StrikerId::X
+    );
+
+    // Simulate live points with Juliette Goalie, Era Midfield, Dubu Forward
+    m.auto_player_coach = true;
+    m.replace_striker_deck(
+        TeamSide::Player,
+        RoleSlot::Goalie,
+        &os_core::build_archetype_preset_deck(StrikerId::Juliette, 0),
+    );
+    m.replace_striker_deck(
+        TeamSide::Player,
+        RoleSlot::Midfield,
+        &os_core::build_archetype_preset_deck(StrikerId::Era, 1),
+    );
+    m.replace_striker_deck(
+        TeamSide::Player,
+        RoleSlot::Striker,
+        &os_core::build_archetype_preset_deck(StrikerId::Dubu, 0),
+    );
+
+    let mut goalie_samples = 0_usize;
+    let mut goalie_oob = 0_usize;
+    for _ in 0..4 {
+        if matches!(m.phase, MatchPhase::MatchOver { .. }) {
+            break;
+        }
+        if matches!(m.phase, MatchPhase::CoachHuddle) {
+            let mut tmp = m.player_coach.clone();
+            ai::plan_opponent_huddle(&mut m.arena, &mut tmp, TeamSide::Player);
+            m.player_coach = tmp;
+            m.commit_huddle_and_kickoff();
+        }
+        for _ in 0..600 {
+            if !matches!(m.phase, MatchPhase::LivePoint { .. }) {
+                break;
+            }
+            m.step_real_time(m.config.fixed_dt);
+            let g = m.arena.striker(TeamSide::Player, RoleSlot::Goalie);
+            if !g.is_ko() {
+                goalie_samples += 1;
+                if g.pos.x * g.team.forward_x() > -180.0 {
+                    goalie_oob += 1;
+                }
+            }
+        }
+        m.simulate_point_headless();
+    }
+
+    assert!(goalie_samples > 0);
+    let oob_pct = (goalie_oob as f64 / goalie_samples as f64) * 100.0;
+    assert!(
+        oob_pct <= 5.0,
+        "Juliette Goalie must hold defensive third discipline (OOB {:.2}%)",
+        oob_pct
+    );
+    let total_cards: u32 = m.arena.strikers.iter().map(|s| s.cards_cast_count).sum();
+    assert!(total_cards > 0, "Rotated lineup must cast cards in live play");
+}
+
+#[test]
+fn coach_emotes_trigger_tick_down_and_rival_reacts_on_goal() {
+    use os_core::CoachEmote;
+
+    assert_eq!(CoachEmote::ALL.len(), 4);
+    assert_eq!(CoachEmote::Point.atlas_row(), 3);
+    assert_eq!(CoachEmote::Taunt.bubble_col(), 1);
+    assert_eq!(CoachEmote::Frustrated.short_badge(), "FRUST");
+    assert_eq!(CoachEmote::Cheer.label(), "Cheer");
+
+    let mut m = default_match();
+    assert!(matches!(m.phase, MatchPhase::CoachHuddle));
+
+    // 1. Trigger in CoachHuddle, face Core, and tick down to None
+    m.arena.core.pos = Vec2::new(-700.0, 0.0);
+    m.trigger_coach_emote(TeamSide::Player, CoachEmote::Point);
+    assert_eq!(m.arena.player_sideline_coach.facing_x, -1.0);
+    let (emote, rem) = m
+        .arena
+        .player_sideline_coach
+        .active_emote
+        .expect("Player coach emote must be active in Huddle");
+    assert_eq!(emote, CoachEmote::Point);
+    assert!((rem - CoachEmote::Point.duration()).abs() < 1e-5);
+
+    m.step_real_time(0.50);
+    let (_, rem_after) = m
+        .arena
+        .player_sideline_coach
+        .active_emote
+        .expect("Emote must persist while remaining > 0");
+    assert!((rem_after - (CoachEmote::Point.duration() - 0.50)).abs() < 1e-4);
+
+    m.step_real_time(1.25);
+    assert!(
+        m.arena.player_sideline_coach.active_emote.is_none(),
+        "Emote must clear to None once duration expires in Huddle"
+    );
+
+    // 2. Trigger in LivePoint and tick down to None
+    m.commit_huddle_and_kickoff();
+    assert!(matches!(m.phase, MatchPhase::LivePoint { .. }));
+    m.arena.core.pos = Vec2::new(400.0, 0.0);
+    m.trigger_coach_emote(TeamSide::Player, CoachEmote::Taunt);
+    assert_eq!(m.arena.player_sideline_coach.facing_x, 1.0);
+    assert_eq!(
+        m.arena.player_sideline_coach.active_emote.map(|(e, _)| e),
+        Some(CoachEmote::Taunt)
+    );
+    for _ in 0..120 {
+        m.step_real_time(m.config.fixed_dt);
+        if m.arena.player_sideline_coach.active_emote.is_none() {
+            break;
+        }
+    }
+    assert!(
+        m.arena.player_sideline_coach.active_emote.is_none(),
+        "Emote must tick down to None during LivePoint"
+    );
+
+    // 3. Rival Coach reacts Frustrated when Player scores
+    m.arena.unlock_goal_immediately(TeamSide::Player);
+    m.arena.unlock_goal_immediately(TeamSide::Opponent);
+    for s in &mut m.arena.strikers {
+        s.pos = Vec2::new(-500.0, -320.0);
+        s.strike_cooldown = 3.0;
+    }
+    m.arena.core.pos = Vec2::new(ARENA_HALF_W + 4.0, 0.0);
+    m.arena.core.vel = Vec2::new(900.0, 0.0);
+    m.arena.core.record_touch(TeamSide::Player, RoleSlot::Striker, false);
+    m.step_real_time(1.0 / 60.0);
+    assert!(matches!(m.phase, MatchPhase::GoalCelebration { scorer: TeamSide::Player, .. }));
+    assert_eq!(
+        m.arena.opponent_sideline_coach.active_emote.map(|(e, _)| e),
+        Some(CoachEmote::Frustrated)
+    );
+
+    // Ticks down during GoalCelebration and resets cleanly on kickoff
+    m.step_real_time(0.40);
+    let (_, rem_goal) = m
+        .arena
+        .opponent_sideline_coach
+        .active_emote
+        .expect("Rival Frustrated emote must remain active mid-GoalCelebration");
+    assert!((rem_goal - (CoachEmote::Frustrated.duration() - 0.40)).abs() < 0.05);
+    m.step_real_time(m.config.goal_celebration_duration + 0.25);
+    assert!(matches!(m.phase, MatchPhase::CoachHuddle));
+    assert!(m.arena.opponent_sideline_coach.active_emote.is_none());
+
+    // 4. Rival Coach reacts Cheer when Opponent scores
+    m.commit_huddle_and_kickoff();
+    m.arena.unlock_goal_immediately(TeamSide::Player);
+    m.arena.unlock_goal_immediately(TeamSide::Opponent);
+    for s in &mut m.arena.strikers {
+        s.pos = Vec2::new(500.0, 320.0);
+        s.strike_cooldown = 3.0;
+    }
+    m.arena.core.pos = Vec2::new(-ARENA_HALF_W - 4.0, 0.0);
+    m.arena.core.vel = Vec2::new(-900.0, 0.0);
+    m.arena.core.record_touch(TeamSide::Opponent, RoleSlot::Striker, false);
+    m.step_real_time(1.0 / 60.0);
+    assert!(matches!(m.phase, MatchPhase::GoalCelebration { scorer: TeamSide::Opponent, .. }));
+    assert_eq!(
+        m.arena.opponent_sideline_coach.active_emote.map(|(e, _)| e),
+        Some(CoachEmote::Cheer)
+    );
+
+    // 5. Rival Coach reacts Taunt on Opponent KO (and Frustrated on Player KO)
+    m.step_real_time(m.config.goal_celebration_duration + 0.25);
+    m.commit_huddle_and_kickoff();
+    let est_idx = m.arena.striker_index(TeamSide::Player, RoleSlot::Midfield).unwrap();
+    let rad = m.arena.strikers[est_idx].derived().radius;
+    m.arena.strikers[est_idx].stamina = 0.0;
+    m.arena.strikers[est_idx].pos = Vec2::new(ARENA_HALF_W - rad - 1.0, 220.0);
+    m.arena.strikers[est_idx].knockback_vel = Vec2::new(600.0, 0.0);
+    m.arena.strikers[est_idx].last_hit_by = Some((TeamSide::Opponent, RoleSlot::Striker));
+    m.arena.strikers[est_idx].last_hit_age = 0.1;
+    m.arena.opponent_sideline_coach.active_emote = None;
+    m.step_real_time(m.config.fixed_dt);
+    assert!(m.arena.strikers[est_idx].is_ko());
+    assert_eq!(
+        m.arena.opponent_sideline_coach.active_emote.map(|(e, _)| e),
+        Some(CoachEmote::Taunt)
+    );
+}
+
+#[test]
+fn roguelite_season_schedule_bonds_duo_cards_relics_shop_and_playoffs() {
+    use os_core::{
+        award_pair_bond_xp, generate_canonical_rival, new_season_run, roll_hybrid_draft_choices,
+        ClubEventId, ClubEventOffer, ClubEventTargetMode, CoachEmote, CoachGender, CoachRelicId,
+        RunOutcome, TurnBonusDraft, POSTSEASON_TURNS, REGULAR_SEASON_TURNS,
+    };
+
+    // 1. new_season_run initializes Week 1 starter decks (8 Basic + 2 Starter), 100 CR,
+    //    5 Pick-3 Turns (3 Club Event offers each), shop offers, 3 PairBonds, and non-overlapping rival.
+    let starters = [
+        (StrikerId::Dubu, CardId::DubuSpicySoondubu),
+        (StrikerId::Estelle, CardId::EstelleChargedShot),
+        (StrikerId::Juliette, CardId::JulietteFirePunch),
+    ];
+    let (mut club, mut run) = new_season_run("Team SSR", starters, CoachGender::Female, 777);
+    assert_eq!(run.week, 1);
+    assert_eq!(run.turns_total, REGULAR_SEASON_TURNS);
+    assert_eq!(run.turns_remaining, 5);
+    assert_eq!(run.current_turn_offers.len(), 3);
+    assert_eq!(run.turn_rerolls_remaining, 1);
+    assert_eq!(club.club_funds, 100);
+    assert_eq!(club.coach_gender, CoachGender::Female);
+    assert_eq!(run.shop.relics.len(), 2);
+    assert_eq!(run.shop.coach_cards.len(), 2);
+    assert_eq!(run.shop.upgrade_price, 45);
+    assert_eq!(run.shop.cut_base_price, 35);
+    assert_eq!(club.bonds.len(), 3);
+    assert_eq!(ClubEventId::ALL.len(), 47);
+    assert_eq!(
+        club.manager_deck,
+        vec![CardId::TacticalPress, CardId::DefensiveFormation]
+    );
+    let c_draft = os_core::roll_coach_draft_choices(&club, 777);
+    assert_ne!(c_draft[0], c_draft[1]);
+    assert_ne!(c_draft[1], c_draft[2]);
+    assert_ne!(c_draft[0], c_draft[2]);
+    for cid in c_draft {
+        assert!(!cid.is_duo_combo());
+        assert_eq!(
+            os_core::card_def(cid, os_core::CardOwner::Manager).origin,
+            os_core::CardOrigin::Coach
+        );
+    }
+
+    for (i, &(_, starter)) in starters.iter().enumerate() {
+        let deck = &club.strikers[i].deck;
+        assert_eq!(deck.len(), 10);
+        assert_eq!(deck.iter().filter(|c| c.is_starter_default()).count(), 8);
+        assert_eq!(deck.iter().filter(|&&c| c == starter).count(), 2);
+    }
+
+    // Distinct Duo Combo cards on a 3-Striker squad
+    let duo_set: std::collections::HashSet<CardId> = club.bonds.iter().map(|b| b.duo_card).collect();
+    assert_eq!(duo_set.len(), 3);
+
+    // Non-overlapping canonical rival across all weeks & playoffs
+    let player_ids = club.lineup_ids();
+    for wk in 1..=8 {
+        let r = generate_canonical_rival(player_ids, wk, None, 777);
+        for sid in r.lineup {
+            assert!(!player_ids.contains(&sid), "Rival cloned player Striker {:?}", sid);
+        }
+        assert_eq!(r.stat_bonus_all, (wk - 1) as f32 * 2.0);
+    }
+    let po_final = generate_canonical_rival(player_ids, 8, Some(2), 777);
+    assert_eq!(po_final.stat_bonus_all, 24.0);
+    assert!(!po_final.relics.is_empty());
+
+    // 2. Pick-3 Turn Events: Relationship -> Bond Lv 3 + Duo card, 3-Step Sequential Chain,
+    //    Bonus Card Drafts, Credits events, Conditionals, and 5-turn exhaustion -> 0.
+    let make_offer = |id: ClubEventId| ClubEventOffer {
+        id,
+        bonus_card: None,
+        bonus_relic: None,
+    };
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::DuoBobaHangout),     // +70 Bond XP
+        make_offer(ClubEventId::IronBodyDrill),     // stat drill
+        make_offer(ClubEventId::AhtenSponsorShoot), // +60 CR
+    ];
+    assert_eq!(
+        ClubEventId::IronBodyDrill.target_mode(),
+        ClubEventTargetMode::Solo
+    );
+    run.choose_turn_event(&mut club, 0, &[RoleSlot::Goalie, RoleSlot::Striker])
+        .unwrap();
+    assert_eq!(run.turns_remaining, 4);
+    assert_eq!(run.current_turn_offers.len(), 3);
+    let bond_gs = club
+        .bonds
+        .iter()
+        .find(|b| b.matches(StrikerId::Dubu, StrikerId::Juliette))
+        .unwrap()
+        .clone();
+    assert_eq!(bond_gs.xp, 70);
+    assert_eq!(bond_gs.level, 1);
+
+    // Push same pair across Lv 2 & Lv 3 (+70, +70, +35 = 245 -> Lv 3 Duo card!)
+    for ev in [
+        ClubEventId::DuoBobaHangout,
+        ClubEventId::DuoBobaHangout,
+        ClubEventId::TeamHotpotNight,
+    ] {
+        run.current_turn_offers = vec![make_offer(ev), make_offer(ev), make_offer(ev)];
+        run.choose_turn_event(&mut club, 0, &[RoleSlot::Goalie, RoleSlot::Striker])
+            .unwrap();
+    }
+    let bond_gs = club
+        .bonds
+        .iter()
+        .find(|b| b.matches(StrikerId::Dubu, StrikerId::Juliette))
+        .unwrap()
+        .clone();
+    assert_eq!(bond_gs.xp, 245);
+    assert_eq!(bond_gs.level, 3);
+    assert!(club.manager_deck.contains(&bond_gs.duo_card));
+    assert!(bond_gs.duo_card.is_duo_combo());
+    assert_eq!(run.turns_remaining, 1);
+
+    // 5th turn uses AcademyGuestMentor -> opens TurnBonusDraft, resolves it, hits 0 turns
+    let fwd_deck_before = club.striker(RoleSlot::Striker).deck.len();
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::AcademyGuestMentor),
+        make_offer(ClubEventId::AhtenSponsorShoot),
+        make_offer(ClubEventId::SprintFootwork),
+    ];
+    run.choose_turn_event(&mut club, 0, &[RoleSlot::Striker])
+        .unwrap();
+    assert!(matches!(
+        run.pending_turn_draft,
+        Some(TurnBonusDraft::StrikerCard {
+            slot: RoleSlot::Striker,
+            upgraded: false,
+            ..
+        })
+    ));
+    assert_eq!(run.turns_remaining, 1);
+    run.resolve_turn_bonus_draft(&mut club, Some(0)).unwrap();
+    assert!(run.pending_turn_draft.is_none());
+    assert_eq!(club.striker(RoleSlot::Striker).deck.len(), fwd_deck_before + 1);
+    assert_eq!(run.turns_remaining, 0);
+    assert!(run.current_turn_offers.is_empty());
+
+    // Reroll check + Sequential 3-Step Clarion Story Chain + Credits + Playoff 3-turn cadence
+    run.turns_remaining = 5;
+    run.turn_rerolls_remaining = 1;
+    let credits_before_chain = club.club_funds;
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::ClarionChain1Invite),
+        make_offer(ClubEventId::ClarionTechShowcase),
+        make_offer(ClubEventId::ChalkboardSymposium),
+    ];
+    run.reroll_turn_offers(&club, 42).unwrap();
+    assert_eq!(run.turn_rerolls_remaining, 0);
+    assert_eq!(run.current_turn_offers.len(), 3);
+
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::ClarionChain1Invite),
+        make_offer(ClubEventId::AhtenSponsorShoot),
+        make_offer(ClubEventId::ChalkboardSymposium),
+    ];
+    run.choose_turn_event(&mut club, 0, &[RoleSlot::Midfield]).unwrap();
+    assert_eq!(run.chain_progress[0], 1);
+    assert_eq!(club.club_funds, credits_before_chain + 50);
+
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::ClarionChain2Calibration),
+        make_offer(ClubEventId::AhtenSponsorShoot),
+        make_offer(ClubEventId::ChalkboardSymposium),
+    ];
+    run.choose_turn_event(&mut club, 0, &[RoleSlot::Midfield]).unwrap();
+    assert_eq!(run.chain_progress[0], 2);
+
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::ClarionChain3Breakthrough),
+        make_offer(ClubEventId::AhtenSponsorShoot),
+        make_offer(ClubEventId::ChalkboardSymposium),
+    ];
+    run.choose_turn_event(&mut club, 0, &[RoleSlot::Midfield]).unwrap();
+    assert_eq!(run.chain_progress[0], 3);
+    assert!(!club.striker(RoleSlot::Midfield).awakenings.is_empty());
+
+    // SecretScrollArchive costs 35 CR & adds an upgraded (+) card
+    club.club_funds = 400;
+    run.turns_remaining = 2;
+    let sig_target = run.roll_turn_event_offers(&club, 9);
+    assert_eq!(sig_target.len(), 3);
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::SecretScrollArchive),
+        make_offer(ClubEventId::ChalkboardSymposium),
+        make_offer(ClubEventId::MerchAutographSigning),
+    ];
+    run.choose_turn_event(&mut club, 0, &[RoleSlot::Goalie]).unwrap();
+    assert_eq!(club.club_funds, 365);
+    assert!(matches!(
+        run.pending_turn_draft,
+        Some(TurnBonusDraft::StrikerCard {
+            slot: RoleSlot::Goalie,
+            upgraded: true,
+            ..
+        })
+    ));
+    run.resolve_turn_bonus_draft(&mut club, Some(1)).unwrap();
+    assert!(!club.striker(RoleSlot::Goalie).upgraded_copies.is_empty());
+
+    // Coach card event via ChalkboardSymposium
+    let coach_before = club.manager_deck.len();
+    run.current_turn_offers = vec![
+        make_offer(ClubEventId::ChalkboardSymposium),
+        make_offer(ClubEventId::AhtenSponsorShoot),
+        make_offer(ClubEventId::SprintFootwork),
+    ];
+    run.choose_turn_event(&mut club, 0, &[]).unwrap();
+    assert!(matches!(run.pending_turn_draft, Some(TurnBonusDraft::CoachCard { .. })));
+    run.resolve_turn_bonus_draft(&mut club, Some(0)).unwrap();
+    assert_eq!(club.manager_deck.len(), coach_before + 1);
+
+    // 3. Shop Relic purchase (ExtraPracticeKeys grants +1 turn reroll while keeping 5/3 turns),
+    //    Coach Card purchase, Card + upgrade, Basic Card cut
+    club.club_funds = 400;
+    run.shop.relics = vec![
+        (CoachRelicId::ExtraPracticeKeys, CoachRelicId::ExtraPracticeKeys.shop_price(), false),
+        (CoachRelicId::GoldSponsorship, CoachRelicId::GoldSponsorship.shop_price(), false),
+    ];
+    run.shop.coach_cards = vec![(CardId::CoachTempoSurge, 50, false)];
+    let rerolls_before = run.turn_rerolls_remaining;
+    run.buy_shop_relic(&mut club, 0).unwrap();
+    assert!(club.relics.contains(&CoachRelicId::ExtraPracticeKeys));
+    assert_eq!(run.turn_rerolls_remaining, rerolls_before + 1);
+    run.buy_shop_coach_card(&mut club, 0).unwrap();
+    assert!(club.manager_deck.contains(&CardId::CoachTempoSurge));
+    run.buy_shop_card_upgrade(&mut club, RoleSlot::Striker, CardId::JulietteFirePunch)
+        .unwrap();
+    assert_eq!(
+        club.strikers[RoleSlot::Striker.index()].upgraded_count(CardId::JulietteFirePunch),
+        1
+    );
+    assert!(run
+        .buy_shop_card_upgrade(&mut club, RoleSlot::Striker, CardId::JulietteFirePunch)
+        .is_err());
+
+    // Cut basic card succeeds, rejects signature card, and rejects <= 6 deck size
+    assert!(run
+        .buy_shop_cut_basic(&mut club, RoleSlot::Striker, CardId::JulietteFirePunch)
+        .is_err());
+    run.buy_shop_cut_basic(&mut club, RoleSlot::Striker, CardId::BasicSmack)
+        .unwrap();
+    assert_eq!(run.shop.cuts_used, 1);
+    assert_eq!(run.shop.cut_base_price, 50);
+    assert_eq!(club.strikers[RoleSlot::Striker.index()].deck.len(), fwd_deck_before);
+
+    // Hybrid draft choices returns 3 distinct signature cards
+    let draft_3 = roll_hybrid_draft_choices(&club.strikers[RoleSlot::Striker.index()], 999);
+    assert_ne!(draft_3[0], draft_3[1]);
+    assert_ne!(draft_3[1], draft_3[2]);
+    assert_ne!(draft_3[0], draft_3[2]);
+
+    // 4. Recording 5+ wins enters Playoffs with 3 Pick-3 turns per playoff round (vs 5 in Regular Season)
+    let (_, mut champ_run) = new_season_run("Champions FC", starters, CoachGender::Male, 42);
+    let mut champ_club = club.clone();
+    let mut win_match = MatchState::new_from_club(&champ_club, champ_run.upcoming_rival.lineup, 42, MatchConfig::default());
+    win_match.arena.player_score = 3;
+    win_match.arena.opponent_score = 1;
+    let mut loss_match = win_match.clone();
+    loss_match.arena.player_score = 1;
+    loss_match.arena.opponent_score = 3;
+
+    for wk in 1..=8 {
+        assert_eq!(champ_run.week, wk);
+        assert_eq!(champ_run.turns_total, REGULAR_SEASON_TURNS);
+        assert_eq!(champ_run.turns_remaining, 5);
+        assert_eq!(champ_run.current_turn_offers.len(), 3);
+        assert_eq!(champ_run.outcome, RunOutcome::InProgress);
+        if wk <= 6 {
+            champ_run.record_match_result_and_advance_week(&mut champ_club, &win_match).unwrap();
+        } else {
+            champ_run.record_match_result_and_advance_week(&mut champ_club, &loss_match).unwrap();
+        }
+    }
+    assert_eq!(champ_run.wins, 6);
+    assert_eq!(champ_run.losses, 2);
+    assert_eq!(champ_run.playoff_round, Some(0));
+    assert_eq!(champ_run.turns_total, POSTSEASON_TURNS);
+    assert_eq!(champ_run.turns_remaining, 3);
+    assert_eq!(champ_run.current_turn_offers.len(), 3);
+    assert_eq!(champ_run.outcome, RunOutcome::InProgress);
+
+    for r in 0..3 {
+        assert_eq!(champ_run.playoff_round, Some(r));
+        assert_eq!(champ_run.turns_total, POSTSEASON_TURNS);
+        assert_eq!(champ_run.turns_remaining, 3);
+        assert_eq!(champ_run.current_turn_offers.len(), 3);
+        champ_run.record_match_result_and_advance_week(&mut champ_club, &win_match).unwrap();
+    }
+    assert_eq!(champ_run.outcome, RunOutcome::Champion);
+
+    // MissedPlayoffs check (<5 wins after Week 8)
+    let (mut miss_club, mut miss_run) = new_season_run("Relegated FC", starters, CoachGender::Male, 101);
+    for _ in 1..=8 {
+        miss_run.record_match_result_and_advance_week(&mut miss_club, &loss_match).unwrap();
+    }
+    assert_eq!(miss_run.outcome, RunOutcome::MissedPlayoffs);
+
+    // 5. Live match verification: ConditioningShaker, TouchlineMegaphone, TrashTalkMic, SnapAudible,
+    //    ChronoWhistle, LaminatedPlaybook, TacticalHeadset, ClutchStopwatch, PairBond Lv 1/2, Upgraded casts,
+    //    and all 7 new Coach/Duo cards.
+    let (mut live_club, _) = new_season_run("Relic Squad", starters, CoachGender::Female, 555);
+    live_club.relics = vec![
+        CoachRelicId::ConditioningShaker,
+        CoachRelicId::TouchlineMegaphone,
+        CoachRelicId::TrashTalkMic,
+        CoachRelicId::ChronoWhistle,
+        CoachRelicId::LaminatedPlaybook,
+        CoachRelicId::TacticalHeadset,
+        CoachRelicId::SnapAudible,
+        CoachRelicId::ClutchStopwatch,
+        CoachRelicId::MascotCharm,
+    ];
+    let _ = award_pair_bond_xp(
+        &mut live_club.bonds,
+        StrikerId::Dubu,
+        StrikerId::Estelle,
+        240, // >= 240 -> Lv 3 (triggers Lv 1 & Lv 2 in-match effects)
+        &live_club.relics,
+        &mut live_club.manager_deck,
+    );
+    assert_eq!(live_club.strikers[RoleSlot::Striker.index()].upgrade_card(CardId::JulietteFirePunch), true);
+    live_club.manager_deck.push(CardId::CoachTempoSurge);
+
+    let mut m = MatchState::new_from_club_and_rival(
+        &live_club,
+        &generate_canonical_rival(live_club.lineup_ids(), 1, None, 555),
+        555,
+        MatchConfig::default(),
+    );
+    // TacticalHeadset gives 4-card hand
+    assert_eq!(m.player_coach.deck.hand_limit, 4);
+    assert_eq!(m.player_coach.deck.hand.len(), 4);
+    // ConditioningShaker grants +65 Guard at kickoff
+    for slot in RoleSlot::ALL {
+        assert!(m.arena.striker(TeamSide::Player, slot).guard >= 65.0);
+    }
+
+    // TouchlineMegaphone: move Midfield within 300px of Player Sideline Coach & verify +20% Stamina Regen
+    m.commit_huddle_and_kickoff();
+    let coach_pos = m.arena.player_sideline_coach.pos;
+    let mid_idx = m.arena.striker_index(TeamSide::Player, RoleSlot::Midfield).unwrap();
+    let base_regen_per_sec = m.arena.strikers[mid_idx].derived().stamina_regen_per_step / 1.32;
+    m.arena.strikers[mid_idx].pos = coach_pos + Vec2::new(0.0, -100.0);
+    m.arena.strikers[mid_idx].stamina = 10.0;
+    // Keep other teammates far so PairBond doesn't add +8 stamina during this 0.5s check
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Goalie).pos = Vec2::new(-500.0, -300.0);
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).pos = Vec2::new(500.0, 300.0);
+    m.simulate_seconds_headless(0.5);
+    let stam_gained = m.arena.strikers[mid_idx].stamina - 10.0;
+    let expected_boosted = base_regen_per_sec * 1.20 * 0.5;
+    assert!(
+        (stam_gained - expected_boosted).abs() < 0.35,
+        "TouchlineMegaphone must boost stamina regen by +20% (got {:.2}, expected {:.2})",
+        stam_gained,
+        expected_boosted
+    );
+
+    // TrashTalkMic: emote shaves 2.0s off card_cooldown (8.0s internal CD)
+    m.player_coach.card_cooldown = 7.0;
+    m.trigger_coach_emote(TeamSide::Player, CoachEmote::Cheer);
+    assert!((m.player_coach.card_cooldown - 5.0).abs() < 1e-3);
+    m.trigger_coach_emote(TeamSide::Player, CoachEmote::Taunt);
+    assert!((m.player_coach.card_cooldown - 5.0).abs() < 1e-3, "8s internal CD must block spam");
+
+    // SnapAudible: changing FocusOrder during LivePoint grants +50 Guard & Haste
+    let mid_guard_before = m.arena.striker(TeamSide::Player, RoleSlot::Midfield).guard;
+    m.set_focus_order(TeamSide::Player, RoleSlot::Midfield, FocusOrder::KoHunt);
+    assert!(m.arena.striker(TeamSide::Player, RoleSlot::Midfield).guard >= mid_guard_before + 50.0);
+    assert!(m.arena.striker(TeamSide::Player, RoleSlot::Midfield).has_status(StatusKind::Haste));
+
+    // ChronoWhistle (9s CD) & LaminatedPlaybook (11s tactic) + new Coach/Duo card execution
+    m.player_coach.card_cooldown = 0.0;
+    m.player_coach.deck.hand = vec![
+        CardInstance::new(9001, CardId::CoachEmergencyBarrier, CardOwner::Manager),
+        CardInstance::new(9002, CardId::CoachTempoSurge, CardOwner::Manager),
+        CardInstance::new(9003, CardId::CoachShutdownHex, CardOwner::Manager),
+        CardInstance::new(9004, CardId::CoachBreakaway, CardOwner::Manager),
+    ];
+    m.play_coach_card(TeamSide::Player, 9001, MoveTarget::None).unwrap();
+    assert!((m.player_coach.card_cooldown - 9.0).abs() < 1e-3);
+    let pt = m.arena.point_tactic(TeamSide::Player).unwrap();
+    assert!((pt.remaining - 11.0).abs() < 1e-3);
+
+    for (uid, tgt) in [
+        (9002, MoveTarget::None),
+        (9003, MoveTarget::Striker { team: TeamSide::Opponent, slot: RoleSlot::Striker }),
+        (9004, MoveTarget::None),
+    ] {
+        m.player_coach.card_cooldown = 0.0;
+        m.play_coach_card(TeamSide::Player, uid, tgt).unwrap();
+    }
+    m.player_coach.deck.hand = vec![
+        CardInstance::new(9011, CardId::DuoTwinBlitz, CardOwner::Manager),
+        CardInstance::new(9012, CardId::DuoCrossfireVolley, CardOwner::Manager),
+        CardInstance::new(9013, CardId::DuoFortressCounter, CardOwner::Manager),
+    ];
+    for uid in [9011, 9012, 9013] {
+        m.player_coach.card_cooldown = 0.0;
+        m.play_coach_card(TeamSide::Player, uid, MoveTarget::None).unwrap();
+    }
+
+    // ClutchStopwatch: breaking enemy Goal Barrier restores +20 Stamina to allies
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).stamina = 15.0;
+    let opp_barrier_pos = m.arena.barriers.iter().find(|b| b.team == TeamSide::Opponent && b.alive).unwrap().pos;
+    m.arena.core.pos = opp_barrier_pos - Vec2::new(50.0, 0.0);
+    m.arena.core.vel = Vec2::new(1200.0, 0.0);
+    m.arena.core.record_touch(TeamSide::Player, RoleSlot::Striker, false);
+    m.simulate_seconds_headless(0.15);
+    assert!(m.arena.striker(TeamSide::Player, RoleSlot::Striker).stamina >= 35.0);
+
+    // PairBond Lv 1 & Lv 2 proximity trigger (+45 Guard, +8 Stam, +Haste, +Empowered)
+    m.arena.bond_trigger_cooldowns.clear();
+    let g_idx = m.arena.striker_index(TeamSide::Player, RoleSlot::Goalie).unwrap();
+    m.arena.strikers[g_idx].guard = 0.0;
+    m.arena.strikers[g_idx].stamina = 20.0;
+    m.arena.strikers[g_idx].statuses.clear();
+    m.arena.strikers[g_idx].pos = Vec2::new(-300.0, 0.0);
+    m.arena.strikers[mid_idx].pos = Vec2::new(-240.0, 0.0);
+    m.simulate_seconds_headless(0.05);
+    assert!(m.arena.strikers[g_idx].guard >= 45.0);
+    assert!(m.arena.strikers[g_idx].has_status(StatusKind::Haste));
+    assert!(m.arena.strikers[g_idx].has_status(StatusKind::Empowered));
+
+    // Upgraded card bonuses: -2 stamina cost + 1.20x damage & 1.10x knockback + cleared after cast
+    let jul_idx = m.arena.striker_index(TeamSide::Player, RoleSlot::Striker).unwrap();
+    let base_punch = CardInstance::new(1, CardId::JulietteFirePunch, CardOwner::Striker(RoleSlot::Striker));
+    let upg_punch = CardInstance::new_upgraded(2, CardId::JulietteFirePunch, CardOwner::Striker(RoleSlot::Striker), true);
+    let c_base = os_core::match_sim::effective_stamina_cost_for_instance(&m.arena, jul_idx, &base_punch);
+    let c_upg = os_core::match_sim::effective_stamina_cost_for_instance(&m.arena, jul_idx, &upg_punch);
+    assert!((c_base - 10.0).abs() < 1e-4);
+    assert!((c_upg - 8.0).abs() < 1e-4);
+
+    // Compare upgraded vs base melee damage in deterministic lab arena
+    let mut m_base = default_match();
+    prepare_deterministic_cast_arena(&mut m_base);
+    let j_b = m_base.arena.striker_index(TeamSide::Player, RoleSlot::Striker).unwrap();
+    let x_b = m_base.arena.striker_index(TeamSide::Opponent, RoleSlot::Striker).unwrap();
+    m_base.arena.strikers[j_b].pos = Vec2::new(0.0, 0.0);
+    m_base.arena.strikers[x_b].pos = Vec2::new(90.0, 0.0);
+    let x_start_stag = m_base.arena.strikers[x_b].stagger;
+    let mut evs = Vec::new();
+    ai::execute_striker_card_in_lab(
+        &mut m_base.arena,
+        j_b,
+        CardId::JulietteFirePunch,
+        MoveTarget::Striker { team: TeamSide::Opponent, slot: RoleSlot::Striker },
+        None,
+        1,
+        &mut evs,
+    );
+    let dmg_base = x_start_stag - m_base.arena.strikers[x_b].stagger;
+
+    let mut m_upg = default_match();
+    prepare_deterministic_cast_arena(&mut m_upg);
+    let j_u = m_upg.arena.striker_index(TeamSide::Player, RoleSlot::Striker).unwrap();
+    let x_u = m_upg.arena.striker_index(TeamSide::Opponent, RoleSlot::Striker).unwrap();
+    m_upg.arena.strikers[j_u].pos = Vec2::new(0.0, 0.0);
+    m_upg.arena.strikers[x_u].pos = Vec2::new(90.0, 0.0);
+    m_upg.arena.strikers[j_u].last_cast_upgraded = true;
+    ai::execute_striker_card_in_lab(
+        &mut m_upg.arena,
+        j_u,
+        CardId::JulietteFirePunch,
+        MoveTarget::Striker { team: TeamSide::Opponent, slot: RoleSlot::Striker },
+        None,
+        1,
+        &mut evs,
+    );
+    let dmg_upg = x_start_stag - m_upg.arena.strikers[x_u].stagger;
+    assert!(
+        (dmg_upg / dmg_base - 1.20).abs() < 0.03,
+        "Upgraded cast must deal 1.20x damage (base={:.2}, upg={:.2})",
+        dmg_base,
+        dmg_upg
+    );
+    m_upg.simulate_seconds_headless(0.15);
+    assert!(!m_upg.arena.strikers[j_u].last_cast_upgraded, "last_cast_upgraded must clear after cast completion");
 }

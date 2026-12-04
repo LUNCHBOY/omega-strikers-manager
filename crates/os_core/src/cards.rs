@@ -38,49 +38,33 @@ pub enum CardId {
     KaiPickUpThePace,
     KaiGetOff,
     KaiKingsPlan,
-    // Dubu Signatures
-    Bamboozle,
-    Slipperiest,
-    Somersault,
-    // Kai Signatures
-    Barrage,
-    BlazingPace,
-    GigaBlast,
-    // Estelle Signatures
-    PiercingShot,
-    RoseWarp,
-    CrystalThorns,
-    // Era Signatures
+    // Era Archetype Pool (Dark Magicks / Treasured Ally / Butterfly Master)
     BewitchingBeam,
-    FlutterFly,
-    MagicMaelstrom,
-    // Kai Archetype Pool
-    KaiScorchingBolt,
-    KaiFlameTempo,
-    KaiIgniteBarrage,
-    KaiPyroclasm,
-    KaiCallThePlay,
-    KaiEncorePass,
-    KaiSpotlightRally,
-    KaiGrandFinale,
-    KaiPointBlank,
-    KaiBackstepBurst,
-    KaiBrawlerCounter,
-    KaiSupernova,
-    // X Archetype Pool
-    XBloodlustChop,
-    XSiphonSlam,
-    XRecklessRush,
-    XUndyingRage,
-    XTrophyCheck,
-    XCrowdFlex,
-    XExecutionLariat,
-    XApexSlayer,
-    XCallOut,
-    XGrudgeHook,
-    XRelentlessPursuit,
-    XVendettaDriver,
-    // Estelle Archetype Pool
+    EraBewitchingPulse,
+    EraDarkPotents,
+    EraEvilVortex,
+    EraEnchantingBeam,
+    EraEnchantingPulse,
+    EraBrightPotents,
+    EraSacredVortex,
+    EraButterfly,
+    EraSwarmRelease,
+    EraSwarmFlight,
+    EraSwarmDestruction,
+    // X Archetype Pool (Berserker / Slayer / Iron Brawler)
+    XFuriousPunch,
+    BellRinger,
+    XBullLunge,
+    XBloodGod,
+    XChainWhip,
+    XDeathringer,
+    XDeathcharge,
+    XSlayer,
+    XPull,
+    XPound,
+    XLeap,
+    XIronWall,
+    // Estelle Archetype Pool (Sniper / Ice Queen / Reign Archer)
     EstelleChargedShot,
     EstelleWarpShot,
     EstelleReflectionPrism,
@@ -93,56 +77,19 @@ pub enum CardId {
     EstelleKnockbackBolts,
     EstelleStunBolts,
     EstelleTrueShot,
-    EstelleLongshot,
-    EstellePinningShard,
-    EstelleOverwatch,
-    EstelleHorizonLance,
-    EstelleFrostNeedles,
-    EstelleGlacialSnap,
-    EstelleFlashFreeze,
-    EstelleShatterLance,
-    EstelleCurveShot,
-    EstelleHyperAccel,
-    EstellePrismWarp,
-    EstelleStarlightDrive,
-    // Dubu Archetype Pool
+    // Dubu Archetype Pool (Master Chef / Iron Wall / Rolly Poly)
     DubuSpicySoondubu,
     DubuSoupySoondubu,
     DubuWallOfTofu,
     DubuTofuSmash,
-    DubuTofuToss,
-    DubuSpicyRamen,
-    DubuDoublePortion,
-    DubuAromaSteam,
-    DubuHeartyFeast,
-    DubuFortress,
-    DubuHeavyLadle,
-    DubuGreatWall,
-    DubuUnbreakable,
-    DubuQuickRoll,
-    DubuBounceRoll,
-    DubuDoubleTumble,
-    DubuBowlingBall,
-    // Era Archetype Pool
-    EraPixieDust,
-    EraGiantGrowth,
-    EraCovenLink,
-    EraAscension,
-    EraFlutterBolts,
-    EraSilkCocoon,
-    EraPollenMend,
-    EraSwarmCloud,
-    EraMonarchStorm,
-    EraShrinkHex,
-    EraWickedCurse,
-    EraSoulDrain,
-    EraAbyssalVortex,
-    // Kai Blazing Slide
-    KaiBlazingSlide,
-    // X Signatures
-    BellRinger,
-    BullRush,
-    XMaximus,
+    DubuIronStance,
+    DubuGrapple,
+    DubuHomerun,
+    DubuTofuFortress,
+    DubuRoll,
+    DubuButtBounce,
+    DubuRollyUnstoppable,
+    DubuPinball,
     // Generic Striker Moves
     PowerStrike,
     QuickDash,
@@ -150,6 +97,10 @@ pub enum CardId {
     Brace,
     SnapPass,
     FocusUp,
+    // Pre-Draft Starter Default Cards (Smack / Dash / Block)
+    BasicSmack,
+    BasicDash,
+    BasicBlock,
     // Manager / Coach cards
     TacticalPress,
     SecondWind,
@@ -157,6 +108,13 @@ pub enum CardId {
     ExploitOpening,
     DefensiveFormation,
     PowerPlay,
+    CoachEmergencyBarrier,
+    CoachTempoSurge,
+    CoachShutdownHex,
+    CoachBreakaway,
+    DuoTwinBlitz,
+    DuoCrossfireVolley,
+    DuoFortressCounter,
     /// User-created or duplicated custom move stored in `assets/data/cards.json`.
     Custom(u32),
 }
@@ -187,42 +145,30 @@ impl CardId {
         CardId::KaiPickUpThePace,
         CardId::KaiGetOff,
         CardId::KaiKingsPlan,
-        CardId::Bamboozle,
-        CardId::Slipperiest,
-        CardId::Somersault,
-        CardId::Barrage,
-        CardId::BlazingPace,
-        CardId::GigaBlast,
-        CardId::PiercingShot,
-        CardId::RoseWarp,
-        CardId::CrystalThorns,
         CardId::BewitchingBeam,
-        CardId::FlutterFly,
-        CardId::MagicMaelstrom,
-        CardId::KaiScorchingBolt,
-        CardId::KaiFlameTempo,
-        CardId::KaiIgniteBarrage,
-        CardId::KaiPyroclasm,
-        CardId::KaiCallThePlay,
-        CardId::KaiEncorePass,
-        CardId::KaiSpotlightRally,
-        CardId::KaiGrandFinale,
-        CardId::KaiPointBlank,
-        CardId::KaiBackstepBurst,
-        CardId::KaiBrawlerCounter,
-        CardId::KaiSupernova,
-        CardId::XBloodlustChop,
-        CardId::XSiphonSlam,
-        CardId::XRecklessRush,
-        CardId::XUndyingRage,
-        CardId::XTrophyCheck,
-        CardId::XCrowdFlex,
-        CardId::XExecutionLariat,
-        CardId::XApexSlayer,
-        CardId::XCallOut,
-        CardId::XGrudgeHook,
-        CardId::XRelentlessPursuit,
-        CardId::XVendettaDriver,
+        CardId::EraBewitchingPulse,
+        CardId::EraDarkPotents,
+        CardId::EraEvilVortex,
+        CardId::EraEnchantingBeam,
+        CardId::EraEnchantingPulse,
+        CardId::EraBrightPotents,
+        CardId::EraSacredVortex,
+        CardId::EraButterfly,
+        CardId::EraSwarmRelease,
+        CardId::EraSwarmFlight,
+        CardId::EraSwarmDestruction,
+        CardId::BellRinger,
+        CardId::XFuriousPunch,
+        CardId::XBullLunge,
+        CardId::XBloodGod,
+        CardId::XChainWhip,
+        CardId::XDeathringer,
+        CardId::XDeathcharge,
+        CardId::XSlayer,
+        CardId::XPull,
+        CardId::XPound,
+        CardId::XLeap,
+        CardId::XIronWall,
         CardId::EstelleChargedShot,
         CardId::EstelleWarpShot,
         CardId::EstelleReflectionPrism,
@@ -235,65 +181,96 @@ impl CardId {
         CardId::EstelleKnockbackBolts,
         CardId::EstelleStunBolts,
         CardId::EstelleTrueShot,
-        CardId::EstelleLongshot,
-        CardId::EstellePinningShard,
-        CardId::EstelleOverwatch,
-        CardId::EstelleHorizonLance,
-        CardId::EstelleFrostNeedles,
-        CardId::EstelleGlacialSnap,
-        CardId::EstelleFlashFreeze,
-        CardId::EstelleShatterLance,
-        CardId::EstelleCurveShot,
-        CardId::EstelleHyperAccel,
-        CardId::EstellePrismWarp,
-        CardId::EstelleStarlightDrive,
         CardId::DubuSpicySoondubu,
         CardId::DubuSoupySoondubu,
         CardId::DubuWallOfTofu,
         CardId::DubuTofuSmash,
-        CardId::DubuTofuToss,
-        CardId::DubuSpicyRamen,
-        CardId::DubuDoublePortion,
-        CardId::DubuAromaSteam,
-        CardId::DubuHeartyFeast,
-        CardId::DubuFortress,
-        CardId::DubuHeavyLadle,
-        CardId::DubuGreatWall,
-        CardId::DubuUnbreakable,
-        CardId::DubuQuickRoll,
-        CardId::DubuBounceRoll,
-        CardId::DubuDoubleTumble,
-        CardId::DubuBowlingBall,
-        CardId::EraPixieDust,
-        CardId::EraGiantGrowth,
-        CardId::EraCovenLink,
-        CardId::EraAscension,
-        CardId::EraFlutterBolts,
-        CardId::EraSilkCocoon,
-        CardId::EraPollenMend,
-        CardId::EraSwarmCloud,
-        CardId::EraMonarchStorm,
-        CardId::EraShrinkHex,
-        CardId::EraWickedCurse,
-        CardId::EraSoulDrain,
-        CardId::EraAbyssalVortex,
-        CardId::KaiBlazingSlide,
-        CardId::BellRinger,
-        CardId::BullRush,
-        CardId::XMaximus,
+        CardId::DubuIronStance,
+        CardId::DubuGrapple,
+        CardId::DubuHomerun,
+        CardId::DubuTofuFortress,
+        CardId::DubuRoll,
+        CardId::DubuButtBounce,
+        CardId::DubuRollyUnstoppable,
+        CardId::DubuPinball,
         CardId::PowerStrike,
         CardId::QuickDash,
         CardId::BodyCheck,
         CardId::Brace,
         CardId::SnapPass,
         CardId::FocusUp,
+        CardId::BasicSmack,
+        CardId::BasicDash,
+        CardId::BasicBlock,
         CardId::TacticalPress,
         CardId::SecondWind,
         CardId::CoachsOverdrive,
         CardId::ExploitOpening,
         CardId::DefensiveFormation,
         CardId::PowerPlay,
+        CardId::CoachEmergencyBarrier,
+        CardId::CoachTempoSurge,
+        CardId::CoachShutdownHex,
+        CardId::CoachBreakaway,
+        CardId::DuoTwinBlitz,
+        CardId::DuoCrossfireVolley,
+        CardId::DuoFortressCounter,
     ];
+
+    pub fn is_starter_default(self) -> bool {
+        matches!(
+            self,
+            CardId::BasicSmack | CardId::BasicDash | CardId::BasicBlock
+        )
+    }
+
+    pub fn is_duo_combo(self) -> bool {
+        matches!(
+            self,
+            CardId::DuoTwinBlitz | CardId::DuoCrossfireVolley | CardId::DuoFortressCounter
+        )
+    }
+
+    pub fn is_coach_card(self) -> bool {
+        matches!(
+            self,
+            CardId::TacticalPress
+                | CardId::SecondWind
+                | CardId::CoachsOverdrive
+                | CardId::ExploitOpening
+                | CardId::DefensiveFormation
+                | CardId::PowerPlay
+                | CardId::CoachEmergencyBarrier
+                | CardId::CoachTempoSurge
+                | CardId::CoachShutdownHex
+                | CardId::CoachBreakaway
+                | CardId::DuoTwinBlitz
+                | CardId::DuoCrossfireVolley
+                | CardId::DuoFortressCounter
+        )
+    }
+}
+
+pub const STARTER_DEFAULT_CARDS: [CardId; 3] = [
+    CardId::BasicSmack,
+    CardId::BasicDash,
+    CardId::BasicBlock,
+];
+
+/// Default 10-card rookie deck before a player drafts or customizes a Striker's deck.
+pub fn default_pre_draft_deck() -> Vec<CardId> {
+    vec![
+        CardId::BasicSmack,
+        CardId::BasicSmack,
+        CardId::BasicSmack,
+        CardId::BasicSmack,
+        CardId::BasicDash,
+        CardId::BasicDash,
+        CardId::BasicDash,
+        CardId::BasicBlock,
+        CardId::BasicBlock,
+        CardId::BasicBlock,
+    ]
 }
 
 /// Who owns and pays Stamina for a card.
@@ -493,6 +470,26 @@ pub struct StrikeMod {
     pub resonance_in_offense: bool,
     #[serde(default)]
     pub uncancellable_in_defense: bool,
+    #[serde(default)]
+    pub blood_rage_lifesteal_max: f32,
+    #[serde(default)]
+    pub blood_rage_kb_mult: f32,
+    #[serde(default)]
+    pub edge_sweetspot_dmg_mult: f32,
+    #[serde(default)]
+    pub close_sweetspot_dist: f32,
+    #[serde(default)]
+    pub close_sweetspot_kb_mult: f32,
+    #[serde(default)]
+    pub unbreakable_on_close_sweetspot: u32,
+    #[serde(default)]
+    pub stun_on_hit: f32,
+    #[serde(default)]
+    pub shrink_secs: f32,
+    #[serde(default)]
+    pub curse_on_hit: u32,
+    #[serde(default)]
+    pub ally_empower_on_hit: u32,
 }
 
 impl Default for StrikeMod {
@@ -528,6 +525,16 @@ impl Default for StrikeMod {
             tempo_self_draw_req: 0,
             resonance_in_offense: false,
             uncancellable_in_defense: false,
+            blood_rage_lifesteal_max: 0.0,
+            blood_rage_kb_mult: 0.0,
+            edge_sweetspot_dmg_mult: 1.0,
+            close_sweetspot_dist: 0.0,
+            close_sweetspot_kb_mult: 1.0,
+            unbreakable_on_close_sweetspot: 0,
+            stun_on_hit: 0.0,
+            shrink_secs: 0.0,
+            curse_on_hit: 0,
+            ally_empower_on_hit: 0,
         }
     }
 }
@@ -629,13 +636,6 @@ pub enum CardEffect {
         #[serde(default)]
         per_buffed_ally_dmg: f32,
     },
-    BlinkAndShoot {
-        damage: f32,
-        knockback: f32,
-        core_speed: f32,
-        spin_overcharge: bool,
-        refund_stam_on_core: f32,
-    },
     LeapSlam {
         radius: f32,
         damage: f32,
@@ -644,10 +644,6 @@ pub enum CardEffect {
         spawn_creation: bool,
         burn_aoe: f32,
         ignite_core: bool,
-    },
-    SpawnCreation {
-        radius: f32,
-        duration: f32,
     },
     HealSelfStagger {
         base: f32,
@@ -660,10 +656,6 @@ pub enum CardEffect {
     },
     GainDodge {
         charges: u32,
-        duration: f32,
-    },
-    GainRollMomentum {
-        stacks: f32,
         duration: f32,
     },
     ApplySelfStatus {
@@ -687,16 +679,8 @@ pub enum CardEffect {
         restore_stagger: f32,
     },
     RestoreTeamStamina(f32),
-    DrawCards(usize),
     MarkNemesis {
         duration: f32,
-    },
-    SpawnTofuDish {
-        count: u32,
-        heal_stagger: f32,
-        restore_stamina: f32,
-        grant_wildfire: bool,
-        grant_supercharge: bool,
     },
     SpawnButterflies {
         count: u32,
@@ -710,15 +694,7 @@ pub enum CardEffect {
         team_guard: f32,
         self_supercharge_if_two: bool,
     },
-    ManipulateCore {
-        redirect_to_goal: bool,
-        min_speed: f32,
-        curve_spin: f32,
-        accel_duration: f32,
-        overcharge: bool,
-    },
     SelfSacrificeStaggerPct(f32),
-    StepBackFromEnemies(f32),
     /// Juliette Fire Prison: slam ground to summon a persistent ring of fire applying Burn to passers.
     SpawnFireRing {
         radius: f32,
@@ -953,6 +929,13 @@ pub struct CardDef {
 }
 
 impl CardDef {
+    /// Returns true if casting this ability requires at least one allied Striker to currently be KO'd.
+    pub fn requires_ko_ally(&self) -> bool {
+        self.effects
+            .iter()
+            .any(|e| matches!(e, CardEffect::Blueprint(bp) if bp.requires_ko_ally))
+    }
+
     /// Returns a concise, plain-English rule summary for UI cards.
     pub fn dynamic_summary(&self, striker: Option<&StrikerEntity>) -> String {
         let Some(st) = striker else {
@@ -983,15 +966,10 @@ impl CardDef {
                 let dmg = damage * d.power_mult;
                 format!("Dash through target ({:.0} dmg).", dmg)
             }
-            Some(CardEffect::BlinkAndShoot { damage, .. }) => {
-                let dmg = damage * d.power_mult;
-                format!("Teleport near target and shoot ({:.0} dmg).", dmg)
-            }
             Some(CardEffect::LeapSlam { damage, .. }) => {
                 let dmg = damage * d.power_mult;
                 format!("Leap on target ({:.0} AoE dmg).", dmg)
             }
-            Some(CardEffect::SpawnCreation { .. }) => "Drop a blocking Tofu barrier.".to_string(),
             _ => match self.id {
                 CardId::Brace => {
                     let heal = 110.0 + 3.2 * st.effective_stats().resilience;
@@ -1040,7 +1018,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             category: CardCategory::StrikePlay,
             tags: vec![MoveTag::Strike],
             target_rule: TargetRule::CoreOrCharacter,
-            stamina_cost: 25.0,
+            stamina_cost: 20.0,
             take_aim: false,
             min_tempo_to_cast: 0,
             draw_on_play: 0,
@@ -1059,7 +1037,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             category: CardCategory::RushPlay,
             tags: vec![MoveTag::Mobility],
             target_rule: TargetRule::CoreOrCharacter,
-            stamina_cost: 25.0,
+            stamina_cost: 20.0,
             take_aim: false,
             min_tempo_to_cast: 0,
             draw_on_play: 0,
@@ -1078,7 +1056,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             category: CardCategory::StrikePlay,
             tags: vec![MoveTag::Strike],
             target_rule: TargetRule::CoreOrCharacter,
-            stamina_cost: 25.0,
+            stamina_cost: 20.0,
             take_aim: false,
             min_tempo_to_cast: 0,
             draw_on_play: 0,
@@ -1097,7 +1075,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             category: CardCategory::DefensePlay,
             tags: vec![MoveTag::Defense],
             target_rule: TargetRule::Untargeted,
-            stamina_cost: 25.0,
+            stamina_cost: 20.0,
             take_aim: false,
             min_tempo_to_cast: 0,
             draw_on_play: 0,
@@ -1123,7 +1101,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             min_tempo_to_cast: 0,
             draw_on_play: 0,
             effects: vec![
-                CardEffect::SpawnProjectile { count: 1, spread_rad: 0.0, burst_interval: 0.0, speed: 860.0, radius: 15.0, lifetime: 0.85, damage: 115.0, knockback: 200.0, core_speed: 840.0, pierce_players: false, slow_on_hit: false, burn_stacks: 0.0, chill_stacks: 0.0, apply_shrunk_hex: false, homing_strength: 0.0, ally_shield_on_pass: 0.0, curve_spin: 0.0, explode_radius: 0.0, combust_on_hit: false }
+                CardEffect::SpawnProjectile { count: 1, spread_rad: 0.0, burst_interval: 0.0, speed: 1600.0, radius: 15.0, lifetime: 0.55, damage: 115.0, knockback: 200.0, core_speed: 860.0, pierce_players: false, slow_on_hit: false, burn_stacks: 0.0, chill_stacks: 0.0, apply_shrunk_hex: false, homing_strength: 0.0, ally_shield_on_pass: 0.0, curve_spin: 0.0, explode_radius: 0.0, combust_on_hit: false }
             ],
             exhausts: false,
             summary: "Fire a fast shot at target.".to_string(),
@@ -1148,6 +1126,76 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             exhausts: false,
             summary: "Gain Empowered and 45 Guard.".to_string(),
         },
+        CardId::BasicSmack => CardDef {
+            id,
+            name: "Smack".to_string(),
+            owner,
+            striker_hint: None,
+            origin: CardOrigin::Generic,
+            category: CardCategory::StrikePlay,
+            tags: vec![MoveTag::Strike],
+            target_rule: TargetRule::CoreOrCharacter,
+            stamina_cost: 10.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![CardEffect::MeleeStrike {
+                range: 120.0,
+                half_width: 52.0,
+                damage: 90.0,
+                knockback: 185.0,
+                core_speed: 780.0,
+                is_radial: false,
+                strike_mod: StrikeMod::default(),
+            }],
+            exhausts: false,
+            summary: "Basic low-range melee bump.".to_string(),
+        },
+        CardId::BasicDash => CardDef {
+            id,
+            name: "Dash".to_string(),
+            owner,
+            striker_hint: None,
+            origin: CardOrigin::Generic,
+            category: CardCategory::RushPlay,
+            tags: vec![MoveTag::Mobility],
+            target_rule: TargetRule::CoreOrCharacter,
+            stamina_cost: 20.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![CardEffect::DashHit {
+                distance: 195.0,
+                speed: 780.0,
+                damage: 85.0,
+                knockback: 175.0,
+                core_speed: 780.0,
+                shield_self: false,
+                dash_mod: DashMod::default(),
+            }],
+            exhausts: false,
+            summary: "Simple short-range dash.".to_string(),
+        },
+        CardId::BasicBlock => CardDef {
+            id,
+            name: "Block".to_string(),
+            owner,
+            striker_hint: None,
+            origin: CardOrigin::Generic,
+            category: CardCategory::DefensePlay,
+            tags: vec![MoveTag::Defense],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 10.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![CardEffect::GainGuard {
+                base: 110.0,
+                per_combo: 0.0,
+            }],
+            exhausts: false,
+            summary: "Simple block that adds 110 Guard.".to_string(),
+        },
         CardId::TacticalPress => CardDef {
             id,
             name: "Full-Court Press".to_string(),
@@ -1165,7 +1213,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
                 
             ],
             exhausts: false,
-            summary: "Whole Point: Squad +14% Move Speed, upfield press & +10% Strike Speed.".to_string(),
+            summary: "8s Tactic: Squad +14% Move Speed, upfield press & +10% Strike Speed.".to_string(),
         },
         CardId::SecondWind => CardDef {
             id,
@@ -1184,7 +1232,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
                 
             ],
             exhausts: false,
-            summary: "Whole Point: Ally gets +45% Stamina Regen & -20% Move Stamina Cost.".to_string(),
+            summary: "8s Tactic: Ally gets +45% Stamina Regen & -20% Move Stamina Cost.".to_string(),
         },
         CardId::CoachsOverdrive => CardDef {
             id,
@@ -1203,7 +1251,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
                 
             ],
             exhausts: true,
-            summary: "Whole Point: Squad +1 Hand Size (4), -25% Cast Cooldowns & +25% Stam Regen. Exhaust.".to_string(),
+            summary: "8s Tactic: Squad +1 Card Draw, -25% Cast Cooldowns & +25% Stam Regen. Exhaust.".to_string(),
         },
         CardId::ExploitOpening => CardDef {
             id,
@@ -1222,7 +1270,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
                 
             ],
             exhausts: false,
-            summary: "Whole Point: Mark a rival (+25% Damage & Knockback taken, AI priority).".to_string(),
+            summary: "8s Tactic: Mark a rival (+25% Damage & Knockback taken, AI priority).".to_string(),
         },
         CardId::DefensiveFormation => CardDef {
             id,
@@ -1241,7 +1289,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
                 
             ],
             exhausts: false,
-            summary: "Whole Point: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves.".to_string(),
+            summary: "8s Tactic: Squad +120 regen Guard, +20% KO Resist & faster Goalie saves.".to_string(),
         },
         CardId::PowerPlay => CardDef {
             id,
@@ -1256,11 +1304,128 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             take_aim: false,
             min_tempo_to_cast: 0,
             draw_on_play: 0,
-            effects: vec![
-                
-            ],
+            effects: vec![],
             exhausts: false,
-            summary: "Whole Point: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break.".to_string(),
+            summary: "8s Tactic: Squad +20% Hit Power, +10% Shot Speed & +18 Stam on Barrier break.".to_string(),
+        },
+        CardId::CoachEmergencyBarrier => CardDef {
+            id,
+            name: "Goal Lock Surge".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "8s Tactic: Goalie +220 Guard & Unstoppable; Squad +90 Guard, +20% KB Resist & faster saves.".to_string(),
+        },
+        CardId::CoachTempoSurge => CardDef {
+            id,
+            name: "Blitz Draw".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "8s Tactic: Squad draws 2 cards, +15 Stamina, +35% Draw Rate & +12% Move Speed.".to_string(),
+        },
+        CardId::CoachShutdownHex => CardDef {
+            id,
+            name: "Rival Shutdown".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::EnemyCharacter,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "8s Tactic: Shrunk & Hex target rival (4.5s) +20% Damage/KB taken & -25% Power.".to_string(),
+        },
+        CardId::CoachBreakaway => CardDef {
+            id,
+            name: "Breakaway Spin".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "8s Tactic: Spin-boost Core forward; Midfield & Forward gain Haste, CoreDynamo & +14% Shot Speed.".to_string(),
+        },
+        CardId::DuoTwinBlitz => CardDef {
+            id,
+            name: "Duo: Twin Blitz".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "Duo Combo: Bonded attackers gain Haste, Empowered, +15 Stam, twin blitz bolts & +18% Hit Power.".to_string(),
+        },
+        CardId::DuoCrossfireVolley => CardDef {
+            id,
+            name: "Duo: Crossfire Volley".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "Duo Combo: Two allies fire converging crossfire shots at Core/rival & +15% Core Speed.".to_string(),
+        },
+        CardId::DuoFortressCounter => CardDef {
+            id,
+            name: "Duo: Iron Counter".to_string(),
+            owner: CardOwner::Manager,
+            striker_hint: None,
+            origin: CardOrigin::Coach,
+            category: CardCategory::CoachTactic,
+            tags: vec![],
+            target_rule: TargetRule::Untargeted,
+            stamina_cost: 0.0,
+            take_aim: false,
+            min_tempo_to_cast: 0,
+            draw_on_play: 0,
+            effects: vec![],
+            exhausts: false,
+            summary: "Duo Combo: Squad +160 Guard, Shielded, +1 Dodge, shockwave clear & +25% KB Resist.".to_string(),
         },
         _ => CardDef {
             id,
@@ -1271,7 +1436,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> CardDef {
             category: CardCategory::StrikePlay,
             tags: vec![MoveTag::Strike],
             target_rule: TargetRule::CoreOrCharacter,
-            stamina_cost: 25.0,
+            stamina_cost: 20.0,
             take_aim: false,
             min_tempo_to_cast: 0,
             draw_on_play: 0,
@@ -1299,6 +1464,9 @@ pub struct CardInstance {
     /// Take Aim sniper charge (`0.0..=100.0`) built while held in hand; Empowered at `100.0`.
     #[serde(default)]
     pub take_aim_charge: f32,
+    /// Upgraded (`+`) copy: `-2` stamina cost (min `6.0`), `1.20x` damage/guard, `1.10x` knockback/core speed.
+    #[serde(default)]
+    pub upgraded: bool,
 }
 
 impl CardInstance {
@@ -1308,6 +1476,17 @@ impl CardInstance {
             id,
             owner,
             take_aim_charge: 0.0,
+            upgraded: false,
+        }
+    }
+
+    pub fn new_upgraded(uid: u64, id: CardId, owner: CardOwner, upgraded: bool) -> Self {
+        Self {
+            uid,
+            id,
+            owner,
+            take_aim_charge: 0.0,
+            upgraded,
         }
     }
 
@@ -1463,14 +1642,38 @@ pub fn build_striker_personal_deck(
     custom_cards: Option<&[CardId]>,
     seed_state: &mut u64,
 ) -> DeckState {
+    build_striker_personal_deck_with_upgrades(striker_id, slot, custom_cards, &[], seed_state)
+}
+
+/// Builds a Striker's personal move deck preserving upgraded (`+`) copy counts per `CardId`.
+pub fn build_striker_personal_deck_with_upgrades(
+    striker_id: StrikerId,
+    slot: RoleSlot,
+    custom_cards: Option<&[CardId]>,
+    upgraded_copies: &[(CardId, usize)],
+    seed_state: &mut u64,
+) -> DeckState {
     let source: Vec<CardId> = match custom_cards {
         Some(c) if !c.is_empty() => c.to_vec(),
         _ => striker_template(striker_id).starter_cards,
     };
+    let mut remaining_upgrades: Vec<(CardId, usize)> = upgraded_copies.to_vec();
     let mut cards = Vec::with_capacity(source.len());
     let mut uid = 1_u64 + (slot.index() as u64) * 1000;
     for card_id in source {
-        cards.push(CardInstance::new(uid, card_id, CardOwner::Striker(slot)));
+        let mut upgraded = false;
+        if let Some((_, rem)) = remaining_upgrades.iter_mut().find(|(cid, _)| *cid == card_id) {
+            if *rem > 0 {
+                *rem -= 1;
+                upgraded = true;
+            }
+        }
+        cards.push(CardInstance::new_upgraded(
+            uid,
+            card_id,
+            CardOwner::Striker(slot),
+            upgraded,
+        ));
         uid += 1;
     }
     shuffle_cards_lcg(&mut cards, seed_state);

@@ -39,13 +39,13 @@ pub fn compute_striker_ai(arena: &ArenaState, striker_idx: usize) -> (Vec2, Opti
                         && !matches!(
                             def.effects.first(),
                             Some(
-                                CardEffect::BlinkAndShoot { .. }
-                                    | CardEffect::SpawnCreation { .. }
-                                    | CardEffect::SpawnTofuDish { .. }
-                                    | CardEffect::ThrowSoondubu { .. }
+                                CardEffect::ThrowSoondubu { .. }
                                     | CardEffect::SpawnTofuWall { .. }
                             )
-                        ) =>
+                        )
+                        && !def.effects.first().is_some_and(|e| {
+                            matches!(e, CardEffect::Blueprint(bp) if bp.spawn.is_some())
+                        }) =>
                 {
                     let shot_dir =
                         choose_best_core_shot_dir(arena, team, s.role, raw_t, own_goal);
@@ -154,11 +154,42 @@ pub fn compute_striker_ai(arena: &ArenaState, striker_idx: usize) -> (Vec2, Opti
     }
 
     let to_target = target_pos - s.pos;
-    let desired_vel = if to_target.length() > 10.0 {
+    let mut desired_vel = if to_target.length() > 10.0 {
         to_target.normalize() * (derived.move_speed * speed_mult)
     } else {
         Vec2::ZERO
     };
+    if desired_vel.length_squared() > 1.0 && !arena.creations.is_empty() {
+        let dir = desired_vel.normalize();
+        let mut slide = Vec2::ZERO;
+        for c in &arena.creations {
+            if c.remaining <= 0.0 {
+                continue;
+            }
+            if c.is_tofu_block && !c.is_rock_tofu && c.edible_heal > 0.0 && c.owner_team == s.team {
+                continue;
+            }
+            let to_c = c.pos - s.pos;
+            let dist = to_c.length();
+            let avoid_r = derived.radius + c.radius + 16.0;
+            if dist < avoid_r + 44.0 && dist > 1e-3 {
+                let away = -to_c / dist;
+                if dir.dot(to_c / dist) > 0.15 {
+                    let perp = Vec2::new(-away.y, away.x);
+                    let side_sign = if (target_pos - c.pos).dot(perp) >= 0.0 {
+                        1.0
+                    } else {
+                        -1.0
+                    };
+                    let weight = ((avoid_r + 44.0 - dist) / 44.0).clamp(0.0, 1.0);
+                    slide += (perp * side_sign * 0.85 + away * 0.35) * weight;
+                }
+            }
+        }
+        if slide.length_squared() > 1e-4 {
+            desired_vel = (dir + slide).normalize_or(dir) * (derived.move_speed * speed_mult);
+        }
+    }
 
     // Autonomous Basic Strike check
     let strike_reach = derived.radius + core.radius + 36.0;
@@ -200,7 +231,9 @@ pub(crate) fn default_role_target(
                     return false;
                 }
                 if s.role == RoleSlot::Goalie
-                    && (d.pos.x * fwd > -185.0 || core.vel.x * fwd < -120.0)
+                    && !(d.pos.distance(s.pos) < 95.0
+                        && core.pos.x * fwd > 60.0
+                        && core.vel.x * fwd >= -60.0)
                 {
                     return false;
                 }
@@ -227,7 +260,7 @@ pub(crate) fn default_role_target(
     // Pick up nearby friendly legacy Tofu Dish or edible Wall of Tofu block when injured
     let low_vitality =
         s.stagger < s.derived().max_stagger * 0.85 || s.stamina < s.derived().max_stamina * 0.7;
-    if low_vitality {
+    if s.role != RoleSlot::Goalie && low_vitality {
         if let Some(dish) = arena
             .tofu_dishes
             .iter()
@@ -257,7 +290,9 @@ pub(crate) fn default_role_target(
                     && c.age >= 0.15
                     && c.pos.distance(s.pos) < 200.0
                     && (s.role != RoleSlot::Goalie
-                        || (c.pos.x * fwd <= -185.0 && core.vel.x * fwd >= -120.0))
+                        || (s.stagger < s.derived().max_stagger * 0.40
+                            && core.pos.x * fwd > 140.0
+                            && c.pos.distance(s.pos) < 90.0))
             })
             .min_by(|a, b| {
                 a.pos
@@ -288,7 +323,7 @@ pub(crate) fn default_role_target(
                 return intercept_core - Vec2::new(fwd * 18.0, 0.0);
             }
             let pred_y = if incoming && core.vel.x.abs() > 1e-3 {
-                let react_lead = 0.08 + 0.14 * s.derived().wit_factor;
+                let react_lead = 0.20;
                 let t_hit = ((guard_x - core.pos.x) / core.vel.x).clamp(0.0, react_lead);
                 predict_core_pos(core, t_hit).y
             } else {
@@ -313,7 +348,7 @@ pub(crate) fn default_role_target(
             // Stage B: Both Goal Gates shattered -> drop back to defend open goal mouth at crease line
             let guard_x = -fwd * (ARENA_HALF_W - 92.0);
             let raycast_y = if incoming && core.vel.x.abs() > 1e-3 {
-                let react_lead = 0.10 + 0.18 * s.derived().wit_factor;
+                let react_lead = 0.25;
                 let t_hit = ((guard_x - core.pos.x) / core.vel.x).clamp(0.0, react_lead);
                 predict_core_pos(core, t_hit)
                     .y
@@ -432,8 +467,78 @@ pub(crate) fn default_role_target(
             None
         };
 
+        let kai_has_proj = s.has_status(StatusKind::TakeAim)
+            || s.windup_card.is_some()
+            || s.personal_deck.hand.iter().any(|c| {
+                matches!(
+                    c.id,
+                    CardId::KaiMarksmanBolt | CardId::KaiSalvo | CardId::KaiFireBarrage
+                )
+            });
+
         if let Some(orb) = nearby_orb {
             orb.pos
+        } else if !core_danger
+            && derived.wit_factor >= 0.42
+            && s.id == StrikerId::Kai
+            && kai_has_proj
+            && arena.fire_walls.iter().any(|w| {
+                w.owner_team == s.team
+                    && w.remaining > 0.6
+                    && w.center.distance(s.pos) < 420.0
+                    && (core.pos.x - w.center.x) * fwd > -60.0
+            })
+        {
+            let w = arena
+                .fire_walls
+                .iter()
+                .filter(|w| {
+                    w.owner_team == s.team
+                        && w.remaining > 0.6
+                        && w.center.distance(s.pos) < 420.0
+                        && (core.pos.x - w.center.x) * fwd > -60.0
+                })
+                .min_by(|a, b| {
+                    a.center
+                        .distance_squared(s.pos)
+                        .total_cmp(&b.center.distance_squared(s.pos))
+                })
+                .unwrap();
+            let mut fire_axis = (core.pos - w.center).normalize_or(Vec2::new(fwd, 0.0));
+            if fire_axis.x * fwd < -0.15 {
+                fire_axis = w.normal;
+            }
+            w.center - fire_axis * 155.0
+        } else if !core_danger
+            && derived.wit_factor >= 0.42
+            && s.id == StrikerId::Estelle
+            && arena.reflection_prisms.iter().any(|p| {
+                p.owner_team == s.team
+                    && p.remaining > 0.8
+                    && p.pos.distance(s.pos) < 520.0
+                    && (core.pos.x - p.pos.x) * fwd > -80.0
+            })
+        {
+            let p = arena
+                .reflection_prisms
+                .iter()
+                .filter(|p| {
+                    p.owner_team == s.team
+                        && p.remaining > 0.8
+                        && p.pos.distance(s.pos) < 520.0
+                        && (core.pos.x - p.pos.x) * fwd > -80.0
+                })
+                .min_by(|a, b| {
+                    a.pos
+                        .distance_squared(s.pos)
+                        .total_cmp(&b.pos.distance_squared(s.pos))
+                })
+                .unwrap();
+            let r_target = ((core.pos - p.pos).normalize_or(p.out_dir) * 0.50 + p.out_dir * 0.50)
+                .normalize_or(p.out_dir);
+            let i_ideal = (r_target - 2.0 * r_target.dot(p.facet_normal) * p.facet_normal)
+                .normalize_or(Vec2::new(fwd, 0.0));
+            p.pos - i_ideal * 220.0
         } else if derived.wit_factor >= 0.48 && team_controls_core {
             let carrier_y = if mate_winning_core && !mate.is_ko() {
                 mate.pos.y
@@ -597,7 +702,7 @@ pub(crate) fn evaluate_tactical_pass_dir(
             continue;
         }
         let t_pass = (raw_dist / shooter_core_speed).clamp(0.08, 0.55);
-        let ally_recv = predict_striker_pos(arena, ally_idx, t_pass * (0.55 + 0.45 * wit_factor));
+        let ally_recv = predict_striker_pos(arena, ally_idx, t_pass);
         if ally_recv.x * fwd <= core_pos.x * fwd - 35.0 {
             continue;
         }
@@ -770,7 +875,7 @@ pub(crate) fn choose_goalie_clear_or_pass_dir(
             continue;
         }
         let t_pass = (raw_dist / shooter_core_speed.max(500.0)).clamp(0.08, 0.70);
-        let ally_recv = predict_striker_pos(arena, ally_idx, t_pass * (0.65 + 0.35 * wit_factor));
+        let ally_recv = predict_striker_pos(arena, ally_idx, t_pass);
         if (ally_recv.x - core_pos.x) * fwd <= 70.0 {
             continue;
         }
@@ -818,7 +923,12 @@ pub(crate) fn choose_goalie_clear_or_pass_dir(
             } else {
                 0.0
             };
-            if margin >= 18.0 && dot_shooter < 0.82 {
+            let dot_origin = if incoming_origin_dir.length_squared() > 0.1 {
+                p_dir.dot(incoming_origin_dir)
+            } else {
+                0.0
+            };
+            if margin >= 18.0 && dot_shooter < 0.52 && dot_origin < 0.58 {
                 let sc = 1.95
                     + bank_pen
                     + margin.min(180.0) * 0.012
@@ -833,6 +943,17 @@ pub(crate) fn choose_goalie_clear_or_pass_dir(
     }
 
     // 2. Evaluate 15 forward clearing lanes across both wings and center
+    let nearest_enemy_y = arena
+        .strikers
+        .iter()
+        .filter(|e| e.team == enemy && !e.is_ko())
+        .min_by(|a, b| {
+            a.pos
+                .distance_squared(core_pos)
+                .total_cmp(&b.pos.distance_squared(core_pos))
+        })
+        .map(|e| e.pos.y)
+        .unwrap_or(0.0);
     for deg in [-66_i32, -56, -46, -36, -26, -16, -8, 0, 8, 16, 26, 36, 46, 56, 66] {
         let ang = (deg as f32).to_radians();
         let cand_dir = Vec2::new(fwd * ang.cos(), ang.sin()).normalize();
@@ -845,12 +966,19 @@ pub(crate) fn choose_goalie_clear_or_pass_dir(
             840.0,
         );
         let shooter_pen = if to_last_enemy_touch.length_squared() > 0.1 {
-            3.0 * ((cand_dir.dot(to_last_enemy_touch) - 0.68) / 0.32).clamp(0.0, 1.0)
+            6.2 * ((cand_dir.dot(to_last_enemy_touch) - 0.25) / 0.75).clamp(0.0, 1.0)
         } else {
             0.0
         };
         let origin_pen = if incoming_origin_dir.length_squared() > 0.1 {
-            2.2 * ((cand_dir.dot(incoming_origin_dir) - 0.72) / 0.28).clamp(0.0, 1.0)
+            4.5 * ((cand_dir.dot(incoming_origin_dir) - 0.30) / 0.70).clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        let cross_wing_bonus = if nearest_enemy_y.abs() > 35.0
+            && cand_dir.y * nearest_enemy_y < -0.05
+        {
+            0.95 * (0.45 + 0.55 * wit_factor)
         } else {
             0.0
         };
@@ -867,12 +995,15 @@ pub(crate) fn choose_goalie_clear_or_pass_dir(
                 }
             })
             .fold(0.0_f32, f32::max);
-        let sc = min_margin.clamp(-220.0, 220.0) * 0.024
+        let tact_w = 0.45 + 0.55 * wit_factor;
+        let sc = (min_margin.clamp(-220.0, 220.0) * 0.024
             + ((end_pos.x - core_pos.x) * fwd) * 0.0045
             - if min_margin < 0.0 { 4.5 } else { 0.0 }
             - shooter_pen
             - origin_pen
-            + ally_space_bonus;
+            + cross_wing_bonus
+            + ally_space_bonus)
+            * tact_w;
         if sc > best_score {
             best_score = sc;
             best_dir = cand_dir;
@@ -913,7 +1044,7 @@ pub fn choose_best_core_shot_dir(
         .striker_index(enemy, RoleSlot::Goalie)
         .map(|i| {
             let g = &arena.strikers[i];
-            let p = g.pos + g.vel * (t_shot * (0.35 + 0.65 * wit_factor));
+            let p = g.pos + g.vel * t_shot;
             Vec2::new(
                 p.x.clamp(-ARENA_HALF_W + 30.0, ARENA_HALF_W - 30.0),
                 p.y.clamp(-GOAL_HALF_H, GOAL_HALF_H),

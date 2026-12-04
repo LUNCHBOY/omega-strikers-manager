@@ -133,8 +133,8 @@ pub fn move_choreography(card_id: CardId) -> Option<MoveChoreography> {
             tempo_sec,
         ),
         CardId::JulietteFlurry => choreo(
-            [(7, 0), (7, 1), (9, 1), (8, 2)],
-            0.68,
+            [(7, 0), (7, 1), (7, 2), (9, 1)],
+            0.78,
             RapidFlurry,
             vfx_spec(SlashesImpacts, 4, 4, DirectionalFront, 1.16, true, true),
             Some(vfx_spec(SlashesImpacts, 8, 4, GroundNova, 1.18, true, false)),

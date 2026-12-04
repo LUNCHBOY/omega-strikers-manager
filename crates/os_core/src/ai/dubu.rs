@@ -26,8 +26,124 @@ use crate::stats::{FocusOrder, RoleSlot, StatusKind, TeamSide};
 pub(crate) fn is_signature_special(id: CardId) -> bool {
     matches!(
         id,
-        CardId::DubuHeartyFeast | CardId::DubuUnbreakable | CardId::DubuBowlingBall
+        CardId::DubuWallOfTofu | CardId::DubuTofuFortress | CardId::DubuPinball
     )
+}
+
+pub(crate) fn should_hold_for_combo(
+    ctx: &DeckPacingCtx,
+    def: &CardDef,
+    eff_cost: f32,
+    score: f32,
+) -> bool {
+    if ctx.inf_stam {
+        return false;
+    }
+    let caster = &ctx.arena.strikers[ctx.striker_idx];
+    let side = caster.team;
+    let fwd = side.forward_x();
+
+    // Iron Wall: Grapple an unstunned nearby enemy before winding up Homerun only when Grapple can actually target them and crease is safe
+    if def.id == CardId::DubuHomerun
+        && score < 9.75
+        && ctx.hand_snapshot.iter().any(|c| c.id == CardId::DubuGrapple)
+        && ctx.cur_stam >= eff_cost + 20.0
+        && ctx.arena.core.pos.x * fwd > -220.0
+        && ctx.arena.core.pos.distance(caster.pos) >= 240.0
+    {
+        let unstunned_enemy_near = ctx.arena.strikers.iter().any(|e| {
+            e.team != side
+                && !e.is_ko()
+                && !e.is_untargetable()
+                && e.hitstun_timer <= 0.25
+                && !e.has_status(StatusKind::Grappled)
+                && if caster.role == RoleSlot::Goalie {
+                    e.pos.distance(caster.pos) <= 205.0 && e.pos.x * fwd <= -300.0
+                } else {
+                    e.pos.distance(caster.pos) <= 230.0
+                }
+        });
+        if unstunned_enemy_near {
+            return true;
+        }
+    }
+
+    // Rolly Poly: build Tempo with Roll before Butt Bounce when Tempo < 2
+    if def.id == CardId::DubuButtBounce
+        && score < 9.60
+        && ctx.cur_tempo < 2
+        && ctx.hand_snapshot.iter().any(|c| c.id == CardId::DubuRoll)
+        && ctx.cur_stam >= eff_cost + 10.0
+    {
+        return true;
+    }
+
+    false
+}
+
+pub(crate) fn untargeted_fallback_base(id: CardId) -> Option<f32> {
+    match id {
+        CardId::DubuIronStance => Some(7.4),
+        CardId::DubuRollyUnstoppable => Some(8.2),
+        _ => None,
+    }
+}
+
+pub(crate) fn score_untargeted(
+    arena: &ArenaState,
+    side: TeamSide,
+    enemy: TeamSide,
+    slot: RoleSlot,
+    caster: &StrikerEntity,
+    def: &CardDef,
+) -> Option<Option<f32>> {
+    match def.id {
+        CardId::DubuIronStance => {
+            let fwd = side.forward_x();
+            let stacks = caster.status_stacks(StatusKind::Unbreakable);
+            let core_danger = arena.core.pos.x * fwd < -320.0
+                || (arena.core.vel.x * fwd < -240.0 && arena.core.pos.x * fwd < 40.0);
+            if slot == RoleSlot::Goalie {
+                if stacks >= 1.0 || core_danger || caster.stamina < 28.0 {
+                    return Some(None);
+                }
+            } else if stacks >= 3.0 {
+                return Some(None);
+            }
+            let core_close = arena.core.pos.distance(caster.pos) < 340.0
+                && arena.core.pos.x * fwd < -80.0;
+            let enemy_close = arena.strikers.iter().any(|e| {
+                e.team == enemy
+                    && !e.is_ko()
+                    && !e.is_untargetable()
+                    && e.pos.distance(caster.pos) < 320.0
+            });
+            let score = if core_close || enemy_close {
+                9.85 - stacks * 0.20
+            } else if stacks <= 0.01 && caster.stamina >= 32.0 {
+                7.95
+            } else {
+                5.15
+            };
+            Some(Some(score))
+        }
+        CardId::DubuRollyUnstoppable => {
+            let ally_kod = arena.strikers.iter().any(|a| a.team == side && a.is_ko());
+            if !ally_kod {
+                return Some(None);
+            }
+            let has_debuff = StatusKind::ALL
+                .iter()
+                .any(|&sk| sk.is_negative_status() && caster.has_status(sk));
+            let score = if has_debuff || caster.stamina < 32.0 {
+                9.75
+            } else {
+                8.15
+            };
+            Some(Some(score))
+        }
+        _ => None,
+    }
 }
 
 pub(crate) fn score_ally_target(
@@ -48,10 +164,40 @@ pub(crate) fn score_ally_target(
     let c_pos = caster_slot
         .map(|cs| arena.striker(side, cs).pos)
         .unwrap_or(Vec2::ZERO);
+    let fwd = side.forward_x();
+    let goalie_must_hold_crease = caster_slot == Some(RoleSlot::Goalie)
+        && (arena.striker(side, RoleSlot::Goalie).stamina < 34.0
+            || arena.core.pos.x * fwd < -120.0
+            || (arena.are_barriers_down(side) && arena.core.pos.x * fwd < -60.0)
+            || arena.core.vel.x * fwd < -160.0);
+    let active_team_bowls = arena
+        .tofu_dishes
+        .iter()
+        .filter(|d| d.team == side && d.soondubu_kind.is_some())
+        .count();
+    if active_team_bowls >= 2 {
+        return Some(None);
+    }
+    let want_kind = if def.id == CardId::DubuSpicySoondubu {
+        crate::cards::SoondubuKind::Spicy
+    } else {
+        crate::cards::SoondubuKind::Soupy
+    };
     let mut best: Option<(MoveTarget, f32)> = None;
     for r in RoleSlot::ALL {
         let ally = arena.striker(side, r);
         if ally.is_ko() || !ally.can_eat_food() {
+            continue;
+        }
+        if caster_slot == Some(RoleSlot::Goalie) && goalie_must_hold_crease {
+            continue;
+        }
+        let bowl_already_nearby = arena.tofu_dishes.iter().any(|d| {
+            d.team == side
+                && d.soondubu_kind == Some(want_kind)
+                && d.pos.distance(ally.pos) < 240.0
+        });
+        if bowl_already_nearby {
             continue;
         }
         let tgt = MoveTarget::Striker {
@@ -70,14 +216,24 @@ pub(crate) fn score_ally_target(
             });
         let base = if def.id == CardId::DubuSpicySoondubu {
             if ally.has_status(StatusKind::SpicyHeat)
+                || ally.status_stacks(StatusKind::Burn) >= 1.5
+                || (ally.fed_stacks() >= 2 && ally.id != crate::roster::StrikerId::Dubu)
                 || ally.stagger < ally.derived().max_stagger * 0.30
             {
                 continue;
             }
             if Some(r) != caster_slot {
-                if near_enemy_or_core { 9.45 } else { 9.15 }
+                if caster_slot != Some(RoleSlot::Goalie) && r == RoleSlot::Goalie {
+                    if near_enemy_or_core { 7.20 } else { 6.40 }
+                } else if near_enemy_or_core {
+                    9.45
+                } else {
+                    9.15
+                }
             } else if near_enemy_or_core {
-                8.92
+                9.10
+            } else if caster_slot != Some(RoleSlot::Goalie) {
+                8.55
             } else {
                 7.40
             }
@@ -110,40 +266,156 @@ pub(crate) fn score_ally_target(
 }
 
 pub(crate) fn score_core_candidate(ctx: &CoreScoreCtx, def: &CardDef) -> Option<f32> {
-    if def.id == CardId::DubuWallOfTofu {
-        let has_tofu_wall = ctx
-            .arena
-            .creations
-            .iter()
-            .any(|c| c.owner_team == ctx.side && c.is_tofu_block && c.remaining > 1.0);
-        if has_tofu_wall {
-            return Some(4.50);
-        } else if ctx.core_danger
-            && ctx.dist_core < 400.0
-            && (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > -45.0
-        {
-            return Some(10.35);
-        } else if ctx.dist_core < 400.0
-            && ctx.arena.core.pos.x * ctx.fwd < 120.0
-            && (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > -35.0
-        {
-            return Some(9.55);
-        } else {
-            return Some(5.20);
-        }
-    }
-    if def.id == CardId::DubuTofuSmash {
-        return Some(if ctx.dist_core < 215.0 {
-            if ctx.core_danger || ctx.open_goal {
-                11.55
-            } else {
-                9.35
+    match def.id {
+        CardId::DubuWallOfTofu | CardId::DubuTofuFortress => {
+            let has_tofu_wall = ctx
+                .arena
+                .creations
+                .iter()
+                .any(|c| c.owner_team == ctx.side && c.is_tofu_block && c.remaining > 1.0);
+            if has_tofu_wall {
+                return Some(4.40);
             }
-        } else {
-            6.10
-        });
+            if def.id == CardId::DubuTofuFortress
+                && ((ctx.slot == RoleSlot::Goalie && ctx.arena.core.pos.x * ctx.fwd < -420.0)
+                    || ctx.dist_core < 175.0
+                    || (ctx.dist_core < 230.0 && ctx.arena.core.vel.x * ctx.fwd < -180.0))
+            {
+                return Some(5.10);
+            }
+            let max_d = if def.id == CardId::DubuTofuFortress {
+                360.0
+            } else {
+                400.0
+            };
+            let ally_heal_bonus = if def.id == CardId::DubuWallOfTofu
+                && ctx.arena.strikers.iter().any(|a| {
+                    a.team == ctx.side
+                        && !a.is_ko()
+                        && a.can_eat_food()
+                        && a.pos.distance(ctx.caster.pos) < 420.0
+                        && a.stagger / a.derived().max_stagger.max(1.0) < 0.58
+                }) {
+                0.55
+            } else {
+                0.0
+            };
+            if ctx.slot != RoleSlot::Goalie {
+                let core_x_fwd = ctx.arena.core.pos.x * ctx.fwd;
+                let core_v_fwd = ctx.arena.core.vel.x * ctx.fwd;
+                let blocking_own_shot =
+                    core_x_fwd > -190.0 && (core_v_fwd > -120.0 || (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > 0.0);
+                if ctx.open_goal || ctx.core_in_offense || blocking_own_shot {
+                    return Some(3.50);
+                }
+            }
+            if ctx.core_danger
+                && ctx.dist_core < max_d
+                && (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > -45.0
+            {
+                Some(if ctx.slot == RoleSlot::Goalie {
+                    10.75 + ally_heal_bonus
+                } else {
+                    10.35 + ally_heal_bonus
+                })
+            } else if (ctx.dist_core < max_d
+                || (ctx.slot == RoleSlot::Goalie && ctx.arena.core.pos.x * ctx.fwd < -60.0))
+                && ctx.arena.core.pos.x * ctx.fwd < if ctx.slot == RoleSlot::Goalie { 140.0 } else { -190.0 }
+                && (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > -35.0
+            {
+                Some(10.45 + ally_heal_bonus)
+            } else {
+                Some(5.10)
+            }
+        }
+        CardId::DubuTofuSmash | CardId::DubuHomerun => {
+            let bonus = if def.id == CardId::DubuHomerun && ctx.take_aim_charge >= 55.0 {
+                0.25
+            } else {
+                0.0
+            };
+            Some(if ctx.dist_core < 215.0 {
+                if ctx.core_danger || ctx.open_goal {
+                    11.80 + bonus
+                } else {
+                    10.30 + bonus
+                }
+            } else {
+                6.05
+            })
+        }
+        CardId::DubuGrapple => {
+            if ctx.slot == RoleSlot::Goalie {
+                let imminent_goal_shot = ctx.arena.core.vel.x * ctx.fwd < -520.0
+                    && ctx.dist_core < 195.0
+                    && (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > 10.0;
+                Some(if imminent_goal_shot { 10.85 } else { 4.10 })
+            } else {
+                let core_moving_fast_at_own_goal = ctx.arena.core.vel.length() > 680.0
+                    && ctx.core_danger
+                    && (ctx.arena.core.pos.x - ctx.caster.pos.x) * ctx.fwd > 20.0;
+                Some(if core_moving_fast_at_own_goal && ctx.dist_core < 220.0 {
+                    10.85
+                } else {
+                    4.10
+                })
+            }
+        }
+        CardId::DubuRoll => {
+            if ctx.slot == RoleSlot::Goalie
+                && !(ctx.core_danger || (ctx.dist_core < 300.0 && ctx.arena.core.pos.x * ctx.fwd < -225.0))
+            {
+                return Some(4.10);
+            }
+            Some(if ctx.dist_core < 390.0 {
+                if ctx.core_danger || ctx.open_goal {
+                    10.95
+                } else {
+                    9.70
+                }
+            } else {
+                6.10
+            })
+        }
+        CardId::DubuButtBounce => {
+            if ctx.slot == RoleSlot::Goalie
+                && !(ctx.core_danger || (ctx.dist_core < 300.0 && ctx.arena.core.pos.x * ctx.fwd < -225.0))
+            {
+                return Some(4.10);
+            }
+            let tempo_b = if ctx.caster.status_stacks(StatusKind::Tempo).round() >= 2.0 {
+                0.45
+            } else {
+                0.0
+            };
+            Some(if ctx.dist_core < 440.0 {
+                if ctx.core_danger || ctx.open_goal {
+                    11.20 + tempo_b
+                } else {
+                    9.85 + tempo_b
+                }
+            } else {
+                6.20
+            })
+        }
+        CardId::DubuPinball => {
+            if ctx.slot == RoleSlot::Goalie
+                && !(ctx.core_danger || ctx.arena.core.pos.x * ctx.fwd < -195.0)
+            {
+                return Some(4.10);
+            }
+            Some(if ctx.dist_core < 740.0 {
+                if ctx.core_danger || ctx.open_goal {
+                    10.90
+                } else {
+                    9.90
+                }
+            } else {
+                7.20
+            })
+        }
+        _ => None,
     }
-    None
 }
 
 pub(crate) fn score_enemy_candidate(
@@ -151,7 +423,7 @@ pub(crate) fn score_enemy_candidate(
     caster: &StrikerEntity,
     def: &CardDef,
     e: &StrikerEntity,
-    _take_aim_charge: f32,
+    take_aim_charge: f32,
     ctx: &EnemyScoreCtx,
 ) -> Option<Option<f32>> {
     #[allow(unused_variables)]
@@ -164,43 +436,130 @@ pub(crate) fn score_enemy_candidate(
         is_imm_ko,
         imm_ko_score,
     } = ctx;
-        match def.id {
-            CardId::DubuTofuSmash => {
-                if dist_e > 215.0 {
-                    return Some(None);
-                }
-                if is_imm_ko {
-                    return Some(Some(imm_ko_score));
-                }
-                let spicy_bonus = if caster.has_status(StatusKind::SpicyHeat) {
-                    0.35
-                } else {
-                    0.0
-                };
-                let wall_bonus = if wall_dist < 220.0 { 0.25 } else { 0.0 };
-                return Some(Some(9.22 + spicy_bonus + wall_bonus + (1.0 - stag_pct) * 0.22));
-            }
-            CardId::DubuWallOfTofu => {
-                if dist_e > 400.0 {
-                    return Some(None);
-                }
-                let existing_blocks = arena
-                    .creations
-                    .iter()
-                    .any(|c| c.owner_team == caster.team && c.is_tofu_block && c.remaining > 1.0);
-                if existing_blocks {
-                    return Some(None);
-                }
-                let fwd = caster.team.forward_x();
-                if e.pos.x * fwd < -210.0 {
-                    return Some(Some(9.18 + (1.0 - stag_pct) * 0.15));
-                }
+    let spicy_bonus = if caster.has_status(StatusKind::SpicyHeat) {
+        0.35
+    } else {
+        0.0
+    };
+    let wall_bonus = if wall_dist < 220.0 { 0.25 } else { 0.0 };
+    match def.id {
+        CardId::DubuTofuSmash | CardId::DubuHomerun => {
+            if dist_e > 215.0 {
                 return Some(None);
             }
-            _ => {}
+            if is_imm_ko {
+                return Some(Some(imm_ko_score));
+            }
+            let charge_b = if def.id == CardId::DubuHomerun {
+                (take_aim_charge / 100.0).clamp(0.0, 1.0) * 0.45
+            } else {
+                0.0
+            };
+            if def.id == CardId::DubuHomerun
+                && (e.hitstun_timer > 0.35 || e.has_status(StatusKind::Grappled))
+            {
+                return Some(Some(10.45 + wall_bonus + charge_b));
+            }
+            Some(Some(9.22 + spicy_bonus + wall_bonus + charge_b + (1.0 - stag_pct) * 0.22))
         }
-
-    None
+        CardId::DubuGrapple => {
+            let fwd = caster.team.forward_x();
+            if caster.role == RoleSlot::Goalie {
+                if dist_e > 245.0 || e.pos.x * fwd > -260.0 {
+                    return Some(None);
+                }
+                return Some(Some(9.85 + spicy_bonus + (1.0 - stag_pct) * 0.25));
+            }
+            if dist_e > 290.0 {
+                return Some(None);
+            }
+            let deep_threat = e.pos.x * fwd < -280.0;
+            let base = 9.48 + spicy_bonus + if deep_threat { 0.42 } else { 0.0 } + (1.0 - stag_pct) * 0.25;
+            Some(Some(base))
+        }
+        CardId::DubuRoll => {
+            let fwd = caster.team.forward_x();
+            if caster.role == RoleSlot::Goalie && (e.pos.x * fwd > -220.0 || dist_e > 290.0) {
+                return Some(None);
+            }
+            if dist_e > 400.0 {
+                return Some(None);
+            }
+            if is_imm_ko {
+                return Some(Some(imm_ko_score));
+            }
+            Some(Some(9.20 + spicy_bonus + wall_bonus + (1.0 - stag_pct) * 0.20))
+        }
+        CardId::DubuButtBounce => {
+            let fwd = caster.team.forward_x();
+            if caster.role == RoleSlot::Goalie && (e.pos.x * fwd > -220.0 || dist_e > 290.0) {
+                return Some(None);
+            }
+            if dist_e > 440.0 {
+                return Some(None);
+            }
+            if is_imm_ko {
+                return Some(Some(imm_ko_score));
+            }
+            let nearby_extra = arena
+                .strikers
+                .iter()
+                .filter(|o| o.team == enemy && !o.is_ko() && o.role != e.role && o.pos.distance(e.pos) < 135.0)
+                .count() as f32;
+            let tempo_b = if caster.status_stacks(StatusKind::Tempo).round() >= 2.0 {
+                0.45
+            } else {
+                0.0
+            };
+            Some(Some(9.34 + tempo_b + spicy_bonus + wall_bonus + nearby_extra * 0.30))
+        }
+        CardId::DubuPinball => {
+            let fwd = caster.team.forward_x();
+            if caster.role == RoleSlot::Goalie && (e.pos.x * fwd > -220.0 || dist_e > 320.0) {
+                return Some(None);
+            }
+            if dist_e > 950.0 {
+                return Some(None);
+            }
+            if is_imm_ko {
+                return Some(Some(imm_ko_score));
+            }
+            Some(Some(9.38 + spicy_bonus + wall_bonus + (1.0 - stag_pct) * 0.24))
+        }
+        CardId::DubuWallOfTofu | CardId::DubuTofuFortress => {
+            let max_d = if def.id == CardId::DubuTofuFortress {
+                360.0
+            } else {
+                400.0
+            };
+            if dist_e > max_d {
+                return Some(None);
+            }
+            let existing_blocks = arena
+                .creations
+                .iter()
+                .any(|c| c.owner_team == caster.team && c.is_tofu_block && c.remaining > 1.0);
+            if existing_blocks {
+                return Some(None);
+            }
+            let fwd = caster.team.forward_x();
+            if caster.role == RoleSlot::Goalie {
+                if e.pos.x * fwd < -190.0 {
+                    return Some(Some(9.22 + (1.0 - stag_pct) * 0.15));
+                }
+            } else if (-190.0..=420.0).contains(&(e.pos.x * fwd)) {
+                let blocking_own_core_lane = (arena.core.pos.x - caster.pos.x) * fwd > 0.0
+                    && (e.pos.x - arena.core.pos.x) * fwd > 0.0
+                    && arena.core.pos.distance(caster.pos) < 260.0
+                    && arena.core.vel.x * fwd >= -60.0;
+                if !blocking_own_core_lane {
+                    return Some(Some(8.95 + (1.0 - stag_pct) * 0.15));
+                }
+            }
+            Some(None)
+        }
+        _ => None,
+    }
 }
 
 pub(crate) fn execute_custom_effect(
@@ -230,50 +589,6 @@ pub(crate) fn execute_custom_effect(
         radius: _,
     } = ctx;
     match effect {
-            CardEffect::GainRollMomentum { stacks, duration } => {
-                arena.strikers[caster_idx].add_roll_momentum(stacks, duration);
-            }
-            CardEffect::SpawnTofuDish {
-                count,
-                heal_stagger,
-                restore_stamina,
-                grant_wildfire,
-                grant_supercharge,
-            } => {
-                let anchor = if matches!(target, MoveTarget::Striker { team, .. } if team == side) {
-                    caster_pos.lerp(raw_t, 0.75)
-                } else {
-                    caster_pos + Vec2::new(fwd * 95.0, 0.0)
-                };
-                for i in 0..count {
-                    let y_off = if count <= 1 {
-                        0.0
-                    } else {
-                        (i as f32 - (count - 1) as f32 * 0.5) * 60.0
-                    };
-                    let pos = Vec2::new(
-                        (anchor.x + i as f32 * fwd * 20.0)
-                            .clamp(-ARENA_HALF_W + 70.0, ARENA_HALF_W - 70.0),
-                        (anchor.y + y_off).clamp(-ARENA_HALF_H + 65.0, ARENA_HALF_H - 65.0),
-                    );
-                    let id = arena.alloc_id();
-                    arena.tofu_dishes.push(TofuDish {
-                        id,
-                        team: side,
-                        pos,
-                        radius: 28.0,
-                        heal_stagger,
-                        restore_stamina,
-                        grant_wildfire,
-                        grant_supercharge,
-                        remaining: 8.5,
-                        soondubu_kind: None,
-                        start_pos: pos,
-                        flight_elapsed: 0.0,
-                        flight_duration: 0.0,
-                    });
-                }
-            }
             CardEffect::ThrowSoondubu {
                 range,
                 bowl_radius,
@@ -283,7 +598,7 @@ pub(crate) fn execute_custom_effect(
                 let target_pt = if aim_override.is_some()
                     || matches!(target, MoveTarget::Striker { team, .. } if team == side)
                 {
-                    raw_t
+                    pred_t
                 } else {
                     caster_pos + Vec2::new(fwd * 140.0, 0.0)
                 };
@@ -322,9 +637,24 @@ pub(crate) fn execute_custom_effect(
                 duration,
                 heal_amount,
             } => {
-                let dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
+                let mut dir = (pred_t - caster_pos).normalize_or(Vec2::new(fwd, 0.0));
+                if slot != RoleSlot::Goalie
+                    && !is_lab_call
+                    && aim_override.is_none()
+                    && target == MoveTarget::Core
+                    && dir.x * fwd > 0.25
+                    && arena.core.pos.x * fwd > -190.0
+                    && arena.core.vel.x * fwd > -80.0
+                {
+                    let side_y = if caster_pos.y >= 0.0 { -1.0 } else { 1.0 };
+                    dir = Vec2::new(0.0, side_y);
+                }
                 let raw_dist = (pred_t - caster_pos).length();
-                let dist = raw_dist.clamp(85.0, range);
+                let dist = if slot == RoleSlot::Goalie && !is_lab_call && aim_override.is_none() {
+                    (raw_dist * 0.55).clamp(115.0, 215.0)
+                } else {
+                    raw_dist.clamp(85.0, range)
+                };
                 let raw_center = caster_pos + dir * dist;
                 let center = Vec2::new(
                     raw_center.x.clamp(-ARENA_HALF_W + 60.0, ARENA_HALF_W - 60.0),
@@ -348,6 +678,7 @@ pub(crate) fn execute_custom_effect(
                         radius: block_radius,
                         remaining: duration,
                         is_tofu_block: true,
+                        is_rock_tofu: false,
                         edible_heal: heal_amount,
                         age: 0.0,
                     });
@@ -363,7 +694,11 @@ pub(crate) fn execute_custom_effect(
                 second_delay,
                 core_speed,
             } => {
-                let dir = (pred_t - caster_pos).normalize_or(cast_dir);
+                let dir = if slot == RoleSlot::Goalie && target == MoveTarget::Core {
+                    cast_dir
+                } else {
+                    (pred_t - caster_pos).normalize_or(cast_dir)
+                };
                 let _ = physics::execute_melee_with_mod(
                     arena,
                     caster_idx,
@@ -399,6 +734,13 @@ pub(crate) fn execute_custom_effect(
                         damage: second_damage,
                         knockback: second_knockback,
                         core_speed,
+                        is_radial: false,
+                        step_forward: 0.0,
+                        beam_style: Some(BeamStyle::MeleeSlash),
+                        tempo_on_hit: 0,
+                        shared_flurry_punch_tempo: false,
+                        lateral_offset: 0.0,
+                        strike_mod: Default::default(),
                     });
             }
         other => return Some(other),

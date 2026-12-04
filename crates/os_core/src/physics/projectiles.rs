@@ -177,7 +177,7 @@ pub(super) fn step_orbs_projectiles_and_core(
                     match kind {
                         crate::cards::SoondubuKind::Spicy => {
                             s.add_burn(1.0, 5.0);
-                            s.add_status(StatusKind::SpicyHeat, 5.0, 1.0);
+                            s.add_status(StatusKind::SpicyHeat, 4.2, 1.0);
                             events.push(SimEvent {
                                 step: step_num,
                                 message: format!("SPICY SOONDUBU! {} deals +1 Burn", s.name),
@@ -186,7 +186,7 @@ pub(super) fn step_orbs_projectiles_and_core(
                             });
                         }
                         crate::cards::SoondubuKind::Soupy => {
-                            s.add_status(StatusKind::SoupyBroth, 5.0, 0.5);
+                            s.add_status(StatusKind::SoupyBroth, 4.2, 0.5);
                             events.push(SimEvent {
                                 step: step_num,
                                 message: format!("SOUPY SOONDUBU! {} Evade cost halved", s.name),
@@ -228,7 +228,37 @@ pub(super) fn step_orbs_projectiles_and_core(
     let mut projectiles = std::mem::take(&mut arena.projectiles);
     let mut spawned_splits: Vec<Projectile> = Vec::new();
     for proj in &mut projectiles {
-        if proj.seeks_marked && proj.vel.length_squared() > 1.0 {
+        if let Some(dslot) = proj.direct_seek_slot {
+            if proj.vel.length_squared() > 1.0 {
+                let speed = proj.vel.length();
+                if let Some(tpt) = arena
+                    .strikers
+                    .iter()
+                    .find(|s| {
+                        s.team == proj.owner_team.opposite()
+                            && s.role == dslot
+                            && !s.is_ko()
+                            && !s.is_untargetable()
+                    })
+                    .map(|s| s.pos)
+                {
+                    let cur_dir = proj.vel / speed;
+                    let desired = (tpt - proj.pos).normalize_or(cur_dir);
+                    let cur_ang = cur_dir.y.atan2(cur_dir.x);
+                    let des_ang = desired.y.atan2(desired.x);
+                    let mut diff = des_ang - cur_ang;
+                    while diff > std::f32::consts::PI {
+                        diff -= std::f32::consts::TAU;
+                    }
+                    while diff < -std::f32::consts::PI {
+                        diff += std::f32::consts::TAU;
+                    }
+                    let max_turn = 18.0 * dt;
+                    let next_ang = cur_ang + diff.clamp(-max_turn, max_turn);
+                    proj.vel = Vec2::new(next_ang.cos(), next_ang.sin()) * speed;
+                }
+            }
+        } else if proj.seeks_marked && proj.vel.length_squared() > 1.0 {
             let speed = proj.vel.length();
             let already_hit = |mt: crate::arena::MarkedTargetId, p: &Projectile| -> bool {
                 match mt {
@@ -426,12 +456,19 @@ pub(super) fn step_orbs_projectiles_and_core(
             let rad = arena.strikers[idx].derived().radius;
             let swept_dist = point_to_segment_dist(arena.strikers[idx].pos, prev_proj_pos, proj.pos);
             if team == proj.owner_team {
-                if proj.ally_shield_on_pass > 0.0
-                    && !proj.buffed_allies.contains(&slot)
-                    && swept_dist <= proj.radius + rad
-                {
-                    proj.buffed_allies.push(slot);
-                    arena.strikers[idx].add_guard(proj.ally_shield_on_pass);
+                if !proj.buffed_allies.contains(&slot) && swept_dist <= proj.radius + rad {
+                    let mut did_buff = false;
+                    if proj.ally_shield_on_pass > 0.0 {
+                        arena.strikers[idx].add_guard(proj.ally_shield_on_pass);
+                        did_buff = true;
+                    }
+                    if proj.ally_empower_on_pass > 0 {
+                        arena.strikers[idx].add_treasured_empower(proj.ally_empower_on_pass, 4.9);
+                        did_buff = true;
+                    }
+                    if did_buff {
+                        proj.buffed_allies.push(slot);
+                    }
                 }
                 continue;
             }
@@ -486,6 +523,12 @@ pub(super) fn step_orbs_projectiles_and_core(
                         arena.strikers[idx].add_status(StatusKind::Shrunk, dur, 1.0);
                         arena.strikers[idx].add_status(StatusKind::Hexed, dur, 1.0);
                     }
+                    if proj.curse_on_hit > 0 {
+                        let dur = if cursed_ground { 5.5 } else { 3.95 };
+                        let mut rng = arena.rng_state;
+                        arena.strikers[idx].add_curse(proj.curse_on_hit, dur, &mut rng);
+                        arena.rng_state = rng;
+                    }
                     if proj.apply_mark_duration > 0.0 {
                         arena.strikers[idx].add_status(
                             StatusKind::Marked,
@@ -493,7 +536,9 @@ pub(super) fn step_orbs_projectiles_and_core(
                             1.0,
                         );
                     }
-                    if proj.stun_duration > 0.0 {
+                    if proj.stun_duration > 0.0
+                        && !arena.strikers[idx].has_status(StatusKind::StatusImmune)
+                    {
                         arena.strikers[idx].hitstun_timer =
                             arena.strikers[idx].hitstun_timer.max(proj.stun_duration);
                         let sname = arena.strikers[idx].name.clone();
@@ -522,8 +567,17 @@ pub(super) fn step_orbs_projectiles_and_core(
             }
         }
 
+        let direct_target_alive = proj.direct_seek_slot.is_some_and(|ds| {
+            arena.strikers.iter().any(|s| {
+                s.team == proj.owner_team.opposite()
+                    && s.role == ds
+                    && !s.is_ko()
+                    && !s.is_untargetable()
+            })
+        });
         if proj.remaining > 0.0
             && !proj.hit_core
+            && !direct_target_alive
             && point_to_segment_dist(arena.core.pos, prev_proj_pos, proj.pos)
                 <= proj.radius + arena.core.radius
         {
@@ -549,9 +603,26 @@ pub(super) fn step_orbs_projectiles_and_core(
                 });
             } else if let Some(owner_idx) = arena.striker_index(proj.owner_team, proj.owner_slot) {
                 let pow_mult = arena.strikers[owner_idx].derived().power_mult;
-                let proj_dir = proj
+                let raw_dir = proj
                     .vel
                     .normalize_or(Vec2::new(proj.owner_team.forward_x(), 0.0));
+                let proj_dir = if arena.strikers[owner_idx].role == RoleSlot::Goalie
+                    && arena.core.pos.x * proj.owner_team.forward_x() < -120.0
+                {
+                    let wit_f = arena.strikers[owner_idx].derived().wit_factor;
+                    let clear_dir = ai::choose_best_core_shot_dir(
+                        arena,
+                        proj.owner_team,
+                        proj.owner_slot,
+                        arena.core.pos,
+                        Vec2::new(-proj.owner_team.forward_x() * ARENA_HALF_W, 0.0),
+                    );
+                    raw_dir
+                        .lerp(clear_dir, 0.35 + 0.65 * wit_f)
+                        .normalize_or(clear_dir)
+                } else {
+                    raw_dir
+                };
                 strike_core_along_attack(
                     arena,
                     owner_idx,
@@ -709,7 +780,7 @@ pub(super) fn step_orbs_projectiles_and_core(
                             for ally in arena.strikers.iter_mut() {
                                 if ally.team == touch_team && !ally.is_ko() {
                                     let max_s = ally.derived().max_stamina;
-                                    ally.stamina = (ally.stamina + 18.0).min(max_s);
+                                    ally.stamina = (ally.stamina + 5.0).min(max_s);
                                 }
                             }
                         }
@@ -726,6 +797,21 @@ pub(super) fn step_orbs_projectiles_and_core(
                                 step_num,
                                 events,
                             );
+                        }
+                    }
+                }
+                let stopwatch_team = match arena.core.last_touched_by {
+                    Some((t, _)) if t != b_team => Some(t),
+                    Some(_) => None,
+                    None => Some(b_team.opposite()),
+                };
+                if let Some(sw_team) = stopwatch_team {
+                    if arena.team_has_relic(sw_team, CoachRelicId::ClutchStopwatch) {
+                        for ally in arena.strikers.iter_mut() {
+                            if ally.team == sw_team && !ally.is_ko() {
+                                let max_s = ally.derived().max_stamina;
+                                ally.stamina = (ally.stamina + 20.0).min(max_s);
+                            }
                         }
                     }
                 }

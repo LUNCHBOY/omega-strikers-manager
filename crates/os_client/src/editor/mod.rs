@@ -304,7 +304,7 @@ pub fn lab_input_system(
         editor.last_fired_ghost = if g.ttl > 0.0 { Some(g) } else { None };
     }
 
-    if !editor.open {
+    if !editor.open || match_res.app_screen != crate::state::AppScreen::LiveMatch {
         if editor.lab_initialized {
             exit_lab_arena(&mut editor, &mut match_res);
         }

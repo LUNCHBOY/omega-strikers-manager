@@ -360,7 +360,7 @@ fn attacks_always_move_core_along_attack_direction() {
         let pid = m.arena.alloc_id();
         m.arena.projectiles.push(os_core::Projectile {
             id: pid,
-            card_id: CardId::PiercingShot,
+            card_id: CardId::EstelleChargedShot,
             owner_team: TeamSide::Player,
             owner_slot: RoleSlot::Striker,
             pos: m.arena.core.pos - dir * 10.0,
@@ -390,6 +390,9 @@ fn attacks_always_move_core_along_attack_direction() {
             stop_core_dead: false,
             pierce_core: false,
             hit_core: false,
+            curse_on_hit: 0,
+            ally_empower_on_pass: 0,
+            direct_seek_slot: None,
             split_wall_ids: Vec::new(),
             buffed_allies: Vec::new(),
             hit_enemies: Vec::new(),
@@ -439,7 +442,7 @@ fn attacks_always_move_core_along_attack_direction() {
     os_core::execute_striker_card_in_lab(
         &mut m.arena,
         est_idx,
-        CardId::PiercingShot,
+        CardId::EstelleChargedShot,
         MoveTarget::Core,
         Some(beam_aim),
         3,
@@ -458,7 +461,7 @@ fn attacks_always_move_core_along_attack_direction() {
     m.arena.core.pos = m.arena.strikers[s_idx].pos + dash_dir * 12.0;
     m.arena.core.vel = Vec2::ZERO;
     m.arena.strikers[s_idx].active_dash = Some(os_core::DashMotion {
-        card_id: CardId::DubuQuickRoll,
+        card_id: CardId::DubuRoll,
         card_uid: None,
         dir: dash_dir,
         speed: 900.0,
@@ -476,10 +479,18 @@ fn attacks_always_move_core_along_attack_direction() {
         combo_payoff_min: 0,
         phase_through: false,
         stop_on_first_hit: false,
+        stop_core_dead: false,
+        grapple_stun_secs: 0.0,
         tempo_gain_on_hit: 0,
         tempo_self_draw_req: 0,
+        pinball_bounces_remaining: 0,
+        pinball_time_remaining: 0.0,
+        pinball_cooldowns: Vec::new(),
         swap_stance_after: false,
         granted_tempo: false,
+        drag_targets: false,
+        dragged_enemies: Vec::new(),
+        dragging_core: false,
         hit_enemies: Vec::new(),
         hit_core: false,
     });
@@ -543,14 +554,14 @@ fn goalie_movement_ability_anticipates_fast_angled_core_shot_instead_of_whiffing
     m.arena.core.pos = Vec2::new(-250.0, -35.0);
     m.arena.core.vel = Vec2::new(-820.0, -215.0);
 
-    // Goalie receives a movement card (DubuQuickRoll) — must anticipate & intercept at (-708, -155) and NOT let it score
-    let q_def = card_def(CardId::DubuQuickRoll, CardOwner::Striker(RoleSlot::Goalie));
+    // Goalie receives a movement card (DubuRoll) — must anticipate & intercept at (-708, -155) and NOT let it score
+    let q_def = card_def(CardId::DubuRoll, CardOwner::Striker(RoleSlot::Goalie));
     assert!(
         ai::goalie_movement_intercept(&m.arena, TeamSide::Player, &q_def).is_some(),
         "Goalie movement intercept must engage for fast angled open-goal shot"
     );
     m.arena.strikers[g_idx].armed_cards.push(ArmedCard {
-        card_id: CardId::DubuQuickRoll,
+        card_id: CardId::DubuRoll,
         target: MoveTarget::Core,
     });
 
@@ -586,14 +597,14 @@ fn ai_leads_moving_core_and_moving_enemies_across_windup_and_projectile_flight()
     m.arena.core.vel = Vec2::new(0.0, 440.0);
 
     m.arena.strikers[e_idx].armed_cards.push(ArmedCard {
-        card_id: CardId::PiercingShot,
+        card_id: CardId::EstelleChargedShot,
         target: MoveTarget::Core,
     });
 
     m.step_real_time(1.0 / 60.0);
     assert!(
         m.arena.strikers[e_idx].windup_card.is_some(),
-        "Estelle should begin winding up PiercingShot immediately"
+        "Estelle should begin winding up EstelleChargedShot immediately"
     );
     assert!(
         m.arena.strikers[e_idx].windup_aim_pos.y > -75.0,
@@ -623,7 +634,7 @@ fn ai_leads_moving_core_and_moving_enemies_across_windup_and_projectile_flight()
     let opp_max_stag = m.arena.strikers[opp_idx].derived().max_stagger;
     m.arena.strikers[opp_idx].stagger = opp_max_stag;
     m.arena.strikers[e_idx].armed_cards.push(ArmedCard {
-        card_id: CardId::PiercingShot,
+        card_id: CardId::EstelleChargedShot,
         target: MoveTarget::Striker {
             team: TeamSide::Opponent,
             slot: RoleSlot::Midfield,
@@ -677,6 +688,9 @@ fn ai_leads_moving_core_and_moving_enemies_across_windup_and_projectile_flight()
         stop_core_dead: false,
         pierce_core: false,
         hit_core: false,
+        curse_on_hit: 0,
+        ally_empower_on_pass: 0,
+        direct_seek_slot: None,
         split_wall_ids: Vec::new(),
         buffed_allies: Vec::new(),
         hit_enemies: Vec::new(),
@@ -937,6 +951,169 @@ fn goalie_clears_to_open_lane_or_open_ally_instead_of_returning_to_shooter() {
         "Goalie must clear/pass toward open bottom wing/ally instead of back to shooter (clear={:?}, dot_shooter={:.2})",
         clear_dir,
         clear_dir.dot(shooter_dir)
+    );
+}
+
+#[test]
+fn wit_does_not_degrade_mechanical_aim_while_shaping_strategic_choices() {
+    let mut m = default_match();
+    m.commit_huddle_and_kickoff();
+    prepare_deterministic_cast_arena(&mut m);
+    for s in &mut m.arena.strikers {
+        s.pos = if s.team == TeamSide::Player {
+            Vec2::new(-520.0, 260.0)
+        } else {
+            Vec2::new(520.0, -260.0)
+        };
+        s.vel = Vec2::ZERO;
+    }
+
+    let est_idx = m
+        .arena
+        .striker_index(TeamSide::Player, RoleSlot::Midfield)
+        .unwrap();
+    let enemy_idx = m
+        .arena
+        .striker_index(TeamSide::Opponent, RoleSlot::Striker)
+        .unwrap();
+    let enemy_target = MoveTarget::Striker {
+        team: TeamSide::Opponent,
+        slot: RoleSlot::Striker,
+    };
+    let bolt = card_def(
+        CardId::EstelleMarkingShot,
+        CardOwner::Striker(RoleSlot::Midfield),
+    );
+
+    m.arena.strikers[est_idx].pos = Vec2::new(-180.0, 0.0);
+    m.arena.strikers[est_idx].vel = Vec2::ZERO;
+    m.arena.strikers[enemy_idx].pos = Vec2::new(220.0, 0.0);
+    m.arena.strikers[enemy_idx].vel = Vec2::new(0.0, 220.0);
+    m.arena.core.pos = Vec2::new(160.0, 0.0);
+    m.arena.core.vel = Vec2::new(0.0, -260.0);
+
+    // 1. Low Wit and High Wit must compute identical 1.0x ballistic lead for both Strikers and the Core
+    m.arena.strikers[est_idx].base_stats.wit = 15.0;
+    let aim_enemy_low = ai::predict_ability_aim_pos(&m.arena, est_idx, &bolt, enemy_target, 0.14);
+    let aim_core_low = ai::predict_ability_aim_pos(&m.arena, est_idx, &bolt, MoveTarget::Core, 0.14);
+
+    m.arena.strikers[est_idx].base_stats.wit = 95.0;
+    let aim_enemy_high = ai::predict_ability_aim_pos(&m.arena, est_idx, &bolt, enemy_target, 0.14);
+    let aim_core_high = ai::predict_ability_aim_pos(&m.arena, est_idx, &bolt, MoveTarget::Core, 0.14);
+
+    assert!(
+        (aim_enemy_low - aim_enemy_high).length() < 1e-4,
+        "Wit must not change enemy ballistic lead (low={:?}, high={:?})",
+        aim_enemy_low,
+        aim_enemy_high
+    );
+    assert!(
+        (aim_core_low - aim_core_high).length() < 1e-4,
+        "Wit must not change Core ballistic lead (low={:?}, high={:?})",
+        aim_core_low,
+        aim_core_high
+    );
+    assert!(
+        aim_enemy_low.y > 25.0 && aim_core_low.y < -25.0,
+        "1.0x ballistic intercept must lead moving targets cleanly (enemy={:?}, core={:?})",
+        aim_enemy_low,
+        aim_core_low
+    );
+
+    // 2. Non-lab cast execution at low Wit must have zero random angular jitter across RNG seeds
+    let mut dirs = Vec::new();
+    for seed in [0x1111_2222_3333_4444_u64, 0xAAAA_BBBB_CCCC_DDDD_u64] {
+        let mut mc = default_match();
+        mc.commit_huddle_and_kickoff();
+        prepare_deterministic_cast_arena(&mut mc);
+        let ci = mc
+            .arena
+            .striker_index(TeamSide::Player, RoleSlot::Midfield)
+            .unwrap();
+        let ei = mc
+            .arena
+            .striker_index(TeamSide::Opponent, RoleSlot::Striker)
+            .unwrap();
+        mc.arena.rng_state = seed;
+        mc.arena.strikers[ci].base_stats.wit = 15.0;
+        mc.arena.strikers[ci].pos = Vec2::new(-180.0, 0.0);
+        mc.arena.strikers[ci].stamina = 100.0;
+        mc.arena.strikers[ci].personal_deck.hand.clear();
+        mc.arena.strikers[ci].windup_card = Some((CardId::EstelleMarkingShot, enemy_target));
+        mc.arena.strikers[ci].windup_timer = 0.0;
+        mc.arena.strikers[ei].pos = Vec2::new(220.0, 0.0);
+        mc.arena.strikers[ei].vel = Vec2::new(0.0, 220.0);
+        let mut events = Vec::new();
+        ai::flush_remaining_armed_cards(&mut mc.arena, 42, &mut events);
+        dirs.push(mc.arena.strikers[ci].last_cast_dir);
+    }
+    assert!(
+        (dirs[0] - dirs[1]).length() < 1e-4,
+        "Low-Wit cast direction must be deterministic with zero angular jitter (dirs={:?})",
+        dirs
+    );
+
+    // 3. Strategic decision-making: High Wit identifies a low-stagger enemy near the KO wall over a
+    // slightly closer full-health brawler, whereas Low Wit tunnel-visions on the closer brawler.
+    let mut ms = default_match();
+    ms.commit_huddle_and_kickoff();
+    prepare_deterministic_cast_arena(&mut ms);
+    for s in &mut ms.arena.strikers {
+        s.pos = if s.team == TeamSide::Player {
+            Vec2::new(-520.0, -260.0)
+        } else {
+            Vec2::new(560.0, -260.0)
+        };
+        s.vel = Vec2::ZERO;
+    }
+    let j_idx = ms
+        .arena
+        .striker_index(TeamSide::Player, RoleSlot::Striker)
+        .unwrap();
+    let near_enemy_idx = ms
+        .arena
+        .striker_index(TeamSide::Opponent, RoleSlot::Striker)
+        .unwrap();
+    let vuln_enemy_idx = ms
+        .arena
+        .striker_index(TeamSide::Opponent, RoleSlot::Midfield)
+        .unwrap();
+    let fire_punch = card_def(CardId::JulietteFirePunch, CardOwner::Striker(RoleSlot::Striker));
+
+    ms.arena.core.pos = Vec2::new(-480.0, -240.0);
+    ms.arena.core.vel = Vec2::ZERO;
+    ms.arena.strikers[j_idx].pos = Vec2::new(100.0, 140.0);
+    ms.arena.strikers[j_idx].focus_order = FocusOrder::KoHunt;
+    // Healthy rival right next to Juliette (dist = 80)
+    ms.arena.strikers[near_enemy_idx].pos = Vec2::new(100.0, 60.0);
+    ms.arena.strikers[near_enemy_idx].stagger = ms.arena.strikers[near_enemy_idx].derived().max_stagger;
+    // Vulnerable rival near top KO rail (wall_dist = 145, stag_pct = 0.66, dist = 209)
+    ms.arena.strikers[vuln_enemy_idx].pos = Vec2::new(260.0, 275.0);
+    let vuln_max_stag = ms.arena.strikers[vuln_enemy_idx].derived().max_stagger;
+    ms.arena.strikers[vuln_enemy_idx].stagger = vuln_max_stag * 0.66;
+
+    ms.arena.strikers[j_idx].base_stats.wit = 95.0;
+    let hi_pick = ai::choose_best_card_target_for_striker(&ms.arena, j_idx, &fire_punch);
+    ms.arena.strikers[j_idx].base_stats.wit = 15.0;
+    let lo_pick = ai::choose_best_card_target_for_striker(&ms.arena, j_idx, &fire_punch);
+
+    assert_eq!(
+        hi_pick.map(|(t, _)| t),
+        Some(MoveTarget::Striker {
+            team: TeamSide::Opponent,
+            slot: RoleSlot::Midfield,
+        }),
+        "High Wit must prioritize the low-stagger enemy pinned near the KO wall (got {:?})",
+        hi_pick
+    );
+    assert_eq!(
+        lo_pick.map(|(t, _)| t),
+        Some(MoveTarget::Striker {
+            team: TeamSide::Opponent,
+            slot: RoleSlot::Striker,
+        }),
+        "Low Wit should tunnel-vision on the immediate close brawler (got {:?})",
+        lo_pick
     );
 }
 

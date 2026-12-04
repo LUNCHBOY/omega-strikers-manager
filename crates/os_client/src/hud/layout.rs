@@ -23,18 +23,21 @@ pub fn setup_hud(
             PickingBehavior::IGNORE,
         ))
         .with_children(|root| {
-            // === 1. FLOATING OMEGA STRIKERS BROADCAST TOP HUD (NO NAVBAR STRIP) ===
+            // === 1. COMPACT 66px OMEGA STRIKERS BROADCAST TOP BAR ===
             root.spawn((
                 Node {
                     width: Val::Percent(100.0),
-                    height: Val::Px(74.0),
-                    padding: UiRect::new(Val::Px(14.0), Val::Px(14.0), Val::Px(6.0), Val::Px(0.0)),
+                    height: Val::Px(crate::arena_view::HUD_TOPBAR_H),
+                    padding: UiRect::new(Val::Px(10.0), Val::Px(10.0), Val::Px(2.0), Val::Px(2.0)),
+                    border: UiRect::bottom(Val::Px(1.5)),
                     flex_direction: FlexDirection::Row,
-                    align_items: AlignItems::FlexStart,
+                    align_items: AlignItems::Center,
                     justify_content: JustifyContent::SpaceBetween,
+                    overflow: Overflow::clip(),
                     ..default()
                 },
-                BackgroundColor(Color::NONE),
+                BackgroundColor(Color::srgb(0.045, 0.068, 0.128)),
+                BorderColor(AHTEN_BORDER),
                 PickingBehavior::IGNORE,
                 HudTopBarRoot,
             ))
@@ -42,8 +45,7 @@ pub fn setup_hud(
                 // Left Corner Pod: Floating Skewed Sim Speed Blades
                 top.spawn((
                     Node {
-                        width: Val::Px(156.0),
-                        margin: UiRect::top(Val::Px(8.0)),
+                        flex_shrink: 0.0,
                         flex_direction: FlexDirection::Row,
                         align_items: AlignItems::Center,
                         justify_content: JustifyContent::FlexStart,
@@ -64,8 +66,8 @@ pub fn setup_hud(
                             ))),
                             Node {
                                 padding: UiRect::new(
+                                    Val::Px(8.0),
                                     Val::Px(10.0),
-                                    Val::Px(12.0),
                                     Val::Px(5.0),
                                     Val::Px(7.0),
                                 ),
@@ -77,7 +79,7 @@ pub fn setup_hud(
                         ))
                         .with_child((
                             Text::new(sp.label().to_uppercase()),
-                            txt(&fonts.bold, 10.5),
+                            txt(&fonts.bold, 10.0),
                             TextColor(if active { PAPER_BG } else { AHTEN_INK_SOFT }),
                             SpeedBtnText(sp),
                         ));
@@ -88,8 +90,8 @@ pub fn setup_hud(
                 top.spawn((
                     Node {
                         flex_direction: FlexDirection::Row,
-                        align_items: AlignItems::FlexStart,
-                        column_gap: Val::Px(8.0),
+                        align_items: AlignItems::Center,
+                        column_gap: Val::Px(5.0),
                         ..default()
                     },
                     PickingBehavior::IGNORE,
@@ -100,7 +102,7 @@ pub fn setup_hud(
                         Node {
                             flex_direction: FlexDirection::Row,
                             align_items: AlignItems::Center,
-                            column_gap: Val::Px(6.0),
+                            column_gap: Val::Px(4.0),
                             ..default()
                         },
                         PickingBehavior::IGNORE,
@@ -123,9 +125,9 @@ pub fn setup_hud(
                     rig.spawn((
                         ImageNode::new(pixel_assets.scorebug_plate.clone()),
                         Node {
-                            width: Val::Px(292.0),
-                            height: Val::Px(58.0),
-                            padding: UiRect::axes(Val::Px(12.0), Val::Px(4.0)),
+                            width: Val::Px(266.0),
+                            height: Val::Px(56.0),
+                            padding: UiRect::axes(Val::Px(10.0), Val::Px(4.0)),
                             flex_direction: FlexDirection::Row,
                             align_items: AlignItems::Center,
                             justify_content: JustifyContent::SpaceBetween,
@@ -137,7 +139,7 @@ pub fn setup_hud(
                         // Left Cyan Wing: 2 Barrier Hex Pips + Home Score
                         sc.spawn((
                             Node {
-                                width: Val::Px(78.0),
+                                width: Val::Px(72.0),
                                 flex_direction: FlexDirection::Row,
                                 align_items: AlignItems::Center,
                                 justify_content: JustifyContent::SpaceEvenly,
@@ -151,8 +153,8 @@ pub fn setup_hud(
                                     ImageNode::new(pixel_assets.barrier_hex_icon.clone())
                                         .with_color(Color::srgb(0.68, 0.92, 1.0)),
                                     Node {
-                                        width: Val::Px(15.0),
-                                        height: Val::Px(15.0),
+                                        width: Val::Px(14.0),
+                                        height: Val::Px(14.0),
                                         ..default()
                                     },
                                     BarrierPip {
@@ -163,7 +165,7 @@ pub fn setup_hud(
                             }
                             lw.spawn((
                                 Text::new(format!("{}", ms.arena.player_score)),
-                                txt(&fonts.display, 26.0),
+                                txt(&fonts.display, 24.0),
                                 TextColor(TEXT_PRIMARY),
                                 PlayerScoreText,
                             ));
@@ -172,7 +174,7 @@ pub fn setup_hud(
                         // Center Obsidian Clock Core
                         sc.spawn((
                             Node {
-                                width: Val::Px(104.0),
+                                width: Val::Px(98.0),
                                 justify_content: JustifyContent::Center,
                                 align_items: AlignItems::Center,
                                 ..default()
@@ -181,7 +183,7 @@ pub fn setup_hud(
                         ))
                         .with_child((
                             Text::new("HUDDLE"),
-                            txt(&fonts.display, 13.5),
+                            txt(&fonts.display, 13.0),
                             TextColor(AHTEN_INK),
                             ScoreText,
                         ));
@@ -189,7 +191,7 @@ pub fn setup_hud(
                         // Right Crimson Wing: Rival Score + 2 Barrier Hex Pips
                         sc.spawn((
                             Node {
-                                width: Val::Px(78.0),
+                                width: Val::Px(72.0),
                                 flex_direction: FlexDirection::Row,
                                 align_items: AlignItems::Center,
                                 justify_content: JustifyContent::SpaceEvenly,
@@ -200,7 +202,7 @@ pub fn setup_hud(
                         .with_children(|rw| {
                             rw.spawn((
                                 Text::new(format!("{}", ms.arena.opponent_score)),
-                                txt(&fonts.display, 26.0),
+                                txt(&fonts.display, 24.0),
                                 TextColor(TEXT_PRIMARY),
                                 OpponentScoreText,
                             ));
@@ -209,8 +211,8 @@ pub fn setup_hud(
                                     ImageNode::new(pixel_assets.barrier_hex_icon.clone())
                                         .with_color(Color::srgb(1.0, 0.65, 0.75)),
                                     Node {
-                                        width: Val::Px(15.0),
-                                        height: Val::Px(15.0),
+                                        width: Val::Px(14.0),
+                                        height: Val::Px(14.0),
                                         ..default()
                                     },
                                     BarrierPip {
@@ -227,7 +229,7 @@ pub fn setup_hud(
                         Node {
                             flex_direction: FlexDirection::Row,
                             align_items: AlignItems::Center,
-                            column_gap: Val::Px(6.0),
+                            column_gap: Val::Px(4.0),
                             ..default()
                         },
                         PickingBehavior::IGNORE,
@@ -250,12 +252,11 @@ pub fn setup_hud(
                 // Right Corner Pod: Floating Skewed TAB | CLUB | LAB Slash Blades
                 top.spawn((
                     Node {
-                        width: Val::Px(178.0),
-                        margin: UiRect::top(Val::Px(8.0)),
+                        flex_shrink: 0.0,
                         flex_direction: FlexDirection::Row,
                         align_items: AlignItems::Center,
                         justify_content: JustifyContent::FlexEnd,
-                        column_gap: Val::Px(5.0),
+                        column_gap: Val::Px(4.0),
                         ..default()
                     },
                     PickingBehavior::IGNORE,
@@ -269,7 +270,7 @@ pub fn setup_hud(
                             AHTEN_BORDER,
                         ))),
                         Node {
-                            padding: UiRect::new(Val::Px(11.0), Val::Px(13.0), Val::Px(5.0), Val::Px(7.0)),
+                            padding: UiRect::new(Val::Px(9.0), Val::Px(11.0), Val::Px(5.0), Val::Px(7.0)),
                             justify_content: JustifyContent::Center,
                             align_items: AlignItems::Center,
                             ..default()
@@ -284,7 +285,7 @@ pub fn setup_hud(
                     ))
                     .with_child((
                         Text::new("TAB"),
-                        txt(&fonts.bold, 10.5),
+                        txt(&fonts.bold, 10.0),
                         TextColor(AHTEN_INK),
                     ));
 
@@ -296,10 +297,10 @@ pub fn setup_hud(
                             ACCENT_GOLD,
                         ))),
                         Node {
-                            padding: UiRect::new(Val::Px(12.0), Val::Px(14.0), Val::Px(5.0), Val::Px(7.0)),
+                            padding: UiRect::new(Val::Px(10.0), Val::Px(12.0), Val::Px(5.0), Val::Px(7.0)),
                             flex_direction: FlexDirection::Row,
                             align_items: AlignItems::Center,
-                            column_gap: Val::Px(5.0),
+                            column_gap: Val::Px(4.0),
                             ..default()
                         },
                         UiHoverMat {
@@ -313,7 +314,7 @@ pub fn setup_hud(
                     .with_children(|club_btn| {
                         club_btn.spawn((
                             Text::new("CLUB"),
-                            txt(&fonts.display, 11.0),
+                            txt(&fonts.display, 10.5),
                             TextColor(DARK_TEXT),
                         ));
                         club_btn.spawn((
@@ -335,7 +336,7 @@ pub fn setup_hud(
                             AHTEN_BORDER,
                         ))),
                         Node {
-                            padding: UiRect::new(Val::Px(11.0), Val::Px(13.0), Val::Px(5.0), Val::Px(7.0)),
+                            padding: UiRect::new(Val::Px(9.0), Val::Px(11.0), Val::Px(5.0), Val::Px(7.0)),
                             justify_content: JustifyContent::Center,
                             align_items: AlignItems::Center,
                             ..default()
@@ -350,24 +351,28 @@ pub fn setup_hud(
                     ))
                     .with_child((
                         Text::new("LAB"),
-                        txt(&fonts.bold, 10.5),
+                        txt(&fonts.bold, 10.0),
                         TextColor(AHTEN_INK_SOFT),
                     ));
                 });
             });
 
-            // === 2. CENTER ARENA + CONTEXTUAL TARGET BAR ===
+            // === 2. LIVE ARENA PLAYSPACE (centered at full width above Bottom Coach Dock) ===
             root.spawn((
                 Node {
                     flex_grow: 1.0,
+                    flex_basis: Val::Px(0.0),
+                    min_height: Val::Px(0.0),
                     width: Val::Percent(100.0),
                     flex_direction: FlexDirection::Column,
                     justify_content: JustifyContent::FlexEnd,
                     align_items: AlignItems::Center,
-                    padding: UiRect::bottom(Val::Px(6.0)),
+                    padding: UiRect::bottom(Val::Px(10.0)),
+                    overflow: Overflow::clip(),
                     ..default()
                 },
                 PickingBehavior::IGNORE,
+                ArenaPlayspacePane,
             ))
             .with_child((
                 MaterialNode(ui_mats.add(sub_panel_material(
@@ -378,7 +383,12 @@ pub fn setup_hud(
                 ))),
                 Node {
                     display: Display::None,
-                    padding: UiRect::new(Val::Px(18.0), Val::Px(20.0), Val::Px(8.0), Val::Px(11.0)),
+                    padding: UiRect::new(
+                        Val::Px(18.0),
+                        Val::Px(20.0),
+                        Val::Px(8.0),
+                        Val::Px(11.0),
+                    ),
                     flex_direction: FlexDirection::Row,
                     flex_wrap: FlexWrap::Wrap,
                     justify_content: JustifyContent::Center,
@@ -390,138 +400,320 @@ pub fn setup_hud(
                 TargetSelectorBar,
             ));
 
-            // === 3. BETWEEN-POINTS COACH HUDDLE DOCK ===
+            // === 3. FULL-WIDTH BOTTOM COACH DOCK (132px) ===
             root.spawn((
                 Node {
                     width: Val::Percent(100.0),
-                    height: Val::Px(172.0),
-                    padding: UiRect::axes(Val::Px(12.0), Val::Px(6.0)),
+                    height: Val::Px(crate::arena_view::HUD_BOTTOM_DOCK_H),
+                    flex_shrink: 0.0,
+                    min_height: Val::Px(0.0),
+                    padding: UiRect::axes(Val::Px(14.0), Val::Px(8.0)),
+                    border: UiRect::top(Val::Px(2.0)),
                     flex_direction: FlexDirection::Row,
-                    justify_content: JustifyContent::Center,
-                    align_items: AlignItems::Center,
-                    column_gap: Val::Px(12.0),
+                    align_items: AlignItems::Stretch,
+                    column_gap: Val::Px(14.0),
+                    overflow: Overflow::clip(),
                     ..default()
                 },
-                PickingBehavior::IGNORE,
+                BackgroundColor(Color::srgb(0.045, 0.068, 0.128)),
+                BorderColor(AHTEN_BORDER),
                 HudBottomDockRoot,
             ))
-            .with_children(|bot| {
-                // Left: Sleek Unboxed Squad Focus Blades
-                bot.spawn((
+            .with_children(|dock| {
+                // 3A. Left: Clickable Coach Bust + 2x2 Emote Grid + Optional Active Tactic Timer
+                let init_gender = match_res.club.coach_gender;
+                dock.spawn((
                     Node {
-                        width: Val::Px(336.0),
+                        width: Val::Px(252.0),
+                        flex_shrink: 0.0,
+                        height: Val::Percent(100.0),
                         flex_direction: FlexDirection::Column,
+                        justify_content: JustifyContent::Center,
                         row_gap: Val::Px(5.0),
+                        overflow: Overflow::clip(),
                         ..default()
                     },
                     PickingBehavior::IGNORE,
-                    FocusOrdersContainer,
-                ));
+                ))
+                .with_children(|pod_col| {
+                    pod_col
+                        .spawn((
+                            Node {
+                                width: Val::Percent(100.0),
+                                flex_grow: 1.0,
+                                flex_basis: Val::Px(0.0),
+                                min_height: Val::Px(0.0),
+                                flex_direction: FlexDirection::Row,
+                                align_items: AlignItems::Center,
+                                column_gap: Val::Px(8.0),
+                                overflow: Overflow::clip(),
+                                ..default()
+                            },
+                            PickingBehavior::IGNORE,
+                        ))
+                        .with_children(|pod| {
+                            pod.spawn((
+                                Button,
+                                Node {
+                                    width: Val::Px(64.0),
+                                    height: Val::Px(64.0),
+                                    flex_shrink: 0.0,
+                                    justify_content: JustifyContent::Center,
+                                    align_items: AlignItems::Center,
+                                    ..default()
+                                },
+                                BackgroundColor(Color::NONE),
+                                ToggleCoachGenderBtn,
+                            ))
+                            .with_child((
+                                ImageNode::new(
+                                    pixel_assets.coach_bust_hd(TeamSide::Player, init_gender),
+                                ),
+                                Node {
+                                    width: Val::Px(64.0),
+                                    height: Val::Px(64.0),
+                                    ..default()
+                                },
+                                CoachPortraitImg,
+                            ));
 
-                // Center: Collectible Coach Tactic Cards
-                bot.spawn((
+                            pod.spawn((
+                                Node {
+                                    flex_grow: 1.0,
+                                    flex_basis: Val::Px(0.0),
+                                    min_width: Val::Px(0.0),
+                                    height: Val::Percent(100.0),
+                                    flex_direction: FlexDirection::Column,
+                                    justify_content: JustifyContent::Center,
+                                    row_gap: Val::Px(5.0),
+                                    overflow: Overflow::clip(),
+                                    ..default()
+                                },
+                                PickingBehavior::IGNORE,
+                            ))
+                            .with_children(|em_grid| {
+                                for pair in os_core::CoachEmote::ALL.chunks(2) {
+                                    em_grid
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                flex_grow: 1.0,
+                                                flex_basis: Val::Px(0.0),
+                                                flex_direction: FlexDirection::Row,
+                                                column_gap: Val::Px(5.0),
+                                                ..default()
+                                            },
+                                            PickingBehavior::IGNORE,
+                                        ))
+                                        .with_children(|row| {
+                                            for &emote in pair {
+                                                let accent = match emote {
+                                                    os_core::CoachEmote::Point => ACCENT_CLUB,
+                                                    os_core::CoachEmote::Taunt => ACCENT_GOLD,
+                                                    os_core::CoachEmote::Frustrated => ACCENT_RIVAL,
+                                                    os_core::CoachEmote::Cheer => ACCENT_EMERALD,
+                                                };
+                                                row.spawn((
+                                                    Button,
+                                                    Node {
+                                                        flex_grow: 1.0,
+                                                        flex_basis: Val::Px(0.0),
+                                                        min_width: Val::Px(0.0),
+                                                        height: Val::Percent(100.0),
+                                                        padding: UiRect::axes(Val::Px(4.0), Val::Px(2.0)),
+                                                        border: UiRect::bottom(Val::Px(2.0)),
+                                                        justify_content: JustifyContent::Center,
+                                                        align_items: AlignItems::Center,
+                                                        overflow: Overflow::clip(),
+                                                        ..default()
+                                                    },
+                                                    BackgroundColor(AHTEN_CARD),
+                                                    BorderColor(accent),
+                                                    UiHoverColors {
+                                                        base_bg: AHTEN_CARD,
+                                                        hover_bg: AHTEN_CARD_HOVER,
+                                                        base_border: accent,
+                                                        hover_border: PAPER_BG,
+                                                    },
+                                                    CoachEmoteBtn(emote),
+                                                ))
+                                                .with_child((
+                                                    Text::new(emote.short_badge()),
+                                                    txt(&fonts.bold, 11.0),
+                                                    TextColor(AHTEN_INK),
+                                                ));
+                                            }
+                                        });
+                                }
+                            });
+                        });
+
+                    // Active Tactic countdown strip (hidden when idle)
+                    pod_col
+                        .spawn((
+                            Node {
+                                width: Val::Percent(100.0),
+                                display: Display::None,
+                                padding: UiRect::axes(Val::Px(7.0), Val::Px(3.0)),
+                                flex_direction: FlexDirection::Row,
+                                align_items: AlignItems::Center,
+                                justify_content: JustifyContent::Center,
+                                overflow: Overflow::clip(),
+                                ..default()
+                            },
+                            BackgroundColor(AHTEN_SURFACE),
+                            PickingBehavior::IGNORE,
+                            ActiveTacticsBanner,
+                        ))
+                        .with_child((
+                            Text::new(""),
+                            txt(&fonts.bold, 10.5),
+                            TextColor(ACCENT_GOLD),
+                            CoachStatusText,
+                        ));
+                });
+
+                // 3B. Center Horizontal Coach Tactic Hand
+                dock.spawn((
                     Node {
+                        flex_grow: 1.0,
+                        flex_basis: Val::Px(0.0),
+                        min_width: Val::Px(0.0),
+                        height: Val::Percent(100.0),
                         flex_direction: FlexDirection::Row,
-                        justify_content: JustifyContent::Center,
-                        align_items: AlignItems::Center,
+                        align_items: AlignItems::Stretch,
                         column_gap: Val::Px(10.0),
+                        overflow: Overflow::clip(),
                         ..default()
                     },
                     PickingBehavior::IGNORE,
                     HandDockContainer,
                 ));
 
-                // Right: Undo + Bold Slanted KICKOFF Trigger
-                bot.spawn((
+                // 3C. Right Squad Focus Strips + Undo / Commit CTA
+                dock.spawn((
                     Node {
-                        flex_direction: FlexDirection::Column,
-                        justify_content: JustifyContent::Center,
-                        align_items: AlignItems::Center,
-                        row_gap: Val::Px(6.0),
-                        margin: UiRect::left(Val::Px(4.0)),
+                        width: Val::Px(474.0),
+                        flex_shrink: 0.0,
+                        height: Val::Percent(100.0),
+                        flex_direction: FlexDirection::Row,
+                        align_items: AlignItems::Stretch,
+                        column_gap: Val::Px(12.0),
+                        overflow: Overflow::clip(),
                         ..default()
                     },
                     PickingBehavior::IGNORE,
                 ))
-                .with_children(|acts| {
-                    acts.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_CARD,
-                            ACCENT_GOLD,
-                            AHTEN_BORDER,
-                        ))),
+                .with_children(|right| {
+                    right.spawn((
                         Node {
-                            display: Display::None,
-                            padding: UiRect::new(
-                                Val::Px(16.0),
-                                Val::Px(18.0),
-                                Val::Px(6.0),
-                                Val::Px(8.0),
-                            ),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
+                            flex_grow: 1.0,
+                            flex_basis: Val::Px(0.0),
+                            min_width: Val::Px(0.0),
+                            height: Val::Percent(100.0),
+                            flex_direction: FlexDirection::Column,
+                            justify_content: JustifyContent::SpaceBetween,
+                            row_gap: Val::Px(4.0),
+                            overflow: Overflow::clip(),
                             ..default()
                         },
-                        UiHoverMat {
-                            base_fill: AHTEN_CARD,
-                            hover_fill: ACCENT_GOLD,
-                            base_border: AHTEN_BORDER,
-                            hover_border: PAPER_BG,
-                        },
-                        UndoBtn,
-                    ))
-                    .with_child((
-                        Text::new("UNDO"),
-                        txt(&fonts.bold, 11.5),
-                        TextColor(AHTEN_INK),
+                        PickingBehavior::IGNORE,
+                        FocusOrdersContainer,
                     ));
 
-                    acts.spawn((
-                        Button,
-                        MaterialNode(
-                            ui_mats.add(strike_btn_material(CTA_BG, ACCENT_GOLD, PAPER_BG)),
-                        ),
-                        Node {
-                            width: Val::Px(156.0),
-                            height: Val::Px(58.0),
-                            padding: UiRect::new(
-                                Val::Px(14.0),
-                                Val::Px(16.0),
-                                Val::Px(4.0),
-                                Val::Px(8.0),
-                            ),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        CommitBtn,
-                    ))
-                    .with_children(|cb| {
-                        cb.spawn((
+                    right
+                        .spawn((
                             Node {
+                                width: Val::Px(150.0),
+                                flex_shrink: 0.0,
+                                height: Val::Percent(100.0),
                                 flex_direction: FlexDirection::Column,
-                                align_items: AlignItems::Center,
+                                justify_content: JustifyContent::Center,
+                                row_gap: Val::Px(6.0),
+                                overflow: Overflow::clip(),
                                 ..default()
                             },
                             PickingBehavior::IGNORE,
                         ))
-                        .with_children(|col| {
-                            col.spawn((
+                        .with_children(|acts| {
+                            acts.spawn((
+                                Button,
+                                MaterialNode(ui_mats.add(strike_btn_material(
+                                    AHTEN_CARD,
+                                    ACCENT_GOLD,
+                                    AHTEN_BORDER,
+                                ))),
                                 Node {
+                                    width: Val::Percent(100.0),
+                                    height: Val::Px(32.0),
+                                    flex_shrink: 0.0,
                                     display: Display::None,
+                                    padding: UiRect::axes(Val::Px(8.0), Val::Px(4.0)),
+                                    justify_content: JustifyContent::Center,
+                                    align_items: AlignItems::Center,
+                                    overflow: Overflow::clip(),
                                     ..default()
                                 },
-                                CommitBtnLead,
+                                UiHoverMat {
+                                    base_fill: AHTEN_CARD,
+                                    hover_fill: ACCENT_GOLD,
+                                    base_border: AHTEN_BORDER,
+                                    hover_border: PAPER_BG,
+                                },
+                                UndoBtn,
+                            ))
+                            .with_child((
+                                Text::new("UNDO"),
+                                txt(&fonts.bold, 11.5),
+                                TextColor(AHTEN_INK),
                             ));
-                            col.spawn((
-                                Text::new("KICKOFF!"),
-                                txt(&fonts.display, 23.0),
-                                TextColor(CTA_TEXT),
-                                CommitBtnText,
-                            ));
+
+                            acts.spawn((
+                                Button,
+                                MaterialNode(ui_mats.add(strike_btn_material(
+                                    CTA_BG,
+                                    ACCENT_GOLD,
+                                    PAPER_BG,
+                                ))),
+                                Node {
+                                    width: Val::Percent(100.0),
+                                    flex_grow: 1.0,
+                                    flex_basis: Val::Px(0.0),
+                                    min_height: Val::Px(0.0),
+                                    padding: UiRect::axes(Val::Px(10.0), Val::Px(4.0)),
+                                    justify_content: JustifyContent::Center,
+                                    align_items: AlignItems::Center,
+                                    overflow: Overflow::clip(),
+                                    ..default()
+                                },
+                                CommitBtn,
+                            ))
+                            .with_children(|cb| {
+                                cb.spawn((
+                                    Node {
+                                        flex_direction: FlexDirection::Column,
+                                        align_items: AlignItems::Center,
+                                        ..default()
+                                    },
+                                    PickingBehavior::IGNORE,
+                                ))
+                                .with_children(|col| {
+                                    col.spawn((
+                                        Node {
+                                            display: Display::None,
+                                            ..default()
+                                        },
+                                        CommitBtnLead,
+                                    ));
+                                    col.spawn((
+                                        Text::new("KICKOFF!"),
+                                        txt(&fonts.display, 20.0),
+                                        TextColor(CTA_TEXT),
+                                        CommitBtnText,
+                                    ));
+                                });
+                            });
                         });
-                    });
                 });
             });
         });
@@ -939,19 +1131,19 @@ pub(super) fn spawn_striker_chip(
             Button,
             ImageNode::new(wing_plate),
             Node {
-                width: Val::Px(126.0),
-                height: Val::Px(52.0),
-                margin: UiRect::top(Val::Px(6.0)),
+                width: Val::Px(114.0),
+                height: Val::Px(50.0),
+                margin: UiRect::top(Val::Px(1.0)),
                 padding: UiRect::new(
-                    Val::Px(if is_left { 14.0 } else { 9.0 }),
-                    Val::Px(if is_left { 9.0 } else { 14.0 }),
-                    Val::Px(6.0),
-                    Val::Px(6.0),
+                    Val::Px(if is_left { 10.0 } else { 7.0 }),
+                    Val::Px(if is_left { 7.0 } else { 10.0 }),
+                    Val::Px(5.0),
+                    Val::Px(5.0),
                 ),
                 flex_direction: FlexDirection::Row,
                 align_items: AlignItems::Center,
                 justify_content: JustifyContent::SpaceBetween,
-                column_gap: Val::Px(5.0),
+                column_gap: Val::Px(3.0),
                 ..default()
             },
             UiHoverTint {
@@ -964,8 +1156,8 @@ pub(super) fn spawn_striker_chip(
             let spawn_portrait = |p: &mut ChildBuilder| {
                 p.spawn((
                     Node {
-                        width: Val::Px(42.0),
-                        height: Val::Px(44.0),
+                        width: Val::Px(36.0),
+                        height: Val::Px(40.0),
                         ..default()
                     },
                     PickingBehavior::IGNORE,
@@ -974,9 +1166,9 @@ pub(super) fn spawn_striker_chip(
                     pf.spawn((
                         ImageNode::new(pixel_assets.striker_bust_hd(st.id)),
                         Node {
-                            width: Val::Px(44.0),
-                            height: Val::Px(44.0),
-                            margin: UiRect::top(Val::Px(-10.0)),
+                            width: Val::Px(38.0),
+                            height: Val::Px(38.0),
+                            margin: UiRect::top(Val::Px(-2.0)),
                             ..default()
                         },
                         SlotPortraitImg { team, role },
@@ -989,8 +1181,8 @@ pub(super) fn spawn_striker_chip(
                             bottom: Val::Px(0.0),
                             left: if is_left { Val::Px(-2.0) } else { Val::Auto },
                             right: if is_left { Val::Auto } else { Val::Px(-2.0) },
-                            width: Val::Px(14.0),
-                            height: Val::Px(14.0),
+                            width: Val::Px(13.0),
+                            height: Val::Px(13.0),
                             justify_content: JustifyContent::Center,
                             align_items: AlignItems::Center,
                             ..default()
@@ -1000,8 +1192,8 @@ pub(super) fn spawn_striker_chip(
                     .with_child((
                         ImageNode::new(pixel_assets.role_icon(role)),
                         Node {
-                            width: Val::Px(12.0),
-                            height: Val::Px(12.0),
+                            width: Val::Px(11.0),
+                            height: Val::Px(11.0),
                             ..default()
                         },
                     ));
@@ -1011,9 +1203,9 @@ pub(super) fn spawn_striker_chip(
                         Node {
                             position_type: PositionType::Absolute,
                             left: Val::Px(0.0),
-                            top: Val::Px(-4.0),
-                            width: Val::Px(46.0),
-                            height: Val::Px(46.0),
+                            top: Val::Px(-2.0),
+                            width: Val::Px(38.0),
+                            height: Val::Px(40.0),
                             display: Display::None,
                             justify_content: JustifyContent::Center,
                             align_items: AlignItems::Center,
@@ -1024,7 +1216,7 @@ pub(super) fn spawn_striker_chip(
                     ))
                     .with_child((
                         Text::new("20"),
-                        txt(&fonts.display, 18.0),
+                        txt(&fonts.display, 16.0),
                         TextColor(Color::srgb(1.0, 0.34, 0.46)),
                         SlotKoTimerText { team, role },
                     ));
@@ -1033,9 +1225,9 @@ pub(super) fn spawn_striker_chip(
 
             let spawn_bars = |p: &mut ChildBuilder| {
                 p.spawn(Node {
-                    width: Val::Px(58.0),
+                    width: Val::Px(55.0),
                     flex_direction: FlexDirection::Column,
-                    row_gap: Val::Px(3.5),
+                    row_gap: Val::Px(3.0),
                     ..default()
                 })
                 .with_children(|col| {
@@ -1048,13 +1240,13 @@ pub(super) fn spawn_striker_chip(
                         } else {
                             JustifyContent::FlexEnd
                         },
-                        column_gap: Val::Px(3.0),
+                        column_gap: Val::Px(2.0),
                         ..default()
                     })
                     .with_children(|top_row| {
                         top_row.spawn((
                             Text::new(st.name.to_uppercase()),
-                            txt(&fonts.display, 10.0),
+                            txt(&fonts.display, 9.0),
                             TextColor(AHTEN_INK),
                             SlotNameText { team, role },
                         ));

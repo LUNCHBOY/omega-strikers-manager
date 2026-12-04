@@ -297,51 +297,6 @@ pub(super) fn draw_lab_blueprint_and_hitboxes(
                             );
                         }
                     }
-                    CardEffect::BlinkAndShoot { .. } => {
-                        let max_warp = 340.0 * mob_mult;
-                        let delta = editor.lab_aim_pos - caster.pos;
-                        let warp_pt = if delta.length() > max_warp {
-                            caster.pos + aim_dir * max_warp
-                        } else {
-                            editor.lab_aim_pos
-                        };
-                        gizmos.line_2d(caster_wp, vp.to_world(warp_pt), sub_col);
-                        gizmos.circle_2d(
-                            Isometry2d::from_translation(vp.to_world(warp_pt)),
-                            caster_rad * s,
-                            sub_col,
-                        );
-                        draw_oriented_box_gizmo(
-                            gizmos,
-                            vp,
-                            warp_pt,
-                            aim_dir,
-                            645.0,
-                            15.0,
-                            hitbox_col,
-                        );
-                    }
-                    CardEffect::SpawnCreation { radius, .. } => {
-                        let delta = editor.lab_aim_pos - caster.pos;
-                        let pt = if delta.length() > 360.0 {
-                            caster.pos + aim_dir * 360.0
-                        } else {
-                            editor.lab_aim_pos
-                        };
-                        gizmos.circle_2d(
-                            Isometry2d::from_translation(vp.to_world(pt)),
-                            *radius * s,
-                            hitbox_col,
-                        );
-                    }
-                    CardEffect::SpawnTofuDish { .. } => {
-                        let pt = caster.pos + aim_dir * raw_aim.length().min(280.0);
-                        gizmos.circle_2d(
-                            Isometry2d::from_translation(vp.to_world(pt)),
-                            28.0 * s,
-                            hitbox_col,
-                        );
-                    }
                     CardEffect::ThrowSoondubu {
                         range,
                         bowl_radius,
@@ -391,6 +346,8 @@ pub(super) fn draw_lab_blueprint_and_hitboxes(
                     CardEffect::Blueprint(bp) => {
                         if let Some(ref proj) = bp.projectile {
                             let travel = proj.speed * proj.lifetime;
+                            let eff_rad = proj.radius
+                                + proj.scale_radius_per_swarm * (caster.swarm_stacks as f32);
                             let n = proj.count.max(1);
                             for k in 0..n {
                                 let frac = if n == 1 {
@@ -406,10 +363,24 @@ pub(super) fn draw_lab_blueprint_and_hitboxes(
                                     caster.pos + pdir * 16.0,
                                     pdir,
                                     travel,
-                                    proj.radius,
+                                    eff_rad,
                                     hitbox_col,
                                 );
                             }
+                        }
+                        if bp.swarm_release_aoe_radius > 0.0 {
+                            gizmos.circle_2d(
+                                Isometry2d::from_translation(caster_wp),
+                                bp.swarm_release_aoe_radius * s,
+                                hitbox_col,
+                            );
+                        }
+                        if bp.stop_core_on_cast {
+                            gizmos.circle_2d(
+                                Isometry2d::from_translation(vp.to_world(arena.core.pos)),
+                                88.0 * s,
+                                hitbox_col,
+                            );
                         }
                         if let Some(ref melee) = bp.melee {
                             if melee.is_radial {
@@ -418,6 +389,26 @@ pub(super) fn draw_lab_blueprint_and_hitboxes(
                                     melee.range * s,
                                     hitbox_col,
                                 );
+                                if melee.edge_sweetspot_dmg_mult > 1.0 {
+                                    gizmos.circle_2d(
+                                        Isometry2d::from_translation(vp.to_world(caster.pos)),
+                                        melee.range * 0.56 * s,
+                                        hitbox_col,
+                                    );
+                                }
+                            } else if melee.alternating_lateral_offset > 0.0 {
+                                let perp = Vec2::new(-aim_dir.y, aim_dir.x);
+                                for sign in [1.0_f32, -1.0_f32] {
+                                    draw_oriented_box_gizmo(
+                                        gizmos,
+                                        vp,
+                                        caster.pos + perp * (melee.alternating_lateral_offset * sign),
+                                        aim_dir,
+                                        melee.range,
+                                        melee.half_width,
+                                        hitbox_col,
+                                    );
+                                }
                             } else {
                                 draw_oriented_box_gizmo(
                                     gizmos,
@@ -441,18 +432,39 @@ pub(super) fn draw_lab_blueprint_and_hitboxes(
                                 hitbox_col,
                             );
                         }
-                        if let Some(ref spawn) = bp.spawn {
-                            let pt = caster.pos + aim_dir * raw_aim.length().min(spawn.range);
+                        if let Some(ref leap) = bp.leap {
+                            let pt = caster.pos + aim_dir * raw_aim.length().min(leap.range);
                             gizmos.circle_2d(
                                 Isometry2d::from_translation(vp.to_world(pt)),
-                                spawn.radius.max(20.0) * s,
+                                leap.radius.max(32.0) * s,
                                 hitbox_col,
                             );
+                        }
+                        if let Some(ref spawn) = bp.spawn {
+                            if spawn.bracket_fortress {
+                                for bpos in os_core::blueprint::tofu_fortress_bracket_positions(
+                                    caster.pos,
+                                    aim_dir,
+                                ) {
+                                    gizmos.circle_2d(
+                                        Isometry2d::from_translation(vp.to_world(bpos)),
+                                        spawn.radius.max(20.0) * s,
+                                        hitbox_col,
+                                    );
+                                }
+                            } else {
+                                let pt = caster.pos + aim_dir * raw_aim.length().min(spawn.range);
+                                gizmos.circle_2d(
+                                    Isometry2d::from_translation(vp.to_world(pt)),
+                                    spawn.radius.max(20.0) * s,
+                                    hitbox_col,
+                                );
+                            }
                         }
                     }
                     CardEffect::SpawnButterflies { count, .. } => {
                         let n = (*count).max(1);
-                        let travel = 560.0 * 1.45;
+                        let travel = 1320.0 * 0.70;
                         for k in 0..n {
                             let frac = if n == 1 {
                                 0.0

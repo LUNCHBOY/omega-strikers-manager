@@ -67,12 +67,21 @@ pub(super) fn strike_core_raw(
     let has_overclock = arena.strikers[striker_idx].has_awakening(AwakeningId::CoreOverclock);
     let has_curve = arena.strikers[striker_idx].has_awakening(AwakeningId::CurvedTrajectory);
     let mut effective_speed = speed;
+    if arena.strikers[striker_idx].last_cast_upgraded {
+        effective_speed *= 1.10;
+    }
     if let Some(pt) = arena.point_tactic(striker_team) {
-        if matches!(
-            pt.card_id,
-            crate::cards::CardId::TacticalPress | crate::cards::CardId::PowerPlay
-        ) {
-            effective_speed *= 1.10;
+        match pt.card_id {
+            crate::cards::CardId::TacticalPress | crate::cards::CardId::PowerPlay => {
+                effective_speed *= 1.10;
+            }
+            crate::cards::CardId::CoachBreakaway => {
+                effective_speed *= 1.14;
+            }
+            crate::cards::CardId::DuoTwinBlitz | crate::cards::CardId::DuoCrossfireVolley => {
+                effective_speed *= 1.15;
+            }
+            _ => {}
         }
     }
 
@@ -143,9 +152,17 @@ pub(super) fn strike_core_raw(
 
     let cleared_possession =
         norm_dir.x * striker_team.forward_x() > 0.22 && effective_speed >= 250.0;
+    let prev_ally_slot = arena
+        .core
+        .last_touched_by
+        .filter(|&(t, sl)| t == striker_team && sl != striker_role)
+        .map(|(_, sl)| sl);
     arena
         .core
         .record_touch(striker_team, striker_role, cleared_possession);
+    if let Some(prev_slot) = prev_ally_slot {
+        try_trigger_pair_bond(arena, striker_team, striker_role, prev_slot, step_num, events);
+    }
 
     let clamped_speed = (effective_speed * if arena.overtime_active { 1.22 } else { 1.0 })
         .min(phys.max_core_speed);
@@ -247,6 +264,81 @@ pub fn execute_melee_with_mod(
 }
 
 #[allow(clippy::too_many_arguments)]
+pub fn execute_melee_with_mod_at_origin(
+    arena: &mut ArenaState,
+    caster_idx: usize,
+    origin: Vec2,
+    dir: Vec2,
+    range: f32,
+    half_width: f32,
+    damage: f32,
+    knockback: f32,
+    core_speed: f32,
+    is_radial: bool,
+    strike_mod: StrikeMod,
+    step_num: u32,
+    events: &mut Vec<SimEvent>,
+) -> bool {
+    let mut hit_enemies = [false; 12];
+    let mut hit_core = false;
+    execute_melee_with_mod_from_origin(
+        arena,
+        caster_idx,
+        origin,
+        dir,
+        range,
+        half_width,
+        damage,
+        knockback,
+        core_speed,
+        is_radial,
+        strike_mod,
+        &mut hit_enemies,
+        &mut hit_core,
+        step_num,
+        events,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn execute_melee_counting_hits(
+    arena: &mut ArenaState,
+    caster_idx: usize,
+    dir: Vec2,
+    range: f32,
+    half_width: f32,
+    damage: f32,
+    knockback: f32,
+    core_speed: f32,
+    is_radial: bool,
+    strike_mod: StrikeMod,
+    step_num: u32,
+    events: &mut Vec<SimEvent>,
+) -> u32 {
+    let origin = arena.strikers[caster_idx].pos;
+    let mut hit_enemies = [false; 12];
+    let mut hit_core = false;
+    let _ = execute_melee_with_mod_from_origin(
+        arena,
+        caster_idx,
+        origin,
+        dir,
+        range,
+        half_width,
+        damage,
+        knockback,
+        core_speed,
+        is_radial,
+        strike_mod,
+        &mut hit_enemies,
+        &mut hit_core,
+        step_num,
+        events,
+    );
+    hit_enemies.iter().filter(|&&h| h).count() as u32 + if hit_core { 1 } else { 0 }
+}
+
+#[allow(clippy::too_many_arguments)]
 pub(super) fn execute_melee_with_mod_from_origin(
     arena: &mut ArenaState,
     caster_idx: usize,
@@ -301,10 +393,14 @@ pub(super) fn execute_melee_with_mod_from_origin(
     let hits = strike_mod.hits.max(1);
     let mut any_enemy_hit = false;
     let mut hit_burned_enemy = false;
+    let mut sweetspot_hit = false;
+    let eff_lifesteal = strike_mod.lifesteal + strike_mod.blood_rage_lifesteal_max * caster_missing;
 
     for i in 0..arena.strikers.len() {
         if arena.strikers[i].team == caster_team
             || arena.strikers[i].is_ko()
+            || arena.strikers[i].is_untargetable()
+            || arena.strikers[i].airborne_height() > 24.0
             || (i < already_hit_enemies.len() && already_hit_enemies[i])
         {
             continue;
@@ -352,12 +448,26 @@ pub(super) fn execute_melee_with_mod_from_origin(
             mod_mult += strike_mod.missing_hp_mult * caster_missing;
         }
 
+        let mut dmg_mult = mod_mult;
+        if is_radial && strike_mod.edge_sweetspot_dmg_mult > 1.0 && dist_to_enemy >= range * 0.56 {
+            dmg_mult *= strike_mod.edge_sweetspot_dmg_mult;
+        }
+        let mut kb_mult = mod_mult;
+        if strike_mod.blood_rage_kb_mult > 0.0 {
+            kb_mult *= 1.0 + strike_mod.blood_rage_kb_mult * caster_missing;
+        }
+        let in_close_sweetspot =
+            strike_mod.close_sweetspot_dist > 0.0 && dist_to_enemy <= strike_mod.close_sweetspot_dist;
+        if in_close_sweetspot && strike_mod.close_sweetspot_kb_mult > 1.0 {
+            kb_mult *= strike_mod.close_sweetspot_kb_mult;
+        }
+
         let target_burn = arena.strikers[i].status_stacks(StatusKind::Burn);
         let mut landed_this_enemy = false;
         let mut total_enemy_dmg = 0.0_f32;
         for h in 0..hits {
             let caster_combo = arena.strikers[caster_idx].combo_hits as f32;
-            let hit_dmg = damage * mod_mult
+            let hit_dmg = damage * dmg_mult
                 + if h == 0 {
                     target_burn * strike_mod.bonus_dmg_per_burn
                         + caster_slayer * strike_mod.per_slayer_dmg
@@ -368,7 +478,7 @@ pub(super) fn execute_melee_with_mod_from_origin(
                 }
                 + caster_combo * strike_mod.bonus_dmg_per_combo;
             let hit_kb = if h + 1 == hits {
-                knockback * mod_mult
+                knockback * kb_mult
                     + target_burn * strike_mod.bonus_kb_per_burn
                     + caster_slayer * strike_mod.per_slayer_kb
                     + caster_guard * (strike_mod.guard_dmg_scale * 0.8)
@@ -389,6 +499,9 @@ pub(super) fn execute_melee_with_mod_from_origin(
             ) {
                 landed_this_enemy = true;
                 any_enemy_hit = true;
+                if in_close_sweetspot {
+                    sweetspot_hit = true;
+                }
                 total_enemy_dmg += hit_dmg * pow_mult;
                 if strike_mod.burn_on_hit > 0.0 {
                     arena.strikers[i].add_burn(strike_mod.burn_on_hit, 5.0);
@@ -427,11 +540,37 @@ pub(super) fn execute_melee_with_mod_from_origin(
                 arena.strikers[caster_idx].stamina =
                     (arena.strikers[caster_idx].stamina + d * 0.6).min(max_stam);
             }
-            if strike_mod.lifesteal > 0.0 {
-                let heal = total_enemy_dmg * strike_mod.lifesteal;
+            if eff_lifesteal > 0.0 {
+                let heal = total_enemy_dmg * eff_lifesteal;
                 let max_stag = arena.strikers[caster_idx].derived().max_stagger;
                 arena.strikers[caster_idx].stagger =
                     (arena.strikers[caster_idx].stagger + heal).min(max_stag);
+            }
+            if strike_mod.stun_on_hit > 0.0
+                && !arena.strikers[i].has_status(StatusKind::StatusImmune)
+                && !arena.strikers[i].has_status(StatusKind::Unstoppable)
+            {
+                arena.strikers[i].hitstun_timer =
+                    arena.strikers[i].hitstun_timer.max(strike_mod.stun_on_hit);
+                let _ = arena.strikers[i].interrupt_armed_moves();
+            }
+            if strike_mod.shrink_secs > 0.0 {
+                let dur = if arena.strikers[caster_idx].has_awakening(AwakeningId::CursedGround) {
+                    strike_mod.shrink_secs * 1.4
+                } else {
+                    strike_mod.shrink_secs
+                };
+                arena.strikers[i].add_status(StatusKind::Shrunk, dur, 1.0);
+            }
+            if strike_mod.curse_on_hit > 0 {
+                let dur = if arena.strikers[caster_idx].has_awakening(AwakeningId::CursedGround) {
+                    5.5
+                } else {
+                    3.95
+                };
+                let mut rng = arena.rng_state;
+                arena.strikers[i].add_curse(strike_mod.curse_on_hit, dur, &mut rng);
+                arena.rng_state = rng;
             }
             if strike_mod.grant_extra_slayer_on_ko
                 && arena.strikers[i].has_status(StatusKind::Staggered)
@@ -457,8 +596,43 @@ pub(super) fn execute_melee_with_mod_from_origin(
         }
     }
 
+    let caster_upg_guard = if arena.strikers[caster_idx].last_cast_upgraded {
+        1.20
+    } else {
+        1.0
+    };
     if any_enemy_hit && strike_mod.guard_on_hit > 0.0 {
-        arena.strikers[caster_idx].add_guard(strike_mod.guard_on_hit);
+        arena.strikers[caster_idx].add_guard(strike_mod.guard_on_hit * caster_upg_guard);
+    }
+    if strike_mod.ally_empower_on_hit > 0 {
+        let has_fae = arena.strikers[caster_idx].has_awakening(AwakeningId::FaeBlessing);
+        for a_idx in 0..arena.strikers.len() {
+            if arena.strikers[a_idx].team != caster_team || arena.strikers[a_idx].is_ko() {
+                continue;
+            }
+            if !is_radial && a_idx == caster_idx {
+                continue;
+            }
+            let a_pos = arena.strikers[a_idx].pos;
+            let a_rad = arena.strikers[a_idx].derived().radius;
+            let hit_ally = if is_radial {
+                a_pos.distance(caster_pos) <= range + a_rad
+            } else {
+                distance_point_to_segment(a_pos, caster_pos, end).0 <= half_width + a_rad
+            };
+            if hit_ally {
+                arena.strikers[a_idx].add_treasured_empower(strike_mod.ally_empower_on_hit, 4.9);
+                if has_fae && a_idx != caster_idx {
+                    arena.strikers[a_idx].add_guard(55.0);
+                    let ms = arena.strikers[a_idx].derived().max_stamina;
+                    arena.strikers[a_idx].stamina = (arena.strikers[a_idx].stamina + 8.0).min(ms);
+                    arena.strikers[caster_idx].add_guard(55.0);
+                    let cm = arena.strikers[caster_idx].derived().max_stamina;
+                    arena.strikers[caster_idx].stamina =
+                        (arena.strikers[caster_idx].stamina + 8.0).min(cm);
+                }
+            }
+        }
     }
     if hit_burned_enemy {
         if strike_mod.refund_stam_if_burned > 0.0 {
@@ -478,7 +652,7 @@ pub(super) fn execute_melee_with_mod_from_origin(
         && arena.strikers[caster_idx].combo_hits >= strike_mod.post_combo_threshold
     {
         if strike_mod.post_guard > 0.0 {
-            arena.strikers[caster_idx].add_guard(strike_mod.post_guard);
+            arena.strikers[caster_idx].add_guard(strike_mod.post_guard * caster_upg_guard);
         }
         if strike_mod.post_draw_next > 0 {
             let mut rng_state = arena.rng_state;
@@ -544,15 +718,27 @@ pub(super) fn execute_melee_with_mod_from_origin(
         } else {
             base_strike_dir
         };
+        let eff_core_speed = if strike_mod.close_sweetspot_dist > 0.0
+            && caster_pos.distance(arena.core.pos) <= strike_mod.close_sweetspot_dist
+        {
+            sweetspot_hit = true;
+            core_speed * (1.0 + (strike_mod.close_sweetspot_kb_mult - 1.0).max(0.0) * 0.35)
+        } else {
+            core_speed
+        };
         strike_core_along_attack(
             arena,
             caster_idx,
             strike_dir,
-            core_speed * pow_mult,
+            eff_core_speed * pow_mult,
             10.0,
             step_num,
             events,
         );
+    }
+
+    if sweetspot_hit && strike_mod.unbreakable_on_close_sweetspot > 0 {
+        arena.strikers[caster_idx].add_unbreakable(strike_mod.unbreakable_on_close_sweetspot, 12.0);
     }
 
     let hit_anything = any_enemy_hit || core_hit;

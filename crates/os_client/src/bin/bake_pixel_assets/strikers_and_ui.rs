@@ -888,3 +888,737 @@ pub(super) fn bake_anime_ui_assets(out_dir: &Path) {
     }
 }
 
+const COACH_RAW_DIR: &str =
+    r"C:\Users\daxan\.gemini\antigravity\brain\72fa0c06-51dd-429c-b6ae-ac1348abc9f3";
+
+fn is_coach_chroma_green(p: Rgba<u8>) -> bool {
+    if p[3] < 24 {
+        return true;
+    }
+    let r = p[0] as i32;
+    let g = p[1] as i32;
+    let b = p[2] as i32;
+    g > 85 && (g - r) > 32 && (g - b) > 32
+}
+
+fn is_coach_cyan_tablet(p: Rgba<u8>) -> bool {
+    let r = p[0] as i32;
+    let g = p[1] as i32;
+    let b = p[2] as i32;
+    (b >= (g - 24)) || (b > r + 35 && b >= 85)
+}
+
+fn strip_coach_chroma_green(img: &mut RgbaImage) {
+    let (w, h) = img.dimensions();
+    if w == 0 || h == 0 {
+        return;
+    }
+
+    let mut visited = vec![false; (w * h) as usize];
+    let mut queue = VecDeque::new();
+    let is_edge_bg = |p: Rgba<u8>| -> bool {
+        if p[3] < 24 {
+            return true;
+        }
+        if is_coach_cyan_tablet(p) {
+            return false;
+        }
+        let r = p[0] as i32;
+        let g = p[1] as i32;
+        let b = p[2] as i32;
+        is_coach_chroma_green(p) || (g > 110 && g - r > 22 && g - b > 22)
+    };
+
+    for x in 0..w {
+        for y in [0, h - 1] {
+            let idx = (y * w + x) as usize;
+            if !visited[idx] && is_edge_bg(*img.get_pixel(x, y)) {
+                visited[idx] = true;
+                queue.push_back((x, y));
+            }
+        }
+    }
+    for y in 0..h {
+        for x in [0, w - 1] {
+            let idx = (y * w + x) as usize;
+            if !visited[idx] && is_edge_bg(*img.get_pixel(x, y)) {
+                visited[idx] = true;
+                queue.push_back((x, y));
+            }
+        }
+    }
+
+    while let Some((cx, cy)) = queue.pop_front() {
+        img.put_pixel(cx, cy, TRANSPARENT);
+        for (nx, ny) in [
+            (cx.wrapping_sub(1), cy),
+            (cx + 1, cy),
+            (cx, cy.wrapping_sub(1)),
+            (cx, cy + 1),
+        ] {
+            if nx < w && ny < h {
+                let nidx = (ny * w + nx) as usize;
+                if !visited[nidx] && is_edge_bg(*img.get_pixel(nx, ny)) {
+                    visited[nidx] = true;
+                    queue.push_back((nx, ny));
+                }
+            }
+        }
+    }
+
+    // Enclosed chroma-green holes (legs/arms/hair loops), keeping cyan hologram pixels intact.
+    for p in img.pixels_mut() {
+        if p[3] == 0 {
+            continue;
+        }
+        if is_coach_chroma_green(*p) && !is_coach_cyan_tablet(*p) {
+            *p = TRANSPARENT;
+        }
+    }
+
+    // Two-pass green edge-spill suppression while preserving cyan (b >= g.saturating_sub(24)).
+    for _ in 0..2 {
+        let snap = img.clone();
+        for y in 0..h as i32 {
+            for x in 0..w as i32 {
+                let mut p = *snap.get_pixel(x as u32, y as u32);
+                if p[3] == 0 {
+                    continue;
+                }
+                let near_trans = [(-1, 0), (1, 0), (0, -1), (0, 1)].iter().any(|&(dx, dy)| {
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    nx < 0
+                        || ny < 0
+                        || (nx as u32) >= w
+                        || (ny as u32) >= h
+                        || snap.get_pixel(nx as u32, ny as u32)[3] == 0
+                });
+                if !near_trans {
+                    continue;
+                }
+                let r = p[0] as i32;
+                let g = p[1] as i32;
+                let b = p[2] as i32;
+                if p[2] < p[1].saturating_sub(24) && g > 70 && g - r > 18 && g - b > 18 {
+                    // Kill very greenish fringe next to transparency; de-spill subtle rim pixels.
+                    if g - r > 42 && g - b > 42 && r < 95 && b < 95 {
+                        img.put_pixel(x as u32, y as u32, TRANSPARENT);
+                    } else {
+                        let max_rb = p[0].max(p[2]);
+                        p[1] = p[1].min(max_rb.saturating_add(6));
+                        img.put_pixel(x as u32, y as u32, p);
+                    }
+                }
+            }
+        }
+    }
+
+    for p in img.pixels_mut() {
+        if p[3] < 88 {
+            *p = TRANSPARENT;
+        } else {
+            p[3] = 255;
+        }
+    }
+}
+
+fn find_coach_row_spans(sheet: &RgbaImage, expected: usize) -> Vec<(u32, u32)> {
+    let (w, h) = sheet.dimensions();
+    let mut spans: Vec<(u32, u32)> = Vec::new();
+    for y in 0..h {
+        let mut has_ink = false;
+        for x in 0..w {
+            if !is_coach_chroma_green(*sheet.get_pixel(x, y)) {
+                has_ink = true;
+                break;
+            }
+        }
+        if has_ink {
+            if let Some(last) = spans.last_mut() {
+                if y <= last.1 + 8 {
+                    last.1 = y;
+                    continue;
+                }
+            }
+            spans.push((y, y));
+        }
+    }
+    if spans.len() != expected {
+        return (0..expected)
+            .map(|i| {
+                let ch = h as f32 / expected as f32;
+                let a = (i as f32 * ch).round() as u32;
+                let b = ((i + 1) as f32 * ch).round() as u32;
+                (a, b.clamp(a + 1, h))
+            })
+            .collect();
+    }
+    (0..expected)
+        .map(|i| {
+            let lo = if i == 0 { 0 } else { (spans[i - 1].1 + spans[i].0) / 2 };
+            let hi = if i + 1 == expected {
+                h
+            } else {
+                (spans[i].1 + spans[i + 1].0) / 2
+            };
+            (lo, hi.clamp(lo + 1, h))
+        })
+        .collect()
+}
+
+fn find_coach_col_spans(sheet: &RgbaImage, y0: u32, y1: u32, expected: usize) -> Vec<(u32, u32)> {
+    let w = sheet.width();
+    let mut spans: Vec<(u32, u32)> = Vec::new();
+    for x in 0..w {
+        let mut has_ink = false;
+        for y in y0..y1 {
+            if !is_coach_chroma_green(*sheet.get_pixel(x, y)) {
+                has_ink = true;
+                break;
+            }
+        }
+        if has_ink {
+            if let Some(last) = spans.last_mut() {
+                if x <= last.1 + 8 {
+                    last.1 = x;
+                    continue;
+                }
+            }
+            spans.push((x, x));
+        }
+    }
+    if spans.len() != expected {
+        return (0..expected)
+            .map(|i| {
+                let cw = w as f32 / expected as f32;
+                let a = (i as f32 * cw).round() as u32;
+                let b = ((i + 1) as f32 * cw).round() as u32;
+                (a, b.clamp(a + 1, w))
+            })
+            .collect();
+    }
+    (0..expected)
+        .map(|i| {
+            let lo = if i == 0 { 0 } else { (spans[i - 1].1 + spans[i].0) / 2 };
+            let hi = if i + 1 == expected {
+                w
+            } else {
+                (spans[i].1 + spans[i + 1].0) / 2
+            };
+            (lo, hi.clamp(lo + 1, w))
+        })
+        .collect()
+}
+
+fn opaque_bounds(img: &RgbaImage) -> Option<(u32, u32, u32, u32)> {
+    let (w, h) = img.dimensions();
+    let (mut min_x, mut min_y, mut max_x, mut max_y) = (w, h, 0_u32, 0_u32);
+    let mut any = false;
+    for y in 0..h {
+        for x in 0..w {
+            if img.get_pixel(x, y)[3] >= 128 {
+                min_x = min_x.min(x);
+                min_y = min_y.min(y);
+                max_x = max_x.max(x);
+                max_y = max_y.max(y);
+                any = true;
+            }
+        }
+    }
+    if any && max_x >= min_x && max_y >= min_y {
+        Some((min_x, min_y, max_x, max_y))
+    } else {
+        None
+    }
+}
+
+fn render_coach_cell_128(src: &RgbaImage, bounds: (u32, u32, u32, u32), scale: f32) -> RgbaImage {
+    let (min_x, min_y, max_x, max_y) = bounds;
+    let cw = (max_x - min_x + 1) as f32;
+    let ch = (max_y - min_y + 1) as f32;
+    let dst_w = (cw * scale).round().clamp(8.0, 124.0) as u32;
+    let dst_h = (ch * scale).round().clamp(8.0, 112.0) as u32;
+
+    // Anchor feet centroid near x=64 so idle/walk/command/emote poses stay planted over the shadow.
+    let foot_y0 = min_y + ((ch * 0.85) as u32).min(max_y - min_y);
+    let mut foot_sum_x = 0_u64;
+    let mut foot_cnt = 0_u64;
+    for y in foot_y0..=max_y {
+        for x in min_x..=max_x {
+            if src.get_pixel(x, y)[3] >= 128 {
+                foot_sum_x += (x - min_x) as u64;
+                foot_cnt += 1;
+            }
+        }
+    }
+    let foot_cx_dst = if foot_cnt > 0 {
+        ((foot_sum_x as f32 / foot_cnt as f32) * scale).round() as i32
+    } else {
+        dst_w as i32 / 2
+    };
+    let off_x = (64 - foot_cx_dst).clamp(2, (126_i32 - dst_w as i32).max(2)) as u32;
+    let target_foot_y = 114_u32;
+    let off_y = target_foot_y.saturating_sub(dst_h);
+
+    let (w, h) = src.dimensions();
+    let mut frame = RgbaImage::new(128, 128);
+    for dy in 0..dst_h {
+        for dx in 0..dst_w {
+            let sx0 = min_x + ((dx as f32 / dst_w as f32) * cw) as u32;
+            let sy0 = min_y + ((dy as f32 / dst_h as f32) * ch) as u32;
+            let sx1 =
+                (min_x + (((dx + 1) as f32 / dst_w as f32) * cw).ceil() as u32).min(max_x + 1);
+            let sy1 =
+                (min_y + (((dy + 1) as f32 / dst_h as f32) * ch).ceil() as u32).min(max_y + 1);
+
+            let (mut r_sum, mut g_sum, mut b_sum, mut cnt, mut total) = (0u32, 0u32, 0u32, 0u32, 0u32);
+            for sy in sy0..sy1.max(sy0 + 1) {
+                for sx in sx0..sx1.max(sx0 + 1) {
+                    total += 1;
+                    let p = *src.get_pixel(sx.min(w - 1), sy.min(h - 1));
+                    if p[3] >= 128 {
+                        r_sum += p[0] as u32;
+                        g_sum += p[1] as u32;
+                        b_sum += p[2] as u32;
+                        cnt += 1;
+                    }
+                }
+            }
+            if cnt * 2 >= total.max(1) && cnt > 0 {
+                let px = off_x + dx;
+                let py = off_y + dy;
+                if px < 128 && py < 128 {
+                    frame.put_pixel(
+                        px,
+                        py,
+                        Rgba([
+                            (r_sum / cnt) as u8,
+                            (g_sum / cnt) as u8,
+                            (b_sum / cnt) as u8,
+                            255,
+                        ]),
+                    );
+                }
+            }
+        }
+    }
+    apply_outline(&mut frame);
+    add_ground_shadow(&mut frame, 26, 116);
+    frame
+}
+
+fn bake_coach_sheet(top_raw_path: &Path, emote_raw_path: &Path, out_path: &Path) {
+    let top_raw = image::ImageReader::open(top_raw_path)
+        .unwrap_or_else(|e| panic!("failed to open {:?}: {}", top_raw_path, e))
+        .with_guessed_format()
+        .expect("guess format")
+        .decode()
+        .expect("decode coach top sheet")
+        .to_rgba8();
+
+    let top_row_spans = find_coach_row_spans(&top_raw, 3);
+    let mut top_cells: Vec<(RgbaImage, (u32, u32, u32, u32))> = Vec::with_capacity(12);
+    let mut idle_heights: Vec<f32> = Vec::new();
+    let mut top_max_w = 1.0_f32;
+    let mut top_max_h = 1.0_f32;
+
+    for (r, &(y0, y1)) in top_row_spans.iter().enumerate() {
+        let col_spans = find_coach_col_spans(&top_raw, y0, y1, 4);
+        for &(x0, x1) in &col_spans {
+            let mut cell = image::imageops::crop_imm(&top_raw, x0, y0, x1 - x0, y1 - y0).to_image();
+            strip_coach_chroma_green(&mut cell);
+            let bounds = opaque_bounds(&cell).unwrap_or((0, 0, cell.width() - 1, cell.height() - 1));
+            let cw = (bounds.2 - bounds.0 + 1) as f32;
+            let ch = (bounds.3 - bounds.1 + 1) as f32;
+            top_max_w = top_max_w.max(cw);
+            top_max_h = top_max_h.max(ch);
+            if r == 0 {
+                idle_heights.push(ch);
+            }
+            top_cells.push((cell, bounds));
+        }
+    }
+
+    idle_heights.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let median_idle_h = idle_heights[idle_heights.len() / 2].max(1.0);
+    // Target ~98px body height before outline (~100px outlined) matching Striker standing height,
+    // while ensuring wide pointing frames never clip past 122px cell width.
+    let top_scale = (98.0 / median_idle_h)
+        .min(120.0 / top_max_w)
+        .min(108.0 / top_max_h);
+    let row0_standing_h = median_idle_h * top_scale;
+
+    // Decode 4x4 emote sheet (Rows 3..6: Point, Taunt, Frustrated, Cheer)
+    let emote_raw = image::ImageReader::open(emote_raw_path)
+        .unwrap_or_else(|e| panic!("failed to open {:?}: {}", emote_raw_path, e))
+        .with_guessed_format()
+        .expect("guess format")
+        .decode()
+        .expect("decode coach emote sheet")
+        .to_rgba8();
+
+    let emote_row_spans = find_coach_row_spans(&emote_raw, 4);
+    let mut emote_cells: Vec<(RgbaImage, (u32, u32, u32, u32))> = Vec::with_capacity(16);
+    let mut emote_standing_heights: Vec<f32> = Vec::new();
+    let mut emote_max_w = 1.0_f32;
+    let mut emote_max_h = 1.0_f32;
+
+    for (r, &(y0, y1)) in emote_row_spans.iter().enumerate() {
+        let col_spans = find_coach_col_spans(&emote_raw, y0, y1, 4);
+        for (c, &(x0, x1)) in col_spans.iter().enumerate() {
+            let mut cell = image::imageops::crop_imm(&emote_raw, x0, y0, x1 - x0, y1 - y0).to_image();
+            strip_coach_chroma_green(&mut cell);
+            let bounds = opaque_bounds(&cell).unwrap_or((0, 0, cell.width() - 1, cell.height() - 1));
+            let cw = (bounds.2 - bounds.0 + 1) as f32;
+            let ch = (bounds.3 - bounds.1 + 1) as f32;
+            emote_max_w = emote_max_w.max(cw);
+            emote_max_h = emote_max_h.max(ch);
+            // Measure standing height from upright standing emote frames (Taunt row + Point cols 1..3)
+            if r == 1 || (r == 0 && c >= 1) {
+                emote_standing_heights.push(ch);
+            }
+            emote_cells.push((cell, bounds));
+        }
+    }
+
+    emote_standing_heights.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let median_emote_h = emote_standing_heights[emote_standing_heights.len() / 2].max(1.0);
+    let emote_scale = (row0_standing_h / median_emote_h)
+        .min(122.0 / emote_max_w)
+        .min(112.0 / emote_max_h);
+
+    let mut out_sheet = RgbaImage::new(512, 896);
+    for (idx, (cell, bounds)) in top_cells.into_iter().enumerate() {
+        let col = (idx % 4) as u32;
+        let row = (idx / 4) as u32;
+        let frame = render_coach_cell_128(&cell, bounds, top_scale);
+        image::imageops::replace(&mut out_sheet, &frame, (col * 128) as i64, (row * 128) as i64);
+    }
+    for (idx, (cell, bounds)) in emote_cells.into_iter().enumerate() {
+        let col = (idx % 4) as u32;
+        let row = 3 + (idx / 4) as u32;
+        let frame = render_coach_cell_128(&cell, bounds, emote_scale);
+        image::imageops::replace(&mut out_sheet, &frame, (col * 128) as i64, (row * 128) as i64);
+    }
+    out_sheet.save(out_path).expect("save baked 4x7 coach sheet");
+    println!(
+        "Saved {:?} (512x896, top_scale={:.4}, emote_scale={:.4}, row0_h={:.1})",
+        out_path, top_scale, emote_scale, row0_standing_h
+    );
+}
+
+fn strip_bubble_perimeter_green(img: &mut RgbaImage) {
+    let (w, h) = img.dimensions();
+    if w == 0 || h == 0 {
+        return;
+    }
+
+    let is_outer_green = |p: Rgba<u8>| -> bool {
+        if p[3] < 24 {
+            return true;
+        }
+        let r = p[0] as i32;
+        let g = p[1] as i32;
+        let b = p[2] as i32;
+        g > 90 && (g - r) > 30 && (g - b) > 30
+    };
+
+    let mut visited = vec![false; (w * h) as usize];
+    let mut queue = VecDeque::new();
+
+    for x in 0..w {
+        for y in [0, h - 1] {
+            let idx = (y * w + x) as usize;
+            if !visited[idx] && is_outer_green(*img.get_pixel(x, y)) {
+                visited[idx] = true;
+                queue.push_back((x, y));
+            }
+        }
+    }
+    for y in 0..h {
+        for x in [0, w - 1] {
+            let idx = (y * w + x) as usize;
+            if !visited[idx] && is_outer_green(*img.get_pixel(x, y)) {
+                visited[idx] = true;
+                queue.push_back((x, y));
+            }
+        }
+    }
+
+    while let Some((cx, cy)) = queue.pop_front() {
+        img.put_pixel(cx, cy, TRANSPARENT);
+        for (nx, ny) in [
+            (cx.wrapping_sub(1), cy),
+            (cx + 1, cy),
+            (cx, cy.wrapping_sub(1)),
+            (cx, cy + 1),
+        ] {
+            if nx < w && ny < h {
+                let nidx = (ny * w + nx) as usize;
+                if !visited[nidx] && is_outer_green(*img.get_pixel(nx, ny)) {
+                    visited[nidx] = true;
+                    queue.push_back((nx, ny));
+                }
+            }
+        }
+    }
+
+    // Suppress green outer edge fringe ONLY next to already-transparent perimeter pixels
+    // so dark emerald interiors (Col 3 Cheer bubble) remain 100% intact.
+    for _ in 0..2 {
+        let snap = img.clone();
+        for y in 0..h as i32 {
+            for x in 0..w as i32 {
+                let mut p = *snap.get_pixel(x as u32, y as u32);
+                if p[3] == 0 {
+                    continue;
+                }
+                let near_trans = [(-1, 0), (1, 0), (0, -1), (0, 1)].iter().any(|&(dx, dy)| {
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    nx < 0
+                        || ny < 0
+                        || (nx as u32) >= w
+                        || (ny as u32) >= h
+                        || snap.get_pixel(nx as u32, ny as u32)[3] == 0
+                });
+                if !near_trans {
+                    continue;
+                }
+                let r = p[0] as i32;
+                let g = p[1] as i32;
+                let b = p[2] as i32;
+                if g > 75 && (g - r) > 20 && (g - b) > 20 {
+                    if (g - r) > 44 && (g - b) > 44 && r < 105 && b < 105 {
+                        img.put_pixel(x as u32, y as u32, TRANSPARENT);
+                    } else {
+                        let max_rb = p[0].max(p[2]);
+                        p[1] = p[1].min(max_rb.saturating_add(6));
+                        img.put_pixel(x as u32, y as u32, p);
+                    }
+                }
+            }
+        }
+    }
+
+    for p in img.pixels_mut() {
+        if p[3] < 88 {
+            *p = TRANSPARENT;
+        } else {
+            p[3] = 255;
+        }
+    }
+}
+
+fn bake_coach_emote_bubbles(raw_path: &Path, out_path: &Path) {
+    let raw = image::ImageReader::open(raw_path)
+        .unwrap_or_else(|e| panic!("failed to open {:?}: {}", raw_path, e))
+        .with_guessed_format()
+        .expect("guess format")
+        .decode()
+        .expect("decode coach emote bubbles")
+        .to_rgba8();
+
+    let (rw, rh) = raw.dimensions();
+    let col_spans = find_coach_col_spans(&raw, 0, rh, 4);
+    let mut cells: Vec<(RgbaImage, (u32, u32, u32, u32))> = Vec::with_capacity(4);
+    let mut max_dim = 1.0_f32;
+
+    for &(x0, x1) in &col_spans {
+        let mut cell = image::imageops::crop_imm(&raw, x0, 0, x1 - x0, rh).to_image();
+        strip_bubble_perimeter_green(&mut cell);
+        let bounds = opaque_bounds(&cell).unwrap_or((0, 0, cell.width() - 1, cell.height() - 1));
+        let cw = (bounds.2 - bounds.0 + 1) as f32;
+        let ch = (bounds.3 - bounds.1 + 1) as f32;
+        max_dim = max_dim.max(cw).max(ch);
+        cells.push((cell, bounds));
+    }
+
+    let _ = rw;
+    let uniform_scale = 92.0 / max_dim;
+    let mut out_sheet = RgbaImage::new(512, 128);
+
+    for (col_idx, (cell, bounds)) in cells.into_iter().enumerate() {
+        let (min_x, min_y, max_x, max_y) = bounds;
+        let cw = (max_x - min_x + 1) as f32;
+        let ch = (max_y - min_y + 1) as f32;
+        let dst_w = (cw * uniform_scale).round().clamp(16.0, 118.0) as u32;
+        let dst_h = (ch * uniform_scale).round().clamp(16.0, 118.0) as u32;
+        let off_x = (128 - dst_w) / 2;
+        let off_y = (128 - dst_h) / 2;
+        let (sw, sh) = cell.dimensions();
+
+        let mut frame = RgbaImage::new(128, 128);
+        for dy in 0..dst_h {
+            for dx in 0..dst_w {
+                let sx0 = min_x + ((dx as f32 / dst_w as f32) * cw) as u32;
+                let sy0 = min_y + ((dy as f32 / dst_h as f32) * ch) as u32;
+                let sx1 =
+                    (min_x + (((dx + 1) as f32 / dst_w as f32) * cw).ceil() as u32).min(max_x + 1);
+                let sy1 =
+                    (min_y + (((dy + 1) as f32 / dst_h as f32) * ch).ceil() as u32).min(max_y + 1);
+
+                let (mut r_sum, mut g_sum, mut b_sum, mut cnt, mut total) =
+                    (0u32, 0u32, 0u32, 0u32, 0u32);
+                for sy in sy0..sy1.max(sy0 + 1) {
+                    for sx in sx0..sx1.max(sx0 + 1) {
+                        total += 1;
+                        let p = *cell.get_pixel(sx.min(sw - 1), sy.min(sh - 1));
+                        if p[3] >= 128 {
+                            r_sum += p[0] as u32;
+                            g_sum += p[1] as u32;
+                            b_sum += p[2] as u32;
+                            cnt += 1;
+                        }
+                    }
+                }
+                if cnt * 2 >= total.max(1) && cnt > 0 {
+                    let px = off_x + dx;
+                    let py = off_y + dy;
+                    if px < 128 && py < 128 {
+                        frame.put_pixel(
+                            px,
+                            py,
+                            Rgba([
+                                (r_sum / cnt) as u8,
+                                (g_sum / cnt) as u8,
+                                (b_sum / cnt) as u8,
+                                255,
+                            ]),
+                        );
+                    }
+                }
+            }
+        }
+        apply_outline(&mut frame);
+        image::imageops::replace(&mut out_sheet, &frame, (col_idx as u32 * 128) as i64, 0);
+    }
+
+    out_sheet.save(out_path).expect("save coach_emote_bubbles.png");
+    println!(
+        "Saved {:?} (512x128, uniform_scale={:.4})",
+        out_path, uniform_scale
+    );
+}
+
+fn bake_coach_bust(raw_path: &Path, out_path: &Path) {
+    let raw = image::ImageReader::open(raw_path)
+        .unwrap_or_else(|e| panic!("failed to open {:?}: {}", raw_path, e))
+        .with_guessed_format()
+        .expect("guess format")
+        .decode()
+        .expect("decode coach bust")
+        .to_rgba8();
+
+    let mut keyed = raw;
+    strip_coach_chroma_green(&mut keyed);
+    let (min_x, min_y, max_x, max_y) =
+        opaque_bounds(&keyed).unwrap_or((0, 0, keyed.width() - 1, keyed.height() - 1));
+    let cropped = image::imageops::crop_imm(
+        &keyed,
+        min_x,
+        min_y,
+        max_x - min_x + 1,
+        max_y - min_y + 1,
+    )
+    .to_image();
+
+    // Premultiply RGB before Lanczos3 so transparent borders never bleed dark/green halos.
+    let (cw, ch) = cropped.dimensions();
+    let mut premul = RgbaImage::new(cw, ch);
+    for (x, y, p) in cropped.enumerate_pixels() {
+        let a = p[3] as f32 / 255.0;
+        premul.put_pixel(
+            x,
+            y,
+            Rgba([
+                (p[0] as f32 * a).round() as u8,
+                (p[1] as f32 * a).round() as u8,
+                (p[2] as f32 * a).round() as u8,
+                p[3],
+            ]),
+        );
+    }
+
+    let scale = (496.0 / cw as f32).min(500.0 / ch as f32);
+    let dst_w = ((cw as f32 * scale).round() as u32).clamp(1, 512);
+    let dst_h = ((ch as f32 * scale).round() as u32).clamp(1, 512);
+    let resized = image::imageops::resize(&premul, dst_w, dst_h, image::imageops::FilterType::Lanczos3);
+
+    let mut out = RgbaImage::new(512, 512);
+    let ox = (512 - dst_w) / 2;
+    let oy = 512 - dst_h;
+    for y in 0..dst_h {
+        for x in 0..dst_w {
+            let p = *resized.get_pixel(x, y);
+            let a = p[3];
+            if a < 16 {
+                continue;
+            }
+            let inv = 255.0 / a as f32;
+            out.put_pixel(
+                ox + x,
+                oy + y,
+                Rgba([
+                    (p[0] as f32 * inv).round().clamp(0.0, 255.0) as u8,
+                    (p[1] as f32 * inv).round().clamp(0.0, 255.0) as u8,
+                    (p[2] as f32 * inv).round().clamp(0.0, 255.0) as u8,
+                    a,
+                ]),
+            );
+        }
+    }
+    out.save(out_path).expect("save baked coach bust");
+    println!("Saved {:?}", out_path);
+}
+
+const COACH_EMOTE_RAW_DIR: &str =
+    r"C:\Users\daxan\.gemini\antigravity\brain\90293195-b784-4461-bead-662d5070bda1";
+
+pub(super) fn bake_coaches(out_dir: &Path) {
+    let raw_dir = Path::new(COACH_RAW_DIR);
+    let emote_raw_dir = Path::new(COACH_EMOTE_RAW_DIR);
+    let sprites_dir = out_dir.join("sprites");
+    let busts_dir = out_dir.join("ui").join("busts_hd");
+    fs::create_dir_all(&sprites_dir).expect("create sprites dir");
+    fs::create_dir_all(&busts_dir).expect("create busts_hd dir");
+
+    for (top_raw_name, emote_raw_name, out_name) in [
+        (
+            "coach_male_raw_1796105209548.jpg",
+            "coach_male_sheet_emotes_4x4_final_1796160737155.jpg",
+            "coach_male_sheet.png",
+        ),
+        (
+            "coach_female_raw_1796105256311.jpg",
+            "coach_female_actions_4x4_v2_1796160712748.jpg",
+            "coach_female_sheet.png",
+        ),
+        (
+            "coach_enemy_raw_1796105232709.jpg",
+            "coach_enemy_emotes_locked_v3_1796160573992.jpg",
+            "coach_enemy_sheet.png",
+        ),
+    ] {
+        bake_coach_sheet(
+            &raw_dir.join(top_raw_name),
+            &emote_raw_dir.join(emote_raw_name),
+            &sprites_dir.join(out_name),
+        );
+    }
+
+    bake_coach_emote_bubbles(
+        &raw_dir.join("coach_emote_bubbles_raw_1796160073673.jpg"),
+        &sprites_dir.join("coach_emote_bubbles.png"),
+    );
+
+    for (raw_name, out_name) in [
+        ("coach_male_bust_raw_1796105155964.jpg", "coach_male.png"),
+        ("coach_female_bust_raw_1796105166273.jpg", "coach_female.png"),
+        ("coach_enemy_bust_raw_1796105178182.jpg", "coach_enemy.png"),
+    ] {
+        bake_coach_bust(&raw_dir.join(raw_name), &busts_dir.join(out_name));
+    }
+}
+

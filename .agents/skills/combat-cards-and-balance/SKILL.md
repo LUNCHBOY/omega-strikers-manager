@@ -9,7 +9,7 @@ Use this skill when editing `crates/os_core/`, `assets/data/*.json`, AI decision
 
 ## Module Landmarks (`crates/os_core/src/`)
 - `blueprint.rs`, `strikers/{mod,juliette,dubu,kai,estelle,era,x}.rs` — `MoveBlueprint` composable mechanics and per-Striker vertical card/status/choreography/test registrations.
-- `cards.rs` & `archetype_cards.rs` — `CardId`, `CardEffect`, `MoveTag`, `10` / `25` / `50` stamina tiers, Striker archetype paths & unlock tiers.
+- `cards.rs` & `archetype_cards.rs` — `CardId`, `CardEffect`, `MoveTag`, `10` / `20` / `30` stamina tiers, Striker archetype paths & unlock tiers.
 - `stats.rs` & `roster.rs` — 5 base stats (`Resilience`, `Power`, `Endurance`, `Speed`, `Wit`), `FocusOrder`, `StatusKind`, `DerivedStats`, canonical rosters (`Dubu`, `Estelle`, `Juliette` vs `Era`, `Kai`, `X`), 10-card starter/archetype decks.
 - `physics/{mod,combat,strikes,projectiles,step}.rs`, `arena.rs`, `match_sim.rs` — fixed-step simulation, Core phasing, projectile swept-segment collision, barriers/creations, KO & goal timers.
 - `ai/{mod,prediction,steering,windup,execution,scoring,juliette,dubu,kai,estelle,era,x}.rs` — Striker decision logic, multi-step Wit prediction/passing/combos, projectile ballistic intercept (`1.0x`), Focus Order nudging, and per-Striker AI modules.
@@ -31,8 +31,8 @@ Use this skill when editing `crates/os_core/`, `assets/data/*.json`, AI decision
    - `Speed`: movement speed and movement-ability distance coverage.
    - `Wit`: constant card draw rate plus AI multi-step prediction, passes, and ability combos.
 3. **Stamina Tiers, Floor & Zero Regen Delay**:
-   - Card stamina costs must be strictly `10` (Low), `25` (Medium), or `50` (High).
-   - Level-0 baseline (`0` Endurance) stamina pool floor is `50.0`, scaled above `50.0` by `Endurance` (so a level-0 Striker can cast a 50-stamina card at full bar cost).
+   - Card stamina costs must be strictly `10` (Low), `20` (Medium), or `30` (High).
+   - Level-0 baseline (`0` Endurance) stamina pool floor is `50.0`, scaled above `50.0` by `Endurance` (so a level-0 Striker can cast high-cost cards with reserve margin).
    - Stamina regenerates continuously every tick — **never** add a post-cast regeneration delay.
 4. **Card Draw & Hand Limit**:
    - Draw rate is a constant `Wit`-driven cadence (~`1 card / 5s` baseline via `DerivedStats::card_draw_interval`) independent of hand size.

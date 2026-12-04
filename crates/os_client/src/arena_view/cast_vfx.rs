@@ -126,48 +126,6 @@ pub(super) fn draw_card_cast_vfx_layer(
                     );
                 }
             }
-            CardEffect::SpawnCreation { radius, .. } => {
-                let pt = if raw_delta.length() > 360.0 {
-                    st.pos + aim_dir * 360.0
-                } else {
-                    aim_pos
-                };
-                spawn_aoe_cast_vfx(
-                    vp,
-                    assets,
-                    vfx_mats,
-                    style,
-                    pri,
-                    sec,
-                    st.team,
-                    pt,
-                    *radius,
-                    None,
-                    cast_age,
-                    opacity,
-                    elapsed,
-                    z_layer,
-                );
-            }
-            CardEffect::SpawnTofuDish { .. } => {
-                let pt = st.pos + aim_dir * raw_delta.length().min(280.0);
-                spawn_aoe_cast_vfx(
-                    vp,
-                    assets,
-                    vfx_mats,
-                    style,
-                    pri,
-                    sec,
-                    st.team,
-                    pt,
-                    32.0,
-                    None,
-                    cast_age,
-                    opacity,
-                    elapsed,
-                    z_layer,
-                );
-            }
             CardEffect::ThrowSoondubu {
                 range,
                 bowl_radius,
@@ -247,7 +205,12 @@ pub(super) fn draw_card_cast_vfx_layer(
                 );
             }
             CardEffect::Blueprint(bp) => {
+                let d_st = st.derived();
+                let missing_hp =
+                    (1.0 - (st.stagger / d_st.max_stagger.max(1.0)).clamp(0.0, 1.0)).max(0.0);
+                let ko_stacks = (st.slayer_stacks.min(5)) as f32;
                 if let Some(ref melee) = bp.melee {
+                    let eff_range = melee.range + melee.headhunter_range_per_ko * ko_stacks;
                     if melee.is_radial {
                         spawn_aoe_cast_vfx(
                             vp,
@@ -258,13 +221,37 @@ pub(super) fn draw_card_cast_vfx_layer(
                             sec,
                             st.team,
                             st.pos,
-                            melee.range,
+                            eff_range,
                             None,
                             cast_age,
                             opacity,
                             elapsed,
                             z_layer,
                         );
+                    } else if melee.alternating_lateral_offset > 0.0 {
+                        let perp = Vec2::new(-aim_dir.y, aim_dir.x);
+                        for sign in [1.0_f32, -1.0_f32] {
+                            let origin = st.pos + perp * (melee.alternating_lateral_offset * sign);
+                            spawn_corridor_cast_vfx(
+                                vp,
+                                assets,
+                                vfx_mats,
+                                style,
+                                pri,
+                                sec,
+                                st.team,
+                                origin,
+                                aim_dir,
+                                eff_range,
+                                melee.half_width,
+                                cast_age,
+                                opacity * 0.85,
+                                elapsed,
+                                false,
+                                false,
+                                z_layer,
+                            );
+                        }
                     } else {
                         spawn_corridor_cast_vfx(
                             vp,
@@ -276,7 +263,7 @@ pub(super) fn draw_card_cast_vfx_layer(
                             st.team,
                             st.pos,
                             aim_dir,
-                            melee.range,
+                            eff_range,
                             melee.half_width,
                             cast_age,
                             opacity,
@@ -289,6 +276,7 @@ pub(super) fn draw_card_cast_vfx_layer(
                 }
                 if let Some(ref proj) = bp.projectile {
                     let travel = proj.speed * proj.lifetime;
+                    let eff_rad = proj.radius + proj.scale_radius_per_swarm * (st.swarm_stacks as f32);
                     spawn_corridor_cast_vfx(
                         vp,
                         assets,
@@ -300,7 +288,7 @@ pub(super) fn draw_card_cast_vfx_layer(
                         st.pos,
                         aim_dir,
                         travel,
-                        proj.radius.max(20.0),
+                        eff_rad.max(20.0),
                         cast_age,
                         opacity,
                         elapsed,
@@ -309,7 +297,65 @@ pub(super) fn draw_card_cast_vfx_layer(
                         z_layer,
                     );
                 }
+                if bp.swarm_release_aoe_radius > 0.0 && cast_age < 0.55 {
+                    let s = vp.scale;
+                    let c_wp = vp.to_world(st.pos);
+                    let diam_px = (bp.swarm_release_aoe_radius * 2.0 * s).max(12.0);
+                    let fade = (1.0 - (cast_age / 0.55)).clamp(0.0, 1.0);
+                    queue_telegraph_quad(
+                        assets,
+                        vfx_mats,
+                        23 + vfx::TelegraphStyle::CommandAura.id(),
+                        1.0 + cast_age,
+                        diam_px,
+                        diam_px,
+                        pri,
+                        sec,
+                        st.team,
+                        opacity * 0.22 * fade,
+                        elapsed,
+                        Transform::from_xyz(c_wp.x, c_wp.y, 1.60)
+                            .with_scale(Vec3::new(diam_px, diam_px, 1.0)),
+                    );
+                }
+                if bp.stop_core_on_cast {
+                    spawn_aoe_cast_vfx(
+                        vp,
+                        assets,
+                        vfx_mats,
+                        style,
+                        pri,
+                        sec,
+                        st.team,
+                        arena.core.pos,
+                        96.0,
+                        None,
+                        cast_age,
+                        opacity,
+                        elapsed,
+                        z_layer,
+                    );
+                }
+                if bp.swarm_flight_base_secs > 0.0 {
+                    spawn_aoe_cast_vfx(
+                        vp,
+                        assets,
+                        vfx_mats,
+                        style,
+                        pri,
+                        sec,
+                        st.team,
+                        st.pos,
+                        60.0,
+                        None,
+                        cast_age,
+                        opacity,
+                        elapsed,
+                        z_layer,
+                    );
+                }
                 if let Some(ref dash) = bp.dash {
+                    let eff_dist = dash.distance * (1.0 + dash.blood_rage_range_mult * missing_hp);
                     spawn_corridor_cast_vfx(
                         vp,
                         assets,
@@ -320,7 +366,7 @@ pub(super) fn draw_card_cast_vfx_layer(
                         st.team,
                         st.pos,
                         aim_dir,
-                        dash.distance,
+                        eff_dist * d_st.mobility_range_mult,
                         32.0,
                         cast_age,
                         opacity,
@@ -330,8 +376,8 @@ pub(super) fn draw_card_cast_vfx_layer(
                         z_layer,
                     );
                 }
-                if let Some(ref spawn) = bp.spawn {
-                    let center = st.pos + aim_dir * raw_delta.length().min(spawn.range);
+                if let Some(ref leap) = bp.leap {
+                    let center = st.pos + aim_dir * raw_delta.length().min(leap.range);
                     spawn_aoe_cast_vfx(
                         vp,
                         assets,
@@ -341,13 +387,53 @@ pub(super) fn draw_card_cast_vfx_layer(
                         sec,
                         st.team,
                         center,
-                        spawn.radius.max(24.0),
+                        leap.radius.max(36.0),
                         None,
                         cast_age,
                         opacity,
                         elapsed,
                         z_layer,
                     );
+                }
+                if let Some(ref spawn) = bp.spawn {
+                    if spawn.bracket_fortress {
+                        for bpos in os_core::blueprint::tofu_fortress_bracket_positions(st.pos, aim_dir) {
+                            spawn_aoe_cast_vfx(
+                                vp,
+                                assets,
+                                vfx_mats,
+                                style,
+                                pri,
+                                sec,
+                                st.team,
+                                bpos,
+                                spawn.radius.max(24.0),
+                                None,
+                                cast_age,
+                                opacity * 0.85,
+                                elapsed,
+                                z_layer,
+                            );
+                        }
+                    } else {
+                        let center = st.pos + aim_dir * raw_delta.length().min(spawn.range);
+                        spawn_aoe_cast_vfx(
+                            vp,
+                            assets,
+                            vfx_mats,
+                            style,
+                            pri,
+                            sec,
+                            st.team,
+                            center,
+                            spawn.radius.max(24.0),
+                            None,
+                            cast_age,
+                            opacity,
+                            elapsed,
+                            z_layer,
+                        );
+                    }
                 }
             }
             CardEffect::SpawnButterflies { count, .. } => {
@@ -568,28 +654,12 @@ pub(super) fn draw_card_cast_vfx_layer(
                     }
                 }
             }
-            CardEffect::StepBackFromEnemies(dist) => {
-                spawn_corridor_cast_vfx(
-                    vp,
-                    assets,
-                    vfx_mats,
-                    style,
-                    pri,
-                    sec,
-                    st.team,
-                    st.pos,
-                    -aim_dir,
-                    (*dist * mob_mult).max(40.0),
-                    st_rad * 0.85,
-                    cast_age,
-                    opacity * 0.90,
-                    elapsed,
-                    true,
-                    true,
-                    z_layer,
-                );
-            }
             CardEffect::ApplySelfStatus { .. } | CardEffect::ApplyAllyStatus { .. } => {
+                let status_op = if style == vfx::TelegraphStyle::CommandAura {
+                    opacity * 0.28
+                } else {
+                    opacity * 0.85
+                };
                 spawn_aoe_cast_vfx(
                     vp,
                     assets,
@@ -602,7 +672,7 @@ pub(super) fn draw_card_cast_vfx_layer(
                     st_rad * 2.1,
                     None,
                     cast_age,
-                    opacity * 0.85,
+                    status_op,
                     elapsed,
                     z_layer,
                 );
@@ -809,6 +879,7 @@ pub(super) fn draw_windup_turf_telegraphs(
                                         | CardEffect::InstantBeam { .. }
                                         | CardEffect::TempoFlurry { .. }
                                         | CardEffect::JudoGrapple { .. }
+                                        | CardEffect::ShoutAllyPressure { .. }
                                         | CardEffect::ActivateKingsPlan { .. }
                                         | CardEffect::SpawnFireRing { .. }
                                 )
@@ -857,12 +928,22 @@ pub(super) fn draw_windup_turf_telegraphs(
                     {
                         if let Some(armed) = st.armed_cards.first() {
                             if let Some(acard) = db.cards.iter().find(|c| c.id == armed.card_id) {
+                                let skip_wide_preview = acard.effects.iter().any(|e| {
+                                    matches!(
+                                        e,
+                                        CardEffect::ShoutAllyPressure { .. }
+                                            | CardEffect::ActivateKingsPlan { .. }
+                                    ) || matches!(
+                                        e,
+                                        CardEffect::Blueprint(bp) if bp.swarm_release_aoe_radius > 0.0
+                                    )
+                                });
                                 let tgt_pos = match armed.target {
                                     MoveTarget::Core => arena.core.pos,
                                     MoveTarget::Striker { team, slot } => arena.striker(team, slot).pos,
                                     MoveTarget::None => st.pos + st.facing.normalize_or(Vec2::X) * 200.0,
                                 };
-                                if st.pos.distance(tgt_pos) <= 460.0 {
+                                if !skip_wide_preview && st.pos.distance(tgt_pos) <= 460.0 {
                                     draw_card_effects_telegraphs(
                                         commands,
                                         vp,

@@ -204,6 +204,7 @@ pub fn predict_ability_aim_pos(
     let caster = &arena.strikers[caster_idx];
     let fwd = caster.team.forward_x();
     if caster.role == RoleSlot::Goalie
+        && target == MoveTarget::Core
         && card_has_movement_effect(def)
         && arena.core.vel.x * fwd < -115.0
         && arena.core.vel.x.abs() > 1e-3
@@ -236,10 +237,21 @@ pub fn predict_ability_aim_pos(
         ) => (*speed, 32.0),
         Some(CardEffect::FanOfIceVolley { speed, .. }) => (*speed, 32.0),
         Some(CardEffect::AerialSalvo { bolt_speed, .. }) => (*bolt_speed, 30.0),
-        Some(CardEffect::SpawnButterflies { .. }) => (560.0, 30.0),
+        Some(CardEffect::SpawnButterflies { .. }) => (1320.0, 30.0),
         Some(CardEffect::DashHit { speed, .. }) => ((*speed * mob_mult).max(200.0), 0.0),
-        Some(CardEffect::BlinkAndShoot { .. } | CardEffect::IceDualWarp { .. }) => (860.0, 26.0),
+        Some(CardEffect::IceDualWarp { .. }) => (1150.0, 26.0),
         Some(CardEffect::LeapSlam { .. }) => (960.0, 0.0),
+        Some(CardEffect::Blueprint(bp)) => {
+            if let Some(ref p) = bp.projectile {
+                (p.speed, 32.0)
+            } else if let Some(ref d) = bp.dash {
+                ((d.speed * mob_mult).max(200.0), 0.0)
+            } else if bp.leap.is_some() {
+                (900.0, 0.0)
+            } else {
+                (f32::INFINITY, 0.0)
+            }
+        }
         _ => (f32::INFINITY, 0.0),
     };
     let extra_delivery_delay = match def.effects.first() {
@@ -285,16 +297,16 @@ pub fn solve_arena_core_intercept(
     arena: &ArenaState,
     s_pos: Vec2,
     move_speed: f32,
-    wit_factor: f32,
+    _wit_factor: f32,
 ) -> Vec2 {
     if arena.core.vel.length_squared() < 1.0 {
         return arena.core.pos;
     }
     let spd = move_speed.max(120.0);
-    let mut best = predict_core_trajectory(arena, 0.08 + 0.10 * wit_factor);
+    let mut best = predict_core_trajectory(arena, 0.16);
     let mut best_margin = f32::MAX;
     for t in [0.08_f32, 0.18, 0.30, 0.44, 0.60] {
-        let h = t * (0.65 + 0.35 * wit_factor);
+        let h = t;
         let candidate = predict_core_trajectory(arena, h);
         let reach_t = s_pos.distance(candidate) / spd;
         if reach_t <= h + 0.05 {
@@ -314,8 +326,8 @@ pub fn card_has_movement_effect(def: &crate::cards::CardDef) -> bool {
     def.effects.iter().any(|e| match e {
         CardEffect::DashHit { .. }
         | CardEffect::LeapSlam { .. }
-        | CardEffect::BlinkAndShoot { .. }
-        | CardEffect::StepBackFromEnemies(_) => true,
+        | CardEffect::WarpChargedShot { .. }
+        | CardEffect::IceDualWarp { .. } => true,
         CardEffect::Blueprint(bp) => bp.has_movement_effect(),
         _ => false,
     })
@@ -326,16 +338,8 @@ pub fn card_has_movement_effect(def: &crate::cards::CardDef) -> bool {
 pub fn goalie_movement_intercept(
     arena: &ArenaState,
     side: TeamSide,
-    def: &crate::cards::CardDef,
+    _def: &crate::cards::CardDef,
 ) -> Option<Vec2> {
-    if def
-        .effects
-        .iter()
-        .any(|e| matches!(e, CardEffect::StepBackFromEnemies(_)))
-        && arena.core.pos.x * side.forward_x() < -250.0
-    {
-        return None;
-    }
     let fwd = side.forward_x();
     let core = &arena.core;
     if core.vel.x * fwd >= -115.0 || core.pos.x * fwd > 80.0 || core.vel.x.abs() < 1e-3 {
@@ -404,11 +408,10 @@ pub(crate) fn is_target_in_cast_reach(
     let fwd = side.forward_x();
 
     if slot == RoleSlot::Goalie && target != MoveTarget::None {
-        let max_goalie_reach_x = if arena.is_goal_open(side) { -460.0 } else { -280.0 };
+        let max_goalie_reach_x: f32 = if arena.is_goal_open(side) { -480.0 } else { -310.0 };
         let allowed_ranged_or_util = match def.effects.first() {
             Some(
                 CardEffect::InstantBeam { .. }
-                | CardEffect::WarpChargedShot { .. }
                 | CardEffect::SpawnProjectile { .. }
                 | CardEffect::MarkingShot { .. }
                 | CardEffect::MarkSeekingBolts { .. }
@@ -419,19 +422,45 @@ pub(crate) fn is_target_in_cast_reach(
                 | CardEffect::SpawnReflectionPrism { .. }
                 | CardEffect::SpawnStealthMine { .. }
                 | CardEffect::AerialSalvo { .. }
-                | CardEffect::SpawnTofuDish { .. }
                 | CardEffect::ThrowSoondubu { .. }
+                | CardEffect::SpawnTofuWall { .. }
                 | CardEffect::ApplyAllyStatus { .. },
             ) => true,
             Some(CardEffect::Blueprint(bp)) => {
                 bp.projectile.is_some()
                     || bp.ally_status.is_some()
-                    || bp.spawn.as_ref().is_some_and(|s| s.soondubu_kind.is_some())
+                    || bp.spawn.is_some()
             }
             _ => false,
         };
         if raw_t.x * fwd > max_goalie_reach_x && !allowed_ranged_or_util {
             return false;
+        }
+        if matches!(
+            def.id,
+            crate::cards::CardId::DubuRoll
+                | crate::cards::CardId::DubuButtBounce
+                | crate::cards::CardId::DubuPinball
+                | crate::cards::CardId::XLeap
+                | crate::cards::CardId::XBullLunge
+                | crate::cards::CardId::XDeathcharge
+                | crate::cards::CardId::JulietteFireSurge
+                | crate::cards::CardId::JulietteTempoKick
+                | crate::cards::CardId::JulietteDashKick
+                | crate::cards::CardId::JulietteSlamDown
+                | crate::cards::CardId::BasicDash
+                | crate::cards::CardId::QuickDash
+                | crate::cards::CardId::BodyCheck
+        ) {
+            if matches!(target, MoveTarget::Striker { .. }) && raw_t.x * fwd > -220.0 {
+                return false;
+            }
+            if target == MoveTarget::Core
+                && !(arena.core.pos.x * fwd < -225.0
+                    || goalie_movement_intercept(arena, side, def).is_some())
+            {
+                return false;
+            }
         }
     }
 
@@ -440,7 +469,6 @@ pub(crate) fn is_target_in_cast_reach(
         Some(CardEffect::FrostLanceStab { range, .. }) => dist <= range * 1.35 + t_rad + 75.0,
         Some(CardEffect::DashHit { distance, .. }) => dist <= distance * mob_mult + t_rad + 110.0,
         Some(CardEffect::LeapSlam { radius, .. }) => dist <= 320.0 * mob_mult + radius * 0.6,
-        Some(CardEffect::BlinkAndShoot { .. }) => dist <= 320.0 * mob_mult + 135.0,
         Some(CardEffect::WarpChargedShot {
             warp_range,
             beam_range,
@@ -457,7 +485,15 @@ pub(crate) fn is_target_in_cast_reach(
             aoe_radius,
             ..
         }) => dist <= warp_range * mob_mult + *aoe_radius + t_rad,
-        Some(CardEffect::InstantBeam { range, .. }) => dist <= range * 1.05 + t_rad,
+        Some(CardEffect::InstantBeam { range, .. }) => {
+            if def.id == crate::cards::CardId::EstelleChargedShot
+                && super::estelle::find_prism_bank_aim(arena, side, caster.pos, raw_t).is_some()
+            {
+                dist <= 1780.0 + t_rad
+            } else {
+                dist <= range * 1.05 + t_rad
+            }
+        }
         Some(
             CardEffect::SpawnProjectile {
                 speed, lifetime, ..
@@ -498,13 +534,12 @@ pub(crate) fn is_target_in_cast_reach(
             radius,
             ..
         }) => dist <= max_cast_range + radius * 0.45 + t_rad,
-        Some(CardEffect::SpawnCreation { .. }) => dist <= 440.0,
         Some(CardEffect::ThrowSoondubu { range, .. }) => dist <= range + t_rad + 60.0,
         Some(CardEffect::SpawnTofuWall { range, .. }) => dist <= range + t_rad + 80.0,
         Some(CardEffect::TofuSmashDouble { range, .. }) => dist <= range * 1.35 + t_rad + 75.0,
         Some(CardEffect::TempoFlurry { kick_radius, .. }) => dist <= kick_radius * 1.65 + t_rad + 100.0,
         Some(CardEffect::JudoGrapple { range, .. }) => dist <= range * 1.30 + t_rad + 65.0,
-        Some(CardEffect::Blueprint(bp)) => dist <= bp.effective_reach(mob_mult, t_rad),
+        Some(CardEffect::Blueprint(bp)) => dist <= bp.effective_reach_for_striker(caster, t_rad),
         _ => true,
     }
 }

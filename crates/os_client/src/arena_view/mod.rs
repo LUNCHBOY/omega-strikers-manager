@@ -5,7 +5,7 @@ pub mod telegraph_primitives;
 pub mod telegraphs;
 pub mod world_sync;
 
-pub use striker_sync::sync_arena_pucks_and_popups;
+pub use striker_sync::{sync_arena_pucks_and_popups, sync_sideline_coaches};
 pub use world_sync::sync_arena_world_and_gizmos;
 
 #[allow(unused_imports)]
@@ -17,9 +17,9 @@ use std::f32::consts::TAU;
 use bevy::prelude::*;
 #[allow(unused_imports)]
 use os_core::{
-    card_def, read_db, BeamStyle, CardEffect, CardId, CardOwner, MatchPhase, MoveTarget, RoleSlot,
-    StatusKind, StrikerId, TeamSide, ARENA_HALF_H, ARENA_HALF_W, CORE_RADIUS,
-    GOAL_GATE_UNLOCK_DELAY, GOAL_HALF_H,
+    card_def, read_db, BeamStyle, CardEffect, CardId, CardOwner, CoachCommandKind, CoachEmote,
+    CoachGender, MatchPhase, MoveTarget, RoleSlot, StatusKind, StrikerId, TeamSide, ARENA_HALF_H,
+    ARENA_HALF_W, CORE_RADIUS, GOAL_GATE_UNLOCK_DELAY, GOAL_HALF_H,
 };
 
 use crate::pixel_art::PixelArtAssets;
@@ -38,6 +38,10 @@ pub struct PitchViewport {
 
 /// Ratio of outer pixel-art stadium canvas (`576x324`) to inner playable court (`480x270`).
 pub const STADIUM_PAD: f32 = 1.20;
+/// Ratio of outer pixel-art rooftop deck (`768x432`) to inner playable court (`480x270`).
+pub const OUTER_DECK_PAD: f32 = 1.60;
+pub const HUD_BOTTOM_DOCK_H: f32 = 132.0;
+pub const HUD_TOPBAR_H: f32 = 60.0;
 
 impl Default for PitchViewport {
     fn default() -> Self {
@@ -57,6 +61,9 @@ impl PitchViewport {
         (world_pos - self.center) / self.scale.max(0.001)
     }
 }
+
+#[derive(Component)]
+pub struct StadiumOuterDeck;
 
 #[derive(Component)]
 pub struct PitchBackdrop;
@@ -127,6 +134,37 @@ pub fn has_lost_character_control(st: &os_core::StrikerEntity) -> bool {
 #[derive(Component)]
 pub struct StrikerSprite;
 
+#[derive(Component)]
+pub struct SidelineCoachVisual {
+    pub team: TeamSide,
+}
+
+#[derive(Component, Default)]
+pub struct SidelineCoachAnimState {
+    pub walk_clock: f32,
+    pub cmd_clock: f32,
+    pub emote_clock: f32,
+    pub prev_cmd_kind: CoachCommandKind,
+    pub prev_emote: Option<CoachEmote>,
+    pub prev_gender: Option<CoachGender>,
+}
+
+#[derive(Component)]
+pub struct SidelineCoachSprite;
+
+#[derive(Component)]
+pub struct SidelineCoachEmoteBubble;
+
+#[derive(Component, Clone, Copy, PartialEq, Eq)]
+pub enum SidelineCoachGroundPart {
+    Shadow,
+    RingOuter,
+    RingInner,
+}
+
+#[derive(Component)]
+pub struct CoachMoveWaypoint;
+
 #[derive(Component, Clone, Copy, PartialEq, Eq)]
 pub enum StrikerGroundPart {
     Shadow,
@@ -190,6 +228,7 @@ pub struct ArenaAssets {
     pub ring_rival_mat: Handle<ColorMaterial>,
     pub ring_gold_mat: Handle<ColorMaterial>,
     pub ring_ko_mat: Handle<ColorMaterial>,
+    pub coach_waypoint_mat: Handle<ColorMaterial>,
     pub proj_player_mat: Handle<ColorMaterial>,
     pub proj_rival_mat: Handle<ColorMaterial>,
     pub fire_mat: Handle<ColorMaterial>,
@@ -242,11 +281,14 @@ pub fn setup_arena_scene(
 
     let shadow_ellipse_mat = materials.add(Color::srgba(0.02, 0.03, 0.05, 0.65));
     let court_cutout_mat = materials.add(Color::srgba(0.095, 0.118, 0.175, 0.94));
+    let clear_cutout_mat = materials.add(Color::NONE);
+    let ring_annulus = meshes.add(Annulus::new(0.84, 1.0));
     let super_dim_mat = materials.add(Color::srgba(0.02, 0.03, 0.07, 0.58));
     let ring_club_mat = materials.add(ACCENT_CLUB);
     let ring_rival_mat = materials.add(ACCENT_RIVAL);
     let ring_gold_mat = materials.add(ACCENT_GOLD);
     let ring_ko_mat = materials.add(Color::srgba(0.45, 0.48, 0.56, 0.35));
+    let coach_waypoint_mat = materials.add(ACCENT_CLUB.with_alpha(0.85));
 
     let assets = ArenaAssets {
         unit_circle: meshes.add(Circle::new(1.0)),
@@ -260,6 +302,7 @@ pub fn setup_arena_scene(
         ring_rival_mat: ring_rival_mat.clone(),
         ring_gold_mat,
         ring_ko_mat,
+        coach_waypoint_mat: coach_waypoint_mat.clone(),
         proj_player_mat: materials.add(Color::srgba(0.0, 0.847, 1.0, 0.98)),
         proj_rival_mat: materials.add(Color::srgba(1.0, 0.090, 0.294, 0.98)),
         fire_mat: materials.add(Color::srgba(1.0, 0.23, 0.09, 0.96)),
@@ -302,6 +345,18 @@ pub fn setup_arena_scene(
             TelegraphQuadSlot(slot_idx),
         ));
     }
+
+    // Seamless pixel-art Ahten rooftop outer apron behind PitchBackdrop
+    let mut outer_sprite = Sprite::from_image(pixel_assets.ahten_outer_deck.clone());
+    outer_sprite.custom_size = Some(Vec2::new(
+        ARENA_HALF_W * 2.0 * OUTER_DECK_PAD,
+        ARENA_HALF_H * 2.0 * OUTER_DECK_PAD,
+    ));
+    commands.spawn((
+        outer_sprite,
+        Transform::from_xyz(0.0, 0.0, -6.0),
+        StadiumOuterDeck,
+    ));
 
     // Pixel-art Ahten City Pitch backdrop (padded 1.20x for outer rooftop stadium apron)
     let mut pitch_sprite = Sprite::from_image(pixel_assets.ahten_pitch.clone());
@@ -373,15 +428,15 @@ pub fn setup_arena_scene(
 
     // 6 Animated Pixel Strikers (with behind-feet ground ellipse & Persona overhead status plate)
     for s in &match_res.match_state.arena.strikers {
-        let team_ring_mat = if s.team == TeamSide::Player {
-            ring_club_mat.clone()
-        } else {
-            ring_rival_mat.clone()
-        };
         let fill_col = if s.team == TeamSide::Player {
             ACCENT_CLUB
         } else {
             ACCENT_RIVAL
+        };
+        let team_ring_mat = if s.team == TeamSide::Player {
+            ring_club_mat.clone()
+        } else {
+            ring_rival_mat.clone()
         };
         commands
             .spawn((
@@ -397,23 +452,23 @@ pub fn setup_arena_scene(
                 },
             ))
             .with_children(|p| {
-                // True 1:1 hurtbox ground ring & depth shadow strictly BEHIND character boots (world z ~ 1.2..1.4)
+                // Ground shadow & hurtbox ring strictly BEHIND character boots (world z ~ 1.2..1.4)
                 p.spawn((
                     Mesh2d(assets.unit_circle.clone()),
                     MeshMaterial2d(shadow_ellipse_mat.clone()),
-                    Transform::from_xyz(0.0, -4.0, -3.8).with_scale(Vec3::new(15.0, 7.0, 1.0)),
+                    Transform::from_xyz(0.0, -4.0, -3.8).with_scale(Vec3::new(17.0, 8.0, 1.0)),
                     StrikerGroundPart::Shadow,
                 ));
                 p.spawn((
-                    Mesh2d(assets.unit_circle.clone()),
+                    Mesh2d(ring_annulus.clone()),
                     MeshMaterial2d(team_ring_mat),
-                    Transform::from_xyz(0.0, 0.0, -3.7).with_scale(Vec3::new(16.0, 16.0, 1.0)),
+                    Transform::from_xyz(0.0, 0.0, -3.7).with_scale(Vec3::new(18.0, 18.0, 1.0)),
                     StrikerGroundPart::RingOuter,
                 ));
                 p.spawn((
                     Mesh2d(assets.unit_circle.clone()),
-                    MeshMaterial2d(court_cutout_mat.clone()),
-                    Transform::from_xyz(0.0, 0.0, -3.65).with_scale(Vec3::new(13.8, 13.8, 1.0)),
+                    MeshMaterial2d(clear_cutout_mat.clone()),
+                    Transform::from_xyz(0.0, 0.0, -3.6).with_scale(Vec3::new(15.5, 15.5, 1.0)),
                     StrikerGroundPart::RingInner,
                 ));
 
@@ -506,15 +561,90 @@ pub fn setup_arena_scene(
             });
     }
 
+    // Sideline Coaches (Player & Rival) at z = 2.68 + subtle edge waypoint ring at z = 2.52
+    let waypoint_ring = meshes.add(Annulus::new(0.76, 1.0));
+    commands.spawn((
+        Mesh2d(waypoint_ring),
+        MeshMaterial2d(coach_waypoint_mat),
+        Transform::from_xyz(0.0, 0.0, 2.52).with_scale(Vec3::splat(22.0)),
+        Visibility::Hidden,
+        CoachMoveWaypoint,
+    ));
+
+    let init_gender = match_res.match_state.arena.player_coach_gender;
+    for coach_team in [TeamSide::Player, TeamSide::Opponent] {
+        let team_ring_mat = if coach_team == TeamSide::Player {
+            ring_club_mat.clone()
+        } else {
+            ring_rival_mat.clone()
+        };
+        commands
+            .spawn((
+                Transform::from_xyz(0.0, 0.0, 2.68),
+                Visibility::Visible,
+                SidelineCoachVisual { team: coach_team },
+                SidelineCoachAnimState {
+                    prev_gender: Some(init_gender),
+                    ..default()
+                },
+            ))
+            .with_children(|p| {
+                p.spawn((
+                    Mesh2d(assets.unit_circle.clone()),
+                    MeshMaterial2d(shadow_ellipse_mat.clone()),
+                    Transform::from_xyz(0.0, -4.0, -0.18).with_scale(Vec3::new(14.0, 6.5, 1.0)),
+                    SidelineCoachGroundPart::Shadow,
+                ));
+                p.spawn((
+                    Mesh2d(ring_annulus.clone()),
+                    MeshMaterial2d(team_ring_mat),
+                    Transform::from_xyz(0.0, 0.0, -0.14).with_scale(Vec3::new(15.0, 15.0, 1.0)),
+                    SidelineCoachGroundPart::RingOuter,
+                ));
+                p.spawn((
+                    Mesh2d(assets.unit_circle.clone()),
+                    MeshMaterial2d(clear_cutout_mat.clone()),
+                    Transform::from_xyz(0.0, 0.0, -0.10).with_scale(Vec3::new(12.8, 12.8, 1.0)),
+                    SidelineCoachGroundPart::RingInner,
+                ));
+
+                let mut sp = Sprite::from_atlas_image(
+                    pixel_assets.coach_sheet(coach_team, init_gender),
+                    TextureAtlas {
+                        layout: pixel_assets.coach_layout.clone(),
+                        index: 0,
+                    },
+                );
+                sp.custom_size = Some(Vec2::splat(48.0));
+                p.spawn((sp, Transform::from_xyz(0.0, 10.0, 0.0), SidelineCoachSprite));
+
+                let mut bubble = Sprite::from_atlas_image(
+                    pixel_assets.coach_emote_bubbles.clone(),
+                    TextureAtlas {
+                        layout: pixel_assets.coach_emote_bubble_layout.clone(),
+                        index: 0,
+                    },
+                );
+                bubble.custom_size = Some(Vec2::splat(36.0));
+                p.spawn((
+                    bubble,
+                    Transform::from_xyz(0.0, 32.0, 0.45),
+                    Visibility::Hidden,
+                    SidelineCoachEmoteBubble,
+                ));
+            });
+    }
+
     commands.insert_resource(assets);
 }
 
 pub fn update_pitch_viewport(
     windows: Query<&Window>,
     editor: Res<crate::editor::EditorState>,
-    match_res: Res<MatchResource>,
+    _match_res: Res<MatchResource>,
     mut vp: ResMut<PitchViewport>,
     mut backdrop: Query<(&mut Transform, &mut Sprite), With<PitchBackdrop>>,
+    mut outer_deck: Query<(&mut Transform, &mut Sprite), (With<StadiumOuterDeck>, Without<PitchBackdrop>)>,
 ) {
     let Ok(win) = windows.get_single() else {
         return;
@@ -522,22 +652,26 @@ pub fn update_pitch_viewport(
     let w = win.width().max(800.0);
     let h = win.height().max(600.0);
 
-    let huddle_visible = matches!(match_res.match_state.phase, MatchPhase::CoachHuddle)
-        && !match_res.setup_open
-        && !match_res.draft_open;
-    let bottom_huddle = if huddle_visible { 176.0 } else { 18.0 };
     let (top_ui, bottom_ui, left_ui, right_ui) = if editor.open {
-        (44.0, bottom_huddle, 296.0, 366.0)
+        (44.0, 12.0, 296.0, 366.0)
     } else {
-        (70.0, bottom_huddle, 16.0, 16.0)
+        (HUD_TOPBAR_H, HUD_BOTTOM_DOCK_H, 0.0, 0.0)
     };
-    let margin = 12.0;
+    let margin = 0.0;
 
     let avail_w = (w - left_ui - right_ui - margin * 2.0).max(240.0);
     let avail_h = (h - top_ui - bottom_ui - margin * 2.0).max(160.0);
 
-    let scale_x = avail_w / (ARENA_HALF_W * 2.0 * STADIUM_PAD);
-    let scale_y = avail_h / (ARENA_HALF_H * 2.0 * STADIUM_PAD);
+    let (scale_x, scale_y) = if editor.open {
+        const SAFE_W: f32 = ARENA_HALF_W * 2.0 * 1.155;
+        const SAFE_H: f32 = ARENA_HALF_H * 2.0 * 1.16;
+        (avail_w / SAFE_W, avail_h / SAFE_H)
+    } else {
+        (
+            (avail_w * 0.8225) / (ARENA_HALF_W * 2.0 * STADIUM_PAD),
+            avail_h / (ARENA_HALF_H * 2.0 * 1.145),
+        )
+    };
     let scale = scale_x.min(scale_y);
 
     let center_ui_x = left_ui + (w - left_ui - right_ui) * 0.5;
@@ -547,6 +681,14 @@ pub fn update_pitch_viewport(
 
     vp.center = Vec2::new(world_cx, world_cy);
     vp.scale = scale;
+
+    for (mut tf, mut sp) in &mut outer_deck {
+        let base_w = ARENA_HALF_W * 2.0 * OUTER_DECK_PAD * scale;
+        let base_h = ARENA_HALF_H * 2.0 * OUTER_DECK_PAD * scale;
+        let cover = (w / base_w).max(avail_h / base_h).max(1.0);
+        tf.translation = Vec3::new(vp.center.x, vp.center.y, -6.0);
+        sp.custom_size = Some(Vec2::new(base_w * cover, base_h * cover));
+    }
 
     for (mut tf, mut sp) in &mut backdrop {
         tf.translation = Vec3::new(vp.center.x, vp.center.y, -5.0);
@@ -604,7 +746,7 @@ mod tests {
             r_goal
         );
 
-        // 2. Non-goal side walls & top/bottom KO walls hit the Amber KO force-rail
+        // 2. Non-goal side walls & top/bottom KO walls hit the Golden-Amber KO force-rail
         for (ax, ay) in [
             (-812.0_f32, 280.0_f32),
             (-812.0, -280.0),
@@ -615,30 +757,30 @@ mod tests {
         ] {
             let p = sample_pitch_rgb(&img, ax, ay);
             assert!(
-                p[0] > 200 && p[1] > 90 && p[2] < 140,
-                "Expected Amber KO force-rail at ({}, {}), got {:?}",
+                p[0] > 200 && p[1] > 110 && p[2] < 180,
+                "Expected Golden-Amber KO force-rail at ({}, {}), got {:?}",
                 ax,
                 ay,
                 p
             );
         }
 
-        // 3. All 4 SAFE_CORNERS are open flat dark slate court turf (zero corner bumpers)
+        // 3. All 4 SAFE_CORNERS are open flat medium steel-slate court turf (zero corner bumpers)
         for corner in SAFE_CORNERS {
             let p = sample_pitch_rgb(&img, corner.x, corner.y);
             assert!(
-                p[0] < 65 && p[1] < 75 && p[2] < 105,
-                "Expected open dark turf at Safe Corner {:?}, got {:?}",
+                p[0] < 90 && p[1] < 110 && p[2] < 135 && p[2] > p[0],
+                "Expected open steel-slate turf at Safe Corner {:?}, got {:?}",
                 corner,
                 p
             );
         }
 
-        // 4. Center line, Power Orb emitter pads & Goalie Creases align 1:1
+        // 4. Center seam, Power Orb emitter pads & Curved Goalie Creases align 1:1
         let center_line = sample_pitch_rgb(&img, 0.0, 180.0);
         assert!(
-            center_line[0] > 170 && center_line[1] > 190 && center_line[2] > 210,
-            "Expected pale center line at (0, 180), got {:?}",
+            center_line == [48, 65, 88],
+            "Expected clean center seam at (0, 180), got {:?}",
             center_line
         );
         let arena = ArenaState::new([StrikerId::Juliette; 3], [StrikerId::X; 3]);
@@ -654,8 +796,8 @@ mod tests {
         let l_crease = sample_pitch_rgb(&img, -680.0, 0.0);
         let r_crease = sample_pitch_rgb(&img, 680.0, 0.0);
         assert!(
-            l_crease[2] > l_crease[0] + 35 && r_crease[0] > r_crease[2],
-            "Expected Cobalt left crease {:?} & Burgundy right crease {:?}",
+            l_crease[2] > l_crease[0] + 25 && r_crease[0] > r_crease[1],
+            "Expected Cobalt left crease {:?} & Plum-Slate right crease {:?}",
             l_crease,
             r_crease
         );
@@ -667,19 +809,28 @@ mod tests {
             ((0.0, 446.0), (0.0, 456.0), "top"),
             ((0.0, -446.0), (0.0, -456.0), "bottom"),
         ];
+        let is_court_surface = |p: [u8; 3]| -> bool {
+            let is_turf = p == [66, 87, 114]
+                || p == [56, 75, 100]
+                || p == [54, 72, 96]
+                || p == [44, 60, 82];
+            let is_left_crease = p[2] > p[0].saturating_add(20) && p[0] >= 40 && p[0] <= 80 && p[1] <= 95;
+            let is_right_crease = p[0] > p[1] && p[2] > p[1] && p[0] >= 60 && p[0] <= 105;
+            is_turf || is_left_crease || is_right_crease
+        };
         for (inside_pt, outside_pt, label) in wall_transitions {
             let p_in = sample_pitch_rgb(&img, inside_pt.0, inside_pt.1);
             let p_out = sample_pitch_rgb(&img, outside_pt.0, outside_pt.1);
             assert!(
-                p_in == [26, 33, 50] || p_in == [35, 45, 66] || p_in == [62, 74, 102],
-                "Expected interior dark turf just inside {} wall at {:?}, got {:?}",
+                is_court_surface(p_in),
+                "Expected interior steel-slate turf/crease just inside {} wall at {:?}, got {:?}",
                 label,
                 inside_pt,
                 p_in
             );
             assert!(
-                p_out != [26, 33, 50] && p_out != [35, 45, 66],
-                "Expected wall/bezel pixel just outside {} wall at {:?}, got {:?}",
+                !is_court_surface(p_out),
+                "Expected wall/rail pixel just outside {} wall at {:?}, got {:?}",
                 label,
                 outside_pt,
                 p_out
@@ -778,13 +929,126 @@ mod tests {
             combo_payoff_min: 0,
             phase_through: false,
             stop_on_first_hit: false,
+            stop_core_dead: false,
+            grapple_stun_secs: 0.0,
             tempo_gain_on_hit: 0,
             tempo_self_draw_req: 0,
+            pinball_bounces_remaining: 0,
+            pinball_time_remaining: 0.0,
+            pinball_cooldowns: Vec::new(),
             swap_stance_after: false,
             granted_tempo: false,
+            drag_targets: false,
+            dragged_enemies: Vec::new(),
+            dragging_core: false,
             hit_enemies: Vec::new(),
             hit_core: false,
         });
         assert!(!has_lost_character_control(&st));
+    }
+
+    #[test]
+    fn tofu_creation_sprites_and_atlas_cells_are_opaque() {
+        let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let sprites_dir = manifest
+            .parent()
+            .and_then(|p| p.parent())
+            .expect("workspace root")
+            .join("assets")
+            .join("sprites");
+
+        let creation = image::open(sprites_dir.join("creation_sheet.png"))
+            .expect("open creation_sheet.png")
+            .to_rgba8();
+        assert_eq!(creation.dimensions(), (1536, 256));
+        for cell_idx in 0..6_u32 {
+            let x0 = cell_idx * 256;
+            let opaque = (0..256_u32)
+                .flat_map(|y| (x0..(x0 + 256)).map(move |x| (x, y)))
+                .filter(|&(x, y)| creation.get_pixel(x, y)[3] >= 128)
+                .count();
+            assert!(
+                opaque >= 400,
+                "creation_sheet.png cell {} has too few opaque pixels ({})",
+                cell_idx,
+                opaque
+            );
+        }
+
+        for filename in [
+            "dubu_tofu_block_player.png",
+            "dubu_tofu_block_opponent.png",
+            "dubu_rock_tofu_player.png",
+            "dubu_rock_tofu_opponent.png",
+        ] {
+            let prop = image::open(sprites_dir.join("props").join(filename))
+                .unwrap_or_else(|e| panic!("open props/{}: {}", filename, e))
+                .to_rgba8();
+            let opaque = prop.pixels().filter(|p| p[3] >= 128).count();
+            assert!(
+                opaque >= 400,
+                "props/{} has too few opaque pixels ({})",
+                filename,
+                opaque
+            );
+        }
+    }
+
+    #[test]
+    fn coach_sprite_sheets_and_bubbles_have_opaque_cells() {
+        let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let sprites_dir = manifest
+            .parent()
+            .and_then(|p| p.parent())
+            .expect("workspace root")
+            .join("assets")
+            .join("sprites");
+
+        for filename in [
+            "coach_male_sheet.png",
+            "coach_female_sheet.png",
+            "coach_enemy_sheet.png",
+        ] {
+            let sheet = image::open(sprites_dir.join(filename))
+                .unwrap_or_else(|e| panic!("open {}: {}", filename, e))
+                .to_rgba8();
+            assert_eq!(sheet.dimensions(), (512, 896), "{} dimensions", filename);
+            for row in 0..7_u32 {
+                for col in 0..4_u32 {
+                    let x0 = col * 128;
+                    let y0 = row * 128;
+                    let opaque = (y0..(y0 + 128))
+                        .flat_map(|y| (x0..(x0 + 128)).map(move |x| (x, y)))
+                        .filter(|&(x, y)| sheet.get_pixel(x, y)[3] >= 128)
+                        .count();
+                    assert!(
+                        opaque >= 300,
+                        "{} cell ({},{}) has too few opaque pixels ({})",
+                        filename,
+                        row,
+                        col,
+                        opaque
+                    );
+                }
+            }
+        }
+
+        let bubbles = image::open(sprites_dir.join("coach_emote_bubbles.png"))
+            .expect("open coach_emote_bubbles.png")
+            .to_rgba8();
+        assert_eq!(bubbles.dimensions(), (512, 128));
+        for col in 0..4_u32 {
+            let x0 = col * 128;
+            let opaque = (0..128_u32)
+                .flat_map(|y| (x0..(x0 + 128)).map(move |x| (x, y)))
+                .filter(|&(x, y)| bubbles.get_pixel(x, y)[3] >= 128)
+                .count();
+            assert!(
+                opaque >= 250,
+                "coach_emote_bubbles.png cell {} has too few opaque pixels ({})",
+                col,
+                opaque
+            );
+        }
     }
 }

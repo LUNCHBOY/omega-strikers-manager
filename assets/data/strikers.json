@@ -51,10 +51,10 @@
       [
         "JulietteTempoPunch",
         "JulietteTempoPunch",
-        "JulietteTempoPunch",
         "JulietteTempoKick",
         "JulietteTempoKick",
         "JulietteTempoKick",
+        "JulietteTempoCounter",
         "JulietteTempoCounter",
         "JulietteTempoCounter",
         "JulietteFlurry",
@@ -64,7 +64,7 @@
         "JulietteForcePalm",
         "JulietteForcePalm",
         "JulietteForcePalm",
-        "JulietteForcePalm",
+        "JulietteDashKick",
         "JulietteDashKick",
         "JulietteDashKick",
         "JulietteGrapple",
@@ -81,11 +81,11 @@
     "archetype": "Wall Goalie",
     "preferred_role": "Goalie",
     "base_stats": {
-      "resilience": 90.0,
-      "power": 56.0,
-      "endurance": 76.0,
-      "speed": 45.0,
-      "wit": 68.0,
+      "resilience": 94.0,
+      "power": 69.0,
+      "endurance": 78.0,
+      "speed": 60.0,
+      "wit": 77.0,
       "radius": 37.0
     },
     "color_rgb": [
@@ -102,13 +102,13 @@
       "DubuTofuSmash",
       "DubuTofuSmash",
       "DubuWallOfTofu",
-      "Bamboozle",
-      "DubuQuickRoll"
+      "DubuIronStance",
+      "DubuRoll"
     ],
     "archetype_names": [
       "Master Chef",
       "Iron Wall",
-      "Rolly"
+      "Rolly Poly"
     ],
     "archetype_decks": [
       [
@@ -124,28 +124,28 @@
         "DubuWallOfTofu"
       ],
       [
-        "Bamboozle",
-        "Bamboozle",
-        "Bamboozle",
-        "DubuFortress",
-        "DubuFortress",
-        "DubuHeavyLadle",
-        "DubuHeavyLadle",
-        "DubuGreatWall",
-        "DubuGreatWall",
-        "DubuUnbreakable"
+        "DubuIronStance",
+        "DubuIronStance",
+        "DubuIronStance",
+        "DubuGrapple",
+        "DubuGrapple",
+        "DubuHomerun",
+        "DubuHomerun",
+        "DubuHomerun",
+        "DubuTofuFortress",
+        "DubuTofuFortress"
       ],
       [
-        "DubuQuickRoll",
-        "DubuQuickRoll",
-        "DubuQuickRoll",
-        "Slipperiest",
-        "Slipperiest",
-        "DubuBounceRoll",
-        "DubuBounceRoll",
-        "Somersault",
-        "Somersault",
-        "DubuBowlingBall"
+        "DubuRoll",
+        "DubuRoll",
+        "DubuRoll",
+        "DubuButtBounce",
+        "DubuButtBounce",
+        "DubuButtBounce",
+        "DubuButtBounce",
+        "DubuRollyUnstoppable",
+        "DubuPinball",
+        "DubuPinball"
       ]
     ]
   },
@@ -306,11 +306,11 @@
     "archetype": "Mystic Goalie",
     "preferred_role": "Goalie",
     "base_stats": {
-      "resilience": 44.0,
-      "power": 58.0,
-      "endurance": 76.0,
+      "resilience": 53.0,
+      "power": 59.0,
+      "endurance": 48.0,
       "speed": 59.0,
-      "wit": 78.0,
+      "wit": 70.0,
       "radius": 26.0
     },
     "color_rgb": [
@@ -319,58 +319,58 @@
       236
     ],
     "starter_cards": [
-      "FlutterFly",
-      "FlutterFly",
-      "FlutterFly",
-      "EraPixieDust",
-      "EraPixieDust",
-      "EraGiantGrowth",
-      "EraGiantGrowth",
-      "EraFlutterBolts",
-      "EraFlutterBolts",
-      "BewitchingBeam"
+      "BewitchingBeam",
+      "BewitchingBeam",
+      "BewitchingBeam",
+      "EraBewitchingPulse",
+      "EraBewitchingPulse",
+      "EraDarkPotents",
+      "EraDarkPotents",
+      "EraEvilVortex",
+      "EraEnchantingBeam",
+      "EraButterfly"
     ],
     "archetype_names": [
-      "Buffer",
-      "Swarm Master",
-      "Dark Magicks"
+      "Dark Magicks",
+      "Treasured Ally",
+      "Butterfly Master"
     ],
     "archetype_decks": [
       [
-        "FlutterFly",
-        "FlutterFly",
-        "FlutterFly",
-        "EraPixieDust",
-        "EraPixieDust",
-        "EraGiantGrowth",
-        "EraGiantGrowth",
-        "EraCovenLink",
-        "EraCovenLink",
-        "EraAscension"
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "BewitchingBeam",
+        "EraBewitchingPulse",
+        "EraBewitchingPulse",
+        "EraBewitchingPulse",
+        "EraDarkPotents",
+        "EraDarkPotents",
+        "EraEvilVortex",
+        "EraEvilVortex"
       ],
       [
-        "EraFlutterBolts",
-        "EraFlutterBolts",
-        "EraFlutterBolts",
-        "EraSilkCocoon",
-        "EraSilkCocoon",
-        "EraPollenMend",
-        "EraPollenMend",
-        "EraSwarmCloud",
-        "EraSwarmCloud",
-        "EraMonarchStorm"
+        "EraEnchantingBeam",
+        "EraEnchantingBeam",
+        "EraEnchantingBeam",
+        "EraEnchantingPulse",
+        "EraEnchantingPulse",
+        "EraEnchantingPulse",
+        "EraBrightPotents",
+        "EraBrightPotents",
+        "EraSacredVortex",
+        "EraSacredVortex"
       ],
       [
-        "BewitchingBeam",
-        "BewitchingBeam",
-        "BewitchingBeam",
-        "EraShrinkHex",
-        "EraShrinkHex",
-        "EraWickedCurse",
-        "EraWickedCurse",
-        "EraSoulDrain",
-        "EraSoulDrain",
-        "MagicMaelstrom"
+        "EraButterfly",
+        "EraButterfly",
+        "EraButterfly",
+        "EraSwarmRelease",
+        "EraSwarmRelease",
+        "EraSwarmRelease",
+        "EraSwarmFlight",
+        "EraSwarmFlight",
+        "EraSwarmDestruction",
+        "EraSwarmDestruction"
       ]
     ]
   },
@@ -381,11 +381,11 @@
     "archetype": "Heavy Forward",
     "preferred_role": "Striker",
     "base_stats": {
-      "resilience": 72.0,
-      "power": 82.0,
-      "endurance": 42.0,
-      "speed": 46.0,
-      "wit": 30.0,
+      "resilience": 69.0,
+      "power": 76.0,
+      "endurance": 44.0,
+      "speed": 48.0,
+      "wit": 32.0,
       "radius": 34.0
     },
     "color_rgb": [
@@ -394,58 +394,58 @@
       108
     ],
     "starter_cards": [
+      "XFuriousPunch",
+      "XFuriousPunch",
+      "XFuriousPunch",
       "BellRinger",
       "BellRinger",
-      "BellRinger",
-      "XBloodlustChop",
-      "XBloodlustChop",
-      "XRecklessRush",
-      "XRecklessRush",
-      "XTrophyCheck",
-      "XTrophyCheck",
-      "XCallOut"
+      "XBullLunge",
+      "XBullLunge",
+      "XBloodGod",
+      "XChainWhip",
+      "XPull"
     ],
     "archetype_names": [
       "Berserker",
       "Slayer",
-      "Nemesis"
+      "Iron Brawler"
     ],
     "archetype_decks": [
       [
+        "XFuriousPunch",
+        "XFuriousPunch",
+        "XFuriousPunch",
         "BellRinger",
         "BellRinger",
         "BellRinger",
-        "XBloodlustChop",
-        "XBloodlustChop",
-        "XRecklessRush",
-        "XRecklessRush",
-        "XSiphonSlam",
-        "XSiphonSlam",
-        "XUndyingRage"
+        "XBullLunge",
+        "XBullLunge",
+        "XBloodGod",
+        "XBloodGod"
       ],
       [
-        "XTrophyCheck",
-        "XTrophyCheck",
-        "XTrophyCheck",
-        "XCrowdFlex",
-        "XCrowdFlex",
-        "XExecutionLariat",
-        "XExecutionLariat",
-        "XMaximus",
-        "XMaximus",
-        "XApexSlayer"
+        "XChainWhip",
+        "XChainWhip",
+        "XChainWhip",
+        "XDeathringer",
+        "XDeathringer",
+        "XDeathringer",
+        "XDeathcharge",
+        "XDeathcharge",
+        "XSlayer",
+        "XSlayer"
       ],
       [
-        "XCallOut",
-        "XCallOut",
-        "XCallOut",
-        "BullRush",
-        "BullRush",
-        "XGrudgeHook",
-        "XGrudgeHook",
-        "XRelentlessPursuit",
-        "XRelentlessPursuit",
-        "XVendettaDriver"
+        "XPull",
+        "XPull",
+        "XPound",
+        "XPound",
+        "XPound",
+        "XPound",
+        "XLeap",
+        "XLeap",
+        "XLeap",
+        "XIronWall"
       ]
     ]
   }

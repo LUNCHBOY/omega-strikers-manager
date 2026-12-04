@@ -7,11 +7,21 @@ pub fn editor_ui_system(
     mut match_res: ResMut<MatchResource>,
     data_dir: Res<DataDirResource>,
 ) {
-    if !editor.open {
+    if !editor.open || match_res.app_screen != crate::state::AppScreen::LiveMatch {
         return;
     }
     let ctx = contexts.ctx_mut();
     ctx.set_visuals(egui::Visuals::dark());
+
+    let mut want_save = false;
+    let mut want_reload = false;
+    let mut want_reset_defaults = false;
+    let mut want_close = false;
+    let mut create_new_move = false;
+    let mut duplicate_move = false;
+    let mut next_tab = editor.tab;
+    let mut next_card = editor.selected_card;
+    let mut next_striker = editor.selected_striker;
 
     // === 1. TOP ENGINE TRANSPORT & SANDBOX TOOLBAR ===
     egui::TopBottomPanel::top("editor_top_bar")
@@ -90,27 +100,13 @@ pub fn editor_ui_system(
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui.button("Exit (F1)").clicked() {
-                        editor.open = false;
-                        if editor.lab_initialized {
-                            exit_lab_arena(&mut editor, &mut match_res);
-                        }
-                        return;
+                        want_close = true;
                     }
                     if ui.button("Reset Defaults").clicked() {
-                        reset_db_to_defaults();
-                        sync_live_arena_from_db(&mut match_res);
-                        editor.dirty = true;
-                        editor.status_msg = "Reset DB to compiled defaults (unsaved)".to_string();
+                        want_reset_defaults = true;
                     }
                     if ui.button("Reload JSON").clicked() {
-                        match load_or_init_data_dir(&data_dir.0) {
-                            Ok(()) => {
-                                sync_live_arena_from_db(&mut match_res);
-                                editor.dirty = false;
-                                editor.status_msg = "Reloaded JSON from assets/data".to_string();
-                            }
-                            Err(e) => editor.status_msg = format!("Reload err: {}", e),
-                        }
+                        want_reload = true;
                     }
                     let save_txt = if editor.dirty {
                         "Save JSON *"
@@ -118,13 +114,7 @@ pub fn editor_ui_system(
                         "Save JSON"
                     };
                     if ui.button(save_txt).clicked() {
-                        match save_data_dir(&data_dir.0) {
-                            Ok(()) => {
-                                editor.dirty = false;
-                                editor.status_msg = "Saved assets/data/*.json".to_string();
-                            }
-                            Err(e) => editor.status_msg = format!("Save err: {}", e),
-                        }
+                        want_save = true;
                     }
                     ui.label(
                         egui::RichText::new(&editor.status_msg)
@@ -157,16 +147,24 @@ pub fn editor_ui_system(
         .resizable(false)
         .show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.selectable_value(&mut editor.tab, EditorTab::Moves, "Moves");
-                ui.selectable_value(&mut editor.tab, EditorTab::Characters, "Characters");
-                ui.selectable_value(&mut editor.tab, EditorTab::Physics, "Physics & Sim");
+                ui.selectable_value(&mut next_tab, EditorTab::Moves, "Moves");
+                ui.selectable_value(&mut next_tab, EditorTab::Characters, "Characters");
+                ui.selectable_value(&mut next_tab, EditorTab::Physics, "Physics & Sim");
             });
             ui.separator();
 
             match editor.tab {
-                EditorTab::Moves => draw_moves_browser(ui, &mut editor),
-                EditorTab::Characters => draw_characters_browser(ui, &mut editor, &mut match_res),
-                EditorTab::Physics => draw_physics_editor(ui, &mut editor),
+                EditorTab::Moves => draw_moves_browser(
+                    ui,
+                    &mut editor,
+                    &mut next_card,
+                    &mut create_new_move,
+                    &mut duplicate_move,
+                ),
+                EditorTab::Characters => {
+                    draw_characters_browser(ui, &mut editor, &mut match_res, &mut next_striker)
+                }
+                EditorTab::Physics => draw_physics_editor(ui, &mut editor, &mut want_save),
             }
         });
 
@@ -176,25 +174,78 @@ pub fn editor_ui_system(
         .resizable(false)
         .show(ctx, |ui| match editor.tab {
             EditorTab::Moves | EditorTab::Physics => {
-                draw_move_inspector(ui, &mut editor, &mut match_res)
+                draw_move_inspector(ui, &mut editor, &mut match_res, &mut want_save)
             }
-            EditorTab::Characters => draw_character_inspector(ui, &mut editor, &mut match_res),
+            EditorTab::Characters => {
+                draw_character_inspector(ui, &mut editor, &mut match_res, &mut want_save)
+            }
         });
+
+    // Apply navigation, creation, save, and close actions AFTER inspectors commit focused widgets.
+    if create_new_move {
+        let new_id = create_custom_move(None);
+        next_card = new_id;
+        editor.dirty = true;
+        want_save = true;
+        editor.status_msg = "Created custom move".to_string();
+    }
+    if duplicate_move {
+        let new_id = create_custom_move(Some(editor.selected_card));
+        next_card = new_id;
+        editor.dirty = true;
+        want_save = true;
+        editor.status_msg = "Duplicated move".to_string();
+    }
+    if want_save || (want_close && editor.dirty) {
+        match save_data_dir(&data_dir.0) {
+            Ok(()) => {
+                editor.dirty = false;
+                editor.status_msg = "Saved to assets/data/*.json".to_string();
+            }
+            Err(e) => editor.status_msg = format!("Save err: {}", e),
+        }
+    }
+    editor.tab = next_tab;
+    editor.selected_card = next_card;
+    editor.selected_striker = next_striker;
+
+    if want_reset_defaults {
+        reset_db_to_defaults();
+        sync_live_arena_from_db(&mut match_res);
+        editor.dirty = true;
+        editor.status_msg = "Reset DB to compiled defaults (unsaved)".to_string();
+    }
+    if want_reload {
+        match load_or_init_data_dir(&data_dir.0) {
+            Ok(()) => {
+                sync_live_arena_from_db(&mut match_res);
+                editor.dirty = false;
+                editor.status_msg = "Reloaded JSON from assets/data".to_string();
+            }
+            Err(e) => editor.status_msg = format!("Reload err: {}", e),
+        }
+    }
+    if want_close {
+        editor.open = false;
+        if editor.lab_initialized {
+            exit_lab_arena(&mut editor, &mut match_res);
+        }
+    }
 }
 
-fn draw_moves_browser(ui: &mut egui::Ui, editor: &mut EditorState) {
+fn draw_moves_browser(
+    ui: &mut egui::Ui,
+    editor: &mut EditorState,
+    next_card: &mut CardId,
+    create_new_move: &mut bool,
+    duplicate_move: &mut bool,
+) {
     ui.horizontal(|ui| {
         if ui.button("+ New Move").clicked() {
-            let new_id = create_custom_move(None);
-            editor.selected_card = new_id;
-            editor.dirty = true;
-            editor.status_msg = "Created custom move".to_string();
+            *create_new_move = true;
         }
         if ui.button("Duplicate").clicked() {
-            let new_id = create_custom_move(Some(editor.selected_card));
-            editor.selected_card = new_id;
-            editor.dirty = true;
-            editor.status_msg = "Duplicated move".to_string();
+            *duplicate_move = true;
         }
     });
     ui.horizontal(|ui| {
@@ -248,10 +299,10 @@ fn draw_moves_browser(ui: &mut egui::Ui, editor: &mut EditorState) {
             };
             let label = format!("{prefix}[{:.0}] {}", stam, name);
             if ui
-                .selectable_label(editor.selected_card == cid, label)
+                .selectable_label(*next_card == cid, label)
                 .clicked()
             {
-                editor.selected_card = cid;
+                *next_card = cid;
             }
         }
     });
@@ -261,16 +312,17 @@ fn draw_characters_browser(
     ui: &mut egui::Ui,
     editor: &mut EditorState,
     match_res: &mut MatchResource,
+    next_striker: &mut StrikerId,
 ) {
     ui.strong("Roster Characters");
     for sid in all_strikers() {
         let tpl = striker_template(sid);
         let label = format!("{} — {}", tpl.name, tpl.archetype);
         if ui
-            .selectable_label(editor.selected_striker == sid, label)
+            .selectable_label(*next_striker == sid, label)
             .clicked()
         {
-            editor.selected_striker = sid;
+            *next_striker = sid;
         }
     }
 
@@ -294,21 +346,13 @@ fn draw_characters_browser(
                     }
                 });
             if next_id != cur_id {
-                let pos = match_res.match_state.arena.striker(team, slot).pos;
-                let mut replacement = StrikerEntity::from_template(next_id, team, slot, pos);
-                replacement.facing = Vec2::new(team.forward_x(), 0.0);
-                *match_res.match_state.arena.striker_mut(team, slot) = replacement;
-                if team == TeamSide::Player {
-                    match_res.club.strikers[slot.index()].id = next_id;
-                }
-                match_res.hand_dirty = true;
-                match_res.setup_dirty = true;
+                match_res.assign_slot_character(team, slot, next_id);
             }
         }
     }
 }
 
-fn draw_physics_editor(ui: &mut egui::Ui, editor: &mut EditorState) {
+fn draw_physics_editor(ui: &mut egui::Ui, editor: &mut EditorState, want_save: &mut bool) {
     let mut phys = os_core::physics_config();
     let before = phys.clone();
 
@@ -372,6 +416,7 @@ fn draw_physics_editor(ui: &mut egui::Ui, editor: &mut EditorState) {
     if phys != before {
         write_db(|db| db.physics = phys);
         editor.dirty = true;
+        *want_save = true;
     }
 }
 
@@ -381,13 +426,17 @@ fn run_quick_balance_check() -> String {
     let mut saves = 0_usize;
     let pairs = [
         ([StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette], [StrikerId::Era, StrikerId::Kai, StrikerId::X]),
+        ([StrikerId::Era, StrikerId::Kai, StrikerId::X], [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette]),
         ([StrikerId::Dubu, StrikerId::Kai, StrikerId::X], [StrikerId::Era, StrikerId::Estelle, StrikerId::Juliette]),
+        ([StrikerId::Era, StrikerId::Estelle, StrikerId::Juliette], [StrikerId::Dubu, StrikerId::Kai, StrikerId::X]),
         ([StrikerId::Dubu, StrikerId::Kai, StrikerId::Juliette], [StrikerId::Era, StrikerId::Estelle, StrikerId::X]),
+        ([StrikerId::Era, StrikerId::Estelle, StrikerId::X], [StrikerId::Dubu, StrikerId::Kai, StrikerId::Juliette]),
     ];
     let all = all_strikers();
     for (p_idx, &(p_ids, o_ids)) in pairs.iter().enumerate() {
-        for rep in 0..6 {
+        for rep in 0..3 {
             let mut m = MatchState::new_seeded(p_ids, o_ids, 9000 + p_idx as u64 * 31 + rep as u64, MatchConfig::default());
+            m.auto_player_coach = true;
             for _ in 0..12 {
                 if matches!(m.phase, MatchPhase::MatchOver { .. }) {
                     break;
@@ -395,8 +444,7 @@ fn run_quick_balance_check() -> String {
                 if matches!(m.phase, MatchPhase::CoachHuddle) {
                     let mut tmp = m.player_coach.clone();
                     ai::plan_opponent_huddle(&mut m.arena, &mut tmp, TeamSide::Player);
-                    m.player_coach.queued_card = tmp.queued_card;
-                    m.player_coach.manager_plays_used = tmp.manager_plays_used;
+                    m.player_coach = tmp;
                     m.commit_huddle_and_kickoff();
                 }
                 m.simulate_point_headless();
@@ -435,6 +483,7 @@ fn draw_move_inspector(
     ui: &mut egui::Ui,
     editor: &mut EditorState,
     match_res: &mut MatchResource,
+    want_save: &mut bool,
 ) {
     let Some(mut card) = read_db(|db| db.cards.iter().find(|c| c.id == editor.selected_card).cloned()) else {
         ui.label("Select a move in the Left Browser.");
@@ -442,7 +491,8 @@ fn draw_move_inspector(
     };
     let original = card.clone();
 
-    egui::ScrollArea::vertical().show(ui, |ui| {
+    ui.push_id(card.id, |ui| {
+        egui::ScrollArea::vertical().show(ui, |ui| {
         ui.group(|ui| {
             ui.strong(if editor.lab_mode {
                 "Hitbox Lab & Range Tester"
@@ -579,7 +629,12 @@ fn draw_move_inspector(
         });
 
         ui.separator();
-        ui.strong("Move Properties");
+        ui.horizontal(|ui| {
+            ui.strong("Move Properties");
+            if ui.button("Save Attack to JSON").clicked() {
+                *want_save = true;
+            }
+        });
         ui.horizontal(|ui| {
             ui.label("Name:");
             ui.text_edit_singleline(&mut card.name);
@@ -692,31 +747,33 @@ fn draw_move_inspector(
         let len = card.effects.len();
 
         for i in 0..len {
-            ui.group(|ui| {
-                ui.horizontal(|ui| {
-                    let cur_kind = effect_kind(&card.effects[i]);
-                    let mut next_kind = cur_kind;
-                    egui::ComboBox::from_id_salt(("eff_kind", i))
-                        .selected_text(cur_kind.label())
-                        .show_ui(ui, |ui| {
-                            for k in EffectKind::ALL {
-                                ui.selectable_value(&mut next_kind, k, k.label());
-                            }
-                        });
-                    if next_kind != cur_kind {
-                        card.effects[i] = next_kind.default_effect();
-                    }
-                    if i > 0 && ui.button("^").clicked() {
-                        swap_pair = Some((i, i - 1));
-                    }
-                    if i + 1 < len && ui.button("v").clicked() {
-                        swap_pair = Some((i, i + 1));
-                    }
-                    if ui.button("X").clicked() {
-                        remove_idx = Some(i);
-                    }
+            ui.push_id(("eff_item", i), |ui| {
+                ui.group(|ui| {
+                    ui.horizontal(|ui| {
+                        let cur_kind = effect_kind(&card.effects[i]);
+                        let mut next_kind = cur_kind;
+                        egui::ComboBox::from_id_salt(("eff_kind", i))
+                            .selected_text(cur_kind.label())
+                            .show_ui(ui, |ui| {
+                                for k in EffectKind::ALL {
+                                    ui.selectable_value(&mut next_kind, k, k.label());
+                                }
+                            });
+                        if next_kind != cur_kind {
+                            card.effects[i] = next_kind.default_effect();
+                        }
+                        if i > 0 && ui.button("^").clicked() {
+                            swap_pair = Some((i, i - 1));
+                        }
+                        if i + 1 < len && ui.button("v").clicked() {
+                            swap_pair = Some((i, i + 1));
+                        }
+                        if ui.button("X").clicked() {
+                            remove_idx = Some(i);
+                        }
+                    });
+                    draw_effect_fields(ui, &mut card.effects[i], i);
                 });
-                draw_effect_fields(ui, &mut card.effects[i], i);
             });
         }
         if let Some((a, b)) = swap_pair {
@@ -725,6 +782,7 @@ fn draw_move_inspector(
         if let Some(rm) = remove_idx {
             card.effects.remove(rm);
         }
+        });
     });
 
     if card != original {
@@ -736,6 +794,7 @@ fn draw_move_inspector(
         match_res.hand_dirty = true;
         match_res.draft_dirty = true;
         editor.dirty = true;
+        *want_save = true;
     }
 }
 
@@ -743,6 +802,7 @@ fn draw_character_inspector(
     ui: &mut egui::Ui,
     editor: &mut EditorState,
     match_res: &mut MatchResource,
+    want_save: &mut bool,
 ) {
     let sid = editor.selected_striker;
     let Some(mut tpl) = read_db(|db| db.strikers.iter().find(|s| s.id == sid).cloned()) else {
@@ -758,8 +818,14 @@ fn draw_character_inspector(
             .collect()
     });
 
-    egui::ScrollArea::vertical().show(ui, |ui| {
-        ui.strong(format!("Character: {}", tpl.name));
+    ui.push_id(sid, |ui| {
+        egui::ScrollArea::vertical().show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.strong(format!("Character: {}", tpl.name));
+                if ui.button("Save Character to JSON").clicked() {
+                    *want_save = true;
+                }
+            });
         ui.horizontal(|ui| {
             ui.label("Name:");
             ui.text_edit_singleline(&mut tpl.name);
@@ -880,6 +946,7 @@ fn draw_character_inspector(
             match_res.setup_dirty = true;
             editor.status_msg = format!("Applied {} to match", tpl.name);
         }
+        });
     });
 
     if tpl != original {
@@ -890,6 +957,7 @@ fn draw_character_inspector(
         });
         sync_live_arena_from_db(match_res);
         editor.dirty = true;
+        *want_save = true;
     }
 }
 

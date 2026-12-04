@@ -11,16 +11,30 @@ pub fn sync_arena_world_and_gizmos(
     mut assets: ResMut<ArenaAssets>,
     mut vfx_mats: ResMut<Assets<vfx::AnimeVfxMaterial>>,
     pixel_assets: Res<PixelArtAssets>,
-    mut backdrop_q: Query<
-        &mut Visibility,
-        (
-            With<PitchBackdrop>,
-            Without<CoreMeshMarker>,
-            Without<BarrierVisual>,
-            Without<OrbVisual>,
-            Without<TelegraphQuadSlot>,
-        ),
-    >,
+    mut stage_vis_q: ParamSet<(
+        Query<
+            &mut Visibility,
+            (
+                With<PitchBackdrop>,
+                Without<StadiumOuterDeck>,
+                Without<CoreMeshMarker>,
+                Without<BarrierVisual>,
+                Without<OrbVisual>,
+                Without<TelegraphQuadSlot>,
+            ),
+        >,
+        Query<
+            &mut Visibility,
+            (
+                With<StadiumOuterDeck>,
+                Without<PitchBackdrop>,
+                Without<CoreMeshMarker>,
+                Without<BarrierVisual>,
+                Without<OrbVisual>,
+                Without<TelegraphQuadSlot>,
+            ),
+        >,
+    )>,
     mut core_q: Query<
         (&mut Transform, &mut Sprite, &mut Visibility),
         (
@@ -28,6 +42,7 @@ pub fn sync_arena_world_and_gizmos(
             Without<BarrierVisual>,
             Without<OrbVisual>,
             Without<PitchBackdrop>,
+            Without<StadiumOuterDeck>,
             Without<TelegraphQuadSlot>,
         ),
     >,
@@ -37,6 +52,7 @@ pub fn sync_arena_world_and_gizmos(
             Without<CoreMeshMarker>,
             Without<OrbVisual>,
             Without<PitchBackdrop>,
+            Without<StadiumOuterDeck>,
             Without<TelegraphQuadSlot>,
         ),
     >,
@@ -46,6 +62,7 @@ pub fn sync_arena_world_and_gizmos(
             Without<CoreMeshMarker>,
             Without<BarrierVisual>,
             Without<PitchBackdrop>,
+            Without<StadiumOuterDeck>,
             Without<TelegraphQuadSlot>,
         ),
     >,
@@ -56,11 +73,39 @@ pub fn sync_arena_world_and_gizmos(
             Without<BarrierVisual>,
             Without<OrbVisual>,
             Without<PitchBackdrop>,
+            Without<StadiumOuterDeck>,
         ),
     >,
     transient_q: Query<Entity, With<TransientArenaMesh>>,
     mut gizmos: Gizmos,
 ) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        for mut v in &mut stage_vis_q.p0() {
+            *v = Visibility::Hidden;
+        }
+        for mut v in &mut stage_vis_q.p1() {
+            *v = Visibility::Hidden;
+        }
+        for (_, _, mut v) in &mut core_q {
+            *v = Visibility::Hidden;
+        }
+        for (_, _, _, mut v) in &mut barrier_q {
+            *v = Visibility::Hidden;
+        }
+        for (_, _, _, mut v) in &mut orb_q {
+            *v = Visibility::Hidden;
+        }
+        for (_, _, mut v) in &mut telegraph_quad_q {
+            *v = Visibility::Hidden;
+        }
+        for e in &transient_q {
+            commands.entity(e).despawn_recursive();
+        }
+        return;
+    }
+    for mut v in &mut stage_vis_q.p1() {
+        *v = Visibility::Visible;
+    }
     let arena = &match_res.match_state.arena;
     let s = vp.scale;
     let dt = time.delta_secs().min(0.05);
@@ -77,7 +122,7 @@ pub fn sync_arena_world_and_gizmos(
         }
     }
 
-    for mut bvis in &mut backdrop_q {
+    for mut bvis in &mut stage_vis_q.p0() {
         *bvis = if in_lab {
             Visibility::Hidden
         } else {
@@ -544,7 +589,10 @@ pub fn sync_arena_world_and_gizmos(
             }
         }
 
-        if matches!(match_res.match_state.phase, MatchPhase::CoachHuddle) {
+        if matches!(
+            match_res.match_state.phase,
+            MatchPhase::CoachHuddle | MatchPhase::LivePoint { .. }
+        ) {
             if let Some(uid) = match_res.pending_card_uid {
                 if let Some(inst) = match_res
                     .match_state
@@ -691,6 +739,24 @@ pub fn sync_arena_world_and_gizmos(
     }
     for c in &arena.creations {
         let wp = vp.to_world(c.pos);
+        if c.is_rock_tofu || c.is_tofu_block {
+            let key = match (c.is_rock_tofu, c.owner_team) {
+                (true, TeamSide::Player) => "dubu_rock_tofu_player",
+                (true, TeamSide::Opponent) => "dubu_rock_tofu_opponent",
+                (false, TeamSide::Player) => "dubu_tofu_block_player",
+                (false, TeamSide::Opponent) => "dubu_tofu_block_opponent",
+            };
+            if let Some(handle) = pixel_assets.prop_sprites.get(key) {
+                let mut sp = Sprite::from_image(handle.clone());
+                sp.custom_size = Some(Vec2::splat(c.radius * 2.15 * s));
+                commands.spawn((
+                    sp,
+                    Transform::from_xyz(wp.x, wp.y, 3.0),
+                    TransientArenaMesh,
+                ));
+                continue;
+            }
+        }
         let tex_idx = if c.is_tofu_block {
             if c.owner_team == TeamSide::Player {
                 4
@@ -1317,15 +1383,12 @@ pub fn sync_arena_world_and_gizmos(
                     .unwrap_or((vfx::TelegraphStyle::HeavyBrawl, b_pri, PAPER_BG));
                 let is_cmd = style == vfx::TelegraphStyle::CommandAura;
                 let base_op = if is_cmd {
-                    0.52 * alpha.sqrt()
+                    0.26 * alpha
                 } else {
                     0.86 * alpha.sqrt()
                 };
-                let cast_op = if is_cmd {
-                    if b.card_id == Some(CardId::KaiGetOff) { 0.78 } else { 0.58 }
-                } else {
-                    0.95
-                };
+                let cast_op = if is_cmd { 0.30 * alpha } else { 0.95 };
+                let cast_z = if is_cmd { 1.64 } else { 3.64 };
                 spawn_aoe_sweep(
                     &mut commands,
                     &vp,
@@ -1345,22 +1408,24 @@ pub fn sync_arena_world_and_gizmos(
                     &mut gizmos,
                     1.63,
                 );
-                spawn_aoe_cast_vfx(
-                    &vp,
-                    &mut assets,
-                    &mut vfx_mats,
-                    style,
-                    pri,
-                    sec,
-                    b.team,
-                    b.from,
-                    radius,
-                    None,
-                    cast_age,
-                    cast_op,
-                    elapsed,
-                    3.64,
-                );
+                if !is_cmd || b.card_id == Some(CardId::KaiGetOff) {
+                    spawn_aoe_cast_vfx(
+                        &vp,
+                        &mut assets,
+                        &mut vfx_mats,
+                        style,
+                        pri,
+                        sec,
+                        b.team,
+                        b.from,
+                        radius,
+                        None,
+                        cast_age,
+                        cast_op,
+                        elapsed,
+                        cast_z,
+                    );
+                }
             }
         }
     }

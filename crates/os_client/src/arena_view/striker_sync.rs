@@ -63,6 +63,13 @@ pub fn sync_arena_pucks_and_popups(
         ),
     >,
 ) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        for (_, _, _, mut vis, _) in &mut puck_q {
+            *vis = Visibility::Hidden;
+        }
+        return;
+    }
+
     let s = vp.scale;
     let dt = time.delta_secs();
     let elapsed = time.elapsed_secs();
@@ -377,7 +384,10 @@ pub fn sync_arena_pucks_and_popups(
             Color::srgb(0.92, 0.62, 1.15)
         } else if st.has_status(StatusKind::Frozen) {
             Color::srgb(0.55, 0.92, 1.35)
-        } else if st.has_status(StatusKind::Hexed) || st.has_status(StatusKind::Shrunk) {
+        } else if st.has_status(StatusKind::Hexed)
+            || st.has_status(StatusKind::Shrunk)
+            || st.has_status(StatusKind::Curse)
+        {
             Color::srgb(0.98, 0.52, 1.18)
         } else if st.status_stacks(StatusKind::Burn) > 0.0 {
             Color::srgb(1.25, 0.72, 0.50)
@@ -582,5 +592,276 @@ pub fn sync_arena_pucks_and_popups(
     }
 
     match_res.seen_event_count = match_res.match_state.events.len();
+}
+
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn sync_sideline_coaches(
+    time: Res<Time>,
+    vp: Res<PitchViewport>,
+    editor: Res<crate::editor::EditorState>,
+    mut match_res: ResMut<MatchResource>,
+    pixel_assets: Res<PixelArtAssets>,
+    assets: Res<ArenaAssets>,
+    mut color_mats: ResMut<Assets<ColorMaterial>>,
+    mut coach_q: Query<
+        (
+            &SidelineCoachVisual,
+            &mut SidelineCoachAnimState,
+            &mut Transform,
+            &mut Visibility,
+            &Children,
+        ),
+        (
+            Without<SidelineCoachSprite>,
+            Without<SidelineCoachEmoteBubble>,
+            Without<SidelineCoachGroundPart>,
+            Without<CoachMoveWaypoint>,
+        ),
+    >,
+    mut ground_q: Query<
+        (&SidelineCoachGroundPart, &mut Transform),
+        (
+            Without<SidelineCoachVisual>,
+            Without<SidelineCoachSprite>,
+            Without<SidelineCoachEmoteBubble>,
+            Without<CoachMoveWaypoint>,
+        ),
+    >,
+    mut sprite_q: Query<
+        (&mut Transform, &mut Sprite),
+        (
+            With<SidelineCoachSprite>,
+            Without<SidelineCoachVisual>,
+            Without<SidelineCoachEmoteBubble>,
+            Without<SidelineCoachGroundPart>,
+            Without<CoachMoveWaypoint>,
+        ),
+    >,
+    mut bubble_q: Query<
+        (&mut Transform, &mut Sprite, &mut Visibility),
+        (
+            With<SidelineCoachEmoteBubble>,
+            Without<SidelineCoachVisual>,
+            Without<SidelineCoachSprite>,
+            Without<SidelineCoachGroundPart>,
+            Without<CoachMoveWaypoint>,
+        ),
+    >,
+    mut waypoint_q: Query<
+        (&mut Transform, &mut Visibility),
+        (
+            With<CoachMoveWaypoint>,
+            Without<SidelineCoachVisual>,
+            Without<SidelineCoachSprite>,
+            Without<SidelineCoachEmoteBubble>,
+            Without<SidelineCoachGroundPart>,
+        ),
+    >,
+) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        for (_, _, _, mut vis, _) in &mut coach_q {
+            *vis = Visibility::Hidden;
+        }
+        for (_, mut wvis) in &mut waypoint_q {
+            *wvis = Visibility::Hidden;
+        }
+        return;
+    }
+
+    let dt = time.delta_secs();
+    let s = vp.scale;
+    let in_lab = editor.open && editor.lab_mode;
+    let gender = match_res.match_state.arena.player_coach_gender;
+
+    for (visual, mut anim, mut tf, mut vis, children) in &mut coach_q {
+        if in_lab {
+            *vis = Visibility::Hidden;
+            continue;
+        }
+        *vis = Visibility::Visible;
+        let coach = match_res.match_state.arena.sideline_coach(visual.team);
+        let top_walkway_nudge = if coach.pos.y > 475.0 { -18.0 } else { 0.0 };
+        let wp = vp.to_world(coach.pos + Vec2::new(0.0, top_walkway_nudge));
+        tf.translation = Vec3::new(wp.x, wp.y, 2.68);
+
+        if coach.command_kind != anim.prev_cmd_kind {
+            anim.cmd_clock = 0.0;
+            anim.prev_cmd_kind = coach.command_kind;
+        }
+        let cur_emote = coach.active_emote.map(|(e, _)| e);
+        if cur_emote != anim.prev_emote {
+            anim.emote_clock = 0.0;
+            anim.prev_emote = cur_emote;
+        }
+        anim.walk_clock += dt;
+        anim.cmd_clock += dt;
+        anim.emote_clock += dt;
+
+        let (row, col) = if coach.command_timer > 0.0 {
+            (2_usize, ((anim.cmd_clock * 8.0) as usize) % 4)
+        } else if let Some((emote, _)) = coach.active_emote {
+            let dur = emote.duration().max(0.1);
+            let prog = (anim.emote_clock / dur).clamp(0.0, 0.999);
+            (emote.atlas_row(), ((prog * 4.0) as usize).min(3))
+        } else if coach.vel.length() > 10.0 {
+            (1_usize, ((anim.walk_clock * 10.0) as usize) % 4)
+        } else {
+            (0_usize, ((anim.walk_clock * 4.5) as usize) % 4)
+        };
+        let atlas_idx = row * 4 + col;
+        let flip_x = coach.facing_x < -0.05;
+        let facing_sign = if flip_x { -1.0_f32 } else { 1.0_f32 };
+        let sprite_size = (24.0 * 3.85 * s).max(38.0);
+        let pulse = if coach.command_timer > 0.0
+            && anim.cmd_clock < 0.25
+            && matches!(
+                coach.command_kind,
+                CoachCommandKind::StrategyCall | CoachCommandKind::PlayTactic
+            ) {
+            1.08
+        } else {
+            1.0
+        };
+
+        let mut emote_offset = Vec2::ZERO;
+        let mut emote_rot = 0.0_f32;
+        let mut emote_scale = Vec3::ONE;
+        if coach.command_timer <= 0.0 {
+            if let Some((emote, _)) = coach.active_emote {
+                let dur = emote.duration().max(0.1);
+                let prog = (anim.emote_clock / dur).clamp(0.0, 1.0);
+                match emote {
+                    os_core::CoachEmote::Point => {
+                        let thrust = (prog * std::f32::consts::PI).sin();
+                        emote_offset.x = facing_sign * 7.0 * s * thrust;
+                        emote_rot = -facing_sign * 0.09 * thrust;
+                        emote_scale = Vec3::new(1.0 + 0.08 * thrust, 1.0 - 0.04 * thrust, 1.0);
+                    }
+                    os_core::CoachEmote::Taunt => {
+                        let sway = (prog * std::f32::consts::TAU * 1.5).sin();
+                        emote_offset.x = facing_sign * 3.5 * s * sway;
+                        emote_rot = facing_sign * 0.11 * sway;
+                        emote_scale = Vec3::new(1.04, 0.98 + 0.04 * sway.abs(), 1.0);
+                    }
+                    os_core::CoachEmote::Frustrated => {
+                        let hop = (prog * std::f32::consts::PI * 4.0).sin().abs();
+                        let jitter = (prog * std::f32::consts::PI * 10.0).sin();
+                        emote_offset.x = jitter * 3.2 * s;
+                        emote_offset.y = hop * 6.5 * s;
+                        emote_scale = Vec3::new(
+                            1.0 + 0.06 * (1.0 - hop),
+                            1.0 - 0.06 * (1.0 - hop),
+                            1.0,
+                        );
+                    }
+                    os_core::CoachEmote::Cheer => {
+                        let jump = (prog * std::f32::consts::PI).sin();
+                        emote_offset.y = 14.0 * s * jump;
+                        emote_scale = if prog < 0.16 || prog > 0.86 {
+                            Vec3::new(1.10, 0.90, 1.0)
+                        } else {
+                            Vec3::new(0.96, 1.06, 1.0)
+                        };
+                    }
+                }
+            }
+        }
+
+        let gender_changed = anim.prev_gender != Some(gender);
+        if gender_changed {
+            anim.prev_gender = Some(gender);
+        }
+
+        for &child in children.iter() {
+            if let Ok((part, mut gtf)) = ground_q.get_mut(child) {
+                match part {
+                    SidelineCoachGroundPart::Shadow => {
+                        gtf.translation = Vec3::new(0.0, -3.5 * s, -0.18);
+                        gtf.scale = Vec3::new(15.5 * s, 7.2 * s, 1.0);
+                    }
+                    SidelineCoachGroundPart::RingOuter => {
+                        gtf.translation = Vec3::new(0.0, 0.0, -0.14);
+                        gtf.scale = Vec3::new(16.5 * s, 16.5 * s, 1.0);
+                    }
+                    SidelineCoachGroundPart::RingInner => {
+                        gtf.translation = Vec3::new(0.0, 0.0, -0.10);
+                        gtf.scale = Vec3::new(14.2 * s, 14.2 * s, 1.0);
+                    }
+                }
+            }
+            if let Ok((mut stf, mut sp)) = sprite_q.get_mut(child) {
+                if gender_changed {
+                    sp.image = pixel_assets.coach_sheet(visual.team, gender);
+                }
+                if let Some(atlas) = sp.texture_atlas.as_mut() {
+                    atlas.index = atlas_idx;
+                }
+                sp.flip_x = flip_x;
+                sp.custom_size = Some(Vec2::splat(sprite_size));
+                stf.translation = Vec3::new(
+                    emote_offset.x,
+                    sprite_size * 0.20 + emote_offset.y,
+                    0.0,
+                );
+                stf.rotation = Quat::from_rotation_z(emote_rot);
+                stf.scale = emote_scale * Vec3::splat(pulse);
+            }
+            if let Ok((mut btf, mut bsp, mut bvis)) = bubble_q.get_mut(child) {
+                if let Some((emote, remaining)) = coach.active_emote {
+                    *bvis = Visibility::Visible;
+                    if let Some(atlas) = bsp.texture_atlas.as_mut() {
+                        atlas.index = emote.bubble_col();
+                    }
+                    let pop = if anim.emote_clock < 0.15 {
+                        let t = (anim.emote_clock / 0.15).clamp(0.0, 1.0);
+                        let overshoot = 1.0 + 0.24 * (t * std::f32::consts::PI).sin();
+                        (t * 1.15).min(1.0) * overshoot
+                    } else {
+                        1.0
+                    };
+                    let alpha = if remaining < 0.25 {
+                        (remaining / 0.25).clamp(0.0, 1.0)
+                    } else {
+                        1.0
+                    };
+                    bsp.color = Color::srgba(1.0, 1.0, 1.0, alpha);
+                    let bubble_size = (46.0 * s).max(34.0);
+                    bsp.custom_size = Some(Vec2::splat(bubble_size));
+                    let (bx, by) = if coach.pos.y > 475.0 {
+                        (28.0 * s, 16.0 * s)
+                    } else {
+                        (22.0 * s, 32.0 * s)
+                    };
+                    btf.translation = Vec3::new(bx, by, 0.45);
+                    btf.scale = Vec3::splat(pop);
+                } else {
+                    *bvis = Visibility::Hidden;
+                }
+            }
+        }
+    }
+
+    if let Some((_, ref mut rem)) = match_res.coach_waypoint {
+        *rem -= dt;
+        if *rem <= 0.0 {
+            match_res.coach_waypoint = None;
+        }
+    }
+
+    for (mut wtf, mut wvis) in &mut waypoint_q {
+        if let (false, Some((apos, rem))) = (in_lab, match_res.coach_waypoint) {
+            let prog = (1.0 - (rem / 0.75).clamp(0.0, 1.0)).clamp(0.0, 1.0);
+            let alpha = (1.0 - prog) * 0.88;
+            if let Some(mat) = color_mats.get_mut(&assets.coach_waypoint_mat) {
+                mat.color = ACCENT_CLUB.with_alpha(alpha);
+            }
+            let wp = vp.to_world(apos);
+            wtf.translation = Vec3::new(wp.x, wp.y, 2.52);
+            wtf.scale = Vec3::splat((18.0 + 10.0 * prog) * s);
+            *wvis = Visibility::Visible;
+        } else {
+            *wvis = Visibility::Hidden;
+        }
+    }
 }
 

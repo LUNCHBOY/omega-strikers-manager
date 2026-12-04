@@ -82,9 +82,9 @@ impl Default for PhysicsConfig {
             evade_cooldown_secs: 3.0,
             stamina_base_pool: 50.0,
             stamina_per_endurance: 0.25,
-            stamina_regen_base: 2.4,
-            stamina_regen_per_endurance: 0.055,
-            kickoff_stamina_recovery_ratio: 0.30,
+            stamina_regen_base: 3.0,
+            stamina_regen_per_endurance: 0.06875,
+            kickoff_stamina_recovery_ratio: 0.15,
         }
     }
 }
@@ -114,14 +114,10 @@ impl GameDatabase {
         let cards = CardId::ALL_BUILTINS
             .iter()
             .map(|&id| {
-                let owner = match id {
-                    CardId::TacticalPress
-                    | CardId::SecondWind
-                    | CardId::CoachsOverdrive
-                    | CardId::ExploitOpening
-                    | CardId::DefensiveFormation
-                    | CardId::PowerPlay => CardOwner::Manager,
-                    _ => CardOwner::Striker(RoleSlot::Striker),
+                let owner = if id.is_coach_card() {
+                    CardOwner::Manager
+                } else {
+                    CardOwner::Striker(RoleSlot::Striker)
                 };
                 builtin_card_def(id, owner)
             })
@@ -219,7 +215,7 @@ fn blank_custom_card(id: CardId) -> CardDef {
         category: CardCategory::StrikePlay,
         tags: vec![MoveTag::Strike],
         target_rule: TargetRule::CoreOrCharacter,
-        stamina_cost: 25.0,
+        stamina_cost: 20.0,
         take_aim: false,
         min_tempo_to_cast: 0,
         draw_on_play: 0,
@@ -291,6 +287,53 @@ fn upsert_card(cards: &mut Vec<CardDef>, incoming: CardDef) {
     }
 }
 
+fn parse_cards_resilient(raw: &str) -> Result<(Vec<CardDef>, bool), String> {
+    let vals: Vec<serde_json::Value> =
+        serde_json::from_str(raw).map_err(|e| format!("parse cards JSON array: {}", e))?;
+    let mut cards = Vec::with_capacity(vals.len());
+    let mut skipped_legacy = false;
+    for v in vals {
+        if let Ok(c) = serde_json::from_value::<CardDef>(v) {
+            cards.push(c);
+        } else {
+            skipped_legacy = true;
+        }
+    }
+    Ok((cards, skipped_legacy))
+}
+
+fn parse_strikers_resilient(raw: &str) -> Result<(Vec<StrikerTemplate>, bool), String> {
+    let vals: Vec<serde_json::Value> =
+        serde_json::from_str(raw).map_err(|e| format!("parse strikers JSON array: {}", e))?;
+    let mut strikers = Vec::with_capacity(vals.len());
+    let mut skipped_legacy = false;
+    for v in vals {
+        if let Ok(s) = serde_json::from_value::<StrikerTemplate>(v) {
+            strikers.push(s);
+        } else {
+            skipped_legacy = true;
+        }
+    }
+    Ok((strikers, skipped_legacy))
+}
+
+fn parse_striker_bundle_resilient(raw: &str) -> Option<(StrikerTemplate, Vec<CardDef>, bool)> {
+    let val: serde_json::Value = serde_json::from_str(raw).ok()?;
+    let obj = val.as_object()?;
+    let striker: StrikerTemplate = serde_json::from_value(obj.get("striker")?.clone()).ok()?;
+    let cards_val = obj.get("cards")?.as_array()?;
+    let mut cards = Vec::with_capacity(cards_val.len());
+    let mut skipped_legacy = false;
+    for cv in cards_val {
+        if let Ok(c) = serde_json::from_value::<CardDef>(cv.clone()) {
+            cards.push(c);
+        } else {
+            skipped_legacy = true;
+        }
+    }
+    Some((striker, cards, skipped_legacy))
+}
+
 /// Loads `strikers.json`, `cards.json`, `common_cards.json`, `strikers/<slug>.json`, and `physics.json` from `dir`,
 /// preserving existing user edits while only initializing missing files or appending newly added IDs.
 pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
@@ -303,26 +346,32 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
     std::fs::create_dir_all(&strikers_dir)
         .map_err(|e| format!("create strikers data dir failed: {}", e))?;
 
-    let mut strikers: Vec<StrikerTemplate> = if strikers_existed {
-        let raw = std::fs::read_to_string(&strikers_path)
-            .map_err(|e| format!("read strikers.json: {}", e))?;
-        serde_json::from_str(&raw).map_err(|e| format!("parse strikers.json: {}", e))?
-    } else {
-        Vec::new()
-    };
+    let (mut strikers, mut strikers_skipped_legacy): (Vec<StrikerTemplate>, bool) =
+        if strikers_existed {
+            let raw = std::fs::read_to_string(&strikers_path)
+                .map_err(|e| format!("read strikers.json: {}", e))?;
+            parse_strikers_resilient(&raw)?
+        } else {
+            (Vec::new(), false)
+        };
     let mut strikers_updated_from_bundles = false;
     for sid in all_strikers() {
         let slug = crate::strikers::striker_slug(sid);
         let bundle_path = strikers_dir.join(format!("{}.json", slug));
         if bundle_path.exists() && (!strikers_existed || is_newer(&bundle_path, &strikers_path)) {
             if let Ok(raw) = std::fs::read_to_string(&bundle_path) {
-                if let Ok(bundle) = serde_json::from_str::<StrikerDataBundle>(&raw) {
-                    if let Some(slot) = strikers.iter_mut().find(|s| s.id == bundle.striker.id) {
-                        *slot = bundle.striker;
+                if let Some((striker, _cards, skipped)) = parse_striker_bundle_resilient(&raw) {
+                    if let Some(slot) = strikers.iter_mut().find(|s| s.id == striker.id) {
+                        *slot = striker;
                     } else {
-                        strikers.push(bundle.striker);
+                        strikers.push(striker);
+                    }
+                    if skipped {
+                        strikers_skipped_legacy = true;
                     }
                     strikers_updated_from_bundles = true;
+                } else {
+                    strikers_skipped_legacy = true;
                 }
             }
         }
@@ -334,7 +383,11 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
             strikers_added = true;
         }
     }
-    if !strikers_existed || strikers_added || strikers_updated_from_bundles {
+    if !strikers_existed
+        || strikers_added
+        || strikers_updated_from_bundles
+        || strikers_skipped_legacy
+    {
         let json = serde_json::to_string_pretty(&strikers)
             .map_err(|e| format!("serialize strikers.json: {}", e))?;
         std::fs::write(&strikers_path, json)
@@ -346,19 +399,22 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
     let common_cards_path = dir.join("common_cards.json");
     let common_existed = common_cards_path.exists();
 
-    let mut cards: Vec<CardDef> = if cards_existed {
+    let (mut cards, mut cards_skipped_legacy): (Vec<CardDef>, bool) = if cards_existed {
         let raw = std::fs::read_to_string(&cards_path)
             .map_err(|e| format!("read cards.json: {}", e))?;
-        serde_json::from_str(&raw).map_err(|e| format!("parse cards.json: {}", e))?
+        parse_cards_resilient(&raw)?
     } else {
-        Vec::new()
+        (Vec::new(), false)
     };
     let mut cards_dirty_on_disk = false;
     if common_existed && (!cards_existed || is_newer(&common_cards_path, &cards_path)) {
         if let Ok(raw) = std::fs::read_to_string(&common_cards_path) {
-            if let Ok(common_loaded) = serde_json::from_str::<Vec<CardDef>>(&raw) {
+            if let Ok((common_loaded, skipped)) = parse_cards_resilient(&raw) {
                 for c in common_loaded {
                     upsert_card(&mut cards, c);
+                }
+                if skipped {
+                    cards_skipped_legacy = true;
                 }
                 cards_dirty_on_disk = true;
             }
@@ -369,11 +425,16 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
         let bundle_path = strikers_dir.join(format!("{}.json", slug));
         if bundle_path.exists() && (!cards_existed || is_newer(&bundle_path, &cards_path)) {
             if let Ok(raw) = std::fs::read_to_string(&bundle_path) {
-                if let Ok(bundle) = serde_json::from_str::<StrikerDataBundle>(&raw) {
-                    for c in bundle.cards {
+                if let Some((_striker, b_cards, skipped)) = parse_striker_bundle_resilient(&raw) {
+                    for c in b_cards {
                         upsert_card(&mut cards, c);
                     }
+                    if skipped {
+                        cards_skipped_legacy = true;
+                    }
                     cards_dirty_on_disk = true;
+                } else {
+                    cards_skipped_legacy = true;
                 }
             }
         }
@@ -385,12 +446,12 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
             cards_added = true;
         }
     }
-    if !cards_existed || cards_added || cards_dirty_on_disk {
+    if !cards_existed || cards_added || cards_dirty_on_disk || cards_skipped_legacy {
         let json = serde_json::to_string_pretty(&cards)
             .map_err(|e| format!("serialize cards.json: {}", e))?;
         std::fs::write(&cards_path, json).map_err(|e| format!("write cards.json: {}", e))?;
     }
-    if !common_existed || cards_added || cards_dirty_on_disk {
+    if !common_existed || cards_added || cards_dirty_on_disk || cards_skipped_legacy {
         let common_cards: Vec<CardDef> = cards
             .iter()
             .filter(|c| !is_builtin_striker_card(c.id))
@@ -405,7 +466,12 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
     for s in &strikers {
         let slug = crate::strikers::striker_slug(s.id);
         let bundle_path = strikers_dir.join(format!("{}.json", slug));
-        if !bundle_path.exists() || cards_added || strikers_added {
+        if !bundle_path.exists()
+            || cards_added
+            || strikers_added
+            || strikers_skipped_legacy
+            || cards_skipped_legacy
+        {
             let striker_cards = crate::strikers::striker_card_ids(s.id);
             let bundle = StrikerDataBundle {
                 striker: s.clone(),
@@ -459,20 +525,11 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Writes the live `GameDatabase` back out to `strikers.json`, `cards.json`, `common_cards.json`, `strikers/<slug>.json`, and `physics.json`.
+/// Writes the live `GameDatabase` back out to `common_cards.json`, `strikers/<slug>.json`, `physics.json`,
+/// `strikers.json`, and `cards.json` (canonical mirrors written last so their mtime >= split bundles).
 pub fn save_data_dir(dir: &Path) -> Result<(), String> {
     std::fs::create_dir_all(dir).map_err(|e| format!("create data dir failed: {}", e))?;
     let snapshot = read_db(|db| db.clone());
-
-    let strikers_json = serde_json::to_string_pretty(&snapshot.strikers)
-        .map_err(|e| format!("serialize strikers.json: {}", e))?;
-    std::fs::write(dir.join("strikers.json"), strikers_json)
-        .map_err(|e| format!("write strikers.json: {}", e))?;
-
-    let cards_json = serde_json::to_string_pretty(&snapshot.cards)
-        .map_err(|e| format!("serialize cards.json: {}", e))?;
-    std::fs::write(dir.join("cards.json"), cards_json)
-        .map_err(|e| format!("write cards.json: {}", e))?;
 
     let common_cards: Vec<CardDef> = snapshot
         .cards
@@ -510,6 +567,16 @@ pub fn save_data_dir(dir: &Path) -> Result<(), String> {
         .map_err(|e| format!("serialize physics.json: {}", e))?;
     std::fs::write(dir.join("physics.json"), physics_json)
         .map_err(|e| format!("write physics.json: {}", e))?;
+
+    let strikers_json = serde_json::to_string_pretty(&snapshot.strikers)
+        .map_err(|e| format!("serialize strikers.json: {}", e))?;
+    std::fs::write(dir.join("strikers.json"), strikers_json)
+        .map_err(|e| format!("write strikers.json: {}", e))?;
+
+    let cards_json = serde_json::to_string_pretty(&snapshot.cards)
+        .map_err(|e| format!("serialize cards.json: {}", e))?;
+    std::fs::write(dir.join("cards.json"), cards_json)
+        .map_err(|e| format!("write cards.json: {}", e))?;
 
     Ok(())
 }

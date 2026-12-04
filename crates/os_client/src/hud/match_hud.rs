@@ -5,13 +5,17 @@ use super::*;
 pub fn sync_hud_topbar(
     match_res: Res<MatchResource>,
     editor: Res<crate::editor::EditorState>,
+    pixel_assets: Res<PixelArtAssets>,
     mut ui_mats: ResMut<Assets<PersonaUiMaterial>>,
     mut texts: ParamSet<(
         Query<&mut Text, With<ScoreText>>,
         Query<&mut Text, With<PlayerScoreText>>,
         Query<&mut Text, With<OpponentScoreText>>,
-        Query<(&mut Text, &mut TextColor), With<CommitBtnText>>,
+        Query<(&mut Text, &mut TextFont, &mut TextColor), With<CommitBtnText>>,
         Query<(&SpeedBtnText, &mut TextColor)>,
+        Query<&mut Text, With<CoachGenderBadgeText>>,
+        Query<(&mut Text, &mut TextColor), With<CoachStatusText>>,
+        Query<&mut Text, With<CoachRelicsBadgeText>>,
     )>,
     mut nodes: ParamSet<(
         Query<&mut Node, With<CommitBtnLead>>,
@@ -20,9 +24,12 @@ pub fn sync_hud_topbar(
         Query<&mut Node, With<HudBottomDockRoot>>,
         Query<&mut Node, With<PointTacticBannerRoot>>,
         Query<&mut Node, With<ClubAlertDot>>,
+        Query<&mut Node, With<ArenaPlayspacePane>>,
+        Query<&mut Node, With<ActiveTacticsBanner>>,
     )>,
     commit_btn_q: Query<&MaterialNode<PersonaUiMaterial>, (With<CommitBtn>, Without<SpeedBtn>)>,
-    mut pip_q: Query<(&BarrierPip, &mut ImageNode)>,
+    mut pip_q: Query<(&BarrierPip, &mut ImageNode), Without<CoachPortraitImg>>,
+    mut coach_portrait_q: Query<&mut ImageNode, (With<CoachPortraitImg>, Without<BarrierPip>)>,
     mut speed_btn_q: Query<(
         &SpeedBtn,
         Option<&mut BackgroundColor>,
@@ -30,7 +37,27 @@ pub fn sync_hud_topbar(
     )>,
 ) {
     let ms = &match_res.match_state;
+    let in_live_match = match_res.app_screen == crate::state::AppScreen::LiveMatch;
+    if !in_live_match {
+        for mut top_node in &mut nodes.p2() {
+            top_node.display = Display::None;
+        }
+        for mut bot_node in &mut nodes.p3() {
+            bot_node.display = Display::None;
+        }
+        for mut play_node in &mut nodes.p6() {
+            play_node.display = Display::None;
+        }
+        return;
+    }
+    for mut play_node in &mut nodes.p6() {
+        play_node.display = Display::Flex;
+    }
     let is_huddle = matches!(ms.phase, MatchPhase::CoachHuddle);
+    let can_command = matches!(
+        ms.phase,
+        MatchPhase::CoachHuddle | MatchPhase::LivePoint { .. }
+    );
 
     for mut top_node in &mut nodes.p2() {
         top_node.display = if editor.open {
@@ -40,13 +67,17 @@ pub fn sync_hud_topbar(
         };
     }
     for mut bot_node in &mut nodes.p3() {
-        bot_node.display =
-            if is_huddle && !match_res.setup_open && !match_res.draft_open && !match_res.scoreboard_open {
-                Display::Flex
-            } else {
-                Display::None
-            };
-        bot_node.padding = UiRect::axes(Val::Px(12.0), Val::Px(6.0));
+        bot_node.display = if can_command
+            && !editor.open
+            && !match_res.setup_open
+            && !match_res.draft_open
+            && !match_res.scoreboard_open
+        {
+            Display::Flex
+        } else {
+            Display::None
+        };
+        bot_node.padding = UiRect::axes(Val::Px(14.0), Val::Px(8.0));
     }
 
     let phase_label = match &ms.phase {
@@ -100,8 +131,15 @@ pub fn sync_hud_topbar(
         };
     }
 
-    let has_club_alert =
-        match_res.club.training_points > 0 || match_res.club.draft_picks_available > 0;
+    let has_club_alert = match_res
+        .season_run
+        .as_ref()
+        .is_some_and(|r| {
+            (r.turns_remaining > 0 || r.pending_turn_draft.is_some())
+                && r.outcome == RunOutcome::InProgress
+        })
+        || match_res.club.training_points > 0
+        || match_res.club.draft_picks_available > 0;
     for mut dot in &mut nodes.p5() {
         dot.display = if has_club_alert {
             Display::Flex
@@ -133,12 +171,20 @@ pub fn sync_hud_topbar(
     for mut lead_node in &mut nodes.p0() {
         lead_node.display = Display::None;
     }
-    for (mut t, mut col) in &mut texts.p3() {
+    let cd = ms.player_coach.card_cooldown;
+    let call_ready = cd <= 0.0;
+    for (mut t, mut tf_font, mut col) in &mut texts.p3() {
         if is_huddle {
             t.0 = "KICKOFF!".to_string();
+            tf_font.font_size = 20.0;
             col.0 = CTA_TEXT;
+        } else if call_ready {
+            t.0 = "READY".to_string();
+            tf_font.font_size = 18.0;
+            col.0 = DARK_TEXT;
         } else {
-            t.0 = "LIVE".to_string();
+            t.0 = format!("{:.1}S", cd.max(0.1));
+            tf_font.font_size = 17.0;
             col.0 = AHTEN_INK_SOFT;
         }
     }
@@ -148,12 +194,69 @@ pub fn sync_hud_topbar(
                 mat.uniforms.fill_color = col_vec4(CTA_BG);
                 mat.uniforms.accent_color = col_vec4(ACCENT_GOLD);
                 mat.uniforms.border_color = col_vec4(AHTEN_BORDER);
+            } else if call_ready {
+                mat.uniforms.fill_color = col_vec4(ACCENT_EMERALD);
+                mat.uniforms.accent_color = col_vec4(ACCENT_CLUB);
+                mat.uniforms.border_color = col_vec4(PAPER_BG);
             } else {
                 mat.uniforms.fill_color = col_vec4(AHTEN_SURFACE);
-                mat.uniforms.accent_color = col_vec4(AHTEN_BORDER);
+                mat.uniforms.accent_color = col_vec4(ACCENT_CLUB);
                 mat.uniforms.border_color = col_vec4(AHTEN_BORDER);
             }
         }
+    }
+
+    let gender = ms.arena.player_coach_gender;
+    for mut img in &mut coach_portrait_q {
+        img.image = pixel_assets.coach_bust_hd(TeamSide::Player, gender);
+    }
+    let gender_lbl = format!("COACH: {}", gender.label().to_uppercase());
+    for mut t in &mut texts.p5() {
+        if t.0 != gender_lbl {
+            t.0 = gender_lbl.clone();
+        }
+    }
+    let relic_lbl = if match_res.club.relics.is_empty() {
+        String::new()
+    } else {
+        format!("RELICS: {}", match_res.club.relics.len())
+    };
+    for mut t in &mut texts.p7() {
+        if t.0 != relic_lbl {
+            t.0 = relic_lbl.clone();
+        }
+    }
+    let mut tactic_lines: Vec<String> = Vec::new();
+    if let Some(pt) = ms.arena.point_tactic(TeamSide::Player) {
+        let def = card_def(pt.card_id, CardOwner::Manager);
+        tactic_lines.push(format!(
+            "{} {:.1}S",
+            def.name.to_uppercase(),
+            pt.remaining.max(0.0)
+        ));
+    }
+    if let Some(ot) = ms.arena.point_tactic(TeamSide::Opponent) {
+        let def = card_def(ot.card_id, CardOwner::Manager);
+        tactic_lines.push(format!(
+            "RIVAL: {} {:.1}S",
+            def.name.to_uppercase(),
+            ot.remaining.max(0.0)
+        ));
+    }
+    let has_tactic_lines = !tactic_lines.is_empty();
+    let status_txt = tactic_lines.join(" · ");
+    for mut node in &mut nodes.p7() {
+        node.display = if has_tactic_lines {
+            Display::Flex
+        } else {
+            Display::None
+        };
+    }
+    for (mut t, mut c) in &mut texts.p6() {
+        if t.0 != status_txt {
+            t.0 = status_txt.clone();
+        }
+        c.0 = ACCENT_GOLD;
     }
 
     let can_undo = is_huddle && ms.player_coach.queued_card.is_some();
@@ -219,9 +322,13 @@ pub fn sync_ceremony_overlays(
         Option<&GoalSplashScoreText>,
     )>,
 ) {
-    let hide_all =
-        editor.open || match_res.setup_open || match_res.draft_open || match_res.scoreboard_open;
+    let hide_all = match_res.app_screen != crate::state::AppScreen::LiveMatch
+        || editor.open
+        || match_res.setup_open
+        || match_res.draft_open
+        || match_res.scoreboard_open;
     let ms = &match_res.match_state;
+    let sidebar_w = 0.0;
 
     let cut_active = vfx_tracker.active_cut_in.as_ref().filter(|_| !hide_all);
     let ko_active = vfx_tracker
@@ -247,9 +354,9 @@ pub fn sync_ceremony_overlays(
         };
         let off_px = 18.0 - slide_in * 360.0;
         let top_px = if cut.team == TeamSide::Opponent && ko_active.is_some() {
-            162.0
+            crate::arena_view::HUD_TOPBAR_H + 92.0
         } else {
-            84.0
+            crate::arena_view::HUD_TOPBAR_H + 12.0
         };
         for mut node in &mut overlay_nodes.p0() {
             node.display = Display::Flex;
@@ -259,7 +366,7 @@ pub fn sync_ceremony_overlays(
                 node.right = Val::Auto;
             } else {
                 node.left = Val::Auto;
-                node.right = Val::Px(off_px);
+                node.right = Val::Px(off_px + sidebar_w);
             }
         }
     } else {
@@ -271,6 +378,8 @@ pub fn sync_ceremony_overlays(
     if let Some(ko) = ko_active {
         for mut node in &mut overlay_nodes.p1() {
             node.display = Display::Flex;
+            node.top = Val::Px(crate::arena_view::HUD_TOPBAR_H + 12.0);
+            node.right = Val::Px(sidebar_w + 18.0);
         }
         if ko.info.assister_id.is_some() {
             for mut f in &mut overlay_nodes.p2() {
@@ -290,6 +399,9 @@ pub fn sync_ceremony_overlays(
     if let Some(g) = goal_active {
         for mut node in &mut overlay_nodes.p3() {
             node.display = Display::Flex;
+            node.left = Val::Px(0.0);
+            node.right = Val::Px(sidebar_w);
+            node.width = Val::Auto;
         }
         if g.assister_id.is_some() {
             for mut f in &mut overlay_nodes.p4() {
@@ -317,9 +429,13 @@ pub fn sync_ceremony_overlays(
                     pixel_assets.slash_crimson_plate.clone()
                 };
             } else if c_port.is_some() {
-                img.image = pixel_assets.striker_bust_hd(cut.striker_id);
+                img.image = if cut.is_coach {
+                    pixel_assets.coach_bust_hd(cut.team, ms.arena.player_coach_gender)
+                } else {
+                    pixel_assets.striker_bust_hd(cut.striker_id)
+                };
             } else if c_cat.is_some() {
-                img.image = pixel_assets.card_category_icon(cut.category, false);
+                img.image = pixel_assets.card_category_icon(cut.category, cut.is_coach);
             }
         }
         if let Some(ko) = ko_active {
@@ -521,11 +637,18 @@ pub fn sync_hud_roster(
 
 pub(crate) fn clean_card_summary(def: &CardDef, striker: Option<&StrikerEntity>) -> String {
     let raw = def.dynamic_summary(striker);
-    raw.strip_prefix("Lv2: ")
+    let mut s = raw
+        .strip_prefix("Lv2: ")
         .or_else(|| raw.strip_prefix("Lv3: "))
         .or_else(|| raw.strip_prefix("Coach: "))
-        .unwrap_or(&raw)
-        .to_string()
+        .unwrap_or(&raw);
+    for prefix in ["8s Tactic: ", "Tactic: ", "Duo Combo: "] {
+        if let Some(rest) = s.strip_prefix(prefix) {
+            s = rest;
+            break;
+        }
+    }
+    s.to_string()
 }
 
 pub fn sync_hud_feed_and_hand(
@@ -546,6 +669,10 @@ pub fn sync_hud_feed_and_hand(
     let pending_uid = match_res.pending_card_uid;
     let ms = &match_res.match_state;
     let is_huddle = matches!(ms.phase, MatchPhase::CoachHuddle);
+    let can_command = matches!(
+        ms.phase,
+        MatchPhase::CoachHuddle | MatchPhase::LivePoint { .. }
+    );
 
     // 1. Contextual Coach Card Target Bar (Option 1 Ahten Light)
     if let Ok((bar_ent, children_opt, mut bar_node)) = target_bar_q.get_single_mut() {
@@ -562,7 +689,7 @@ pub fn sync_hud_feed_and_hand(
                 .find(|c| c.uid == uid)
                 .map(|c| c.def())
         });
-        if let (true, Some(p_def)) = (is_huddle, pending_card) {
+        if let (true, Some(p_def)) = (can_command, pending_card) {
             bar_node.display = Display::Flex;
             commands.entity(bar_ent).with_children(|bar| {
                 bar.spawn((
@@ -693,7 +820,7 @@ pub fn sync_hud_feed_and_hand(
         }
     }
 
-    // 2. Per-Striker Unboxed Squad Focus Strips (No Box-in-Box Borders)
+    // 2. Compact Bottom-Dock Squad Focus Strips
     if let Ok((focus_ent, children_opt)) = focus_box_q.get_single() {
         if let Some(children) = children_opt {
             for &c in children.iter() {
@@ -707,40 +834,38 @@ pub fn sync_hud_feed_and_hand(
                 fbox.spawn((
                     Node {
                         width: Val::Percent(100.0),
-                        padding: UiRect::new(Val::Px(8.0), Val::Px(6.0), Val::Px(4.0), Val::Px(4.0)),
+                        flex_grow: 1.0,
+                        flex_basis: Val::Px(0.0),
+                        min_height: Val::Px(0.0),
+                        padding: UiRect::new(Val::Px(6.0), Val::Px(4.0), Val::Px(2.0), Val::Px(2.0)),
                         flex_direction: FlexDirection::Row,
                         align_items: AlignItems::Center,
                         justify_content: JustifyContent::SpaceBetween,
                         column_gap: Val::Px(6.0),
-                        border: UiRect::left(Val::Px(3.5)),
+                        border: UiRect::left(Val::Px(3.0)),
+                        overflow: Overflow::clip(),
                         ..default()
                     },
-                    BackgroundColor(Color::srgba(0.055, 0.082, 0.155, 0.88)),
+                    BackgroundColor(Color::srgba(0.055, 0.082, 0.155, 0.92)),
                     BorderColor(striker_accent_color(st.id)),
                 ))
                 .with_children(|row| {
                     row.spawn(Node {
-                        width: Val::Px(110.0),
+                        width: Val::Px(88.0),
+                        flex_shrink: 0.0,
                         flex_direction: FlexDirection::Row,
                         align_items: AlignItems::Center,
                         column_gap: Val::Px(5.0),
+                        overflow: Overflow::clip(),
                         ..default()
                     })
                     .with_children(|id| {
                         id.spawn((
                             ImageNode::new(pixel_assets.striker_bust_hd(st.id)),
                             Node {
-                                width: Val::Px(30.0),
-                                height: Val::Px(30.0),
-                                margin: UiRect::top(Val::Px(-4.0)),
-                                ..default()
-                            },
-                        ));
-                        id.spawn((
-                            ImageNode::new(pixel_assets.role_icon(role)),
-                            Node {
-                                width: Val::Px(13.0),
-                                height: Val::Px(13.0),
+                                width: Val::Px(22.0),
+                                height: Val::Px(22.0),
+                                flex_shrink: 0.0,
                                 ..default()
                             },
                         ));
@@ -754,9 +879,13 @@ pub fn sync_hud_feed_and_hand(
                     row.spawn((
                         Node {
                             flex_grow: 1.0,
+                            flex_basis: Val::Px(0.0),
+                            min_width: Val::Px(0.0),
+                            height: Val::Percent(100.0),
                             padding: UiRect::all(Val::Px(2.0)),
                             flex_direction: FlexDirection::Row,
                             column_gap: Val::Px(2.0),
+                            overflow: Overflow::clip(),
                             ..default()
                         },
                         BackgroundColor(Color::srgba(0.03, 0.045, 0.09, 0.85)),
@@ -771,9 +900,12 @@ pub fn sync_hud_feed_and_hand(
                                     Node {
                                         flex_grow: 1.0,
                                         flex_basis: Val::Px(0.0),
-                                        padding: UiRect::axes(Val::Px(2.0), Val::Px(4.0)),
+                                        min_width: Val::Px(0.0),
+                                        height: Val::Percent(100.0),
+                                        padding: UiRect::axes(Val::Px(2.0), Val::Px(2.0)),
                                         justify_content: JustifyContent::Center,
                                         align_items: AlignItems::Center,
+                                        overflow: Overflow::clip(),
                                         ..default()
                                     },
                                     BackgroundColor(base_bg),
@@ -792,7 +924,7 @@ pub fn sync_hud_feed_and_hand(
                                 .with_child((
                                     Text::new(order.short_badge()),
                                     txt(&fonts.bold, 9.5),
-                                    TextColor(if is_active { PAPER_BG } else { AHTEN_INK_SOFT }),
+                                    TextColor(if is_active { PAPER_BG } else { AHTEN_INK }),
                                 ));
                         }
                     });
@@ -801,7 +933,7 @@ pub fn sync_hud_feed_and_hand(
         });
     }
 
-    // 3. Dark Collectible Coach Tactic Cards
+    // 3. Horizontal Bottom-Dock Coach Tactic Cards
     if let Ok((dock_ent, children_opt)) = hand_dock_q.get_single() {
         if let Some(children) = children_opt {
             for &c in children.iter() {
@@ -809,7 +941,6 @@ pub fn sync_hud_feed_and_hand(
             }
         }
         commands.entity(dock_ent).with_children(|dock| {
-            let stagger_offsets = [-2.0_f32, 2.0, -2.0];
             for (card_idx, inst) in ms.player_coach.deck.hand.iter().enumerate() {
                 let def = inst.def();
                 let queued_card = ms
@@ -822,142 +953,181 @@ pub fn sync_hud_feed_and_hand(
                 let playable_res = ms.can_play_coach_card(TeamSide::Player, inst.uid);
                 let playable = playable_res.is_ok();
 
-                let plate_handle = if queued || is_pending {
-                    pixel_assets.hcard_emerald_plate.clone()
-                } else {
-                    pixel_assets.hcard_cyan_plate.clone()
-                };
-                let card_tint = if !is_huddle || (!playable && !queued && !is_pending) {
-                    Color::srgba(0.55, 0.60, 0.72, 0.84)
+                let is_duo = inst.id.is_duo_combo();
+                let dim_text = !can_command || (!playable && !queued && !is_pending);
+                let base_fill = if queued {
+                    Color::srgb(0.07, 0.20, 0.16)
                 } else if is_pending {
-                    Color::srgb(1.15, 1.08, 0.90)
+                    Color::srgb(0.18, 0.14, 0.06)
+                } else if dim_text {
+                    AHTEN_SURFACE
+                } else if is_duo {
+                    Color::srgb(0.145, 0.125, 0.075)
                 } else {
-                    Color::WHITE
+                    AHTEN_CARD
+                };
+                let accent = if queued {
+                    ACCENT_EMERALD
+                } else if is_pending || is_duo {
+                    ACCENT_GOLD
+                } else {
+                    ACCENT_CLUB
+                };
+                let base_border = if queued {
+                    ACCENT_EMERALD
+                } else if is_pending || is_duo {
+                    ACCENT_GOLD
+                } else {
+                    AHTEN_BORDER
                 };
 
-                let dim_text = !is_huddle || (!playable && !queued && !is_pending);
-                let title_col = if dim_text { AHTEN_INK_SOFT } else { AHTEN_INK };
+                let title_col = if dim_text { AHTEN_INK_SOFT } else { PAPER_BG };
                 let body_col = if dim_text {
-                    AHTEN_INK_SOFT.with_alpha(0.65)
-                } else {
                     AHTEN_INK_SOFT
+                } else {
+                    Color::srgb(0.84, 0.90, 0.98)
                 };
 
-                let status_badge: Option<(String, Color)> = if is_pending {
-                    Some(("SELECT TARGET".to_string(), ACCENT_GOLD))
+                let (badge_txt, badge_col): (String, Color) = if is_pending {
+                    ("TARGET".to_string(), ACCENT_GOLD)
                 } else if let Some(qc) = queued_card {
                     if qc.target == MoveTarget::None {
-                        Some(("LOCKED".to_string(), ACCENT_EMERALD))
+                        ("LOCKED".to_string(), ACCENT_EMERALD)
                     } else {
-                        Some((
+                        (
                             ms.arena.target_label(qc.target).to_uppercase(),
                             ACCENT_EMERALD,
-                        ))
+                        )
                     }
+                } else if !is_huddle && !playable && ms.player_coach.card_cooldown > 0.0 {
+                    (
+                        format!("{:.0}S", ms.player_coach.card_cooldown.ceil()),
+                        AHTEN_INK_SOFT,
+                    )
                 } else {
-                    None
+                    (format!("[{}]", card_idx + 1), ACCENT_CLUB)
                 };
-
-                let top_pop = if is_huddle && (is_pending || queued) {
-                    -10.0
-                } else {
-                    stagger_offsets[card_idx % stagger_offsets.len()]
-                };
-                let header_text_col = DARK_TEXT;
 
                 dock.spawn((
                     Button,
-                    ImageNode::new(plate_handle).with_color(card_tint),
+                    MaterialNode(ui_mats.add(sub_panel_material(
+                        base_fill,
+                        accent,
+                        base_border,
+                        4.5,
+                    ))),
                     Node {
-                        width: Val::Px(194.0),
-                        height: Val::Px(154.0),
-                        margin: UiRect::top(Val::Px(top_pop)),
+                        flex_grow: 1.0,
+                        flex_basis: Val::Px(0.0),
+                        min_width: Val::Px(0.0),
+                        height: Val::Percent(100.0),
                         padding: UiRect::new(
-                            Val::Px(16.0),
-                            Val::Px(16.0),
-                            Val::Px(5.0),
-                            Val::Px(14.0),
+                            Val::Px(13.0),
+                            Val::Px(11.0),
+                            Val::Px(8.0),
+                            Val::Px(8.0),
                         ),
                         flex_direction: FlexDirection::Column,
-                        justify_content: JustifyContent::SpaceBetween,
+                        justify_content: JustifyContent::FlexStart,
+                        row_gap: Val::Px(5.0),
+                        overflow: Overflow::clip(),
                         ..default()
                     },
                     HandCardBtn {
                         card_uid: inst.uid,
-                        playable: is_huddle && playable,
+                        playable: can_command && playable,
                         queued,
-                        base_fill: card_tint,
-                        base_border: AHTEN_BORDER,
+                        base_fill,
+                        base_border,
                         base_shadow: SHADOW_INK,
                     },
                 ))
                 .with_children(|card| {
                     card.spawn(Node {
                         width: Val::Percent(100.0),
-                        height: Val::Px(20.0),
+                        flex_shrink: 0.0,
                         flex_direction: FlexDirection::Row,
                         align_items: AlignItems::Center,
                         justify_content: JustifyContent::SpaceBetween,
+                        column_gap: Val::Px(6.0),
+                        overflow: Overflow::clip(),
                         ..default()
                     })
                     .with_children(|hl| {
                         hl.spawn(Node {
+                            flex_grow: 1.0,
+                            flex_basis: Val::Px(0.0),
+                            min_width: Val::Px(0.0),
                             flex_direction: FlexDirection::Row,
                             align_items: AlignItems::Center,
-                            column_gap: Val::Px(5.0),
+                            column_gap: Val::Px(6.0),
+                            overflow: Overflow::clip(),
                             ..default()
                         })
                         .with_children(|left| {
                             left.spawn((
                                 ImageNode::new(pixel_assets.card_category_icon(def.category, true)),
                                 Node {
-                                    width: Val::Px(16.0),
-                                    height: Val::Px(16.0),
+                                    width: Val::Px(18.0),
+                                    height: Val::Px(18.0),
+                                    flex_shrink: 0.0,
                                     ..default()
                                 },
                             ));
                             left.spawn((
-                                Text::new("TACTIC"),
-                                txt(&fonts.display, 9.5),
-                                TextColor(header_text_col),
+                                Text::new(format!(
+                                    "{}{}",
+                                    def.name.to_uppercase(),
+                                    if inst.upgraded { " +" } else { "" }
+                                )),
+                                txt(&fonts.display, 13.5),
+                                TextColor(if inst.upgraded { ACCENT_GOLD } else { title_col }),
                             ));
                         });
-                        if let Some((badge_txt, badge_col)) = &status_badge {
-                            hl.spawn((
+
+                        hl.spawn(Node {
+                            flex_shrink: 0.0,
+                            flex_direction: FlexDirection::Row,
+                            align_items: AlignItems::Center,
+                            column_gap: Val::Px(4.0),
+                            ..default()
+                        })
+                        .with_children(|rb| {
+                            if is_duo {
+                                rb.spawn((
+                                    Node {
+                                        padding: UiRect::axes(Val::Px(5.0), Val::Px(2.0)),
+                                        ..default()
+                                    },
+                                    BackgroundColor(AHTEN_SHELL),
+                                ))
+                                .with_child((
+                                    Text::new("DUO"),
+                                    txt(&fonts.display, 9.5),
+                                    TextColor(ACCENT_GOLD),
+                                ));
+                            }
+                            rb.spawn((
                                 Node {
-                                    padding: UiRect::axes(Val::Px(6.0), Val::Px(1.5)),
+                                    padding: UiRect::axes(Val::Px(6.0), Val::Px(2.0)),
                                     ..default()
                                 },
                                 BackgroundColor(AHTEN_SHELL),
                             ))
                             .with_child((
-                                Text::new(badge_txt.clone()),
-                                txt(&fonts.bold, 8.5),
-                                TextColor(*badge_col),
+                                Text::new(badge_txt),
+                                txt(&fonts.bold, 10.5),
+                                TextColor(badge_col),
                             ));
-                        }
+                        });
                     });
 
-                    card.spawn(Node {
-                        width: Val::Percent(100.0),
-                        flex_grow: 1.0,
-                        padding: UiRect::top(Val::Px(12.0)),
-                        flex_direction: FlexDirection::Column,
-                        row_gap: Val::Px(4.0),
-                        ..default()
-                    })
-                    .with_children(|mid| {
-                        mid.spawn((
-                            Text::new(def.name.to_uppercase()),
-                            txt(&fonts.display, 14.5),
-                            TextColor(title_col),
-                        ));
-                        mid.spawn((
-                            Text::new(clean_card_summary(&def, None)),
-                            txt(&fonts.regular, 10.5),
-                            TextColor(body_col),
-                        ));
-                    });
+                    card.spawn((
+                        Text::new(clean_card_summary(&def, None)),
+                        txt(&fonts.regular, 11.5),
+                        TextLayout::new_with_linebreak(LineBreak::WordBoundary),
+                        TextColor(body_col),
+                    ));
                 });
             }
         });

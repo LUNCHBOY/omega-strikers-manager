@@ -438,28 +438,30 @@ pub(super) fn build_core_sheet(out_dir: &Path) {
 }
 
 pub(super) fn build_barrier_sheet(out_dir: &Path) {
-    // 3. Pixel-Art Barrier Sheet (384x128 = 3 frames x 128x128, baked at crisp 64x64 -> 2x Nearest)
+    // 3. Sleek Omega Strikers Pixel-Art Energy Goal Locks (384x128 = 3 frames @ 128x128)
     let mut barrier_sheet = RgbaImage::new(384, 128);
+    let dark_ink = Rgba([24, 32, 52, 255]);
+    let gold_clasp = Rgba([255, 204, 60, 255]);
     for f in 0..3_u32 {
         let mut cell64 = RgbaImage::new(64, 64);
         let (rim, rim_hi, fill, core) = match f {
             0 => (
-                Rgba([0, 174, 232, 255]),
-                Rgba([140, 238, 255, 255]),
-                Rgba([28, 88, 168, 215]),
-                Rgba([230, 248, 255, 255]),
+                Rgba([0, 206, 255, 255]),
+                Rgba([168, 246, 255, 255]),
+                Rgba([24, 142, 212, 138]),
+                Rgba([240, 252, 255, 235]),
             ),
             1 => (
-                Rgba([238, 44, 86, 255]),
-                Rgba([255, 162, 188, 255]),
-                Rgba([158, 34, 66, 215]),
-                Rgba([255, 228, 236, 255]),
+                Rgba([255, 48, 126, 255]),
+                Rgba([255, 178, 210, 255]),
+                Rgba([196, 36, 98, 138]),
+                Rgba([255, 236, 244, 235]),
             ),
             _ => (
-                Rgba([72, 82, 98, 185]),
-                Rgba([112, 124, 146, 185]),
-                Rgba([42, 48, 58, 95]),
-                Rgba([130, 142, 160, 155]),
+                Rgba([88, 102, 126, 170]),
+                Rgba([138, 154, 182, 170]),
+                Rgba([46, 56, 74, 85]),
+                Rgba([154, 168, 192, 140]),
             ),
         };
         let r = if f < 2 { 25.0_f32 } else { 19.0_f32 };
@@ -469,11 +471,11 @@ pub(super) fn build_barrier_sheet(out_dir: &Path) {
                 let ay = (y - 32).abs() as f32;
                 let hex = (ax * 0.866 + ay * 0.5).max(ay);
                 if hex <= r {
-                    let inner_hex = ((ax * 0.866 + ay * 0.5).max(ay) - r * 0.56).abs() < 1.1;
-                    let c = if hex >= r - 2.3 {
+                    let inner_ring = (hex - r * 0.62).abs() < 0.85;
+                    let c = if hex >= r - 2.0 {
                         if x + y < 56 { rim_hi } else { rim }
-                    } else if f < 2 && (inner_hex || (x - y).abs() % 7 == 0) {
-                        Rgba([core[0], core[1], core[2], 150])
+                    } else if f < 2 && inner_ring {
+                        Rgba([gold_clasp[0], gold_clasp[1], gold_clasp[2], 210])
                     } else {
                         fill
                     };
@@ -481,15 +483,17 @@ pub(super) fn build_barrier_sheet(out_dir: &Path) {
                 }
             }
         }
-        // Metallic top & bottom projector pylons
-        for py in [6_i32, 55_i32] {
-            for y in py..(py + 3) {
-                for x in 28..=36 {
-                    put_px(&mut cell64, x, y, Rgba([44, 52, 74, 255]));
+        // Sleek white/silver top & bottom emitter clasps + golden center pip
+        for py in [5_i32, 55_i32] {
+            for y in py..(py + 4) {
+                for x in 27..=37 {
+                    let edge = y == py || y == py + 3 || x == 27 || x == 37;
+                    put_px(&mut cell64, x, y, if edge { dark_ink } else { Rgba([226, 236, 248, 255]) });
                 }
             }
             for x in 30..=34 {
-                put_px(&mut cell64, x, py + 1, core);
+                put_px(&mut cell64, x, py + 1, if f < 2 { gold_clasp } else { core });
+                put_px(&mut cell64, x, py + 2, if f < 2 { gold_clasp } else { core });
             }
         }
         apply_outline(&mut cell64);
@@ -818,8 +822,9 @@ pub(super) fn patch_omega_creations(out_dir: &Path) {
     } else {
         RgbaImage::new(1024, 256)
     };
-    if sheet.dimensions() != (1024, 256) {
-        panic!("Expected creation_sheet.png to be 1024x256, got {:?}", sheet.dimensions());
+    let (w, h) = sheet.dimensions();
+    if h != 256 || (w != 1024 && w != 1536) {
+        panic!("Expected creation_sheet.png to be 1024x256 or 1536x256, got {:?}", sheet.dimensions());
     }
     // Clear only cells 0 & 1 (left 512x256) so cells 2 & 3 remain untouched
     for y in 0..256 {
@@ -1080,104 +1085,331 @@ pub(super) fn emit_arena_layout_guide() {
     println!("Saved strict orthographic guide {:?}", guide_path);
 }
 
-pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
-    let raw = open_generated_rgba("ahten_city_pixel_arena_matched_v2_1795920011813.jpg");
-    let (rw, rh) = raw.dimensions();
+fn draw_rooftop_flagstone(gx: i32, gy: i32) -> Rgba<u8> {
+    // 24x18 twilight-slate Ahten rooftop flagstones (pixel-locked to 0.30 grid/u)
+    let tile_w = 24_i32;
+    let tile_h = 18_i32;
+    let row = gy.div_euclid(tile_h);
+    let ox = gx + if row.rem_euclid(2) == 1 { tile_w / 2 } else { 0 };
+    let lx = ox.rem_euclid(tile_w);
+    let ly = gy.rem_euclid(tile_h);
+    let hash = ((ox.div_euclid(tile_w).wrapping_mul(37) ^ row.wrapping_mul(73)).rem_euclid(5)) as i32;
 
-    // Auto-detect exact playable dark slate-navy court interior [cx0..cx1] x [cy0..cy1]
-    let is_dark_turf = |p: Rgba<u8>| -> bool { p[0] < 65 && p[1] < 78 && p[2] < 105 };
-    let probe_x = (rw * 3) / 5;
-    let mid_y = rh / 2;
-    let mut cy0 = 0_u32;
-    for y in (4..mid_y).rev() {
-        if !is_dark_turf(*raw.get_pixel(probe_x, y))
-            && !is_dark_turf(*raw.get_pixel(probe_x, y - 1))
-            && !is_dark_turf(*raw.get_pixel(probe_x, y - 2))
-        {
-            cy0 = y + 1;
-            break;
-        }
+    if lx == 0 || ly == 0 {
+        Rgba([22, 26, 40, 255])
+    } else if lx == 1 || ly == 1 {
+        Rgba([54, 64, 88, 255])
+    } else if lx == tile_w - 1 || ly == tile_h - 1 {
+        Rgba([30, 36, 54, 255])
+    } else if hash == 0 && lx > 4 && lx < tile_w - 4 && ly > 4 && ly < tile_h - 4 {
+        Rgba([45, 53, 76, 255])
+    } else {
+        Rgba([40, 48, 69, 255])
     }
-    let mut cy1 = rh - 1;
-    for y in mid_y..(rh - 3) {
-        if !is_dark_turf(*raw.get_pixel(probe_x, y))
-            && !is_dark_turf(*raw.get_pixel(probe_x, y + 1))
-            && !is_dark_turf(*raw.get_pixel(probe_x, y + 2))
-        {
-            cy1 = y.saturating_sub(1);
-            break;
-        }
-    }
+}
 
-    // Scan left/right starting off the center line (rw/2 - 48 and rw/2 + 48) at y above Goalie creases
-    let probe_y = (cy0 + 60).min(rh / 4);
-    let mut cx0 = 0_u32;
-    for x in (4..(rw / 2).saturating_sub(48)).rev() {
-        if !is_dark_turf(*raw.get_pixel(x, probe_y))
-            && !is_dark_turf(*raw.get_pixel(x - 1, probe_y))
-            && !is_dark_turf(*raw.get_pixel(x - 2, probe_y))
-        {
-            cx0 = x + 1;
-            break;
+fn draw_pixel_planter(
+    grid: &mut RgbaImage,
+    gw: u32,
+    gh: u32,
+    x0: i32,
+    y0: i32,
+    x1: i32,
+    y1: i32,
+) {
+    let put = |img: &mut RgbaImage, x: i32, y: i32, c: Rgba<u8>| {
+        if x >= 0 && y >= 0 && (x as u32) < gw && (y as u32) < gh {
+            img.put_pixel(x as u32, y as u32, c);
         }
-    }
-    let mut cx1 = rw - 1;
-    for x in ((rw / 2) + 48)..(rw - 3) {
-        if !is_dark_turf(*raw.get_pixel(x, probe_y))
-            && !is_dark_turf(*raw.get_pixel(x + 1, probe_y))
-            && !is_dark_turf(*raw.get_pixel(x + 2, probe_y))
-        {
-            cx1 = x.saturating_sub(1);
-            break;
-        }
-    }
-    assert!(
-        cx0 < rw / 4 && cx1 > (rw * 3) / 4 && cy0 < rh / 4 && cy1 > (rh * 3) / 4,
-        "Invalid detected court interior ({}x{}): x=[{}..{}], y=[{}..{}]",
-        rw,
-        rh,
-        cx0,
-        cx1,
-        cy0,
-        cy1
-    );
-    println!(
-        "Detected court interior in matched stadium ({}x{}): x=[{}..{}], y=[{}..{}]",
-        rw, rh, cx0, cx1, cy0, cy1
-    );
+    };
+    let stone_hi = Rgba([88, 100, 128, 255]);
+    let stone_mid = Rgba([58, 68, 92, 255]);
+    let hedge_dark = Rgba([22, 78, 64, 255]);
+    let hedge_mid = Rgba([38, 122, 92, 255]);
+    let hedge_hi = Rgba([78, 174, 118, 255]);
+    let blossom = Rgba([96, 214, 186, 255]);
 
-    // Canonical 576x324 pixel grid: inner court is [48..528] x [27..297] (480x270 = [-800..+800] x [-450..+450], STADIUM_PAD = 1.20)
-    let gw = 576_u32;
-    let gh = 324_u32;
-    let map_axis = |dst_i: u32, dst_lo: u32, dst_hi: u32, dst_max: u32, src_lo: f32, src_hi: f32, src_max: f32| -> (f32, f32) {
-        let map_pt = |t: f32| -> f32 {
-            if t <= dst_lo as f32 {
-                (t / dst_lo as f32) * src_lo
-            } else if t <= dst_hi as f32 {
-                src_lo + ((t - dst_lo as f32) / (dst_hi - dst_lo) as f32) * (src_hi - src_lo)
-            } else {
-                src_hi + ((t - dst_hi as f32) / (dst_max - dst_hi) as f32) * (src_max - src_hi)
+    for y in (y0 - 1)..=(y1 + 2) {
+        for x in (x0 - 1)..=(x1 + 2) {
+            let is_drop = x > x1 || y > y1;
+            if is_drop && x >= x0 && y >= y0 {
+                put(grid, x, y, Rgba([16, 18, 30, 255]));
+                continue;
             }
-        };
-        (map_pt(dst_i as f32), map_pt((dst_i + 1) as f32))
+            if x < x0 || x > x1 || y < y0 || y > y1 {
+                continue;
+            }
+            let on_outer = x == x0 || x == x1 || y == y0 || y == y1;
+            let on_rim = x == x0 + 1 || x == x1 - 1 || y == y0 + 1 || y == y1 - 1;
+            let on_inner_ink = x == x0 + 2 || x == x1 - 2 || y == y0 + 2 || y == y1 - 2;
+            let c = if on_outer {
+                OUTLINE
+            } else if on_rim {
+                if y == y0 + 1 || x == x0 + 1 { stone_hi } else { stone_mid }
+            } else if on_inner_ink {
+                OUTLINE
+            } else {
+                let dx = ((x - x0).min(x1 - x)).min((y - y0).min(y1 - y));
+                let leaf = ((x * 5 + y * 3).rem_euclid(11)) == 0;
+                if y <= y0 + 4 || (leaf && dx >= 4) {
+                    if (x + y).rem_euclid(17) == 0 { blossom } else { hedge_hi }
+                } else if y >= y1 - 3 || dx <= 3 {
+                    hedge_dark
+                } else {
+                    hedge_mid
+                }
+            };
+            put(grid, x, y, c);
+        }
+    }
+}
+
+fn draw_pixel_turbine(grid: &mut RgbaImage, gw: u32, gh: u32, cx: i32, cy: i32, rad: i32) {
+    let put = |img: &mut RgbaImage, x: i32, y: i32, c: Rgba<u8>| {
+        if x >= 0 && y >= 0 && (x as u32) < gw && (y as u32) < gh {
+            img.put_pixel(x as u32, y as u32, c);
+        }
+    };
+    let casing_hi = Rgba([96, 110, 140, 255]);
+    let casing_mid = Rgba([60, 70, 96, 255]);
+    let casing_dark = Rgba([34, 40, 58, 255]);
+    let pit = Rgba([16, 22, 36, 255]);
+    let blade_hi = Rgba([144, 162, 194, 255]);
+    let blade_mid = Rgba([82, 96, 126, 255]);
+    let cyan_glow = Rgba([0, 214, 255, 255]);
+    let gold = Rgba([255, 206, 56, 255]);
+
+    for dy in -(rad + 1)..=(rad + 2) {
+        for dx in -(rad + 1)..=(rad + 2) {
+            let d = ((dx * dx + dy * dy) as f32).sqrt();
+            if d > rad as f32 + 1.2 && d <= rad as f32 + 2.2 && dx > 0 && dy > 0 {
+                put(grid, cx + dx, cy + dy, Rgba([16, 18, 30, 255]));
+                continue;
+            }
+            if d > rad as f32 + 0.4 {
+                continue;
+            }
+            let c = if d > rad as f32 - 0.8 {
+                OUTLINE
+            } else if d > rad as f32 - 3.0 {
+                if dx + dy < -2 {
+                    casing_hi
+                } else if dx + dy > 4 {
+                    casing_dark
+                } else {
+                    casing_mid
+                }
+            } else if d > rad as f32 - 4.0 {
+                OUTLINE
+            } else if d <= 2.4 {
+                if d <= 1.2 { gold } else { OUTLINE }
+            } else {
+                let on_cross = dx.abs() <= 1 || dy.abs() <= 1;
+                let on_diag = (dx.abs() - dy.abs()).abs() <= 1;
+                if on_cross {
+                    if dx == 0 || dy == 0 { blade_hi } else { blade_mid }
+                } else if on_diag && d > 5.0 && d < rad as f32 - 4.6 {
+                    cyan_glow
+                } else {
+                    pit
+                }
+            };
+            put(grid, cx + dx, cy + dy, c);
+        }
+    }
+}
+
+pub(super) fn build_arena_markers_sheet(out_dir: &Path) {
+    let cell_sz = 64_u32;
+    let cols = 4_u32;
+    let rows = 2_u32;
+    let mut grid = RgbaImage::new(cols * cell_sz, rows * cell_sz);
+    let put = |img: &mut RgbaImage, col: u32, row: u32, x: i32, y: i32, c: Rgba<u8>| {
+        if x >= 0 && y >= 0 && (x as u32) < cell_sz && (y as u32) < cell_sz {
+            img.put_pixel(col * cell_sz + x as u32, row * cell_sz + y as u32, c);
+        }
     };
 
-    let mut grid = RgbaImage::new(gw, gh);
-    for y in 0..gh {
-        let (sy0_f, sy1_f) = map_axis(y, 27, 297, gh, cy0 as f32, cy1 as f32, rh as f32);
-        let sy_mid = ((sy0_f + sy1_f) * 0.5).floor().clamp(0.0, (rh - 1) as f32) as u32;
-        for x in 0..gw {
-            let (sx0_f, sx1_f) = map_axis(x, 48, 528, gw, cx0 as f32, cx1 as f32, rw as f32);
-            let sx_mid = ((sx0_f + sx1_f) * 0.5).floor().clamp(0.0, (rw - 1) as f32) as u32;
+    // Cell 0 (0,0): Pixel-art ground shadow ellipse (dithered rim + solid dark core)
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let nx = (x as f32 - 31.5) / 28.0;
+            let ny = (y as f32 - 31.5) / 14.5;
+            let d = (nx * nx + ny * ny).sqrt();
+            if d <= 0.80 {
+                put(&mut grid, 0, 0, x, y, Rgba([12, 15, 26, 175]));
+            } else if d <= 0.98 && ((x + y) & 1) == 0 {
+                put(&mut grid, 0, 0, x, y, Rgba([14, 18, 30, 110]));
+            }
+        }
+    }
+
+    // Cell 1 (1,0): Clean Omega Strikers ground ring (3px tintable WHITE band + 1px dark contrast rim)
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let dx = x as f32 - 31.5;
+            let dy = y as f32 - 31.5;
+            let r = (dx * dx + dy * dy).sqrt();
+            let in_band = (24.0..=27.6).contains(&r);
+            let on_rim = (23.0..24.0).contains(&r) || (27.6..=28.6).contains(&r);
+            if in_band {
+                put(&mut grid, 1, 0, x, y, WHITE);
+            } else if on_rim {
+                put(&mut grid, 1, 0, x, y, Rgba([20, 26, 42, 220]));
+            }
+        }
+    }
+
+    // Cell 2 (2,0): #141222-outlined pixel diamond reticle + corner brackets (tintable WHITE)
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let dx = (x - 32).abs();
+            let dy = (y - 32).abs();
+            let md = dx + dy;
+            let on_diamond = (20..=22).contains(&md);
+            let on_diamond_ink = md == 19 || md == 23;
+            let on_tick = (dx <= 1 && (14..=27).contains(&dy)) || (dy <= 1 && (14..=27).contains(&dx));
+            let in_center_dot = md <= 2;
+            if on_diamond || in_center_dot {
+                put(&mut grid, 2, 0, x, y, WHITE);
+            } else if on_diamond_ink || on_tick {
+                put(&mut grid, 2, 0, x, y, OUTLINE);
+            }
+        }
+    }
+
+    // Cell 3 (3,0): #141222-outlined 8-segment pixel respawn ring (tintable WHITE)
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let dx = x as f32 - 31.5;
+            let dy = y as f32 - 31.5;
+            let r = (dx * dx + dy * dy).sqrt();
+            let ang = dy.atan2(dx).rem_euclid(std::f32::consts::TAU);
+            let seg = ((ang * 8.0 / std::f32::consts::TAU).fract() - 0.5).abs();
+            if seg < 0.34 {
+                if (22.0..=26.5).contains(&r) {
+                    put(&mut grid, 3, 0, x, y, WHITE);
+                } else if (20.8..22.0).contains(&r) || (26.5..=27.8).contains(&r) {
+                    put(&mut grid, 3, 0, x, y, OUTLINE);
+                }
+            }
+        }
+    }
+
+    // Cell 4 (0,1): #141222-outlined Goalpost Emitter Cap (gold/steel)
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let dx = (x - 32).abs();
+            let dy = (y - 32).abs();
+            if dx <= 20 && dy <= 16 {
+                let c = if dx >= 18 || dy >= 14 {
+                    OUTLINE
+                } else if dx <= 7 && dy <= 5 {
+                    Rgba([255, 224, 118, 255])
+                } else if dx <= 11 && dy <= 9 {
+                    Rgba([255, 190, 42, 255])
+                } else if dx <= 12 && dy <= 10 {
+                    OUTLINE
+                } else if x - 32 + y - 32 < -4 {
+                    Rgba([92, 108, 138, 255])
+                } else {
+                    Rgba([54, 64, 88, 255])
+                };
+                put(&mut grid, 0, 1, x, y, c);
+            }
+        }
+    }
+
+    // Cell 5 (1,1): #141222-outlined Diamond Prism Crystal (for Estelle Prisms)
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let dx = (x - 32).abs();
+            let dy = (y - 32).abs();
+            let md = dx * 2 + dy;
+            if md <= 28 {
+                let c = if md >= 26 {
+                    OUTLINE
+                } else if x <= 32 && y <= 32 {
+                    Rgba([228, 250, 255, 255])
+                } else if x > 32 && y > 32 {
+                    Rgba([42, 168, 226, 255])
+                } else {
+                    Rgba([110, 228, 255, 255])
+                };
+                put(&mut grid, 1, 1, x, y, c);
+            }
+        }
+    }
+
+    // Cell 6 (2,1): #141222-outlined Hex Barrier Pip
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let ax = (x - 32).abs() as f32;
+            let ay = (y - 32).abs() as f32;
+            let hex = (ax * 0.866 + ay * 0.5).max(ay);
+            if hex <= 22.0 {
+                let c = if hex >= 19.5 || (10.5..=12.5).contains(&hex) {
+                    OUTLINE
+                } else if hex < 10.5 {
+                    WHITE
+                } else {
+                    Rgba([170, 210, 240, 255])
+                };
+                put(&mut grid, 2, 1, x, y, c);
+            }
+        }
+    }
+
+    // Cell 7 (3,1): #141222-outlined Directional Chevron
+    for y in 0..64_i32 {
+        for x in 0..64_i32 {
+            let tip_x = 46 - (y - 32).abs();
+            let d = tip_x - x;
+            if (0..=12).contains(&d) && (y - 32).abs() <= 20 {
+                let edge = d <= 1 || d >= 11 || (y - 32).abs() >= 19;
+                put(&mut grid, 3, 1, x, y, if edge { OUTLINE } else { WHITE });
+            }
+        }
+    }
+
+    let upscaled = image::imageops::resize(
+        &grid,
+        cols * 256,
+        rows * 256,
+        image::imageops::FilterType::Nearest,
+    );
+    upscaled
+        .save(out_dir.join("sprites").join("arena_markers_sheet.png"))
+        .expect("save arena_markers_sheet.png");
+}
+
+pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
+    // 1. Pixel-Art Sunlit Ahten City Aerial Sky Backdrop (768x432 -> 3072x1728 Nearest, 1.60x pad)
+    let raw_sky_path = out_dir
+        .parent()
+        .expect("assets parent")
+        .join("assets_raw")
+        .join("ahten_sky_pixel_raw.png");
+    let raw_sky = image::open(&raw_sky_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", raw_sky_path, e))
+        .to_rgba8();
+    let (sw, sh) = raw_sky.dimensions();
+    let ow = 768_u32;
+    let oh = 432_u32;
+    let mut outer = RgbaImage::new(ow, oh);
+    for y in 0..oh {
+        let sy_f = (y as f32 / oh as f32) * sh as f32;
+        let sy0 = (sy_f.floor() as u32).min(sh - 1);
+        for x in 0..ow {
+            let sx_f = (x as f32 / ow as f32) * sw as f32;
+            let sx0 = (sx_f.floor() as u32).min(sw - 1);
             let mut r_sum = 0_u32;
             let mut g_sum = 0_u32;
             let mut b_sum = 0_u32;
             let mut cnt = 0_u32;
             for oy in 0..=1_u32 {
                 for ox in 0..=1_u32 {
-                    let px = (sx_mid + ox).min(rw - 1);
-                    let py = (sy_mid + oy).min(rh - 1);
-                    let p = *raw.get_pixel(px, py);
+                    let p = *raw_sky.get_pixel((sx0 + ox).min(sw - 1), (sy0 + oy).min(sh - 1));
                     r_sum += p[0] as u32;
                     g_sum += p[1] as u32;
                     b_sum += p[2] as u32;
@@ -1190,11 +1422,209 @@ pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
                 (b_sum / cnt) as u8,
                 255,
             ]);
-            grid.put_pixel(x, y, quantize_anime_hsv(avg, 22.0, 16.0));
+            outer.put_pixel(x, y, quantize_anime_hsv(avg, 22.0, 16.0));
+        }
+    }
+    let outer_final = image::imageops::resize(&outer, ow * 4, oh * 4, image::imageops::FilterType::Nearest);
+    outer_final
+        .save(out_dir.join("arena").join("ahten_outer_deck.png"))
+        .expect("save pixel ahten_outer_deck.png");
+
+    // 2. Floating Omega Strikers Ahten City Stadium Frame (576x324 -> 2304x1296 Nearest, 1.20x pad)
+    let raw_stad_path = out_dir
+        .parent()
+        .expect("assets parent")
+        .join("assets_raw")
+        .join("ahten_stadium_pixel_raw.png");
+    let raw = image::open(&raw_stad_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", raw_stad_path, e))
+        .to_rgba8();
+    let (rw, rh) = raw.dimensions();
+
+    // Detect playable steel-blue court rectangle [cx0..cx1] x [cy0..cy1]
+    let is_steel_court = |p: Rgba<u8>| -> bool {
+        let r = p[0] as i32;
+        let g = p[1] as i32;
+        let b = p[2] as i32;
+        r < 128 && g < 138 && b < 158 && b >= r + 6 && !(g > r + 24 && g > b + 24)
+    };
+    let probe_x = (rw * 3) / 5;
+    let mid_y = rh / 2;
+    let mut cy0 = (rh / 10).max(4);
+    for y in (4..mid_y).rev() {
+        if !is_steel_court(*raw.get_pixel(probe_x, y))
+            && !is_steel_court(*raw.get_pixel(probe_x, y - 1))
+            && !is_steel_court(*raw.get_pixel(probe_x, y - 2))
+        {
+            cy0 = y + 1;
+            break;
+        }
+    }
+    let mut cy1 = rh - (rh / 10).max(4);
+    for y in mid_y..(rh - 3) {
+        if !is_steel_court(*raw.get_pixel(probe_x, y))
+            && !is_steel_court(*raw.get_pixel(probe_x, y + 1))
+            && !is_steel_court(*raw.get_pixel(probe_x, y + 2))
+        {
+            cy1 = y.saturating_sub(1);
+            break;
+        }
+    }
+    let probe_y = (cy0 + ((cy1 - cy0) / 5)).clamp(16, rh - 16);
+    let mut cx0 = (rw / 10).max(4);
+    for x in (4..(rw / 2).saturating_sub(24)).rev() {
+        if !is_steel_court(*raw.get_pixel(x, probe_y))
+            && !is_steel_court(*raw.get_pixel(x - 1, probe_y))
+            && !is_steel_court(*raw.get_pixel(x - 2, probe_y))
+        {
+            cx0 = x + 1;
+            break;
+        }
+    }
+    let mut cx1 = rw - (rw / 10).max(4);
+    for x in ((rw / 2) + 24)..(rw - 3) {
+        if !is_steel_court(*raw.get_pixel(x, probe_y))
+            && !is_steel_court(*raw.get_pixel(x + 1, probe_y))
+            && !is_steel_court(*raw.get_pixel(x + 2, probe_y))
+        {
+            cx1 = x.saturating_sub(1);
+            break;
+        }
+    }
+    assert!(
+        cx0 < rw / 3 && cx1 > (rw * 2) / 3 && cy0 < rh / 3 && cy1 > (rh * 2) / 3,
+        "Invalid detected stadium court ({}x{}): x=[{}..{}], y=[{}..{}]",
+        rw, rh, cx0, cx1, cy0, cy1
+    );
+    println!(
+        "Detected Omega Strikers stadium court ({}x{}): x=[{}..{}], y=[{}..{}]",
+        rw, rh, cx0, cx1, cy0, cy1
+    );
+
+    let gw = 576_u32;
+    let gh = 324_u32;
+    let map_axis = |dst_i: u32, dst_lo: u32, dst_hi: u32, dst_max: u32, src_lo: f32, src_hi: f32, src_max: f32| -> f32 {
+        let t = dst_i as f32 + 0.5;
+        if t <= dst_lo as f32 {
+            (t / dst_lo as f32) * src_lo
+        } else if t <= dst_hi as f32 {
+            src_lo + ((t - dst_lo as f32) / (dst_hi - dst_lo) as f32) * (src_hi - src_lo)
+        } else {
+            src_hi + ((t - dst_hi as f32) / (dst_max - dst_hi) as f32) * (src_max - src_hi)
+        }
+    };
+
+    let mut grid = RgbaImage::new(gw, gh);
+    for y in 0..gh {
+        let sy_mid = (map_axis(y, 27, 297, gh, cy0 as f32, cy1 as f32, rh as f32).floor() as u32)
+            .min(rh - 1);
+        for x in 0..gw {
+            let sx_mid = (map_axis(x, 48, 528, gw, cx0 as f32, cx1 as f32, rw as f32).floor() as u32)
+                .min(rw - 1);
+            let mut r_sum = 0_u32;
+            let mut g_sum = 0_u32;
+            let mut b_sum = 0_u32;
+            let mut chroma_cnt = 0_u32;
+            let mut cnt = 0_u32;
+            for oy in 0..=1_u32 {
+                for ox in 0..=1_u32 {
+                    let p = *raw.get_pixel((sx_mid + ox).min(rw - 1), (sy_mid + oy).min(rh - 1));
+                    let is_neon = p[1] > 140 && (p[1] as i32 - p[0] as i32) > 45 && (p[1] as i32 - p[2] as i32) > 45;
+                    if is_neon {
+                        chroma_cnt += 1;
+                    } else {
+                        r_sum += p[0] as u32;
+                        g_sum += p[1] as u32;
+                        b_sum += p[2] as u32;
+                        cnt += 1;
+                    }
+                }
+            }
+            if chroma_cnt >= 2 || cnt == 0 {
+                grid.put_pixel(x, y, TRANSPARENT);
+            } else {
+                let mut avg = Rgba([
+                    (r_sum / cnt) as u8,
+                    (g_sum / cnt) as u8,
+                    (b_sum / cnt) as u8,
+                    255,
+                ]);
+                let max_rb = avg[0].max(avg[2]);
+                if avg[1] > max_rb.saturating_add(40) && avg[1] > 140 {
+                    avg[1] = max_rb.saturating_add(16);
+                }
+                grid.put_pixel(x, y, quantize_anime_hsv(avg, 22.0, 16.0));
+            }
         }
     }
 
-    // Stamp 1:1 gameplay-space court turf, KO force-rails, goals, creases, barrier sockets, orb pads & safe corners
+    // Flood-fill any residual border-connected bright green chroma pixels cleanly (preserving cypress foliage!)
+    {
+        let mut visited = vec![false; (gw * gh) as usize];
+        let mut q = VecDeque::new();
+        let is_edge_green = |p: Rgba<u8>| -> bool {
+            p[3] < 128 || (p[1] > 105 && (p[1] as i32 - p[0] as i32) > 28 && (p[1] as i32 - p[2] as i32) > 28)
+        };
+        for x in 0..gw {
+            for y in [0, gh - 1] {
+                let idx = (y * gw + x) as usize;
+                if !visited[idx] && is_edge_green(*grid.get_pixel(x, y)) {
+                    visited[idx] = true;
+                    q.push_back((x, y));
+                }
+            }
+        }
+        for y in 0..gh {
+            for x in [0, gw - 1] {
+                let idx = (y * gw + x) as usize;
+                if !visited[idx] && is_edge_green(*grid.get_pixel(x, y)) {
+                    visited[idx] = true;
+                    q.push_back((x, y));
+                }
+            }
+        }
+        while let Some((cx, cy)) = q.pop_front() {
+            grid.put_pixel(cx, cy, TRANSPARENT);
+            for (nx, ny) in [
+                (cx.wrapping_sub(1), cy),
+                (cx + 1, cy),
+                (cx, cy.wrapping_sub(1)),
+                (cx, cy + 1),
+            ] {
+                if nx < gw && ny < gh {
+                    let nidx = (ny * gw + nx) as usize;
+                    if !visited[nidx] && is_edge_green(*grid.get_pixel(nx, ny)) {
+                        visited[nidx] = true;
+                        q.push_back((nx, ny));
+                    }
+                }
+            }
+        }
+    }
+
+    // Add crisp 1px dark-navy pixel contour where floating white stadium meets transparent sky cutouts
+    {
+        let snap = grid.clone();
+        let stadium_ink = Rgba([24, 32, 52, 255]);
+        for y in 0..gh as i32 {
+            for x in 0..gw as i32 {
+                if snap.get_pixel(x as u32, y as u32)[3] >= 128 {
+                    continue;
+                }
+                let touches = [(-1, 0), (1, 0), (0, -1), (0, 1)].iter().any(|&(dx, dy)| {
+                    let nx = x + dx;
+                    let ny = y + dy;
+                    nx >= 0 && ny >= 0 && (nx as u32) < gw && (ny as u32) < gh
+                        && snap.get_pixel(nx as u32, ny as u32)[3] >= 128
+                });
+                if touches {
+                    grid.put_pixel(x as u32, y as u32, stadium_ink);
+                }
+            }
+        }
+    }
+
+    // 3. Stamp Exact 1:1 Gameplay-Aligned Omega Strikers Court Interior, Curved Creases, KO Rails & Glass Goals
     let arena_to_gx = |ax: f32| -> i32 { ((ax + 960.0) * 0.3).round() as i32 };
     let arena_to_gy = |ay: f32| -> i32 { ((540.0 - ay) * 0.3).round() as i32 };
     let put_g = |img: &mut RgbaImage, x: i32, y: i32, c: Rgba<u8>| {
@@ -1203,87 +1633,100 @@ pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
         }
     };
 
-    let turf_base = Rgba([26, 33, 50, 255]);
-    let turf_dot = Rgba([35, 45, 66, 255]);
-    let crease_l_bg = Rgba([20, 44, 78, 255]);
-    let crease_l_dot = Rgba([28, 58, 100, 255]);
-    let crease_r_bg = Rgba([66, 22, 46, 255]);
-    let crease_r_dot = Rgba([88, 30, 62, 255]);
-    let line_white = Rgba([206, 224, 246, 255]);
-    let crease_rim_l = Rgba([72, 164, 228, 255]);
-    let crease_rim_r = Rgba([228, 72, 126, 255]);
-    let rail_amber = Rgba([255, 148, 28, 255]);
-    let rail_hot = Rgba([255, 220, 118, 255]);
-    let bezel_dark = Rgba([34, 40, 58, 255]);
-    let cyan_goal = Rgba([0, 214, 255, 255]);
-    let cyan_deep = Rgba([10, 116, 178, 255]);
-    let cyan_hot = Rgba([180, 248, 255, 255]);
-    let pink_goal = Rgba([255, 34, 104, 255]);
-    let pink_deep = Rgba([158, 20, 66, 255]);
-    let pink_hot = Rgba([255, 188, 214, 255]);
-    let gold_trim = Rgba([255, 206, 56, 255]);
-    let orb_pad_rim = Rgba([44, 198, 142, 255]);
-    let orb_pad_in = Rgba([16, 52, 54, 255]);
+    // Authentic Omega Strikers Ahten City palette (calm medium steel-slate blue turf)
+    let turf_base = Rgba([66, 87, 114, 255]);       // #425772
+    let turf_dot = Rgba([56, 75, 100, 255]);        // #384B64
+    let turf_trim = Rgba([44, 60, 82, 255]);        // #2C3C52
+    let center_seam = Rgba([48, 65, 88, 255]);      // #304158
+    let crease_l_a = Rgba([52, 82, 118, 255]);      // #345276
+    let crease_l_b = Rgba([59, 91, 129, 255]);      // #3B5B81 diagonal stripe
+    let crease_l_rim = Rgba([92, 122, 158, 255]);
+    let crease_r_a = Rgba([82, 74, 106, 255]);      // #524A6A
+    let crease_r_b = Rgba([91, 82, 116, 255]);      // #5B5274 diagonal stripe
+    let crease_r_rim = Rgba([126, 116, 152, 255]);
+    let rail_ink = Rgba([26, 34, 52, 255]);
+    let rail_amber = Rgba([238, 136, 24, 255]);
+    let rail_gold = Rgba([255, 198, 44, 255]);
+    let rail_hot = Rgba([255, 244, 168, 255]);
+    let clamp_tick = Rgba([102, 128, 160, 255]);
+    let white_metal = Rgba([228, 238, 248, 255]);
+    let silver_metal = Rgba([164, 182, 206, 255]);
 
     let goal_gy0 = 109_i32; // y = +175
     let goal_gy1 = 215_i32; // y = -175
-    let crease_gy0 = 103_i32; // y = +195
-    let crease_gy1 = 221_i32; // y = -195
-    let crease_lx1 = arena_to_gx(-556.0); // 121
-    let crease_rx0 = arena_to_gx(556.0);  // 455
 
-    // 1. Clean playable court [48..528) x [27..297) with Goalie creases, center line, center ring, clamp ticks
+    // Curved Omega Strikers goalie crease boundary extending out to +/-533u (80px deep at cy=162)
+    let crease_arc_depth = |y: i32| -> f32 {
+        let dy = ((y - 162) as f32 / 124.0).clamp(-1.0, 1.0);
+        if dy.abs() >= 1.0 {
+            0.0
+        } else {
+            (1.0 - dy * dy).sqrt() * 80.0
+        }
+    };
+
     for y in 27_i32..297 {
+        let arc_d = crease_arc_depth(y);
+        let l_arc_x = 48.0 + arc_d;
+        let r_arc_x = 527.0 - arc_d;
         for x in 48_i32..528 {
             let dot = (x % 6 == 0) && (y % 6 == 0);
-            let in_l_crease = x < crease_lx1 && y >= crease_gy0 && y <= crease_gy1;
-            let in_r_crease = x >= crease_rx0 && y >= crease_gy0 && y <= crease_gy1;
+            let seam = (y == 162) || (x == 192) || (x == 383);
+            let stripe = ((x + y) / 14).rem_euclid(2) == 0;
+            let xf = x as f32;
+            let in_l_crease = arc_d > 0.5 && xf <= l_arc_x;
+            let in_r_crease = arc_d > 0.5 && xf >= r_arc_x;
 
             let mut c = if in_l_crease {
-                if dot { crease_l_dot } else { crease_l_bg }
+                if (l_arc_x - xf) <= 1.6 {
+                    crease_l_rim
+                } else if (l_arc_x - xf) <= 2.8 {
+                    turf_trim
+                } else if stripe {
+                    crease_l_b
+                } else {
+                    crease_l_a
+                }
             } else if in_r_crease {
-                if dot { crease_r_dot } else { crease_r_bg }
+                if (xf - r_arc_x) <= 1.6 {
+                    crease_r_rim
+                } else if (xf - r_arc_x) <= 2.8 {
+                    turf_trim
+                } else if stripe {
+                    crease_r_b
+                } else {
+                    crease_r_a
+                }
             } else if dot {
                 turf_dot
+            } else if seam {
+                center_seam
             } else {
                 turf_base
             };
 
-            // Goalie crease crisp borders
-            if in_l_crease && (x == crease_lx1 - 1 || y == crease_gy0 || y == crease_gy1) {
-                c = crease_rim_l;
-            } else if in_r_crease && (x == crease_rx0 || y == crease_gy0 || y == crease_gy1) {
-                c = crease_rim_r;
+            // Subtle 2px dark center line (no soccer kickoff circle!)
+            if (x == 287 || x == 288) && y >= 28 && y < 296 {
+                c = center_seam;
             }
 
-            // Center line & center kickoff circle (r = 26 -> ~86u kickoff circle)
-            let dx_c = (x - 288) as f32;
-            let dy_c = (y - 162) as f32;
-            let dist_c = (dx_c * dx_c + dy_c * dy_c).sqrt();
-            if (x == 287 || x == 288) && y >= 29 && y < 295 {
-                c = line_white;
-            }
-            if (dist_c - 26.0).abs() < 1.15 {
-                c = line_white;
-            }
-
-            // Inner perimeter chalk edge (1px inside KO walls, open across goal mouths)
+            // Inner court trim (1px inside KO walls)
             let on_h_border = (y == 27 || y == 296) && (48..528).contains(&x);
             let on_v_wall = (x == 48 || x == 527) && (y < goal_gy0 || y > goal_gy1);
             if on_h_border || on_v_wall {
-                c = Rgba([62, 74, 102, 255]);
+                c = turf_trim;
             }
 
-            // Goalie dash/leap horizontal clamp ticks (|x| = 185 -> gx = 232, 344)
-            if (x == 232 || x == 344) && ((29..=34).contains(&y) || (290..=294).contains(&y)) {
-                c = Rgba([130, 152, 188, 255]);
+            // Goalie dash/leap clamp ticks
+            if (x == 232 || x == 344) && ((29..=33).contains(&y) || (290..=294).contains(&y)) {
+                c = clamp_tick;
             }
 
             put_g(&mut grid, x, y, c);
         }
     }
 
-    // 2. Floor conduits from Goal Barriers (±615, ±155) to Goalposts & Hex Barrier Floor Sockets
+    // Subtle recessed Goal Barrier sockets at (±615, ±155)
     for (bx, by, is_left) in [
         (-615.0_f32, 155.0_f32, true),
         (-615.0_f32, -155.0_f32, true),
@@ -1292,47 +1735,37 @@ pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
     ] {
         let cx = arena_to_gx(bx);
         let cy = arena_to_gy(by);
-        let post_x = if is_left { 48 } else { 527 };
-        let post_y = if by > 0.0 { goal_gy0 } else { goal_gy1 };
-        let rim = if is_left { crease_rim_l } else { crease_rim_r };
-        let cond = if is_left { Rgba([34, 88, 138, 255]) } else { Rgba([128, 38, 72, 255]) };
-        for step in 0..=64 {
-            let t = step as f32 / 64.0;
-            let px = (cx as f32 * (1.0 - t) + post_x as f32 * t).round() as i32;
-            let py = (cy as f32 * (1.0 - t) + post_y as f32 * t).round() as i32;
-            put_g(&mut grid, px, py, cond);
-        }
-        // Hexagonal floor socket (r_grid = 13.8 -> 46u barrier collider)
-        for dy in -15_i32..=15 {
-            for dx in -15_i32..=15 {
+        let rim = if is_left { crease_l_rim } else { crease_r_rim };
+        for dy in -14_i32..=14 {
+            for dx in -14_i32..=14 {
                 let ax = dx.abs() as f32;
                 let ay = dy.abs() as f32;
                 let hex = (ax * 0.866 + ay * 0.5).max(ay);
-                if hex <= 13.8 && hex >= 12.2 {
+                if hex <= 13.5 && hex >= 12.1 {
                     put_g(&mut grid, cx + dx, cy + dy, rim);
-                } else if hex < 12.2 && hex >= 10.8 {
-                    put_g(&mut grid, cx + dx, cy + dy, OUTLINE);
+                } else if hex < 12.1 && hex >= 11.0 {
+                    put_g(&mut grid, cx + dx, cy + dy, turf_trim);
                 }
             }
         }
     }
 
-    // 3. 3 Power Orb Spawn Emitter Pads at (0, +310), (0, 0), (0, -310) (r_grid = 7 -> 22u)
+    // Subtle Power Orb emitter pads at (0, +310), (0, 0), (0, -310)
     for oy in [310.0_f32, 0.0, -310.0] {
         let ox = arena_to_gx(0.0);
         let ogy = arena_to_gy(oy);
-        for dy in -8_i32..=8 {
-            for dx in -8_i32..=8 {
+        for dy in -6_i32..=6 {
+            for dx in -6_i32..=6 {
                 let d = ((dx * dx + dy * dy) as f32).sqrt();
-                if d <= 7.6 {
-                    let c = if d > 6.4 {
-                        OUTLINE
-                    } else if d > 5.0 {
-                        orb_pad_rim
-                    } else if dx == 0 || dy == 0 {
-                        if d < 2.2 { gold_trim } else { orb_pad_rim }
+                if d <= 5.8 {
+                    let c = if d > 4.6 {
+                        turf_trim
+                    } else if d > 3.2 {
+                        Rgba([44, 186, 138, 255])
+                    } else if d <= 2.2 {
+                        Rgba([255, 208, 64, 255])
                     } else {
-                        orb_pad_in
+                        Rgba([30, 56, 72, 255])
                     };
                     put_g(&mut grid, ox + dx, ogy + dy, c);
                 }
@@ -1340,29 +1773,14 @@ pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
         }
     }
 
-    // 4. 4 Safe Corner Sanctuary Brackets at SAFE_CORNERS = (±705, ±365)
-    for (sx, sy) in [(-705.0_f32, 365.0_f32), (-705.0, -365.0), (705.0, 365.0), (705.0, -365.0)] {
-        let cx = arena_to_gx(sx);
-        let cy = arena_to_gy(sy);
-        let sgn_x = if sx < 0.0 { -1 } else { 1 };
-        let sgn_y = if sy > 0.0 { -1 } else { 1 };
-        let br_x = cx + sgn_x * 9;
-        let br_y = cy + sgn_y * 9;
-        for k in 0..=5_i32 {
-            put_g(&mut grid, br_x - sgn_x * k, br_y, Rgba([88, 168, 152, 255]));
-            put_g(&mut grid, br_x, br_y - sgn_y * k, Rgba([88, 168, 152, 255]));
-        }
-    }
-
-    // 5. Continuous Amber-Orange KO Force-Rails on ALL non-goal court borders (top, bottom, upper/lower sides)
+    // Continuous Glowing Golden-Amber Perimeter KO Energy Rails (outside Goal mouths)
     for x in 42_i32..=533 {
-        // Top rail: y = 20..27, Bottom rail: y = 297..304
-        for y in 20_i32..27 {
-            let c = if y == 20 || y == 26 { OUTLINE } else if y == 23 { rail_hot } else if y == 22 || y == 24 { rail_amber } else { bezel_dark };
+        for y in 21_i32..27 {
+            let c = if y == 21 || y == 26 { rail_ink } else if y == 23 || y == 24 { rail_hot } else { rail_gold };
             put_g(&mut grid, x, y, c);
         }
-        for y in 297_i32..304 {
-            let c = if y == 297 || y == 303 { OUTLINE } else if y == 300 { rail_hot } else if y == 299 || y == 301 { rail_amber } else { bezel_dark };
+        for y in 297_i32..303 {
+            let c = if y == 297 || y == 302 { rail_ink } else if y == 299 || y == 300 { rail_hot } else { rail_gold };
             put_g(&mut grid, x, y, c);
         }
     }
@@ -1370,88 +1788,89 @@ pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
         if (goal_gy0..=goal_gy1).contains(&y) {
             continue;
         }
-        for x in 41_i32..48 {
-            let c = if x == 41 || x == 47 { OUTLINE } else if x == 44 { rail_hot } else if x == 43 || x == 45 { rail_amber } else { bezel_dark };
+        for x in 42_i32..48 {
+            let c = if x == 42 || x == 47 { rail_ink } else if x == 44 || x == 45 { rail_hot } else { rail_gold };
             put_g(&mut grid, x, y, c);
         }
-        for x in 528_i32..535 {
-            let c = if x == 528 || x == 534 { OUTLINE } else if x == 531 { rail_hot } else if x == 530 || x == 532 { rail_amber } else { bezel_dark };
+        for x in 528_i32..534 {
+            let c = if x == 528 || x == 533 { rail_ink } else if x == 530 || x == 531 { rail_hot } else { rail_gold };
             put_g(&mut grid, x, y, c);
         }
     }
-
-    // Clean any outer raw goal-housing bleed outside exact GOAL_HALF_H [106..=218] by mirroring clean adjacent plaza tiles
-    for y in 74_i32..252 {
-        if (goal_gy0 - 3..=goal_gy1 + 3).contains(&y) {
-            continue;
-        }
-        let sample_y = if y < 162 {
-            (56 + (y - 56).rem_euclid(18)) as u32
-        } else {
-            (252 + (y - 252).rem_euclid(18)) as u32
-        };
-        for x in 14_i32..41 {
-            let p = *grid.get_pixel(x as u32, y as u32);
-            let dark_or_tinted = p[0] < 165 || p[1] < 165 || p[2] < 150 || p[2] > p[0].saturating_add(16);
-            if dark_or_tinted {
-                let clean = *grid.get_pixel(x as u32, sample_y);
-                put_g(&mut grid, x, y, clean);
-            }
-        }
-        for x in 535_i32..562 {
-            let p = *grid.get_pixel(x as u32, y as u32);
-            let dark_or_tinted = p[0] < 165 || p[1] < 165 || p[2] < 150 || p[0] > p[1].saturating_add(16);
-            if dark_or_tinted {
-                let clean = *grid.get_pixel(x as u32, sample_y);
-                put_g(&mut grid, x, y, clean);
+    // Top & bottom center amber divider clasps
+    for (cx, cy) in [(288, 24), (288, 300)] {
+        for dy in -2_i32..=2 {
+            for dx in -4_i32..=4 {
+                let edge = dx.abs() == 4 || dy.abs() == 2;
+                put_g(&mut grid, cx + dx, cy + dy, if edge { rail_ink } else { rail_amber });
             }
         }
     }
 
-    // 6. Exact-Height Recessed Cyan (Left) & Crimson-Magenta (Right) Goal Pockets (y = 109..=215) + Goalpost Pylons
-    for y in (goal_gy0 - 3)..=(goal_gy1 + 3) {
+    // Translucent Glowing Cyan (Left) & Hot-Pink (Right) Glass Goal Pockets revealing city sky below
+    for y in (goal_gy0 - 4)..=(goal_gy1 + 4) {
         for x in 20_i32..48 {
             let in_pocket = y >= goal_gy0 && y <= goal_gy1 && x >= 24;
-            let on_frame = y < goal_gy0 || y > goal_gy1 || x < 24;
-            let c = if x == 20 || (on_frame && (y == goal_gy0 - 3 || y == goal_gy1 + 3)) {
-                OUTLINE
+            let on_outer_frame = y < goal_gy0 || y > goal_gy1 || x < 24;
+            let sky_px = *outer.get_pixel((x + 96) as u32, (y + 54) as u32);
+            let c = if x == 20 || (on_outer_frame && (y == goal_gy0 - 4 || y == goal_gy1 + 4)) {
+                rail_ink
             } else if in_pocket {
-                if x >= 45 { cyan_hot } else if (y - goal_gy0) % 10 < 2 { cyan_deep } else { cyan_goal }
+                if x >= 46 {
+                    Rgba([175, 250, 255, 255])
+                } else if x == 24 || y == goal_gy0 || y == goal_gy1 {
+                    Rgba([0, 214, 255, 255])
+                } else {
+                    let rib = if (x + y).rem_euclid(14) == 0 { 0.84 } else { 0.72 };
+                    blend_pixel(sky_px, Rgba([18, 224, 255, 255]), rib)
+                }
+            } else if y == goal_gy0 - 3 || y == goal_gy1 + 3 || x == 21 {
+                white_metal
             } else {
-                bezel_dark
+                silver_metal
             };
             put_g(&mut grid, x, y, c);
         }
         for x in 528_i32..556 {
             let in_pocket = y >= goal_gy0 && y <= goal_gy1 && x < 552;
-            let on_frame = y < goal_gy0 || y > goal_gy1 || x >= 552;
-            let c = if x == 555 || (on_frame && (y == goal_gy0 - 3 || y == goal_gy1 + 3)) {
-                OUTLINE
+            let on_outer_frame = y < goal_gy0 || y > goal_gy1 || x >= 552;
+            let sky_px = *outer.get_pixel((x + 96) as u32, (y + 54) as u32);
+            let c = if x == 555 || (on_outer_frame && (y == goal_gy0 - 4 || y == goal_gy1 + 4)) {
+                rail_ink
             } else if in_pocket {
-                if x <= 530 { pink_hot } else if (y - goal_gy0) % 10 < 2 { pink_deep } else { pink_goal }
+                if x <= 529 {
+                    Rgba([255, 182, 216, 255])
+                } else if x == 551 || y == goal_gy0 || y == goal_gy1 {
+                    Rgba([255, 42, 128, 255])
+                } else {
+                    let rib = if (x - y).rem_euclid(14) == 0 { 0.84 } else { 0.72 };
+                    blend_pixel(sky_px, Rgba([255, 46, 134, 255]), rib)
+                }
+            } else if y == goal_gy0 - 3 || y == goal_gy1 + 3 || x == 554 {
+                white_metal
             } else {
-                bezel_dark
+                silver_metal
             };
             put_g(&mut grid, x, y, c);
         }
     }
-    // Goalpost Anchor Pylons at exact GOAL_HALF_H (±175 -> y = 108 & y = 216)
-    for (px, py, is_left) in [
-        (45_i32, goal_gy0 - 1, true),
-        (45_i32, goal_gy1 + 1, true),
-        (530_i32, goal_gy0 - 1, false),
-        (530_i32, goal_gy1 + 1, false),
+
+    // Golden Goalpost Emitter Pylons at exact GOAL_HALF_H (±175 -> y = 108 & y = 216)
+    for (px, py) in [
+        (45_i32, goal_gy0 - 1),
+        (45_i32, goal_gy1 + 1),
+        (530_i32, goal_gy0 - 1),
+        (530_i32, goal_gy1 + 1),
     ] {
-        let tip = if is_left { cyan_hot } else { pink_hot };
         for dy in -2_i32..=2 {
             for dx in -3_i32..=3 {
                 let edge = dx.abs() == 3 || dy.abs() == 2;
                 let c = if edge {
-                    OUTLINE
+                    rail_ink
                 } else if dx.abs() <= 1 && dy.abs() <= 1 {
-                    gold_trim
+                    rail_hot
                 } else {
-                    tip
+                    rail_gold
                 };
                 put_g(&mut grid, px + dx, py + dy, c);
             }
@@ -1462,6 +1881,8 @@ pub(super) fn bake_pixel_arena_stadium(out_dir: &Path) {
     final_img
         .save(out_dir.join("arena").join("ahten_pitch.png"))
         .expect("save pixel ahten_pitch.png");
+
+    build_arena_markers_sheet(out_dir);
 }
 
 pub(super) fn assemble_64x4_grid_sheet<F>(

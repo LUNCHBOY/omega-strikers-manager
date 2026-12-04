@@ -17,8 +17,9 @@ use bevy::prelude::*;
 #[allow(unused_imports)]
 use os_core::{
     awakening_def, card_def, stat_grade, striker_archetype_names, striker_unlock_tiers,
-    CardCategory, CardDef, CardId, CardOwner, FocusOrder, MatchPhase, MoveTarget, RoleSlot,
-    StatusKind, StrikerEntity, TeamSide, TrainingActivity,
+    CardCategory, CardDef, CardId, CardOwner, CoachEmote, CoachRelicId, FocusOrder, MatchPhase,
+    MoveTarget, RoleSlot, RunOutcome, StatusKind, StrikerEntity, TeamSide, TrainingActivity,
+    PAIR_BOND_LV1_XP, PAIR_BOND_LV2_XP, PAIR_BOND_LV3_XP,
 };
 
 #[allow(unused_imports)]
@@ -73,6 +74,30 @@ pub struct CommitBtn;
 
 #[derive(Component)]
 pub struct CommitBtnLead;
+
+#[derive(Component)]
+pub struct ToggleCoachGenderBtn;
+
+#[derive(Component, Clone, Copy)]
+pub struct CoachEmoteBtn(pub CoachEmote);
+
+#[derive(Component)]
+pub struct ArenaPlayspacePane;
+
+#[derive(Component)]
+pub struct CoachPortraitImg;
+
+#[derive(Component)]
+pub struct CoachGenderBadgeText;
+
+#[derive(Component)]
+pub struct CoachRelicsBadgeText;
+
+#[derive(Component)]
+pub struct CoachStatusText;
+
+#[derive(Component)]
+pub struct ActiveTacticsBanner;
 
 #[derive(Component)]
 pub struct OpenSetupBtn;
@@ -150,6 +175,20 @@ pub struct SelectArchetypeBtn {
     pub arch_idx: usize,
 }
 
+#[derive(Component, Clone, Copy)]
+pub struct SwapRoleSlotBtn {
+    pub team: TeamSide,
+    pub from_slot: RoleSlot,
+    pub to_slot: RoleSlot,
+}
+
+#[derive(Component, Clone, Copy)]
+pub struct CycleSlotStrikerBtn {
+    pub team: TeamSide,
+    pub slot: RoleSlot,
+    pub delta: i32,
+}
+
 #[derive(Component)]
 pub struct OpenDraftBtn;
 
@@ -167,6 +206,47 @@ pub struct SkipDraftBtn;
 
 #[derive(Component)]
 pub struct CloseDraftBtn;
+
+#[derive(Component)]
+pub struct RerollDraftBtn;
+
+#[derive(Component)]
+pub struct SelectScheduleCardBtn(pub usize);
+
+#[derive(Component, Clone, Copy)]
+pub struct SelectScheduleTargetBtn {
+    pub slot_index: usize,
+    pub role: RoleSlot,
+}
+
+#[derive(Component)]
+pub struct PlayScheduleCardBtn(pub usize);
+
+#[derive(Component, Clone, Copy)]
+pub struct CycleWeek1StarterBtn {
+    pub slot: RoleSlot,
+}
+
+#[derive(Component)]
+pub struct BuyShopRelicBtn(pub usize);
+
+#[derive(Component)]
+pub struct BuyShopCoachCardBtn(pub usize);
+
+#[derive(Component)]
+pub struct ShopSelectSlotBtn(pub RoleSlot);
+
+#[derive(Component)]
+pub struct BuyShopUpgradeCardBtn(pub CardId);
+
+#[derive(Component)]
+pub struct BuyShopCutBasicBtn(pub CardId);
+
+#[derive(Component)]
+pub struct StartNewSeasonBtn;
+
+#[derive(Component)]
+pub struct ToggleExhibitionModeBtn;
 
 #[derive(Component)]
 pub struct RosterTargetBtn {

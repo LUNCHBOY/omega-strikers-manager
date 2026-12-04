@@ -29,7 +29,7 @@
   "evade_cooldown_secs": 3.0,
   "stamina_base_pool": 50.0,
   "stamina_per_endurance": 0.25,
-  "stamina_regen_base": 2.4,
-  "stamina_regen_per_endurance": 0.055,
-  "kickoff_stamina_recovery_ratio": 0.3
+  "stamina_regen_base": 3.0,
+  "stamina_regen_per_endurance": 0.06875,
+  "kickoff_stamina_recovery_ratio": 0.15
 }

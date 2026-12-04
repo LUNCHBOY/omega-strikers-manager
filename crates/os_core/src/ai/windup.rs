@@ -6,7 +6,7 @@ use super::*;
 /// - `Tier 1 (0.11s)` for Goalie reactive movement intercepts so fast angled saves connect.
 /// - `Tier 1 (0.20s)` for snappy untargeted stances/self-buffs.
 /// - `Tier 1 (0.34s)` for standard targeted/offensive moves with floor telegraphs.
-/// - `Tier 2 (0.46s)` for heavy signature moves (`stamina_cost >= 24`) triggering anime Super-Freeze.
+/// - `Tier 2 (0.46s)` for heavy signature moves (`stamina_cost >= 28`) triggering anime Super-Freeze.
 pub fn is_signature_special(id: CardId) -> bool {
     juliette::is_signature_special(id)
         || dubu::is_signature_special(id)
@@ -29,6 +29,36 @@ pub fn card_windup_tier_and_secs(def: &crate::cards::CardDef, role: RoleSlot) ->
     if def.effects.iter().any(|e| matches!(e, CardEffect::SpawnTofuWall { .. })) {
         return (1, 0.30);
     }
+    if def.id == CardId::DubuTofuFortress {
+        return (1, 0.28);
+    }
+    if matches!(def.id, CardId::EraDarkPotents | CardId::EraBrightPotents) {
+        return (1, 0.86);
+    }
+    if matches!(
+        def.id,
+        CardId::EraEvilVortex | CardId::EraSacredVortex | CardId::EraSwarmDestruction
+    ) {
+        return (2, 0.80);
+    }
+    if let Some(CardEffect::Blueprint(bp)) = def.effects.first() {
+        if bp.channel_windup_secs > 0.0 {
+            return (
+                if is_signature_special(def.id) { 2 } else { 1 },
+                bp.channel_windup_secs,
+            );
+        }
+        if let Some(ref melee) = bp.melee {
+            if melee.windup_charge_max > 0.0 {
+                let charge_secs = if role == RoleSlot::Goalie {
+                    0.16 + melee.windup_charge_max * 0.24
+                } else {
+                    0.24 + melee.windup_charge_max
+                };
+                return (2, charge_secs);
+            }
+        }
+    }
     if is_signature_special(def.id) {
         return (2, 0.46);
     }
@@ -43,8 +73,6 @@ pub fn card_windup_tier_and_secs(def: &crate::cards::CardDef, role: RoleSlot) ->
                 | CardEffect::FanOfIceVolley { .. }
                 | CardEffect::FrostLanceStab { .. }
                 | CardEffect::LeapSlam { .. }
-                | CardEffect::SpawnCreation { .. }
-                | CardEffect::SpawnTofuDish { .. }
                 | CardEffect::SpawnFireRing { .. }
                 | CardEffect::SpawnIgnitionZone { .. }
                 | CardEffect::SpawnFireWall { .. }
@@ -65,6 +93,23 @@ pub fn card_windup_tier_and_secs(def: &crate::cards::CardDef, role: RoleSlot) ->
     } else {
         (1, 0.36)
     }
+}
+
+/// Computes `(ceremony_tier, windup_secs)` adjusted for Striker scaling (e.g. Headhunter KO speed).
+pub fn card_windup_tier_and_secs_for_striker(
+    st: &crate::arena::StrikerEntity,
+    def: &crate::cards::CardDef,
+) -> (u8, f32) {
+    let (tier, mut secs) = card_windup_tier_and_secs(def, st.role);
+    if let Some(CardEffect::Blueprint(bp)) = def.effects.first() {
+        if let Some(ref melee) = bp.melee {
+            if melee.headhunter_windup_speed_per_ko > 0.0 && st.slayer_stacks > 0 {
+                let ko = (st.slayer_stacks.min(5)) as f32;
+                secs = (secs / (1.0 + melee.headhunter_windup_speed_per_ko * ko)).max(0.10);
+            }
+        }
+    }
+    (tier, secs)
 }
 
 /// Advances planted pre-cast windup or checks if a striker's next armed move is in range to wind up.
@@ -106,14 +151,11 @@ pub fn try_trigger_armed_cards(
                 && !is_goalie_intercept
                 && !matches!(
                     w_def.effects.first(),
-                    Some(
-                        CardEffect::BlinkAndShoot { .. }
-                            | CardEffect::SpawnCreation { .. }
-                            | CardEffect::SpawnTofuDish { .. }
-                            | CardEffect::ThrowSoondubu { .. }
-                            | CardEffect::SpawnTofuWall { .. }
-                    )
+                    Some(CardEffect::ThrowSoondubu { .. } | CardEffect::SpawnTofuWall { .. })
                 )
+                && !w_def.effects.first().is_some_and(|e| {
+                    matches!(e, CardEffect::Blueprint(bp) if bp.spawn.is_some())
+                })
                 && (rt.x - s_pos.x) * fwd < 0.0
             {
                 rt.x = s_pos.x + fwd * 12.0;
@@ -135,7 +177,30 @@ pub fn try_trigger_armed_cards(
             arena.strikers[striker_idx].facing = dir;
         }
         arena.strikers[striker_idx].windup_timer -= dt;
-        if arena.strikers[striker_idx].windup_timer > 0.0 {
+        let mut early_charge_release = false;
+        if let Some(CardEffect::Blueprint(bp)) = w_def.effects.first() {
+            if let Some(ref melee) = bp.melee {
+                if melee.windup_charge_max > 0.0 {
+                    let elapsed = (arena.strikers[striker_idx].windup_duration
+                        - arena.strikers[striker_idx].windup_timer)
+                        .max(0.0);
+                    let charge_t = ((elapsed - 0.16).max(0.0) / melee.windup_charge_max).clamp(0.0, 1.0);
+                    arena.strikers[striker_idx].windup_take_aim_charge = charge_t * 100.0;
+                    if elapsed >= 0.24 {
+                        let (raw_t, _, t_rad) = resolve_move_target(arena, striker_idx, w_target);
+                        let s_pos = arena.strikers[striker_idx].pos;
+                        let dist_now = s_pos.distance(raw_t);
+                        let urgent_save = role == RoleSlot::Goalie
+                            && arena.core.vel.x * fwd < -160.0
+                            && arena.core.pos.x * fwd < -280.0;
+                        if urgent_save || dist_now >= melee.range * 0.90 + t_rad {
+                            early_charge_release = true;
+                        }
+                    }
+                }
+            }
+        }
+        if arena.strikers[striker_idx].windup_timer > 0.0 && !early_charge_release {
             return;
         }
         let mut final_aim = predict_ability_aim_pos(arena, striker_idx, &w_def, w_target, 0.0);
@@ -145,17 +210,17 @@ pub fn try_trigger_armed_cards(
             && !matches!(
                 w_def.effects.first(),
                 Some(
-                    CardEffect::BlinkAndShoot { .. }
-                        | CardEffect::WarpChargedShot { .. }
+                    CardEffect::WarpChargedShot { .. }
                         | CardEffect::IceDualWarp { .. }
                         | CardEffect::SpawnReflectionPrism { .. }
                         | CardEffect::SpawnStealthMine { .. }
-                        | CardEffect::SpawnCreation { .. }
-                        | CardEffect::SpawnTofuDish { .. }
                         | CardEffect::ThrowSoondubu { .. }
                         | CardEffect::SpawnTofuWall { .. }
                 )
             )
+            && !w_def.effects.first().is_some_and(|e| {
+                matches!(e, CardEffect::Blueprint(bp) if bp.spawn.is_some())
+            })
             && (final_aim.x - s_pos.x) * fwd < 0.0
         {
             final_aim.x = s_pos.x + fwd * 12.0;
@@ -215,7 +280,8 @@ pub fn try_trigger_armed_cards(
     let def = card_def(armed.card_id, CardOwner::Striker(role));
 
     let (mut raw_t, _pred_t, mut t_rad) = resolve_move_target(arena, striker_idx, armed.target);
-    let (tier, windup) = card_windup_tier_and_secs(&def, role);
+    let (tier, windup) =
+        card_windup_tier_and_secs_for_striker(&arena.strikers[striker_idx], &def);
     let pred_impact_pos =
         predict_ability_aim_pos(arena, striker_idx, &def, armed.target, windup);
     if role == RoleSlot::Goalie
@@ -254,24 +320,6 @@ pub fn try_trigger_armed_cards(
             armed_elapsed >= min_telegraph && dist_reach <= 320.0 * mob_mult + t_rad * 0.5,
             1.35,
         ),
-        Some(CardEffect::BlinkAndShoot { .. }) => {
-            let pocket = if armed.target == MoveTarget::Core {
-                let shot_dir = choose_best_core_shot_dir(
-                    arena,
-                    team,
-                    role,
-                    pred_impact_pos,
-                    Vec2::new(-fwd * ARENA_HALF_W, 0.0),
-                );
-                pred_impact_pos - shot_dir * 115.0
-            } else {
-                pred_impact_pos - (pred_impact_pos - pos).normalize_or(Vec2::new(fwd, 0.0)) * 120.0
-            };
-            (
-                armed_elapsed >= min_telegraph && pos.distance(pocket) <= 320.0 * mob_mult,
-                1.35,
-            )
-        }
         Some(CardEffect::WarpChargedShot {
             warp_range,
             beam_range,
@@ -349,16 +397,6 @@ pub fn try_trigger_armed_cards(
             armed_elapsed >= min_telegraph && dist_reach <= max_cast_range + radius * 0.35,
             1.15,
         ),
-        Some(CardEffect::SpawnCreation { .. }) => {
-            let ideal = raw_t.lerp(
-                Vec2::new(-fwd * (ARENA_HALF_W - 145.0), raw_t.y * 0.5),
-                0.45,
-            );
-            (
-                armed_elapsed >= min_telegraph && pos.distance(ideal) <= 340.0 * mob_mult,
-                1.25,
-            )
-        }
         Some(CardEffect::ThrowSoondubu { range, .. }) => (
             armed_elapsed >= min_telegraph && dist_reach <= range + t_rad,
             0.90,
@@ -379,6 +417,48 @@ pub fn try_trigger_armed_cards(
             armed_elapsed >= min_telegraph && dist_at_impact <= range + t_rad + 14.0,
             1.40,
         ),
+        Some(CardEffect::Blueprint(bp)) => {
+            if let Some(ref leap) = bp.leap {
+                (
+                    armed_elapsed >= min_telegraph
+                        && dist_reach <= leap.range * mob_mult + t_rad * 0.5,
+                    1.30,
+                )
+            } else if let Some(ref dash) = bp.dash {
+                let cap = if dash.pinball_max_bounces > 0 {
+                    1500.0
+                } else {
+                    let st_ref = &arena.strikers[striker_idx];
+                    let d_ref = st_ref.derived();
+                    let missing =
+                        (1.0 - (st_ref.stagger / d_ref.max_stagger.max(1.0)).clamp(0.0, 1.0))
+                            .max(0.0);
+                    dash.distance * (1.0 + dash.blood_rage_range_mult * missing) * mob_mult + t_rad
+                };
+                (armed_elapsed >= min_telegraph && dist_reach <= cap, 1.25)
+            } else if armed.target == MoveTarget::None
+                && (bp.add_self_swarm > 0 || bp.melee.as_ref().is_some_and(|m| m.is_radial))
+            {
+                (armed_elapsed >= min_telegraph, min_telegraph)
+            } else if let Some(ref melee) = bp.melee {
+                let ko = (arena.strikers[striker_idx].slayer_stacks.min(5)) as f32;
+                let eff_range = melee.range + melee.headhunter_range_per_ko * ko;
+                (
+                    armed_elapsed >= min_telegraph
+                        && dist_at_impact <= eff_range * 0.96 + t_rad + 22.0 * mob_mult,
+                    1.45,
+                )
+            } else if let Some(ref spawn) = bp.spawn {
+                let cap = if spawn.bracket_fortress {
+                    260.0
+                } else {
+                    spawn.range + t_rad + 40.0
+                };
+                (armed_elapsed >= min_telegraph && dist_reach <= cap, 0.95)
+            } else {
+                (armed_elapsed >= min_telegraph, min_telegraph)
+            }
+        }
         _ => (armed_elapsed >= min_telegraph, min_telegraph),
     };
 
@@ -417,36 +497,11 @@ pub fn try_trigger_armed_cards(
         && !(role == RoleSlot::Goalie && card_has_movement_effect(&def))
         && !matches!(
             def.effects.first(),
-            Some(
-                CardEffect::BlinkAndShoot { .. }
-                    | CardEffect::SpawnCreation { .. }
-                    | CardEffect::SpawnTofuDish { .. }
-                    | CardEffect::ThrowSoondubu { .. }
-                    | CardEffect::SpawnTofuWall { .. }
-            )
-        );
-    let blink_core_ok = if armed.target == MoveTarget::Core
-        && matches!(def.effects.first(), Some(CardEffect::BlinkAndShoot { .. }))
-    {
-        let max_warp = 320.0 * mob_mult;
-        let shot_dir = choose_best_core_shot_dir(
-            arena,
-            team,
-            role,
-            pred_impact_pos,
-            Vec2::new(-fwd * ARENA_HALF_W, 0.0),
-        );
-        let ideal = pred_impact_pos - shot_dir * 115.0;
-        let delta = ideal - pos;
-        let dest = if delta.length() > max_warp {
-            pos + delta.normalize_or(Vec2::ZERO) * max_warp
-        } else {
-            ideal
-        };
-        (pred_impact_pos.x - dest.x) * fwd >= 12.0
-    } else {
-        true
-    };
+            Some(CardEffect::ThrowSoondubu { .. } | CardEffect::SpawnTofuWall { .. })
+        )
+        && !def.effects.first().is_some_and(|e| {
+            matches!(e, CardEffect::Blueprint(bp) if bp.spawn.is_some())
+        });
     let core_forward_ok = !needs_goal_side_core
         || (pred_impact_pos - pos)
             .normalize_or(Vec2::new(fwd, 0.0))
@@ -454,7 +509,6 @@ pub fn try_trigger_armed_cards(
             * fwd
             >= 0.08;
     let core_safe = core_forward_ok
-        && blink_core_ok
         && !would_blast_core_toward_own_goal(
             arena,
             team,
@@ -490,6 +544,9 @@ pub fn try_trigger_armed_cards(
         arena.strikers[striker_idx].windup_take_aim_charge =
             arena.strikers[striker_idx].queued_take_aim_charge;
         arena.strikers[striker_idx].queued_take_aim_charge = 0.0;
+        arena.strikers[striker_idx].windup_card_upgraded =
+            arena.strikers[striker_idx].queued_card_upgraded;
+        arena.strikers[striker_idx].queued_card_upgraded = false;
         on_windup_started_for_striker(&mut arena.strikers[striker_idx], armed.card_id, windup);
         events.push(SimEvent {
             step: step_num,
@@ -526,6 +583,8 @@ pub fn flush_remaining_armed_cards(
             arena.strikers[idx].windup_card = None;
             arena.strikers[idx].windup_timer = 0.0;
             arena.strikers[idx].windup_duration = 0.0;
+            arena.strikers[idx].windup_card_upgraded = false;
+            arena.strikers[idx].queued_card_upgraded = false;
             arena.strikers[idx].armed_cards.clear();
             continue;
         }
@@ -538,22 +597,15 @@ pub fn flush_remaining_armed_cards(
             arena.strikers[idx].windup_duration = 0.0;
             let w_def = card_def(wc, CardOwner::Striker(s_role));
             let w_tgt_pos = resolve_move_target(arena, idx, wt).0;
-            let blink_too_far_back =
-                matches!(w_def.effects.first(), Some(CardEffect::BlinkAndShoot { .. }))
-                    && (arena.core.pos.x - s_pos.x) * s_fwd < -220.0;
             let skip_back_core = (wt == MoveTarget::Core
                 && (arena.core.pos.x - s_pos.x) * s_fwd < 0.0
-                && (blink_too_far_back
-                    || !matches!(
-                        w_def.effects.first(),
-                        Some(
-                            CardEffect::BlinkAndShoot { .. }
-                                | CardEffect::SpawnCreation { .. }
-                                | CardEffect::SpawnTofuDish { .. }
-                                | CardEffect::ThrowSoondubu { .. }
-                                | CardEffect::SpawnTofuWall { .. }
-                        )
-                    )))
+                && !matches!(
+                    w_def.effects.first(),
+                    Some(CardEffect::ThrowSoondubu { .. } | CardEffect::SpawnTofuWall { .. })
+                )
+                && !w_def.effects.first().is_some_and(|e| {
+                    matches!(e, CardEffect::Blueprint(bp) if bp.spawn.is_some())
+                }))
                 || would_blast_core_toward_own_goal(arena, s_team, s_pos, &w_def, w_tgt_pos, wt);
             if !skip_back_core {
                 execute_striker_card_targeted(arena, idx, wc, wt, step_num, events);
@@ -563,22 +615,15 @@ pub fn flush_remaining_armed_cards(
         for armed in pending {
             let a_def = card_def(armed.card_id, CardOwner::Striker(s_role));
             let a_tgt_pos = resolve_move_target(arena, idx, armed.target).0;
-            let blink_too_far_back =
-                matches!(a_def.effects.first(), Some(CardEffect::BlinkAndShoot { .. }))
-                    && (arena.core.pos.x - s_pos.x) * s_fwd < -220.0;
             let skip_back_core = (armed.target == MoveTarget::Core
                 && (arena.core.pos.x - s_pos.x) * s_fwd < 0.0
-                && (blink_too_far_back
-                    || !matches!(
-                        a_def.effects.first(),
-                        Some(
-                            CardEffect::BlinkAndShoot { .. }
-                                | CardEffect::SpawnCreation { .. }
-                                | CardEffect::SpawnTofuDish { .. }
-                                | CardEffect::ThrowSoondubu { .. }
-                                | CardEffect::SpawnTofuWall { .. }
-                        )
-                    )))
+                && !matches!(
+                    a_def.effects.first(),
+                    Some(CardEffect::ThrowSoondubu { .. } | CardEffect::SpawnTofuWall { .. })
+                )
+                && !a_def.effects.first().is_some_and(|e| {
+                    matches!(e, CardEffect::Blueprint(bp) if bp.spawn.is_some())
+                }))
                 || would_blast_core_toward_own_goal(
                     arena,
                     s_team,

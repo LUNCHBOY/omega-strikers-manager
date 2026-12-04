@@ -532,3 +532,151 @@ pub(super) fn bake_dubu_status_icons(out_dir: &std::path::Path, raw_path: &std::
     }
 }
 
+pub(super) fn bake_era_status_icons(out_dir: &std::path::Path, raw_path: &std::path::Path) {
+    let icons_dir = out_dir.join("ui").join("icons");
+    fs::create_dir_all(&icons_dir).expect("create icons subdir");
+    let raw = image::open(raw_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", raw_path, e))
+        .to_rgba8();
+    let spans = find_row_components_x(&raw, 0, raw.height(), 3);
+    for (idx, filename) in [
+        "status_curse.png",
+        "status_treasured_empower.png",
+        "status_swarm.png",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let (x0, x1) = spans[idx];
+        let mut sub = image::imageops::crop_imm(&raw, x0, 0, x1 - x0, raw.height()).to_image();
+        strip_cell_perimeter_white(&mut sub);
+        strip_enclosed_paper_white(&mut sub);
+        let q32 = quantize_cell_to_grid(&sub, 32, 28, false, false, true);
+        let opaque_cnt = q32.pixels().filter(|p| p[3] >= 128).count();
+        assert!(
+            opaque_cnt >= 60,
+            "Pixel icon {} has too few opaque pixels ({})",
+            filename,
+            opaque_cnt
+        );
+        let up96 = image::imageops::resize(&q32, 96, 96, image::imageops::FilterType::Nearest);
+        up96.save(icons_dir.join(filename))
+            .unwrap_or_else(|e| panic!("save {}: {}", filename, e));
+    }
+}
+
+pub(super) fn bake_dubu_kit_assets(out_dir: &std::path::Path) {
+    let icons_dir = out_dir.join("ui").join("icons");
+    let props_dir = out_dir.join("sprites").join("props");
+    fs::create_dir_all(&icons_dir).expect("create icons subdir");
+    fs::create_dir_all(&props_dir).expect("create props subdir");
+
+    let badges_path = std::path::Path::new(
+        r"C:\Users\daxan\.gemini\antigravity\brain\c0ac42cc-190e-4048-8a24-ea16feff5234\status_badges_unbreakable_unstoppable_1795981175041.jpg",
+    );
+    let raw_badges = image::open(badges_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", badges_path, e))
+        .to_rgba8();
+    let badge_spans = find_row_components_x(&raw_badges, 0, raw_badges.height(), 2);
+    for (idx, filename) in ["status_unbreakable.png", "status_status_immune.png"]
+        .iter()
+        .enumerate()
+    {
+        let (x0, x1) = badge_spans[idx];
+        let mut sub =
+            image::imageops::crop_imm(&raw_badges, x0, 0, x1 - x0, raw_badges.height()).to_image();
+        strip_cell_perimeter_white(&mut sub);
+        strip_enclosed_paper_white(&mut sub);
+        let q32 = quantize_cell_to_grid(&sub, 32, 28, false, false, true);
+        let opaque_cnt = q32.pixels().filter(|p| p[3] >= 128).count();
+        assert!(
+            opaque_cnt >= 60,
+            "Pixel icon {} has too few opaque pixels ({})",
+            filename,
+            opaque_cnt
+        );
+        let up96 = image::imageops::resize(&q32, 96, 96, image::imageops::FilterType::Nearest);
+        up96.save(icons_dir.join(filename))
+            .unwrap_or_else(|e| panic!("save {}: {}", filename, e));
+    }
+
+    let tofu_path = std::path::Path::new(
+        r"C:\Users\daxan\.gemini\antigravity\brain\c0ac42cc-190e-4048-8a24-ea16feff5234\tofu_fortress_sheet_1795981175897.jpg",
+    );
+    let raw_tofu = image::open(tofu_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", tofu_path, e))
+        .to_rgba8();
+    let tofu_spans = find_row_components_x(&raw_tofu, 0, raw_tofu.height(), 2);
+    for (idx, filename) in ["dubu_rock_tofu_player.png", "dubu_rock_tofu_opponent.png"]
+        .iter()
+        .enumerate()
+    {
+        let (x0, x1) = tofu_spans[idx];
+        let mut sub =
+            image::imageops::crop_imm(&raw_tofu, x0, 0, x1 - x0, raw_tofu.height()).to_image();
+        strip_cell_perimeter_white(&mut sub);
+        strip_enclosed_paper_white(&mut sub);
+        let q64 = quantize_cell_to_grid(&sub, 64, 56, false, false, true);
+        let opaque_cnt = q64.pixels().filter(|p| p[3] >= 128).count();
+        assert!(
+            opaque_cnt >= 120,
+            "Rock tofu prop {} has too few opaque pixels ({})",
+            filename,
+            opaque_cnt
+        );
+        let up256 = image::imageops::resize(&q64, 256, 256, image::imageops::FilterType::Nearest);
+        up256
+            .save(props_dir.join(filename))
+            .unwrap_or_else(|e| panic!("save {}: {}", filename, e));
+    }
+
+    let blocks_path = std::path::Path::new(
+        r"C:\Users\daxan\.gemini\antigravity\brain\c0ac42cc-190e-4048-8a24-ea16feff5234\dubu_tofu_blocks_sheet_1795977608643.jpg",
+    );
+    let raw_blocks = image::open(blocks_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", blocks_path, e))
+        .to_rgba8();
+    let block_spans = find_row_components_x(&raw_blocks, 0, raw_blocks.height(), 2);
+    let mut baked_blocks: Vec<RgbaImage> = Vec::with_capacity(2);
+    for (idx, filename) in ["dubu_tofu_block_player.png", "dubu_tofu_block_opponent.png"]
+        .iter()
+        .enumerate()
+    {
+        let (x0, x1) = block_spans[idx];
+        let mut sub =
+            image::imageops::crop_imm(&raw_blocks, x0, 0, x1 - x0, raw_blocks.height()).to_image();
+        strip_cell_perimeter_white(&mut sub);
+        let q64 = quantize_cell_to_grid(&sub, 64, 56, false, false, true);
+        let opaque_cnt = q64.pixels().filter(|p| p[3] >= 128).count();
+        assert!(
+            opaque_cnt >= 400,
+            "Edible tofu prop {} has too few opaque pixels ({})",
+            filename,
+            opaque_cnt
+        );
+        let up256 = image::imageops::resize(&q64, 256, 256, image::imageops::FilterType::Nearest);
+        up256
+            .save(props_dir.join(filename))
+            .unwrap_or_else(|e| panic!("save {}: {}", filename, e));
+        baked_blocks.push(up256);
+    }
+
+    let creation_path = out_dir.join("sprites").join("creation_sheet.png");
+    let existing = image::open(&creation_path)
+        .unwrap_or_else(|e| panic!("open {:?}: {}", creation_path, e))
+        .to_rgba8();
+    assert!(
+        existing.height() == 256 && existing.width() >= 1024,
+        "Expected creation_sheet.png >= 1024x256, got {:?}",
+        existing.dimensions()
+    );
+    let mut expanded = RgbaImage::new(1536, 256);
+    let base_left = image::imageops::crop_imm(&existing, 0, 0, 1024, 256).to_image();
+    image::imageops::overlay(&mut expanded, &base_left, 0, 0);
+    image::imageops::overlay(&mut expanded, &baked_blocks[0], 1024, 0);
+    image::imageops::overlay(&mut expanded, &baked_blocks[1], 1280, 0);
+    expanded
+        .save(&creation_path)
+        .unwrap_or_else(|e| panic!("save {:?}: {}", creation_path, e));
+}
+

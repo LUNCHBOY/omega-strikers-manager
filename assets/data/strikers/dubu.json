@@ -6,11 +6,11 @@
     "archetype": "Wall Goalie",
     "preferred_role": "Goalie",
     "base_stats": {
-      "resilience": 90.0,
-      "power": 56.0,
-      "endurance": 76.0,
-      "speed": 45.0,
-      "wit": 68.0,
+      "resilience": 94.0,
+      "power": 69.0,
+      "endurance": 78.0,
+      "speed": 60.0,
+      "wit": 77.0,
       "radius": 37.0
     },
     "color_rgb": [
@@ -27,13 +27,13 @@
       "DubuTofuSmash",
       "DubuTofuSmash",
       "DubuWallOfTofu",
-      "Bamboozle",
-      "DubuQuickRoll"
+      "DubuIronStance",
+      "DubuRoll"
     ],
     "archetype_names": [
       "Master Chef",
       "Iron Wall",
-      "Rolly"
+      "Rolly Poly"
     ],
     "archetype_decks": [
       [
@@ -49,163 +49,32 @@
         "DubuWallOfTofu"
       ],
       [
-        "Bamboozle",
-        "Bamboozle",
-        "Bamboozle",
-        "DubuFortress",
-        "DubuFortress",
-        "DubuHeavyLadle",
-        "DubuHeavyLadle",
-        "DubuGreatWall",
-        "DubuGreatWall",
-        "DubuUnbreakable"
+        "DubuIronStance",
+        "DubuIronStance",
+        "DubuIronStance",
+        "DubuGrapple",
+        "DubuGrapple",
+        "DubuHomerun",
+        "DubuHomerun",
+        "DubuHomerun",
+        "DubuTofuFortress",
+        "DubuTofuFortress"
       ],
       [
-        "DubuQuickRoll",
-        "DubuQuickRoll",
-        "DubuQuickRoll",
-        "Slipperiest",
-        "Slipperiest",
-        "DubuBounceRoll",
-        "DubuBounceRoll",
-        "Somersault",
-        "Somersault",
-        "DubuBowlingBall"
+        "DubuRoll",
+        "DubuRoll",
+        "DubuRoll",
+        "DubuButtBounce",
+        "DubuButtBounce",
+        "DubuButtBounce",
+        "DubuButtBounce",
+        "DubuRollyUnstoppable",
+        "DubuPinball",
+        "DubuPinball"
       ]
     ]
   },
   "cards": [
-    {
-      "id": "Bamboozle",
-      "name": "Bamboozle",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "DefensePlay",
-      "tags": [
-        "Wall"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnCreation": {
-            "radius": 54.0,
-            "duration": 4.8
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Drop a blocking Tofu barrier near target."
-    },
-    {
-      "id": "Slipperiest",
-      "name": "Slipperiest",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RushPlay",
-      "tags": [
-        "Mobility"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 10.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "GainRollMomentum": {
-            "stacks": 1.0,
-            "duration": 4.5
-          }
-        },
-        {
-          "GainDodge": {
-            "charges": 1,
-            "duration": 3.2
-          }
-        },
-        {
-          "DashHit": {
-            "distance": 265.0,
-            "speed": 780.0,
-            "damage": 135.0,
-            "knockback": 325.0,
-            "core_speed": 870.0,
-            "shield_self": false,
-            "dash_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "ignite_core": false,
-              "spin_core": false,
-              "combo_payoff_min": 0,
-              "phase_through": false,
-              "stop_on_first_hit": false,
-              "tempo_gain_on_hit": 0,
-              "tempo_self_draw_req": 0,
-              "swap_stance_after": false
-            }
-          }
-        },
-        {
-          "ApplySelfStatus": {
-            "status": "Haste",
-            "duration": 2.0,
-            "potency": 1.0
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Roll through target gaining 1 Dodge, Haste & Roll Momentum."
-    },
-    {
-      "id": "Somersault",
-      "name": "Somersault",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RushPlay",
-      "tags": [
-        "Mobility",
-        "Wall"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "GainRollMomentum": {
-            "stacks": 1.0,
-            "duration": 4.5
-          }
-        },
-        {
-          "LeapSlam": {
-            "radius": 98.0,
-            "damage": 225.0,
-            "knockback": 460.0,
-            "core_speed": 880.0,
-            "spawn_creation": true,
-            "burn_aoe": 0.0,
-            "ignite_core": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Aerial roll-slam onto target and drop a Tofu barrier."
-    },
     {
       "id": "DubuSpicySoondubu",
       "name": "Spicy Soondubu",
@@ -228,9 +97,9 @@
       "effects": [
         {
           "ThrowSoondubu": {
-            "range": 420.0,
-            "bowl_radius": 30.0,
-            "duration": 9.0,
+            "range": 780.0,
+            "bowl_radius": 36.0,
+            "duration": 10.0,
             "kind": "Spicy"
           }
         }
@@ -259,9 +128,9 @@
       "effects": [
         {
           "ThrowSoondubu": {
-            "range": 420.0,
-            "bowl_radius": 30.0,
-            "duration": 9.0,
+            "range": 780.0,
+            "bowl_radius": 36.0,
+            "duration": 10.0,
             "kind": "Soupy"
           }
         }
@@ -284,19 +153,19 @@
         "Defense"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 50.0,
+      "stamina_cost": 30.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
           "SpawnTofuWall": {
-            "range": 380.0,
+            "range": 520.0,
             "block_count": 5,
-            "block_radius": 32.0,
-            "spacing": 54.0,
-            "duration": 8.5,
-            "heal_amount": 185.0
+            "block_radius": 33.0,
+            "spacing": 56.0,
+            "duration": 5.4,
+            "heal_amount": 94.0
           }
         }
       ],
@@ -317,21 +186,21 @@
         "Strike"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
           "TofuSmashDouble": {
-            "range": 162.0,
-            "half_width": 68.0,
-            "first_damage": 95.0,
-            "first_knockback": 265.0,
-            "second_damage": 110.0,
-            "second_knockback": 365.0,
+            "range": 192.0,
+            "half_width": 72.0,
+            "first_damage": 76.0,
+            "first_knockback": 280.0,
+            "second_damage": 84.0,
+            "second_knockback": 380.0,
             "second_delay": 0.18,
-            "core_speed": 890.0
+            "core_speed": 975.0
           }
         }
       ],
@@ -339,195 +208,8 @@
       "summary": "Whack back and forth 2 times in front of Dubu, knocking opponents back."
     },
     {
-      "id": "DubuTofuToss",
-      "name": "Tofu Toss",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "DefensePlay",
-      "tags": [
-        "Chef",
-        "Support"
-      ],
-      "target_rule": "AllyCharacter",
-      "stamina_cost": 10.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 1,
-      "effects": [
-        {
-          "SpawnTofuDish": {
-            "count": 1,
-            "heal_stagger": 165.0,
-            "restore_stamina": 12.0,
-            "grant_wildfire": false,
-            "grant_supercharge": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Draw 1. Serve Tofu healing an ally and boosting Speed."
-    },
-    {
-      "id": "DubuSpicyRamen",
-      "name": "Spicy Ramen",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "DefensePlay",
-      "tags": [
-        "Chef",
-        "Burn"
-      ],
-      "target_rule": "AllyCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnTofuDish": {
-            "count": 1,
-            "heal_stagger": 165.0,
-            "restore_stamina": 12.0,
-            "grant_wildfire": true,
-            "grant_supercharge": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Serve Ramen to an ally: heals & adds Burn aura."
-    },
-    {
-      "id": "DubuDoublePortion",
-      "name": "Scalding Broth",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RangedPlay",
-      "tags": [
-        "Chef",
-        "Burn"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnProjectile": {
-            "count": 1,
-            "spread_rad": 0.0,
-            "burst_interval": 0.0,
-            "speed": 680.0,
-            "radius": 28.0,
-            "lifetime": 0.95,
-            "damage": 135.0,
-            "knockback": 290.0,
-            "core_speed": 850.0,
-            "pierce_players": true,
-            "slow_on_hit": true,
-            "burn_stacks": 2.0,
-            "chill_stacks": 0.0,
-            "apply_shrunk_hex": false,
-            "homing_strength": 0.0,
-            "ally_shield_on_pass": 0.0,
-            "curve_spin": 0.0,
-            "explode_radius": 0.0,
-            "combust_on_hit": false
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Splash a wide hot-broth wave that Slows and Burns foes."
-    },
-    {
-      "id": "DubuAromaSteam",
-      "name": "Hearty Aroma",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "TempoPlay",
-      "tags": [
-        "Chef",
-        "Support"
-      ],
-      "target_rule": "Untargeted",
-      "stamina_cost": 25.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "RestoreTeamStamina": 12.0
-        },
-        {
-          "AmplifyTeamBuffs": {
-            "extra_duration": 1.0,
-            "team_guard": 95.0,
-            "self_supercharge_if_two": false
-          }
-        },
-        {
-          "HealSelfStagger": {
-            "base": 130.0,
-            "resilience_mult": 1.5
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Team gains +12 Stamina & 95 Guard; Dubu heals Stagger."
-    },
-    {
-      "id": "DubuHeartyFeast",
-      "name": "Five-Star Feast",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "DefensePlay",
-      "tags": [
-        "Chef",
-        "Support"
-      ],
-      "target_rule": "Untargeted",
-      "stamina_cost": 50.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "SpawnTofuDish": {
-            "count": 2,
-            "heal_stagger": 215.0,
-            "restore_stamina": 16.0,
-            "grant_wildfire": true,
-            "grant_supercharge": true
-          }
-        },
-        {
-          "SpawnCreation": {
-            "radius": 46.0,
-            "duration": 4.0
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Serve 2 Supercharge Feasts and drop a Soup Pot barrier."
-    },
-    {
-      "id": "DubuFortress",
-      "name": "Tofu Fortress",
+      "id": "DubuIronStance",
+      "name": "Iron Stance",
       "owner": {
         "Striker": "Striker"
       },
@@ -539,31 +221,121 @@
         "Defense"
       ],
       "target_rule": "Untargeted",
-      "stamina_cost": 25.0,
+      "stamina_cost": 10.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "ApplySelfStatus": {
-            "status": "Unstoppable",
-            "duration": 3.6,
-            "potency": 1.0
-          }
-        },
-        {
-          "GainGuard": {
-            "base": 165.0,
-            "per_combo": 0.0
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 88.0,
+            "unbreakable_stacks": 1,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Become Unstoppable (immovable) and gain heavy Guard."
+      "summary": "Sumo leg slam gaining 1 stack of Unbreakable (negates an incoming attack; max 3)."
     },
     {
-      "id": "DubuHeavyLadle",
-      "name": "Heavy Ladle",
+      "id": "DubuGrapple",
+      "name": "Grapple",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Wall",
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": {
+              "distance": 275.0,
+              "speed": 910.0,
+              "damage": 132.0,
+              "knockback": 90.0,
+              "core_speed": 0.0,
+              "shield_self": false,
+              "wall_bounce": false,
+              "stop_on_first_hit": true,
+              "stop_core_dead": true,
+              "grapple_stun_secs": 2.7,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "pinball_max_bounces": 0,
+              "pinball_duration": 0.0,
+              "drag_targets": false,
+              "blood_rage_range_mult": 0.0,
+              "headhunter_speed_per_ko": 0.0
+            },
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Short-range lunge grappling first foe for a 3s Stun, or stopping the Core dead."
+    },
+    {
+      "id": "DubuHomerun",
+      "name": "Homerun",
       "owner": {
         "Striker": "Striker"
       },
@@ -575,60 +347,81 @@
         "Strike"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 10.0,
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "MeleeStrike": {
-            "range": 180.0,
-            "half_width": 90.0,
-            "damage": 145.0,
-            "knockback": 390.0,
-            "core_speed": 890.0,
-            "is_radial": false,
-            "strike_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "bonus_dmg_per_burn": 0.0,
-              "bonus_kb_per_burn": 0.0,
-              "splash_burn_radius": 0.0,
-              "splash_burn_stacks": 0.0,
-              "refund_stam_if_burned": 0.0,
-              "draw_next_if_burned": 0,
-              "bonus_dmg_per_combo": 0.0,
-              "guard_on_hit": 0.0,
-              "post_combo_threshold": 0,
-              "post_guard": 0.0,
-              "post_draw_next": 0,
-              "close_range_mult": 0.0,
-              "missing_hp_mult": 0.0,
-              "lifesteal": 0.0,
-              "per_slayer_dmg": 0.0,
-              "per_slayer_kb": 0.0,
-              "grant_extra_slayer_on_ko": false,
-              "per_buffed_ally_dmg": 0.0,
-              "guard_dmg_scale": 0.6,
-              "drain_enemy_stamina": 0.0,
-              "long_range_mult": 0.0,
-              "chill_on_hit": 0.0,
-              "front_arc_180": false,
-              "combust_on_hit": false,
-              "tempo_gain_on_hit": 0,
-              "tempo_self_draw_req": 0,
-              "resonance_in_offense": false,
-              "uncancellable_in_defense": false
-            }
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 226.0,
+              "half_width": 98.0,
+              "damage": 248.0,
+              "knockback": 468.0,
+              "core_speed": 1510.0,
+              "is_radial": false,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.9,
+              "max_charge_dmg_mult": 1.9,
+              "max_charge_kb_mult": 1.85,
+              "max_charge_core_mult": 1.65,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Heavy strike dealing bonus damage from Dubu's Guard."
+      "summary": "Wind up a charged tofu-paddle swing; longer windup hits harder up to max charge."
     },
     {
-      "id": "DubuGreatWall",
-      "name": "Great Wall",
+      "id": "DubuTofuFortress",
+      "name": "Tofu Fortress",
       "owner": {
         "Striker": "Striker"
       },
@@ -640,37 +433,197 @@
         "Defense"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
+      "stamina_cost": 30.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "SpawnCreation": {
-            "radius": 68.0,
-            "duration": 5.5
-          }
-        },
-        {
-          "ApplySelfStatus": {
-            "status": "Unstoppable",
-            "duration": 3.2,
-            "potency": 1.0
-          }
-        },
-        {
-          "GainGuard": {
-            "base": 150.0,
-            "per_combo": 0.0
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": {
+              "range": 150.0,
+              "count": 7,
+              "line_spacing": 58.0,
+              "radius": 36.0,
+              "duration": 8.2,
+              "blocks_players": true,
+              "blocks_core": true,
+              "ally_eat_heal": 0.0,
+              "soondubu_kind": null,
+              "bracket_fortress": true,
+              "rock_hard": true
+            },
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Drop a huge Tofu wall. Gain Unstoppable and Guard."
+      "summary": "Drop a `[`-shaped wall of rock-hard inedible Tofu centered around Dubu blocking movement and the Core."
     },
     {
-      "id": "DubuUnbreakable",
-      "name": "Unbreakable",
+      "id": "DubuRoll",
+      "name": "Roll",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Tempo"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": {
+              "distance": 315.0,
+              "speed": 940.0,
+              "damage": 50.0,
+              "knockback": 140.0,
+              "core_speed": 890.0,
+              "shield_self": false,
+              "wall_bounce": false,
+              "stop_on_first_hit": true,
+              "stop_core_dead": false,
+              "grapple_stun_secs": 0.0,
+              "tempo_gain_on_hit": 1,
+              "tempo_self_draw_req": 4,
+              "pinball_max_bounces": 0,
+              "pinball_duration": 0.0,
+              "drag_targets": false,
+              "blood_rage_range_mult": 0.0,
+              "headhunter_speed_per_ko": 0.0
+            },
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Curl into a ball and roll, stopping at max range or first hit (+1 Tempo on hit; Tempo cost 4)."
+    },
+    {
+      "id": "DubuButtBounce",
+      "name": "Butt Bounce",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Dubu",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility",
+        "Tempo"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": {
+              "range": 295.0,
+              "radius": 112.0,
+              "apex_height": 82.0,
+              "damage": 66.0,
+              "knockback": 170.0,
+              "core_speed": 900.0,
+              "tempo_per_hit": 1,
+              "tempo_self_draw_req": 4,
+              "stun_secs": 0.0
+            },
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Bounce into the air and slam target area; each target hit adds +1 Tempo (Tempo cost 4)."
+    },
+    {
+      "id": "DubuRollyUnstoppable",
+      "name": "Unstoppable",
       "owner": {
         "Striker": "Striker"
       },
@@ -678,127 +631,53 @@
       "origin": "Signature",
       "category": "DefensePlay",
       "tags": [
-        "Wall",
-        "Defense"
+        "Mobility",
+        "Support"
       ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 50.0,
+      "target_rule": "Untargeted",
+      "stamina_cost": 20.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "ApplySelfStatus": {
-            "status": "Unstoppable",
-            "duration": 4.5,
-            "potency": 1.0
-          }
-        },
-        {
-          "GainGuard": {
-            "base": 260.0,
-            "per_combo": 0.0
-          }
-        },
-        {
-          "MeleeStrike": {
-            "range": 195.0,
-            "half_width": 195.0,
-            "damage": 175.0,
-            "knockback": 540.0,
-            "core_speed": 960.0,
-            "is_radial": true,
-            "strike_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "bonus_dmg_per_burn": 0.0,
-              "bonus_kb_per_burn": 0.0,
-              "splash_burn_radius": 0.0,
-              "splash_burn_stacks": 0.0,
-              "refund_stam_if_burned": 0.0,
-              "draw_next_if_burned": 0,
-              "bonus_dmg_per_combo": 0.0,
-              "guard_on_hit": 0.0,
-              "post_combo_threshold": 0,
-              "post_guard": 0.0,
-              "post_draw_next": 0,
-              "close_range_mult": 0.0,
-              "missing_hp_mult": 0.0,
-              "lifesteal": 0.0,
-              "per_slayer_dmg": 0.0,
-              "per_slayer_kb": 0.0,
-              "grant_extra_slayer_on_ko": false,
-              "per_buffed_ally_dmg": 0.0,
-              "guard_dmg_scale": 0.75,
-              "drain_enemy_stamina": 0.0,
-              "long_range_mult": 0.0,
-              "chill_on_hit": 0.0,
-              "front_arc_180": false,
-              "combust_on_hit": false,
-              "tempo_gain_on_hit": 0,
-              "tempo_self_draw_req": 0,
-              "resonance_in_offense": false,
-              "uncancellable_in_defense": false
-            }
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 6.0,
+            "refill_stamina": true,
+            "requires_ko_ally": true,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Gain heavy Guard, Unstoppable, and slam nearby foes."
+      "summary": "Only castable when an ally is KO'd: cleanse all statuses, become Status Immune, and refill Stamina."
     },
     {
-      "id": "DubuQuickRoll",
-      "name": "Quick Roll",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RushPlay",
-      "tags": [
-        "Mobility"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 10.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 1,
-      "effects": [
-        {
-          "GainRollMomentum": {
-            "stacks": 1.0,
-            "duration": 4.5
-          }
-        },
-        {
-          "DashHit": {
-            "distance": 265.0,
-            "speed": 780.0,
-            "damage": 135.0,
-            "knockback": 325.0,
-            "core_speed": 870.0,
-            "shield_self": false,
-            "dash_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "ignite_core": false,
-              "spin_core": false,
-              "combo_payoff_min": 0,
-              "phase_through": false,
-              "stop_on_first_hit": false,
-              "tempo_gain_on_hit": 0,
-              "tempo_self_draw_req": 0,
-              "swap_stance_after": false
-            }
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Draw 1. Quick roll reducing future roll Stamina cost."
-    },
-    {
-      "id": "DubuBounceRoll",
-      "name": "Belly Bounce",
+      "id": "DubuPinball",
+      "name": "Pinball",
       "owner": {
         "Striker": "Striker"
       },
@@ -807,102 +686,66 @@
       "category": "RushPlay",
       "tags": [
         "Mobility",
-        "Defense"
+        "Tempo"
       ],
       "target_rule": "CoreOrCharacter",
-      "stamina_cost": 25.0,
+      "stamina_cost": 30.0,
       "take_aim": false,
       "min_tempo_to_cast": 0,
       "draw_on_play": 0,
       "effects": [
         {
-          "GainRollMomentum": {
-            "stacks": 2.0,
-            "duration": 4.5
-          }
-        },
-        {
-          "GainGuard": {
-            "base": 90.0,
-            "per_combo": 0.0
-          }
-        },
-        {
-          "DashHit": {
-            "distance": 285.0,
-            "speed": 820.0,
-            "damage": 165.0,
-            "knockback": 410.0,
-            "core_speed": 930.0,
-            "shield_self": false,
-            "dash_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "ignite_core": false,
-              "spin_core": false,
-              "combo_payoff_min": 0,
-              "phase_through": false,
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": {
+              "distance": 1250.0,
+              "speed": 950.0,
+              "damage": 66.0,
+              "knockback": 165.0,
+              "core_speed": 920.0,
+              "shield_self": false,
+              "wall_bounce": false,
               "stop_on_first_hit": false,
-              "tempo_gain_on_hit": 0,
+              "stop_core_dead": false,
+              "grapple_stun_secs": 0.0,
+              "tempo_gain_on_hit": 1,
               "tempo_self_draw_req": 0,
-              "swap_stance_after": false
-            }
+              "pinball_max_bounces": 3,
+              "pinball_duration": 1.65,
+              "drag_targets": false,
+              "blood_rage_range_mult": 0.0,
+              "headhunter_speed_per_ko": 0.0
+            },
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
           }
         }
       ],
       "exhausts": false,
-      "summary": "Rolling tackle gaining Guard and Roll Momentum."
-    },
-    {
-      "id": "DubuBowlingBall",
-      "name": "Tofu Juggernaut",
-      "owner": {
-        "Striker": "Striker"
-      },
-      "striker_hint": "Dubu",
-      "origin": "Signature",
-      "category": "RushPlay",
-      "tags": [
-        "Mobility",
-        "Wall"
-      ],
-      "target_rule": "CoreOrCharacter",
-      "stamina_cost": 50.0,
-      "take_aim": false,
-      "min_tempo_to_cast": 0,
-      "draw_on_play": 0,
-      "effects": [
-        {
-          "GainRollMomentum": {
-            "stacks": 3.0,
-            "duration": 5.0
-          }
-        },
-        {
-          "DashHit": {
-            "distance": 375.0,
-            "speed": 940.0,
-            "damage": 215.0,
-            "knockback": 560.0,
-            "core_speed": 1120.0,
-            "shield_self": true,
-            "dash_mod": {
-              "hits": 1,
-              "burn_on_hit": 0.0,
-              "ignite_core": false,
-              "spin_core": true,
-              "combo_payoff_min": 0,
-              "phase_through": false,
-              "stop_on_first_hit": false,
-              "tempo_gain_on_hit": 0,
-              "tempo_self_draw_req": 0,
-              "swap_stance_after": false
-            }
-          }
-        }
-      ],
-      "exhausts": false,
-      "summary": "Long Shielded roll launching a Spin-Overcharge Core."
+      "summary": "Full-map ball roll bouncing off up to 3 targets or walls; +1 Tempo per hit."
     }
   ]
 }

@@ -2,8 +2,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::archetype_cards::striker_unlock_tiers;
 use crate::awakenings::AwakeningId;
-use crate::cards::CardId;
+use crate::cards::{
+    card_def, default_pre_draft_deck, CardCategory, CardId, CardOwner, MoveTag,
+    STARTER_DEFAULT_CARDS,
+};
 use crate::match_sim::MatchState;
+use crate::roguelite::{init_squad_bonds, sync_bonds_for_lineup, CoachRelicId, PairBond};
 use crate::roster::{striker_template, StrikerId};
 use crate::stats::{BaseStats, RoleSlot, StatModifier, TeamSide, TraitId};
 
@@ -20,17 +24,14 @@ pub struct PersistentStriker {
     pub permanent_modifiers: Vec<StatModifier>,
     pub deck: Vec<CardId>,
     pub unlocked_cards: Vec<CardId>,
+    #[serde(default)]
+    pub upgraded_copies: Vec<(CardId, usize)>,
 }
 
 impl PersistentStriker {
     pub fn from_starter(id: StrikerId, role: RoleSlot) -> Self {
         let tpl = striker_template(id);
-        let mut unlocked_cards = Vec::new();
-        for &cid in &tpl.starter_cards {
-            if !unlocked_cards.contains(&cid) {
-                unlocked_cards.push(cid);
-            }
-        }
+        let mut unlocked_cards: Vec<CardId> = STARTER_DEFAULT_CARDS.to_vec();
         for &(req_lvl, cid) in striker_unlock_tiers(id) {
             if req_lvl <= 1 && !unlocked_cards.contains(&cid) {
                 unlocked_cards.push(cid);
@@ -45,9 +46,50 @@ impl PersistentStriker {
             traits: Vec::new(),
             awakenings: Vec::new(),
             permanent_modifiers: Vec::new(),
-            deck: tpl.starter_cards.to_vec(),
+            deck: default_pre_draft_deck(),
             unlocked_cards,
+            upgraded_copies: Vec::new(),
         }
+    }
+
+    pub fn upgraded_count(&self, card_id: CardId) -> usize {
+        let in_deck = self.deck.iter().filter(|&&c| c == card_id).count();
+        self.upgraded_copies
+            .iter()
+            .find(|(cid, _)| *cid == card_id)
+            .map(|(_, count)| (*count).min(in_deck))
+            .unwrap_or(0)
+    }
+
+    pub fn is_copy_upgraded(&self, card_id: CardId, copy_idx: usize) -> bool {
+        copy_idx < self.upgraded_count(card_id)
+    }
+
+    /// Upgrades one unupgraded copy of `card_id` in `self.deck`, returning `true` if successful.
+    pub fn upgrade_card(&mut self, card_id: CardId) -> bool {
+        let in_deck = self.deck.iter().filter(|&&c| c == card_id).count();
+        if in_deck == 0 {
+            return false;
+        }
+        if let Some((_, count)) = self.upgraded_copies.iter_mut().find(|(cid, _)| *cid == card_id) {
+            if *count < in_deck {
+                *count += 1;
+                return true;
+            }
+            return false;
+        }
+        self.upgraded_copies.push((card_id, 1));
+        true
+    }
+
+    /// Ensures `upgraded_copies` counts never exceed remaining copies in `self.deck`.
+    pub fn clamp_upgraded_copies(&mut self) {
+        let deck = &self.deck;
+        self.upgraded_copies.retain_mut(|(cid, count)| {
+            let in_deck = deck.iter().filter(|&&c| c == *cid).count();
+            *count = (*count).min(in_deck);
+            *count > 0
+        });
     }
 
     pub fn xp_for_next_level(&self) -> u32 {
@@ -81,20 +123,88 @@ impl PersistentStriker {
         self.sync_level_unlocks();
     }
 
-    /// Returns every unlocked character-authentic move this Striker can include in their personal deck.
+    /// Drafts `picked` into this Striker's personal deck, gradually replacing pre-draft default cards.
+    /// Respects the 4-copy limit and returns whichever card was replaced (`None` if simply appended).
+    pub fn draft_card(&mut self, picked: CardId) -> Option<CardId> {
+        if !self.unlocked_cards.contains(&picked) {
+            self.unlocked_cards.push(picked);
+        }
+        if self.deck.iter().filter(|&&c| c == picked).count() >= 4 {
+            return None;
+        }
+        let def = card_def(picked, CardOwner::Striker(self.role));
+        let preferred_default = if matches!(def.category, CardCategory::DefensePlay)
+            || def.tags.iter().any(|t| matches!(t, MoveTag::Defense | MoveTag::Support))
+        {
+            CardId::BasicBlock
+        } else if matches!(def.category, CardCategory::RushPlay)
+            || def.tags.contains(&MoveTag::Mobility)
+        {
+            CardId::BasicDash
+        } else {
+            CardId::BasicSmack
+        };
+        let replace_idx = self
+            .deck
+            .iter()
+            .position(|&c| c == preferred_default)
+            .or_else(|| self.deck.iter().position(|c| c.is_starter_default()));
+        if let Some(idx) = replace_idx {
+            let old = self.deck[idx];
+            self.deck[idx] = picked;
+            self.clamp_upgraded_copies();
+            return Some(old);
+        }
+        if self.deck.len() < 10 {
+            self.deck.push(picked);
+            None
+        } else {
+            let last_idx = self.deck.len() - 1;
+            let old = self.deck[last_idx];
+            self.deck[last_idx] = picked;
+            self.clamp_upgraded_copies();
+            Some(old)
+        }
+    }
+
+    /// Returns every unlocked move this Striker can include in their personal deck (archetype + defaults).
     pub fn all_available_deck_cards(&self) -> Vec<CardId> {
         let mut pool = Vec::new();
-        for cid in striker_template(self.id).starter_cards {
-            if !pool.contains(&cid) {
-                pool.push(cid);
-            }
-        }
         for cid in self.draftable_archetype_cards() {
             if !pool.contains(&cid) {
                 pool.push(cid);
             }
         }
+        for cid in STARTER_DEFAULT_CARDS {
+            if !pool.contains(&cid) {
+                pool.push(cid);
+            }
+        }
         pool
+    }
+}
+
+/// Selectable sideline coach persona/gender for the player's club.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
+pub enum CoachGender {
+    #[default]
+    Male,
+    Female,
+}
+
+impl CoachGender {
+    pub fn toggle(self) -> Self {
+        match self {
+            CoachGender::Male => CoachGender::Female,
+            CoachGender::Female => CoachGender::Male,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            CoachGender::Male => "Male",
+            CoachGender::Female => "Female",
+        }
     }
 }
 
@@ -107,6 +217,12 @@ pub struct ClubRoster {
     pub club_funds: u32,
     pub training_points: u32,
     pub draft_picks_available: u32,
+    #[serde(default)]
+    pub coach_gender: CoachGender,
+    #[serde(default)]
+    pub relics: Vec<CoachRelicId>,
+    #[serde(default)]
+    pub bonds: Vec<PairBond>,
 }
 
 impl ClubRoster {
@@ -129,7 +245,51 @@ impl ClubRoster {
             club_funds: 100,
             training_points: 2,
             draft_picks_available: 1,
+            coach_gender: CoachGender::Male,
+            relics: Vec::new(),
+            bonds: init_squad_bonds(drafted),
         }
+    }
+
+    pub fn striker(&self, slot: RoleSlot) -> &PersistentStriker {
+        &self.strikers[slot.index()]
+    }
+
+    pub fn striker_mut(&mut self, slot: RoleSlot) -> &mut PersistentStriker {
+        &mut self.strikers[slot.index()]
+    }
+
+    pub fn lineup_ids(&self) -> [StrikerId; 3] {
+        [
+            self.strikers[0].id,
+            self.strikers[1].id,
+            self.strikers[2].id,
+        ]
+    }
+
+    pub fn swap_roles(&mut self, slot_a: RoleSlot, slot_b: RoleSlot) {
+        if slot_a == slot_b {
+            self.strikers[slot_a.index()].role = slot_a;
+            return;
+        }
+        self.strikers.swap(slot_a.index(), slot_b.index());
+        self.strikers[slot_a.index()].role = slot_a;
+        self.strikers[slot_b.index()].role = slot_b;
+    }
+
+    pub fn assign_striker_to_slot(&mut self, slot: RoleSlot, id: StrikerId) {
+        if let Some(other_slot) = RoleSlot::ALL
+            .into_iter()
+            .find(|&r| self.strikers[r.index()].id == id)
+        {
+            if other_slot != slot {
+                self.swap_roles(slot, other_slot);
+            }
+            return;
+        }
+        self.strikers[slot.index()] = PersistentStriker::from_starter(id, slot);
+        let lineup = self.lineup_ids();
+        self.bonds = sync_bonds_for_lineup(&self.bonds, lineup);
     }
 }
 
@@ -223,6 +383,24 @@ impl Default for SeasonState {
     }
 }
 
+/// Grants `xp` to `ps`, resolving level-ups (`+2` all stats/level) and newly unlocked tier cards.
+pub fn grant_xp_and_level_up(ps: &mut PersistentStriker, xp: u32) -> Vec<CardId> {
+    ps.career_xp += xp;
+    let mut unlocked = Vec::new();
+    while ps.career_xp >= ps.xp_for_next_level() {
+        let cost = ps.xp_for_next_level();
+        ps.career_xp -= cost;
+        ps.level += 1;
+        ps.stats.resilience += 2.0;
+        ps.stats.power += 2.0;
+        ps.stats.endurance += 2.0;
+        ps.stats.speed += 2.0;
+        ps.stats.wit += 2.0;
+        unlocked.extend(ps.sync_level_unlocks());
+    }
+    unlocked
+}
+
 /// Applies one individual training drill to `ps` and resolves any level-ups/unlocks.
 pub fn apply_striker_training(
     ps: &mut PersistentStriker,
@@ -257,24 +435,12 @@ pub fn apply_striker_training(
             ps.stats.wit += 3.0;
         }
     }
-    ps.career_xp += if activity == TrainingActivity::TeamBonding {
+    let xp = if activity == TrainingActivity::TeamBonding {
         35
     } else {
         45
     };
-    let mut unlocked = Vec::new();
-    while ps.career_xp >= ps.xp_for_next_level() {
-        let cost = ps.xp_for_next_level();
-        ps.career_xp -= cost;
-        ps.level += 1;
-        ps.stats.resilience += 2.0;
-        ps.stats.power += 2.0;
-        ps.stats.endurance += 2.0;
-        ps.stats.speed += 2.0;
-        ps.stats.wit += 2.0;
-        unlocked.extend(ps.sync_level_unlocks());
-    }
-    unlocked
+    grant_xp_and_level_up(ps, xp)
 }
 
 /// Applies Team Bonding across all 3 Club Strikers (+2 all stats & +25 XP each).
@@ -293,27 +459,20 @@ pub fn apply_match_xp_and_growth(
     match_state: &MatchState,
 ) -> Vec<(StrikerId, u32, Vec<CardId>)> {
     let player_won = match_state.arena.player_score > match_state.arena.opponent_score;
+    let has_analyst = roster.relics.contains(&CoachRelicId::AnalystLens);
     roster.training_points += if player_won { 4 } else { 3 };
     roster.draft_picks_available += 2;
     let mut leveled = Vec::new();
     for persistent in &mut roster.strikers {
         let entity = match_state.arena.striker(TeamSide::Player, persistent.role);
-        let earned = entity.contribution.compute_match_xp(player_won) + entity.xp_in_match;
-        persistent.career_xp += earned;
-
+        let raw_xp = entity.contribution.compute_match_xp(player_won) + entity.xp_in_match;
+        let earned = if has_analyst {
+            ((raw_xp as f32) * 1.30).round() as u32
+        } else {
+            raw_xp
+        };
         let start_lvl = persistent.level;
-        let mut unlocked_now = Vec::new();
-        while persistent.career_xp >= persistent.xp_for_next_level() {
-            let cost = persistent.xp_for_next_level();
-            persistent.career_xp -= cost;
-            persistent.level += 1;
-            persistent.stats.resilience += 2.0;
-            persistent.stats.power += 2.0;
-            persistent.stats.endurance += 2.0;
-            persistent.stats.speed += 2.0;
-            persistent.stats.wit += 2.0;
-            unlocked_now.extend(persistent.sync_level_unlocks());
-        }
+        let unlocked_now = grant_xp_and_level_up(persistent, earned);
         if persistent.level > start_lvl {
             leveled.push((persistent.id, persistent.level, unlocked_now));
         }

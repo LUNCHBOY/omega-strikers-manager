@@ -65,6 +65,18 @@ pub fn step_physics(
     arena.beams.retain(|b| b.remaining > 0.0);
     arena.core.tick_touch_timers(dt);
     arena.global_cast_gap_timer = (arena.global_cast_gap_timer - dt).max(0.0);
+    for slot_tactic in [&mut arena.player_point_tactic, &mut arena.opponent_point_tactic] {
+        if let Some(t) = slot_tactic.as_mut() {
+            t.remaining -= dt;
+            if t.remaining <= 0.0 {
+                *slot_tactic = None;
+            }
+        }
+    }
+    for cd in &mut arena.bond_trigger_cooldowns {
+        cd.3 -= dt;
+    }
+    arena.bond_trigger_cooldowns.retain(|cd| cd.3 > 0.0);
 
     for creation in &mut arena.creations {
         creation.remaining -= dt;
@@ -210,6 +222,10 @@ pub fn step_physics(
     let opponent_tactic = arena
         .point_tactic(TeamSide::Opponent)
         .map(|t| (t.card_id, t.target));
+    let p_megaphone = arena.team_has_relic(TeamSide::Player, CoachRelicId::TouchlineMegaphone);
+    let o_megaphone = arena.team_has_relic(TeamSide::Opponent, CoachRelicId::TouchlineMegaphone);
+    let p_coach_pos = arena.player_sideline_coach.pos;
+    let o_coach_pos = arena.opponent_sideline_coach.pos;
     let mut resonance_detonations: Vec<(usize, Vec2, Option<(TeamSide, RoleSlot)>)> = Vec::new();
 
     for idx in 0..arena.strikers.len() {
@@ -220,6 +236,7 @@ pub fn step_physics(
         s.body_block_cooldown = (s.body_block_cooldown - dt).max(0.0);
         s.hitstun_timer = (s.hitstun_timer - dt).max(0.0);
         s.evade_cooldown = (s.evade_cooldown - dt).max(0.0);
+        s.snap_audible_cd = (s.snap_audible_cd - dt).max(0.0);
         s.stamina_rest_timer = (s.stamina_rest_timer - dt).max(0.0);
         s.fire_trail_burn_cd = (s.fire_trail_burn_cd - dt).max(0.0);
         if s.blazing_trail_remaining > 0.0 {
@@ -238,14 +255,26 @@ pub fn step_physics(
         let mut resonance_triggered = false;
         let mut kings_plan_expired = false;
         for st in &mut s.statuses {
-            if matches!(st.kind, StatusKind::OffenseStance | StatusKind::DefenseStance) {
+            if matches!(
+                st.kind,
+                StatusKind::OffenseStance | StatusKind::DefenseStance | StatusKind::Swarm
+            ) {
                 st.remaining = 999.0;
                 continue;
             }
             st.remaining -= dt;
             if st.kind == StatusKind::Tempo && st.remaining <= 0.0 && st.potency > 1.05 {
                 st.potency -= 1.0;
-                st.remaining = 3.8;
+                st.remaining = 4.1;
+            }
+            if st.kind == StatusKind::Curse && st.remaining <= 0.0 {
+                if s.cursed_stat_mask.count_ones() > 1 {
+                    s.cursed_stat_mask &= s.cursed_stat_mask.wrapping_sub(1);
+                    st.potency = s.cursed_stat_mask.count_ones() as f32;
+                    st.remaining = 1.0;
+                } else {
+                    s.cursed_stat_mask = 0;
+                }
             }
             if st.kind == StatusKind::Staggered && st.remaining <= 0.0 {
                 just_recovered_stagger = true;
@@ -258,6 +287,9 @@ pub fn step_physics(
             }
         }
         s.statuses.retain(|st| st.remaining > 0.0);
+        if !s.has_status(StatusKind::Curse) {
+            s.cursed_stat_mask = 0;
+        }
         if !s.fed_timers.is_empty() {
             for ft in &mut s.fed_timers {
                 *ft -= dt;
@@ -355,7 +387,10 @@ pub fn step_physics(
             } else {
                 opponent_tactic
             };
-            let draw_rate = if matches!(team_tactic, Some((crate::cards::CardId::CoachsOverdrive, _))) {
+            let draw_rate = if matches!(
+                team_tactic,
+                Some((crate::cards::CardId::CoachsOverdrive | crate::cards::CardId::CoachTempoSurge, _))
+            ) {
                 1.35
             } else {
                 1.0
@@ -403,6 +438,21 @@ pub fn step_physics(
             s.combo_timer = 0.0;
         }
 
+        s.giant_growth_timer = (s.giant_growth_timer - dt).max(0.0);
+        s.headhunter_buff_timer = (s.headhunter_buff_timer - dt).max(0.0);
+        if s.headhunter_buff_timer <= 0.0 {
+            s.headhunter_buff_stacks = 0.0;
+        }
+        if !s.has_status(StatusKind::Curse) {
+            s.cursed_stat_mask = 0;
+        }
+        if s.swarm_flight_timer > 0.0 {
+            s.swarm_flight_timer = (s.swarm_flight_timer - dt).max(0.0);
+            if s.swarm_flight_timer <= 0.0 {
+                s.statuses.retain(|st| st.kind != StatusKind::Untargetable);
+                s.add_swarm_stacks(1);
+            }
+        }
         let d = s.derived();
         let burn_stacks = s.status_stacks(StatusKind::Burn);
         if burn_stacks > 0.0 {
@@ -451,10 +501,22 @@ pub fn step_physics(
             regen_per_sec *= 1.45;
         } else if matches!(pt_card, Some((crate::cards::CardId::CoachsOverdrive, _))) {
             regen_per_sec *= 1.25;
+        } else if matches!(pt_card, Some((crate::cards::CardId::DuoFortressCounter, _))) {
+            regen_per_sec *= 1.15;
+        }
+        let (has_mega, coach_pos) = if s_team == TeamSide::Player {
+            (p_megaphone, p_coach_pos)
+        } else {
+            (o_megaphone, o_coach_pos)
+        };
+        if has_mega && s.pos.distance(coach_pos) <= 300.0 {
+            regen_per_sec *= 1.20;
         }
         s.stamina = (s.stamina + regen_per_sec * dt).min(d.max_stamina);
-        if matches!(pt_card, Some((crate::cards::CardId::DefensiveFormation, _)))
-            && s.pos.x * s_team.forward_x() < 40.0
+        if matches!(
+            pt_card,
+            Some((crate::cards::CardId::DefensiveFormation | crate::cards::CardId::CoachEmergencyBarrier, _))
+        ) && s.pos.x * s_team.forward_x() < 40.0
             && s.guard < 120.0
         {
             s.guard = (s.guard + 18.0 * dt).min(120.0);
@@ -488,8 +550,8 @@ pub fn step_physics(
                     arena,
                     ei,
                     source,
-                    115.0,
-                    265.0,
+                    108.0,
+                    255.0,
                     push_dir,
                     false,
                     step_num,
@@ -533,6 +595,23 @@ pub fn step_physics(
                 slot: host_slot,
             },
         });
+    }
+
+    // 1c. PairBond proximity synergy triggers (Lv 1: +45 Guard & +8 Stam; Lv 2: +Haste & +Empowered)
+    if !arena.lab_sandbox_mode {
+        for team in [TeamSide::Player, TeamSide::Opponent] {
+            for (sa, sb) in [
+                (RoleSlot::Goalie, RoleSlot::Midfield),
+                (RoleSlot::Goalie, RoleSlot::Striker),
+                (RoleSlot::Midfield, RoleSlot::Striker),
+            ] {
+                let pa = arena.striker(team, sa);
+                let pb = arena.striker(team, sb);
+                if !pa.is_ko() && !pb.is_ko() && pa.pos.distance(pb.pos) <= 250.0 {
+                    try_trigger_pair_bond(arena, team, sa, sb, step_num, events);
+                }
+            }
+        }
     }
 
     // 2. Real-time autonomous Striker deck picks + Armed card triggers + AI steering + Basic Strikes
@@ -633,7 +712,14 @@ pub fn step_physics(
                     let mut dir = sh.base_dir.normalize_or(Vec2::X);
                     let mut assigned_mt = sh.assigned_mark_target;
                     let mut homing_val = sh.homing_strength;
-                    if sh.seeks_marked {
+                    if let Some(dslot) = sh.direct_seek_slot {
+                        if let Some(ei) = arena.striker_index(s_team.opposite(), dslot) {
+                            if !arena.strikers[ei].is_ko() && !arena.strikers[ei].is_untargetable() {
+                                dir = (arena.strikers[ei].pos - s_pos).normalize_or(dir);
+                            }
+                        }
+                        homing_val = homing_val.max(18.0);
+                    } else if sh.seeks_marked {
                         let resolved_mt = assigned_mt
                             .and_then(|mt| arena.resolve_marked_target_pos(s_team, mt).map(|p| (mt, p)))
                             .or_else(|| arena.marked_targets_for(s_team, s_pos).first().copied());
@@ -674,6 +760,7 @@ pub fn step_physics(
                         };
                         if let Some(tp) = live_target_pos {
                             let desired = (tp - s_pos).normalize_or(dir);
+                            let max_turn = 0.95;
                             if sh.target != MoveTarget::Core || desired.x * s_fwd >= 0.05 {
                                 let base_ang = dir.y.atan2(dir.x);
                                 let des_ang = desired.y.atan2(desired.x);
@@ -684,7 +771,8 @@ pub fn step_physics(
                                 while diff < -std::f32::consts::PI {
                                     diff += std::f32::consts::TAU;
                                 }
-                                let clamped = base_ang + diff.clamp(-0.65, 0.65) + sh.angle_offset;
+                                let clamped =
+                                    base_ang + diff.clamp(-max_turn, max_turn) + sh.angle_offset;
                                 dir = Vec2::new(clamped.cos(), clamped.sin());
                             } else if sh.angle_offset.abs() > 1e-4 {
                                 let ang = dir.y.atan2(dir.x) + sh.angle_offset;
@@ -731,8 +819,11 @@ pub fn step_physics(
                         assigned_mark_target: assigned_mt,
                         stun_duration: sh.stun_duration,
                         stop_core_dead: sh.stop_core_dead,
-                        pierce_core: false,
+                        pierce_core: sh.card_id == crate::cards::CardId::EraSwarmRelease,
                         hit_core: false,
+                        curse_on_hit: sh.curse_on_hit,
+                        ally_empower_on_pass: sh.ally_empower_on_pass,
+                        direct_seek_slot: sh.direct_seek_slot,
                         split_wall_ids: Vec::new(),
                         hit_enemies: Vec::new(),
                         buffed_allies: Vec::new(),
@@ -763,30 +854,76 @@ pub fn step_physics(
                     }
                 }
                 arena.strikers[idx].pending_melee_swings = remaining;
-                let s_pos = arena.strikers[idx].pos;
+                let _s_pos = arena.strikers[idx].pos;
                 let s_team = arena.strikers[idx].team;
                 for sw in ready {
+                    if sw.step_forward > 0.0 {
+                        let rad = arena.strikers[idx].derived().radius;
+                        let fwd_x = arena.strikers[idx].team.forward_x();
+                        let role = arena.strikers[idx].role;
+                        let mut next_p = arena.strikers[idx].pos + sw.dir * sw.step_forward;
+                        next_p.x = next_p
+                            .x
+                            .clamp(-ARENA_HALF_W + rad, ARENA_HALF_W - rad);
+                        next_p.y = next_p
+                            .y
+                            .clamp(-ARENA_HALF_H + rad, ARENA_HALF_H - rad);
+                        if role == RoleSlot::Goalie {
+                            if fwd_x > 0.0 {
+                                next_p.x = next_p.x.min(-185.0);
+                            } else {
+                                next_p.x = next_p.x.max(185.0);
+                            }
+                        }
+                        arena.strikers[idx].pos = next_p;
+                    }
+                    let cur_pos = arena.strikers[idx].pos;
                     arena.strikers[idx].facing = sw.dir;
-                    let _ = execute_melee_with_mod(
+                    let perp = Vec2::new(-sw.dir.y, sw.dir.x);
+                    let swing_origin = cur_pos + perp * sw.lateral_offset;
+                    let hit = execute_melee_with_mod_at_origin(
                         arena,
                         idx,
+                        swing_origin,
                         sw.dir,
                         sw.range,
                         sw.half_width,
                         sw.damage,
                         sw.knockback,
                         sw.core_speed,
-                        false,
-                        crate::cards::StrikeMod::default(),
+                        sw.is_radial,
+                        sw.strike_mod,
                         step_num,
                         events,
                     );
+                    if hit && sw.tempo_on_hit > 0 {
+                        if !sw.shared_flurry_punch_tempo
+                            || !arena.strikers[idx].flurry_punch_tempo_paid
+                        {
+                            arena.strikers[idx].add_tempo(sw.tempo_on_hit);
+                            if sw.shared_flurry_punch_tempo {
+                                arena.strikers[idx].flurry_punch_tempo_paid = true;
+                            }
+                        }
+                    }
                     arena.beams.push(BeamFlash {
-                        from: s_pos,
-                        to: s_pos + sw.dir * sw.range,
-                        width: sw.half_width,
+                        from: swing_origin,
+                        to: if sw.is_radial {
+                            swing_origin
+                        } else {
+                            swing_origin + sw.dir * sw.range
+                        },
+                        width: if sw.is_radial {
+                            sw.range * 2.0
+                        } else {
+                            sw.half_width
+                        },
                         team: s_team,
-                        style: BeamStyle::MeleeSlash,
+                        style: sw.beam_style.unwrap_or(if sw.is_radial {
+                            BeamStyle::ShockRing
+                        } else {
+                            BeamStyle::MeleeSlash
+                        }),
                         card_id: Some(sw.card_id),
                         remaining: 0.24,
                         max_duration: 0.24,
@@ -848,7 +985,7 @@ pub fn step_physics(
                 let fwd = side.forward_x();
                 let dest = arena.strikers[idx].pos;
                 let step_dir = (leap.end_pos - leap.start_pos).normalize_or(Vec2::new(fwd, 0.0));
-                apply_beam_or_cone(
+                let targets_hit = execute_melee_counting_hits(
                     arena,
                     idx,
                     step_dir,
@@ -858,9 +995,26 @@ pub fn step_physics(
                     leap.knockback,
                     leap.core_speed,
                     true,
+                    crate::cards::StrikeMod {
+                        stun_on_hit: leap.stun_secs,
+                        ..Default::default()
+                    },
                     step_num,
                     events,
                 );
+                if targets_hit > 0 && leap.tempo_per_hit > 0 {
+                    let new_t = arena.strikers[idx].add_tempo(targets_hit * leap.tempo_per_hit);
+                    if leap.tempo_self_draw_req > 0 && new_t >= leap.tempo_self_draw_req {
+                        let excl = leap.card_uid.or(arena.strikers[idx].last_played_card_uid);
+                        let mut rng_state = arena.rng_state;
+                        arena.strikers[idx].personal_deck.draw_specific_card_lcg(
+                            leap.card_id,
+                            excl,
+                            &mut rng_state,
+                        );
+                        arena.rng_state = rng_state;
+                    }
+                }
                 if leap.burn_aoe > 0.0 {
                     trigger_burn_splash(
                         arena,
@@ -897,6 +1051,7 @@ pub fn step_physics(
                         radius: 46.0,
                         remaining: 3.5,
                         is_tofu_block: false,
+                        is_rock_tofu: false,
                         edible_heal: 0.0,
                         age: 0.0,
                     });
@@ -937,6 +1092,17 @@ pub fn step_physics(
                 arena.strikers[idx].vel = step_dir * (move_spd * 0.85);
             }
         } else if let Some(mut dash) = arena.strikers[idx].active_dash.take() {
+            let is_pinball = dash.pinball_bounces_remaining > 0 || dash.pinball_time_remaining > 0.0;
+            if is_pinball {
+                dash.pinball_time_remaining = (dash.pinball_time_remaining - dt).max(0.0);
+                for cd in &mut dash.pinball_cooldowns {
+                    cd.1 -= dt;
+                }
+                dash.pinball_cooldowns.retain(|cd| cd.1 > 0.0);
+                if dash.pinball_time_remaining <= 0.0 {
+                    dash.remaining_distance = 0.0;
+                }
+            }
             let step_dist = (dash.speed * dt).min(dash.remaining_distance);
             let total_d = dash.total_distance.max(dash.remaining_distance).max(1.0);
             let prev_t = (1.0 - (dash.remaining_distance / total_d)).clamp(0.0, 1.0);
@@ -951,7 +1117,33 @@ pub fn step_physics(
                 Vec2::ZERO
             };
             arena.strikers[idx].pos += dash.dir * step_dist + weave_delta;
-            if arena.strikers[idx].role == RoleSlot::Goalie {
+            if is_pinball {
+                let c_rad = arena.strikers[idx].derived().radius;
+                if arena.strikers[idx].pos.x <= -ARENA_HALF_W + c_rad {
+                    arena.strikers[idx].pos.x = -ARENA_HALF_W + c_rad;
+                    dash.dir.x = dash.dir.x.abs();
+                } else if arena.strikers[idx].pos.x >= ARENA_HALF_W - c_rad {
+                    arena.strikers[idx].pos.x = ARENA_HALF_W - c_rad;
+                    dash.dir.x = -dash.dir.x.abs();
+                }
+                if arena.strikers[idx].pos.y <= -ARENA_HALF_H + c_rad {
+                    arena.strikers[idx].pos.y = -ARENA_HALF_H + c_rad;
+                    dash.dir.y = dash.dir.y.abs();
+                } else if arena.strikers[idx].pos.y >= ARENA_HALF_H - c_rad {
+                    arena.strikers[idx].pos.y = ARENA_HALF_H - c_rad;
+                    dash.dir.y = -dash.dir.y.abs();
+                }
+                if arena.strikers[idx].role == RoleSlot::Goalie {
+                    let fwd = arena.strikers[idx].team.forward_x();
+                    if fwd > 0.0 && arena.strikers[idx].pos.x > -235.0 {
+                        arena.strikers[idx].pos.x = -235.0;
+                        dash.dir.x = -dash.dir.x.abs();
+                    } else if fwd < 0.0 && arena.strikers[idx].pos.x < 235.0 {
+                        arena.strikers[idx].pos.x = 235.0;
+                        dash.dir.x = dash.dir.x.abs();
+                    }
+                }
+            } else if arena.strikers[idx].role == RoleSlot::Goalie {
                 let fwd = arena.strikers[idx].team.forward_x();
                 if fwd > 0.0 {
                     arena.strikers[idx].pos.x = arena.strikers[idx].pos.x.min(-185.0);
@@ -968,6 +1160,7 @@ pub fn step_physics(
             let caster_rad = arena.strikers[idx].derived().radius;
             let pow_mult = arena.strikers[idx].derived().power_mult;
             let mut stopped_early = false;
+            let mut pinball_bounced_this_tick = false;
 
             for enemy_idx in 0..arena.strikers.len() {
                 if arena.strikers[enemy_idx].team == caster_team
@@ -976,14 +1169,24 @@ pub fn step_physics(
                     continue;
                 }
                 let enemy_slot = arena.strikers[enemy_idx].role;
-                if dash.hit_enemies.contains(&enemy_slot) {
+                if is_pinball {
+                    if dash
+                        .pinball_cooldowns
+                        .iter()
+                        .any(|(sl, _)| *sl == Some(enemy_slot))
+                    {
+                        continue;
+                    }
+                } else if dash.hit_enemies.contains(&enemy_slot) {
                     continue;
                 }
                 let enemy_rad = arena.strikers[enemy_idx].derived().radius;
                 if arena.strikers[enemy_idx].pos.distance(caster_pos)
                     <= caster_rad + enemy_rad + 14.0
                 {
-                    dash.hit_enemies.push(enemy_slot);
+                    if !is_pinball {
+                        dash.hit_enemies.push(enemy_slot);
+                    }
                     let hits = dash.hits.max(1);
                     let mut landed_any = false;
                     for h in 0..hits {
@@ -1006,10 +1209,39 @@ pub fn step_physics(
                             landed_any = true;
                         }
                     }
+                    if landed_any && dash.drag_targets && !dash.dragged_enemies.iter().any(|(sl, _)| *sl == enemy_slot) {
+                        let carry_kb = arena.strikers[enemy_idx]
+                            .knockback_vel
+                            .length()
+                            .max(dash.knockback * 0.72);
+                        dash.dragged_enemies.push((enemy_slot, carry_kb));
+                    }
                     if landed_any && dash.burn_on_hit > 0.0 {
                         arena.strikers[enemy_idx].add_burn(dash.burn_on_hit, 5.0);
                     }
-                    if landed_any && !dash.granted_tempo && dash.tempo_gain_on_hit > 0 {
+                    if landed_any
+                        && dash.grapple_stun_secs > 0.0
+                        && !arena.strikers[enemy_idx].has_status(StatusKind::StatusImmune)
+                    {
+                        arena.strikers[enemy_idx].add_status(
+                            StatusKind::Grappled,
+                            dash.grapple_stun_secs,
+                            1.0,
+                        );
+                        arena.strikers[enemy_idx].hitstun_timer = arena.strikers[enemy_idx]
+                            .hitstun_timer
+                            .max(dash.grapple_stun_secs);
+                        let _ = arena.strikers[enemy_idx].interrupt_armed_moves();
+                        let v_name = arena.strikers[enemy_idx].name.clone();
+                        let v_pos = arena.strikers[enemy_idx].pos;
+                        events.push(SimEvent {
+                            step: step_num,
+                            message: format!("{} GRAPPLED! ({:.0}s)", v_name, dash.grapple_stun_secs),
+                            world_pos: Some(v_pos),
+                            tag: EventTag::HeavyHit,
+                        });
+                    }
+                    if landed_any && (is_pinball || !dash.granted_tempo) && dash.tempo_gain_on_hit > 0 {
                         dash.granted_tempo = true;
                         let new_t = arena.strikers[idx].add_tempo(dash.tempo_gain_on_hit);
                         if dash.tempo_self_draw_req > 0 && new_t >= dash.tempo_self_draw_req {
@@ -1021,7 +1253,61 @@ pub fn step_physics(
                             arena.rng_state = rng_state;
                         }
                     }
-                    if dash.stop_on_first_hit {
+                    if is_pinball {
+                        dash.pinball_cooldowns.push((Some(enemy_slot), 0.28));
+                        dash.pinball_bounces_remaining =
+                            dash.pinball_bounces_remaining.saturating_sub(1);
+                        pinball_bounced_this_tick = true;
+                        if dash.pinball_bounces_remaining == 0 {
+                            stopped_early = true;
+                            dash.remaining_distance = 0.0;
+                        } else {
+                            let fwd_x = caster_team.forward_x();
+                            let is_goalie = caster_slot == RoleSlot::Goalie;
+                            let next_enemy_or_core = arena
+                                .strikers
+                                .iter()
+                                .filter(|other| {
+                                    other.team != caster_team
+                                        && !other.is_ko()
+                                        && !dash
+                                            .pinball_cooldowns
+                                            .iter()
+                                            .any(|(sl, _)| *sl == Some(other.role))
+                                        && (!is_goalie || other.pos.x * fwd_x < -120.0)
+                                })
+                                .min_by(|a, b| {
+                                    a.pos
+                                        .distance_squared(caster_pos)
+                                        .total_cmp(&b.pos.distance_squared(caster_pos))
+                                })
+                                .map(|other| (other.pos - caster_pos).normalize_or(-dash.dir))
+                                .or_else(|| {
+                                    (!dash.pinball_cooldowns.iter().any(|(sl, _)| sl.is_none())
+                                        && (!is_goalie || arena.core.pos.x * fwd_x < -120.0))
+                                        .then(|| {
+                                            (arena.core.pos - caster_pos).normalize_or(-dash.dir)
+                                        })
+                                });
+                            if let Some(next_dir) = next_enemy_or_core {
+                                dash.dir = next_dir;
+                                dash.remaining_distance = if is_goalie { 520.0 } else { 1400.0 };
+                            } else if is_goalie {
+                                let anchor = Vec2::new(
+                                    -fwd_x * 610.0,
+                                    (caster_pos.y * -0.45).clamp(-90.0, 90.0),
+                                );
+                                dash.dir = (anchor - caster_pos).normalize_or(-dash.dir);
+                                dash.remaining_distance =
+                                    caster_pos.distance(anchor).clamp(140.0, 520.0);
+                            } else {
+                                dash.dir =
+                                    (-dash.dir + Vec2::new(0.0, 0.45)).normalize_or(-dash.dir);
+                                dash.remaining_distance = 1400.0;
+                            }
+                        }
+                        break;
+                    } else if dash.stop_on_first_hit {
                         stopped_early = true;
                         dash.remaining_distance = 0.0;
                         break;
@@ -1029,20 +1315,92 @@ pub fn step_physics(
                 }
             }
 
+            let core_on_cd = is_pinball
+                && dash.pinball_cooldowns.iter().any(|(sl, _)| sl.is_none());
+            if dash.drag_targets {
+                let opp_team = caster_team.opposite();
+                for &(d_slot, saved_kb) in &dash.dragged_enemies {
+                    if let Some(d_idx) = arena.striker_index(opp_team, d_slot) {
+                        if !arena.strikers[d_idx].is_ko() {
+                            let d_rad = arena.strikers[d_idx].derived().radius;
+                            let drag_pos = caster_pos + dash.dir * (caster_rad + d_rad + 6.0);
+                            arena.strikers[d_idx].pos = Vec2::new(
+                                drag_pos.x.clamp(-ARENA_HALF_W + 4.0, ARENA_HALF_W - 4.0),
+                                drag_pos.y.clamp(-ARENA_HALF_H + 4.0, ARENA_HALF_H - 4.0),
+                            );
+                            arena.strikers[d_idx].vel = Vec2::ZERO;
+                            arena.strikers[d_idx].hitstun_timer =
+                                arena.strikers[d_idx].hitstun_timer.max(0.14);
+                            arena.strikers[d_idx].knockback_vel = dash.dir * saved_kb;
+                        }
+                    }
+                }
+            }
             if !stopped_early
-                && !dash.hit_core
+                && !pinball_bounced_this_tick
+                && !core_on_cd
+                && (is_pinball || !dash.hit_core)
                 && arena.core.pos.distance(caster_pos) <= caster_rad + arena.core.radius + 16.0
             {
                 dash.hit_core = true;
-                strike_core_along_attack(
-                    arena,
-                    idx,
-                    dash.dir,
-                    dash.core_speed * pow_mult,
-                    10.0,
-                    step_num,
-                    events,
-                );
+                if dash.drag_targets && caster_slot == RoleSlot::Goalie {
+                    let strike_dir = ai::choose_best_core_shot_dir(
+                        arena,
+                        caster_team,
+                        caster_slot,
+                        arena.core.pos,
+                        Vec2::new(-caster_team.forward_x() * ARENA_HALF_W, 0.0),
+                    );
+                    strike_core_along_attack(
+                        arena,
+                        idx,
+                        strike_dir,
+                        dash.core_speed * pow_mult,
+                        10.0,
+                        step_num,
+                        events,
+                    );
+                } else if dash.drag_targets {
+                    dash.dragging_core = true;
+                    arena.core.record_touch(caster_team, caster_slot, false);
+                } else if dash.stop_core_dead {
+                    arena.core.vel = Vec2::ZERO;
+                    arena.core.spin_boost_timer = 0.0;
+                    arena.core.flame_charge_timer = 0.0;
+                    arena.core.accel_timer = 0.0;
+                    arena.core.curve_spin = 0.0;
+                    arena.core.overcharge_pierce = false;
+                    arena.core.record_touch(caster_team, caster_slot, false);
+                    events.push(SimEvent {
+                        step: step_num,
+                        message: "CORE STOPPED!".to_string(),
+                        world_pos: Some(arena.core.pos),
+                        tag: EventTag::HeavyHit,
+                    });
+                } else {
+                    let strike_dir = if caster_slot == RoleSlot::Goalie
+                        && arena.core.pos.x * caster_team.forward_x() < -120.0
+                    {
+                        ai::choose_best_core_shot_dir(
+                            arena,
+                            caster_team,
+                            caster_slot,
+                            arena.core.pos,
+                            Vec2::new(-caster_team.forward_x() * ARENA_HALF_W, 0.0),
+                        )
+                    } else {
+                        dash.dir
+                    };
+                    strike_core_along_attack(
+                        arena,
+                        idx,
+                        strike_dir,
+                        dash.core_speed * pow_mult,
+                        10.0,
+                        step_num,
+                        events,
+                    );
+                }
                 if dash.ignite_core {
                     arena.core.flame_charge_timer = arena.core.flame_charge_timer.max(4.0);
                 }
@@ -1050,7 +1408,7 @@ pub fn step_physics(
                     arena.core.spin_boost_timer = arena.core.spin_boost_timer.max(3.5);
                     arena.core.overcharge_pierce = true;
                 }
-                if !dash.granted_tempo && dash.tempo_gain_on_hit > 0 {
+                if (is_pinball || !dash.granted_tempo) && dash.tempo_gain_on_hit > 0 {
                     dash.granted_tempo = true;
                     let new_t = arena.strikers[idx].add_tempo(dash.tempo_gain_on_hit);
                     if dash.tempo_self_draw_req > 0 && new_t >= dash.tempo_self_draw_req {
@@ -1062,10 +1420,60 @@ pub fn step_physics(
                         arena.rng_state = rng_state;
                     }
                 }
-                if dash.stop_on_first_hit {
+                if is_pinball {
+                    dash.pinball_cooldowns.push((None, 0.30));
+                    dash.pinball_bounces_remaining =
+                        dash.pinball_bounces_remaining.saturating_sub(1);
+                    if dash.pinball_bounces_remaining == 0 {
+                        stopped_early = true;
+                        dash.remaining_distance = 0.0;
+                    } else {
+                        let fwd_x = caster_team.forward_x();
+                        let is_goalie = caster_slot == RoleSlot::Goalie;
+                        let next_enemy = arena
+                            .strikers
+                            .iter()
+                            .filter(|other| {
+                                other.team != caster_team
+                                    && !other.is_ko()
+                                    && (!is_goalie || other.pos.x * fwd_x < -120.0)
+                            })
+                            .min_by(|a, b| {
+                                a.pos
+                                    .distance_squared(caster_pos)
+                                    .total_cmp(&b.pos.distance_squared(caster_pos))
+                            })
+                            .map(|other| (other.pos - caster_pos).normalize_or(-dash.dir));
+                        if let Some(next_dir) = next_enemy {
+                            dash.dir = next_dir;
+                            dash.remaining_distance = if is_goalie { 520.0 } else { 1400.0 };
+                        } else if is_goalie {
+                            let anchor = Vec2::new(
+                                -fwd_x * 610.0,
+                                (caster_pos.y * -0.45).clamp(-90.0, 90.0),
+                            );
+                            dash.dir = (anchor - caster_pos).normalize_or(-dash.dir);
+                            dash.remaining_distance =
+                                caster_pos.distance(anchor).clamp(140.0, 520.0);
+                        } else {
+                            dash.dir =
+                                (-dash.dir + Vec2::new(0.0, 0.45)).normalize_or(-dash.dir);
+                            dash.remaining_distance = 1400.0;
+                        }
+                    }
+                } else if dash.stop_on_first_hit {
                     stopped_early = true;
                     dash.remaining_distance = 0.0;
                 }
+            }
+            if dash.drag_targets && dash.dragging_core {
+                let c_rad = arena.core.radius;
+                let carry_pos = caster_pos + dash.dir * (caster_rad + c_rad + 4.0);
+                arena.core.pos = Vec2::new(
+                    carry_pos.x.clamp(-ARENA_HALF_W + c_rad, ARENA_HALF_W - c_rad),
+                    carry_pos.y.clamp(-ARENA_HALF_H + c_rad, ARENA_HALF_H - c_rad),
+                );
+                arena.core.vel = dash.dir * dash.core_speed;
             }
 
             if dash.remaining_distance > 1.0 && !stopped_early {
@@ -1102,10 +1510,11 @@ pub fn step_physics(
             let pt_for_striker = arena
                 .point_tactic(arena.strikers[idx].team)
                 .map(|t| t.card_id);
-            let mut desired_vel = if pt_for_striker == Some(crate::cards::CardId::TacticalPress) {
-                raw_desired_vel * 1.14
-            } else {
-                raw_desired_vel
+            let mut desired_vel = match pt_for_striker {
+                Some(crate::cards::CardId::TacticalPress) => raw_desired_vel * 1.14,
+                Some(crate::cards::CardId::CoachTempoSurge) => raw_desired_vel * 1.12,
+                Some(crate::cards::CardId::DuoTwinBlitz) => raw_desired_vel * 1.15,
+                _ => raw_desired_vel,
             };
             let windup_slows_move = arena.strikers[idx]
                 .windup_card
@@ -1118,10 +1527,15 @@ pub fn step_physics(
                 });
             if windup_slows_move || arena.strikers[idx].pending_landing_shot.is_some() {
                 desired_vel *= 0.04;
+            } else if !arena.strikers[idx].pending_melee_swings.is_empty() {
+                desired_vel *= 0.22;
             }
+            let barriers_down = arena.are_barriers_down(arena.strikers[idx].team);
             let s = &mut arena.strikers[idx];
-            let accel = if s.role == RoleSlot::Goalie {
-                derived.steering_accel * 0.36
+            let accel = if s.role == RoleSlot::Goalie && !barriers_down {
+                derived.steering_accel * 0.37
+            } else if s.role == RoleSlot::Goalie {
+                derived.steering_accel * 0.50
             } else {
                 derived.steering_accel
             };
@@ -1163,11 +1577,18 @@ pub fn step_physics(
                         1.0
                     };
                     if s.role == RoleSlot::Goalie
-                        && pt_for_striker == Some(crate::cards::CardId::DefensiveFormation)
+                        && matches!(
+                            pt_for_striker,
+                            Some(
+                                crate::cards::CardId::DefensiveFormation
+                                    | crate::cards::CardId::CoachEmergencyBarrier
+                            )
+                        )
                     {
                         cd_mult *= 0.75;
                     }
                     s.strike_cooldown = derived.strike_cooldown * cd_mult;
+                    s.last_cast_upgraded = false;
                     strike_core(
                         arena,
                         idx,
@@ -1179,6 +1600,22 @@ pub fn step_physics(
                     );
                 }
             }
+        }
+        let s_team = arena.strikers[idx].team;
+        let s_slot = arena.strikers[idx].role;
+        if arena.strikers[idx].last_cast_upgraded
+            && arena.strikers[idx].windup_card.is_none()
+            && arena.strikers[idx].active_dash.is_none()
+            && arena.strikers[idx].active_leap.is_none()
+            && arena.strikers[idx].pending_burst_shots.is_empty()
+            && arena.strikers[idx].pending_melee_swings.is_empty()
+            && arena.strikers[idx].pending_landing_shot.is_none()
+            && !arena
+                .projectiles
+                .iter()
+                .any(|p| p.owner_team == s_team && p.owner_slot == s_slot)
+        {
+            arena.strikers[idx].last_cast_upgraded = false;
         }
     }
 
@@ -1211,6 +1648,7 @@ pub fn step_physics(
                 let min_d = rad + c_rad;
                 let d = diff.length();
                 if arena.creations[c_idx].is_tofu_block
+                    && !arena.creations[c_idx].is_rock_tofu
                     && arena.creations[c_idx].edible_heal > 0.0
                     && arena.creations[c_idx].age >= 0.15
                     && arena.creations[c_idx].owner_team == s_team
@@ -1264,6 +1702,12 @@ pub fn step_physics(
             victim.combo_hits = 0;
             victim.combo_timer = 0.0;
             victim.slayer_stacks = 0;
+            victim.giant_growth_timer = 0.0;
+            victim.headhunter_buff_timer = 0.0;
+            victim.headhunter_buff_stacks = 0.0;
+            victim.cursed_stat_mask = 0;
+            victim.swarm_stacks = 0;
+            victim.swarm_flight_timer = 0.0;
             victim.active_dash = None;
             victim.active_leap = None;
             victim.windup_card = None;
@@ -1407,7 +1851,7 @@ pub fn step_physics(
     }
 
     for i in 0..arena.strikers.len() {
-        if arena.strikers[i].is_ko() {
+        if arena.strikers[i].is_ko() || arena.strikers[i].is_untargetable() {
             continue;
         }
         let i_phase = arena.strikers[i]
@@ -1415,7 +1859,7 @@ pub fn step_physics(
             .as_ref()
             .is_some_and(|d| d.phase_through);
         for j in (i + 1)..arena.strikers.len() {
-            if arena.strikers[j].is_ko() {
+            if arena.strikers[j].is_ko() || arena.strikers[j].is_untargetable() {
                 continue;
             }
             let j_phase = arena.strikers[j]

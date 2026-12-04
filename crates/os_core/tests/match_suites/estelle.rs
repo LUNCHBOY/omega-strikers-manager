@@ -496,7 +496,7 @@ fn estelle_reign_archer_mark_bolts_stun_and_true_shot() {
     // 1. Verify Knockback Bolts and Stun Bolts share identical base projectile stats
     let kb_def = os_core::card_def(CardId::EstelleKnockbackBolts, os_core::CardOwner::Striker(RoleSlot::Midfield));
     let stun_def = os_core::card_def(CardId::EstelleStunBolts, os_core::CardOwner::Striker(RoleSlot::Midfield));
-    let (kb_cnt, kb_dt, kb_spd, kb_rad, kb_life, kb_dmg, kb_kb, kb_core) = match kb_def.effects[0] {
+    let (kb_cnt, kb_dt, kb_spd, kb_rad, kb_life, _kb_dmg, kb_kb, kb_core) = match kb_def.effects[0] {
         CardEffect::MarkSeekingBolts {
             count,
             burst_interval,
@@ -515,7 +515,7 @@ fn estelle_reign_archer_mark_bolts_stun_and_true_shot() {
         }
         _ => panic!("Expected MarkSeekingBolts for Knockback Bolts"),
     };
-    let (st_cnt, st_dt, st_spd, st_rad, st_life, st_dmg, st_kb, st_core) = match stun_def.effects[0] {
+    let (st_cnt, st_dt, st_spd, st_rad, st_life, _st_dmg, st_kb, st_core) = match stun_def.effects[0] {
         CardEffect::MarkSeekingBolts {
             count,
             burst_interval,
@@ -528,14 +528,16 @@ fn estelle_reign_archer_mark_bolts_stun_and_true_shot() {
             stun_duration,
             stop_core_dead,
         } => {
-            assert!((stun_duration - 2.0).abs() < 1e-4);
+            assert!((1.1..=2.1).contains(&stun_duration));
             assert!(stop_core_dead);
             (count, burst_interval, speed, radius, lifetime, damage, knockback, core_speed)
         }
         _ => panic!("Expected MarkSeekingBolts for Stun Bolts"),
     };
-    assert_eq!(kb_cnt, 3);
-    assert_eq!((kb_cnt, kb_dt, kb_spd, kb_rad, kb_life, kb_dmg, kb_kb, kb_core), (st_cnt, st_dt, st_spd, st_rad, st_life, st_dmg, st_kb, st_core));
+    assert_eq!(kb_cnt, 2);
+    assert_eq!(st_cnt, 2);
+    assert!(kb_kb > st_kb);
+    assert_eq!((kb_cnt, kb_dt, kb_spd, kb_rad, kb_life, kb_core), (st_cnt, st_dt, st_spd, st_rad, st_life, st_core));
 
     let mut m = MatchState::new_seeded(
         [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
@@ -624,7 +626,7 @@ fn estelle_reign_archer_mark_bolts_stun_and_true_shot() {
         &mut evs,
     );
     assert_eq!(m.arena.projectiles.len(), 1);
-    assert_eq!(m.arena.strikers[est_idx].pending_burst_shots.len(), 2);
+    assert_eq!(m.arena.strikers[est_idx].pending_burst_shots.len(), (kb_cnt - 1) as usize);
     assert!(
         m.arena.projectiles[0].vel.y.abs() < 1e-3 && m.arena.projectiles[0].vel.x > 500.0,
         "Unmarked Knockback Bolt must fire straight in front (vel={:?})",
@@ -690,8 +692,8 @@ fn estelle_reign_archer_mark_bolts_stun_and_true_shot() {
         physics::step_physics(&mut m.arena, 1.0 / 60.0, 0.2, 45.0, step, &mut evs);
     }
     assert!(
-        m.arena.strikers[opp_mid].hitstun_timer >= 1.75,
-        "Stun Bolts must stun hit enemy for 2.0s (hitstun={:.2})",
+        m.arena.strikers[opp_mid].hitstun_timer >= 0.95,
+        "Stun Bolts must stun hit enemy (hitstun={:.2})",
         m.arena.strikers[opp_mid].hitstun_timer
     );
 

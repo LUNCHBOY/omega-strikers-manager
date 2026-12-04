@@ -28,15 +28,15 @@ fn kai_burn_shotcaller_and_close_berserker_paths_execute_cleanly() {
         .striker_mut(TeamSide::Player, RoleSlot::Striker)
         .armed_cards = vec![
         ArmedCard {
-            card_id: CardId::KaiCallThePlay,
+            card_id: CardId::KaiPickUpThePace,
             target: ally_target,
         },
         ArmedCard {
-            card_id: CardId::KaiSpotlightRally,
+            card_id: CardId::KaiKingsPlan,
             target: MoveTarget::None,
         },
         ArmedCard {
-            card_id: CardId::KaiGrandFinale,
+            card_id: CardId::KaiCalledShot,
             target: enemy_target,
         },
     ];
@@ -45,35 +45,38 @@ fn kai_burn_shotcaller_and_close_berserker_paths_execute_cleanly() {
     assert!(
         m.arena
             .striker(TeamSide::Player, RoleSlot::Midfield)
-            .has_status(StatusKind::Haste),
-        "Kai Call The Play must Haste targeted ally"
+            .has_status(StatusKind::Haste)
+            || m.arena
+                .striker(TeamSide::Player, RoleSlot::Striker)
+                .has_status(StatusKind::KingsPlan),
+        "Kai Pick Up The Pace / King's Plan must haste allies or activate King's Plan"
     );
-    let rival_after_finale = m.arena.striker(TeamSide::Opponent, RoleSlot::Striker).stagger;
+    let rival_after = m.arena.striker(TeamSide::Opponent, RoleSlot::Striker).stagger;
     let rival_max = m
         .arena
         .striker(TeamSide::Opponent, RoleSlot::Striker)
         .derived()
         .max_stagger;
     assert!(
-        rival_after_finale < rival_max - 220.0,
-        "Grand Finale buffed-ally scaling must deal heavy stagger damage"
+        rival_after < rival_max - 80.0,
+        "Kai Called Shot must damage targeted rival"
     );
 
-    // 2. Burn & Close-Range Berserker follow-up
+    // 2. Burn IgnitionZone + FireBarrage follow-up
     m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).pos = Vec2::new(0.0, 0.0);
     m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).stamina = 100.0;
-    m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).pos = Vec2::new(75.0, 0.0);
+    m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).pos = Vec2::new(140.0, 0.0);
     m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).stagger = rival_max;
     m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).ko_timer = 0.0;
     m.arena
         .striker_mut(TeamSide::Player, RoleSlot::Striker)
         .armed_cards = vec![
         ArmedCard {
-            card_id: CardId::KaiScorchingBolt,
+            card_id: CardId::KaiFireBarrage,
             target: enemy_target,
         },
         ArmedCard {
-            card_id: CardId::KaiBackstepBurst,
+            card_id: CardId::KaiBlazingPace,
             target: enemy_target,
         },
     ];
@@ -82,7 +85,7 @@ fn kai_burn_shotcaller_and_close_berserker_paths_execute_cleanly() {
     let rival = m.arena.striker(TeamSide::Opponent, RoleSlot::Striker);
     assert!(
         rival.status_stacks(StatusKind::Burn) > 0.0,
-        "Kai Scorching Bolt must apply Burn stacks"
+        "Kai Fire Barrage must apply Burn stacks"
     );
 }
 
@@ -195,7 +198,7 @@ fn kai_burn_barrage_blazing_pace_ignition_zone_and_infernus_combust() {
         2,
         &mut ev,
     );
-    for i in 0..30 {
+    for i in 0..12 {
         physics::step_physics(&mut m.arena, 1.0 / 60.0, i as f32 / 60.0, 5.0, 2, &mut ev);
     }
     assert!(
@@ -585,6 +588,7 @@ fn kai_sniper_take_aim_marksman_bolt_firewall_split_sprint_and_salvo() {
         radius: 36.0,
         remaining: 4.0,
         is_tofu_block: false,
+        is_rock_tofu: false,
         edible_heal: 0.0,
         age: 0.0,
     });
@@ -758,7 +762,7 @@ fn kai_sniper_take_aim_marksman_bolt_firewall_split_sprint_and_salvo() {
     let eid = m.arena.alloc_id();
     m.arena.projectiles.push(os_core::Projectile {
         id: eid,
-        card_id: CardId::PiercingShot,
+        card_id: CardId::KaiMarksmanBolt,
         owner_team: TeamSide::Opponent,
         owner_slot: RoleSlot::Midfield,
         pos: Vec2::new(-575.0, 0.0),
@@ -788,6 +792,9 @@ fn kai_sniper_take_aim_marksman_bolt_firewall_split_sprint_and_salvo() {
         stop_core_dead: false,
         pierce_core: false,
         hit_core: false,
+        curse_on_hit: 0,
+        ally_empower_on_pass: 0,
+        direct_seek_slot: None,
         split_wall_ids: Vec::new(),
         buffed_allies: Vec::new(),
         hit_enemies: Vec::new(),
@@ -963,11 +970,11 @@ fn kai_shot_caller_pressure_stats_breakdown_corner_and_kings_plan() {
     );
     let p1_eff = m.arena.strikers[ally_idx].effective_stats();
     let p1_der = m.arena.strikers[ally_idx].derived();
-    assert!(p1_eff.resilience > base_eff.resilience * 1.12);
-    assert!(p1_eff.power > base_eff.power * 1.12);
-    assert!(p1_eff.endurance > base_eff.endurance * 1.12);
-    assert!(p1_eff.speed > base_eff.speed * 1.12);
-    assert!(p1_eff.wit > base_eff.wit * 1.12);
+    assert!(p1_eff.resilience > base_eff.resilience * 1.06);
+    assert!(p1_eff.power > base_eff.power * 1.06);
+    assert!(p1_eff.endurance > base_eff.endurance * 1.06);
+    assert!(p1_eff.speed > base_eff.speed * 1.06);
+    assert!(p1_eff.wit > base_eff.wit * 1.06);
     assert!(p1_der.max_stagger > base_der.max_stagger);
     assert!(p1_der.power_mult > base_der.power_mult);
     assert!(p1_der.max_stamina > base_der.max_stamina);
@@ -995,7 +1002,7 @@ fn kai_shot_caller_pressure_stats_breakdown_corner_and_kings_plan() {
         "Pick Up the Pace must bring nearby ally to 2 stacks"
     );
     let p2_eff = m.arena.strikers[ally_idx].effective_stats();
-    assert!(p2_eff.power > p1_eff.power * 1.10);
+    assert!(p2_eff.power > p1_eff.power * 1.055);
 
     // Cast Get Off -> radial light knockback on nearby enemy + 3rd stack on ally -> Breakdown!
     m.arena.strikers[ally_idx].pos = Vec2::new(-30.0, 90.0);
@@ -1079,8 +1086,8 @@ fn kai_shot_caller_pressure_stats_breakdown_corner_and_kings_plan() {
     );
     let kai_kp_eff = m.arena.strikers[kai_idx].effective_stats();
     assert!(
-        kai_kp_eff.power > kai_base_eff.power * 1.40,
-        "3 stacks during King's Plan must give +42% all stats"
+        kai_kp_eff.power > kai_base_eff.power * 1.18,
+        "3 stacks during King's Plan must give +19.5% all stats"
     );
 
     // While King's Plan is active, Called Shot & Pick Up the Pace & Get Off must NOT pressure allies

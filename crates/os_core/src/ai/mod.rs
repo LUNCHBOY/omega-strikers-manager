@@ -28,6 +28,7 @@ pub(crate) use prediction::{is_target_in_cast_reach, primary_core_chaser_role};
 #[allow(unused_imports)]
 pub use scoring::{
     choose_best_card_target_for_striker, choose_best_card_target_for_striker_with_charge,
+    choose_best_coach_card, evaluate_midpoint_focus_order, init_huddle_focus_orders,
     plan_opponent_huddle, tick_autonomous_striker_deck,
 };
 #[allow(unused_imports)]
@@ -56,7 +57,7 @@ use crate::cards::{
     card_def, CardCategory, CardEffect, CardId, CardOwner, MoveTag, MoveTarget, StrikeMod,
     TargetRule,
 };
-use crate::match_sim::{effective_stamina_cost_in_arena, CoachHuddleState};
+use crate::match_sim::{effective_stamina_cost_for_instance, CoachHuddleState};
 use crate::physics;
 use crate::roster::StrikerId;
 use crate::stats::{FocusOrder, RoleSlot, StatusKind, TeamSide};
@@ -119,7 +120,7 @@ pub(crate) struct CastExecCtx {
 
 pub(crate) fn prefers_ko_flank_for_striker(s: &crate::arena::StrikerEntity) -> bool {
     match s.id {
-        StrikerId::X => x::prefers_ko_flank(),
+        StrikerId::X => x::prefers_ko_flank(s),
         _ => false,
     }
 }
@@ -154,8 +155,11 @@ pub(crate) fn should_hold_for_combo(
 ) -> bool {
     match id {
         StrikerId::Juliette => juliette::should_hold_for_combo(ctx, def, eff_cost, score),
+        StrikerId::Dubu => dubu::should_hold_for_combo(ctx, def, eff_cost, score),
         StrikerId::Kai => kai::should_hold_for_combo(ctx, def, eff_cost, score),
-        _ => false,
+        StrikerId::Estelle => estelle::should_hold_for_combo(ctx, def, eff_cost, score),
+        StrikerId::Era => era::should_hold_for_combo(ctx, def, eff_cost, score),
+        StrikerId::X => x::should_hold_for_combo(ctx, def, eff_cost, score),
     }
 }
 
@@ -212,6 +216,7 @@ pub(crate) fn score_enemy_candidate_by_striker(
 pub(crate) fn is_character_brawl_card(id: StrikerId, card_id: CardId) -> bool {
     match id {
         StrikerId::Juliette => juliette::is_brawl_card(card_id),
+        StrikerId::X => x::is_brawl_card(card_id),
         _ => false,
     }
 }
@@ -229,15 +234,19 @@ pub(crate) fn score_untargeted_for_striker(
         StrikerId::Juliette => juliette::score_untargeted(arena, side, enemy, fwd, caster, def),
         StrikerId::Kai => kai::score_untargeted(arena, side, enemy, slot, caster, def),
         StrikerId::Estelle => estelle::score_untargeted(arena, caster, def),
-        _ => None,
+        StrikerId::Dubu => dubu::score_untargeted(arena, side, enemy, slot, caster, def),
+        StrikerId::Era => era::score_untargeted(arena, side, enemy, fwd, caster, def),
+        StrikerId::X => x::score_untargeted(arena, side, enemy, slot, caster, def),
     }
 }
 
 pub(crate) fn untargeted_fallback_base_for_striker(id: CardId) -> Option<f32> {
     juliette::untargeted_fallback_base(id)
+        .or_else(|| dubu::untargeted_fallback_base(id))
         .or_else(|| kai::untargeted_fallback_base(id))
         .or_else(|| estelle::untargeted_fallback_base(id))
         .or_else(|| era::untargeted_fallback_base(id))
+        .or_else(|| x::untargeted_fallback_base(id))
 }
 
 pub(crate) fn score_ally_target_for_striker(
@@ -258,6 +267,19 @@ pub(crate) fn score_ally_target_for_striker(
         check_reach,
         score_candidate,
     )
+}
+
+pub(crate) fn score_ally_in_core_or_char_for_striker(
+    arena: &ArenaState,
+    side: TeamSide,
+    caster: &crate::arena::StrikerEntity,
+    def: &crate::cards::CardDef,
+    check_reach: &dyn Fn(RoleSlot, MoveTarget) -> bool,
+) -> Vec<(MoveTarget, f32)> {
+    match caster.id {
+        StrikerId::Era => era::score_ally_in_core_or_char(arena, side, caster, def, check_reach),
+        _ => Vec::new(),
+    }
 }
 
 pub(crate) fn score_enemy_only_target_for_striker(
@@ -300,6 +322,7 @@ pub(crate) fn should_skip_core_candidate_for_striker(ctx: &CoreScoreCtx, def: &c
     match ctx.caster.id {
         StrikerId::Juliette => juliette::should_skip_core_candidate(ctx, def),
         StrikerId::Kai => kai::should_skip_core_candidate(ctx, def),
+        StrikerId::X => x::should_skip_core_candidate(ctx, def),
         _ => false,
     }
 }
@@ -319,6 +342,8 @@ pub(crate) fn score_core_candidate_for_striker(ctx: &CoreScoreCtx, def: &crate::
         StrikerId::Kai => kai::score_core_candidate(ctx, def),
         StrikerId::Estelle => estelle::score_core_candidate(ctx, def),
         StrikerId::Dubu => dubu::score_core_candidate(ctx, def),
+        StrikerId::Era => era::score_core_candidate(ctx, def),
+        StrikerId::X => x::score_core_candidate(ctx, def),
         _ => None,
     }
 }
@@ -327,6 +352,7 @@ pub(crate) fn max_core_shot_dist_for_striker(id: StrikerId, card_id: CardId) -> 
     match id {
         StrikerId::Kai => kai::max_core_shot_dist(card_id),
         StrikerId::Estelle => estelle::max_core_shot_dist(card_id),
+        StrikerId::Era => era::max_core_shot_dist(card_id),
         _ => None,
     }
 }
@@ -338,6 +364,8 @@ pub(crate) fn custom_offense_core_override_for_striker(
 ) -> bool {
     match ctx.caster.id {
         StrikerId::Juliette => juliette::adjust_core_score_post(ctx, def, core_base),
+        StrikerId::Era => era::custom_offense_core_override(ctx, def, core_base),
+        StrikerId::X => x::custom_offense_core_override(ctx, def, core_base),
         _ => false,
     }
 }
@@ -347,7 +375,9 @@ pub(crate) fn adjust_core_score_post_for_striker(
     def: &crate::cards::CardDef,
     core_base: &mut f32,
 ) {
-    if ctx.caster.id == StrikerId::Kai {
-        kai::adjust_core_score_post(ctx, def, core_base);
+    match ctx.caster.id {
+        StrikerId::Kai => kai::adjust_core_score_post(ctx, def, core_base),
+        StrikerId::X => x::adjust_core_score_post(ctx, def, core_base),
+        _ => {}
     }
 }

@@ -229,15 +229,23 @@ fn juliette_tempo_brawler_stacks_self_draws_flurry_and_counter() {
     assert!(before_flurry_tempo >= 3.0);
     m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).pos = Vec2::new(82.0, 0.0);
     m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).knockback_vel = Vec2::ZERO;
+    m.arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).stamina = 0.0;
     m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).armed_cards = vec![ArmedCard {
         card_id: CardId::JulietteFlurry,
         target: rival_striker,
     }];
-    m.simulate_seconds_headless(0.6);
+    // Punches land sequentially while target stays in front; kick executes strictly after punches complete
+    m.simulate_seconds_headless(0.55);
+    let mid_flurry_tempo = m.arena.striker(TeamSide::Player, RoleSlot::Striker).status_stacks(StatusKind::Tempo);
+    assert!(
+        mid_flurry_tempo >= before_flurry_tempo + 1.0 && !m.arena.striker(TeamSide::Player, RoleSlot::Striker).pending_melee_swings.is_empty(),
+        "Flurry punches must land sequentially before delayed roundhouse finisher"
+    );
+    m.simulate_seconds_headless(0.45);
     let after_flurry_tempo = m.arena.striker(TeamSide::Player, RoleSlot::Striker).status_stacks(StatusKind::Tempo);
     assert!(
         after_flurry_tempo >= before_flurry_tempo + 2.0,
-        "Flurry landing both punches and 360 roundhouse must add +2 Tempo ({} -> {})",
+        "Flurry landing punches and delayed 360 roundhouse must add +2 Tempo ({} -> {})",
         before_flurry_tempo,
         after_flurry_tempo
     );
@@ -297,6 +305,54 @@ fn juliette_tempo_brawler_stacks_self_draws_flurry_and_counter() {
         (m.arena.strikers[jul_idx].status_stacks(StatusKind::Tempo) - (t_before_hit - 1.0)).abs() < 0.01,
         "Being hit must remove 1 Tempo stack"
     );
+}
+
+#[test]
+fn tempo_reduces_stamina_costs_of_cards_in_hand() {
+    let mut m = default_match();
+    let punch_def = card_def(CardId::JulietteTempoPunch, CardOwner::Striker(RoleSlot::Striker));
+    let kick_def = card_def(CardId::JulietteTempoKick, CardOwner::Striker(RoleSlot::Striker));
+    let flurry_def = card_def(CardId::JulietteFlurry, CardOwner::Striker(RoleSlot::Striker));
+    let surge_def = card_def(CardId::JulietteFireSurge, CardOwner::Striker(RoleSlot::Striker));
+
+    // At Tempo = 0, costs equal base card costs.
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &punch_def) - 10.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &kick_def) - 20.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &flurry_def) - 30.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &surge_def) - 20.0).abs() < 1e-4);
+
+    // At Tempo = 1 (10% off).
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).add_tempo(1);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &punch_def) - 9.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &kick_def) - 18.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &flurry_def) - 27.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &surge_def) - 18.0).abs() < 1e-4);
+
+    // At Tempo = 3 (30% off): Flurry drops from 30 to 21.0, so 24 stamina is enough to cast it.
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).add_tempo(2);
+    let eff_flurry_3 = effective_stamina_cost(&m.arena, TeamSide::Player, &flurry_def);
+    assert!((eff_flurry_3 - 21.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &kick_def) - 14.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &surge_def) - 14.0).abs() < 1e-4);
+    assert!(
+        m.arena
+            .striker(TeamSide::Player, RoleSlot::Striker)
+            .can_cast_card(&flurry_def, 24.0, eff_flurry_3, false),
+        "Tempo 3 discount must let Juliette cast Flurry at 24 stamina (discounted cost={})",
+        eff_flurry_3
+    );
+
+    // At Tempo = 5 (50% off).
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).add_tempo(2);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &flurry_def) - 15.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &kick_def) - 10.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &punch_def) - 5.0).abs() < 1e-4);
+
+    // At Tempo = 8 (capped at 60% off), and costs never drop below the 4.0 stamina floor.
+    m.arena.striker_mut(TeamSide::Player, RoleSlot::Striker).add_tempo(3);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &flurry_def) - 12.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &kick_def) - 8.0).abs() < 1e-4);
+    assert!((effective_stamina_cost(&m.arena, TeamSide::Player, &punch_def) - 4.0).abs() < 1e-4);
 }
 
 

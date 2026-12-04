@@ -66,15 +66,16 @@ pub fn tick_autonomous_striker_deck(
         CardCategory,
         Vec<MoveTag>,
         f32,
+        bool,
     )> = None;
     for inst in &hand_snapshot {
         let def = inst.def();
         let eff_cost = if inf_stam {
             0.0
         } else {
-            effective_stamina_cost_in_arena(arena, striker_idx, &def)
+            effective_stamina_cost_for_instance(arena, striker_idx, inst)
         };
-        if !arena.strikers[striker_idx].can_cast_card(&def, cur_stam, eff_cost, inf_stam) {
+        if !arena.can_striker_cast_card(striker_idx, &def, cur_stam, eff_cost, inf_stam) {
             continue;
         }
         let Some((target, score)) = choose_best_card_target_for_striker_with_charge(
@@ -95,7 +96,7 @@ pub fn tick_autonomous_striker_deck(
             && cur_stam < eff_evade_cost
             && score < 8.6
             && !def.tags.contains(&MoveTag::Tempo)
-            && def.stamina_cost > 11.0
+            && eff_cost > 11.0
         {
             continue;
         }
@@ -111,6 +112,7 @@ pub fn tick_autonomous_striker_deck(
                 def.category,
                 def.tags,
                 if def.take_aim { inst.take_aim_charge } else { 0.0 },
+                inst.upgraded,
             ));
         }
     }
@@ -126,15 +128,18 @@ pub fn tick_autonomous_striker_deck(
         cat,
         tags,
         take_aim_charge,
+        is_upgraded,
     )) = chosen
     {
         let def_name = card_def(card_id, CardOwner::Striker(role)).name;
         let has_overdrive = arena
             .point_tactic(side)
-            .is_some_and(|t| t.card_id == CardId::CoachsOverdrive);
+            .is_some_and(|t| matches!(t.card_id, CardId::CoachsOverdrive | CardId::CoachTempoSurge));
         let mut rng_state = arena.rng_state;
         let s = &mut arena.strikers[striker_idx];
         s.last_played_card_uid = Some(uid);
+        s.queued_card_upgraded = is_upgraded;
+        s.last_cast_upgraded = is_upgraded;
         if let Some(pos) = s.personal_deck.hand.iter().position(|c| c.uid == uid) {
             let removed = s.personal_deck.hand.remove(pos);
             if exhausts {
@@ -157,9 +162,11 @@ pub fn tick_autonomous_striker_deck(
             || tags.contains(&MoveTag::Sniper)
             || tags.contains(&MoveTag::ShotCaller)
             || tags.contains(&MoveTag::Marked)
+            || tags.contains(&MoveTag::Swarm)
+            || tags.contains(&MoveTag::Wall)
         {
             0.58
-        } else if s.stamina < 24.0 {
+        } else if s.stamina < 19.0 {
             1.65
         } else if tags.contains(&MoveTag::Combo) || matches!(cat, CardCategory::TempoPlay) {
             0.92
@@ -207,25 +214,29 @@ pub(crate) fn strategy_target_nudge(
         FocusOrder::Balanced => 0.0,
         FocusOrder::Scoring => {
             if target == MoveTarget::Core {
-                let core_bonus = if def.tags.contains(&MoveTag::CoreCtrl)
-                    || matches!(
-                        def.category,
-                        CardCategory::RangedPlay | CardCategory::StrikePlay | CardCategory::TempoPlay
-                    )
+                if matches!(def.category, CardCategory::DefensePlay)
+                    || (def.tags.contains(&MoveTag::Wall) && !def.tags.contains(&MoveTag::Mobility))
                 {
-                    0.25
-                } else {
                     0.0
-                };
-                1.45 + core_bonus
+                } else {
+                    let core_bonus = if def.tags.contains(&MoveTag::CoreCtrl)
+                        || matches!(
+                            def.category,
+                            CardCategory::RangedPlay | CardCategory::StrikePlay | CardCategory::TempoPlay
+                        )
+                    {
+                        0.25
+                    } else {
+                        0.0
+                    };
+                    1.45 + core_bonus
+                }
             } else if is_enemy_target {
                 if def.tags.contains(&MoveTag::Burn) || def.tags.contains(&MoveTag::Combust) {
                     -0.45
                 } else {
                     -0.75
                 }
-            } else if def.tags.contains(&MoveTag::CoreCtrl) {
-                0.65
             } else {
                 0.0
             }
@@ -406,8 +417,8 @@ pub(crate) fn score_teammate_combo_synergy(
 }
 
 
-/// Opponent Coach Huddle AI: sets Focus Orders per Striker and picks up to 1 Coach card.
-pub fn plan_opponent_huddle(arena: &mut ArenaState, huddle: &mut CoachHuddleState, side: TeamSide) {
+/// Initializes default kickoff `FocusOrder`s for `side` without auto-queuing a free t=0 Coach card.
+pub fn init_huddle_focus_orders(arena: &mut ArenaState, side: TeamSide) {
     for r in RoleSlot::ALL {
         let s = arena.striker_mut(side, r);
         s.focus_order = match r {
@@ -416,33 +427,112 @@ pub fn plan_opponent_huddle(arena: &mut ArenaState, huddle: &mut CoachHuddleStat
             RoleSlot::Striker => striker_default_focus_order(s, r).unwrap_or(FocusOrder::Scoring),
         };
     }
+}
 
-    if huddle.manager_plays_used >= huddle.manager_play_limit || huddle.queued_card.is_some() {
-        return;
-    }
-    let mut best: Option<(u64, CardId, CardOwner, MoveTarget, usize, f32)> = None;
-    for inst in &huddle.deck.hand {
+/// Coach Huddle AI: sets initial Focus Orders per Striker without auto-queuing a free t=0 card.
+pub fn plan_opponent_huddle(arena: &mut ArenaState, _huddle: &mut CoachHuddleState, side: TeamSide) {
+    init_huddle_focus_orders(arena, side);
+}
+
+/// Evaluates the Coach's hand in live play and returns the highest-scoring `(card_uid, target)`.
+pub fn choose_best_coach_card(
+    arena: &ArenaState,
+    side: TeamSide,
+    hand: &[crate::cards::CardInstance],
+) -> Option<(u64, MoveTarget)> {
+    let mut best: Option<(u64, MoveTarget, f32)> = None;
+    for inst in hand {
         let def = inst.def();
         if def.owner != CardOwner::Manager {
             continue;
         }
         if let Some((target, score)) = choose_target_and_score_for_ai(arena, side, &def) {
-            if score > best.as_ref().map(|c| c.5).unwrap_or(0.0) {
-                best = Some((inst.uid, inst.id, inst.owner, target, def.draw_on_play, score));
+            if score > best.as_ref().map(|c| c.2).unwrap_or(0.0) {
+                best = Some((inst.uid, target, score));
             }
         }
     }
-    if let Some((uid, card_id, owner, target, draw_on_play, _)) = best {
-        huddle.manager_plays_used += 1;
-        huddle.queued_card = Some(QueuedCard {
-            card_uid: uid,
-            card_id,
-            owner,
-            target,
-            stamina_cost: 0.0,
-            locked_draw: draw_on_play > 0,
-        });
+    best.map(|(uid, tgt, _)| (uid, tgt))
+}
+
+/// Evaluates live pitch state to dynamically adapt 1 teammate's `FocusOrder` mid-point.
+pub fn evaluate_midpoint_focus_order(
+    arena: &ArenaState,
+    side: TeamSide,
+) -> Option<(RoleSlot, FocusOrder)> {
+    let fwd = side.forward_x();
+    let enemy = side.opposite();
+    let core_x_fwd = arena.core.pos.x * fwd;
+
+    // 1. Core deep in defense -> Midfield Defensive
+    let midfield = arena.striker(side, RoleSlot::Midfield);
+    if !midfield.is_ko()
+        && (core_x_fwd < -240.0 || (arena.are_barriers_down(side) && core_x_fwd < -120.0))
+    {
+        if midfield.focus_order != FocusOrder::Defensive {
+            return Some((RoleSlot::Midfield, FocusOrder::Defensive));
+        }
     }
+
+    // 2. Opponent < 38% stagger -> Striker KoHunt
+    let striker = arena.striker(side, RoleSlot::Striker);
+    let any_low_enemy = arena.strikers.iter().any(|e| {
+        e.team == enemy
+            && !e.is_ko()
+            && !e.is_untargetable()
+            && e.stagger / e.derived().max_stagger.max(1.0) < 0.38
+    });
+    if !striker.is_ko() && any_low_enemy {
+        if striker.focus_order != FocusOrder::KoHunt {
+            return Some((RoleSlot::Striker, FocusOrder::KoHunt));
+        }
+    }
+
+    // 3. Core in offense -> Scoring
+    if core_x_fwd > 180.0 || arena.is_goal_open(enemy) {
+        if !striker.is_ko() && striker.focus_order != FocusOrder::Scoring {
+            return Some((RoleSlot::Striker, FocusOrder::Scoring));
+        }
+        if !midfield.is_ko() && midfield.focus_order != FocusOrder::Scoring {
+            return Some((RoleSlot::Midfield, FocusOrder::Scoring));
+        }
+    }
+
+    // 4. Zero-stack combo Striker -> Combos
+    for slot in [RoleSlot::Midfield, RoleSlot::Striker] {
+        let s = arena.striker(side, slot);
+        if s.is_ko() {
+            continue;
+        }
+        let is_combo_kit = s
+            .personal_deck
+            .hand
+            .iter()
+            .chain(s.personal_deck.draw_pile.iter())
+            .chain(s.personal_deck.discard_pile.iter())
+            .any(|c| {
+                let tags = &c.def().tags;
+                tags.contains(&MoveTag::Tempo)
+                    || tags.contains(&MoveTag::Burn)
+                    || tags.contains(&MoveTag::Swarm)
+                    || tags.contains(&MoveTag::Marked)
+            });
+        let zero_stacks = s.status_stacks(StatusKind::Tempo) < 0.5 && s.swarm_stacks == 0;
+        if is_combo_kit && zero_stacks && s.focus_order != FocusOrder::Combos {
+            return Some((slot, FocusOrder::Combos));
+        }
+    }
+
+    // 5. Restore Midfield from Defensive once Core clears defense
+    if core_x_fwd > -60.0 && !midfield.is_ko() && midfield.focus_order == FocusOrder::Defensive {
+        let def_order =
+            striker_default_focus_order(midfield, RoleSlot::Midfield).unwrap_or(FocusOrder::Combos);
+        if def_order != FocusOrder::Defensive {
+            return Some((RoleSlot::Midfield, def_order));
+        }
+    }
+
+    None
 }
 
 pub(crate) fn would_blast_core_toward_own_goal(
@@ -461,17 +551,17 @@ pub(crate) fn would_blast_core_toward_own_goal(
     let Some(first_eff) = def.effects.first() else {
         return false;
     };
-    match *first_eff {
+    match first_eff {
         CardEffect::MeleeStrike {
             range,
             is_radial: true,
             ..
         } => {
-            core_pos.distance(caster_pos) <= range + arena.core.radius + 24.0
+            core_pos.distance(caster_pos) <= *range + arena.core.radius + 24.0
                 && (core_pos.x - caster_pos.x) * fwd < 4.0
         }
         CardEffect::SpawnFireRing { radius, .. } => {
-            core_pos.distance(caster_pos) <= radius * 0.72 + arena.core.radius + 16.0
+            core_pos.distance(caster_pos) <= *radius * 0.72 + arena.core.radius + 16.0
                 && (core_pos.x - caster_pos.x) * fwd < 4.0
         }
         CardEffect::TempoFlurry {
@@ -479,12 +569,12 @@ pub(crate) fn would_blast_core_toward_own_goal(
             kick_radius,
             ..
         } if target != MoveTarget::Core => {
-            let max_r = flurry_range.max(kick_radius);
+            let max_r = flurry_range.max(*kick_radius);
             core_pos.distance(caster_pos) <= max_r + arena.core.radius + 22.0
                 && (core_pos.x - caster_pos.x) * fwd < 4.0
         }
         CardEffect::LeapSlam { radius, .. } if target != MoveTarget::Core => {
-            core_pos.distance(target_pos) <= radius + arena.core.radius + 24.0
+            core_pos.distance(target_pos) <= *radius + arena.core.radius + 24.0
                 && (core_pos.x - target_pos.x) * fwd < 4.0
         }
         CardEffect::SpawnIgnitionZone {
@@ -493,12 +583,12 @@ pub(crate) fn would_blast_core_toward_own_goal(
             ..
         } if target != MoveTarget::Core => {
             let delta = target_pos - caster_pos;
-            let zone_pos = if delta.length() > max_cast_range {
-                caster_pos + delta.normalize_or(Vec2::new(fwd, 0.0)) * max_cast_range
+            let zone_pos = if delta.length() > *max_cast_range {
+                caster_pos + delta.normalize_or(Vec2::new(fwd, 0.0)) * *max_cast_range
             } else {
                 target_pos
             };
-            core_pos.distance(zone_pos) <= radius + arena.core.radius + 18.0
+            core_pos.distance(zone_pos) <= *radius + arena.core.radius + 18.0
                 && (core_pos.x - zone_pos.x) * fwd < 4.0
         }
         CardEffect::MeleeStrike {
@@ -526,8 +616,8 @@ pub(crate) fn would_blast_core_toward_own_goal(
             }
             let rel = core_pos - caster_pos;
             let along = rel.dot(dir);
-            let perp = (rel - dir * along.clamp(0.0, range)).length();
-            along >= -18.0 && along <= range + 28.0 && perp <= half_width + arena.core.radius + 18.0
+            let perp = (rel - dir * along.clamp(0.0, *range)).length();
+            along >= -18.0 && along <= *range + 28.0 && perp <= *half_width + arena.core.radius + 18.0
         }
         CardEffect::DashHit { distance, .. } if target != MoveTarget::Core => {
             let dir = if target == MoveTarget::None {
@@ -647,6 +737,70 @@ pub(crate) fn would_blast_core_toward_own_goal(
             let perp = (rel - dir * along.clamp(0.0, max_d)).length();
             along >= -12.0 && along <= max_d && perp <= 82.0
         }
+        CardEffect::Blueprint(bp) => {
+            if let Some(ref melee) = bp.melee {
+                if melee.pull_first_target {
+                    return false;
+                }
+                if melee.is_radial {
+                    return core_pos.distance(caster_pos) <= melee.range + arena.core.radius + 24.0
+                        && (core_pos.x - caster_pos.x) * fwd < 4.0;
+                }
+                if target != MoveTarget::Core {
+                    let dir = if target == MoveTarget::None {
+                        Vec2::new(fwd, 0.0)
+                    } else {
+                        (target_pos - caster_pos).normalize_or(Vec2::new(fwd, 0.0))
+                    };
+                    if dir.x * fwd < -0.02 {
+                        let rel = core_pos - caster_pos;
+                        let along = rel.dot(dir);
+                        let perp = (rel - dir * along.clamp(0.0, melee.range)).length();
+                        return along >= -18.0
+                            && along <= melee.range + 28.0
+                            && perp <= melee.half_width + arena.core.radius + 18.0;
+                    }
+                }
+            }
+            if let Some(ref proj) = bp.projectile {
+                if target != MoveTarget::Core {
+                    let dir = if target == MoveTarget::None {
+                        Vec2::new(fwd, 0.0)
+                    } else {
+                        (target_pos - caster_pos).normalize_or(Vec2::new(fwd, 0.0))
+                    };
+                    if dir.x * fwd < -0.02 {
+                        let max_d = (proj.speed * proj.lifetime).min(780.0);
+                        let rel = core_pos - caster_pos;
+                        let along = rel.dot(dir);
+                        let perp = (rel - dir * along.clamp(0.0, max_d)).length();
+                        return along >= -12.0 && along <= max_d && perp <= proj.radius + 36.0;
+                    }
+                }
+            }
+            if let Some(ref dash) = bp.dash {
+                if target != MoveTarget::Core {
+                    let dir = if target == MoveTarget::None {
+                        Vec2::new(fwd, 0.0)
+                    } else {
+                        (target_pos - caster_pos).normalize_or(Vec2::new(fwd, 0.0))
+                    };
+                    if dir.x * fwd < -0.02 {
+                        let rel = core_pos - caster_pos;
+                        let along = rel.dot(dir);
+                        let perp = (rel - dir * along.clamp(0.0, dash.distance * 1.3)).length();
+                        return along >= -18.0 && along <= dash.distance * 1.3 + 28.0 && perp <= 62.0;
+                    }
+                }
+            }
+            if let Some(ref leap) = bp.leap {
+                if target != MoveTarget::Core {
+                    return core_pos.distance(target_pos) <= leap.radius + arena.core.radius + 24.0
+                        && (core_pos.x - target_pos.x) * fwd < 4.0;
+                }
+            }
+            false
+        }
         _ => false,
     }
 }
@@ -685,6 +839,16 @@ pub(crate) fn score_enemy_candidate_for_striker(
     if e.is_untargetable() {
         return None;
     }
+    if caster.role == RoleSlot::Goalie
+        && e.pos.x * caster.team.forward_x() > -340.0
+        && (card_has_movement_effect(def)
+            || matches!(
+                def.id,
+                CardId::BodyCheck | CardId::BasicDash | CardId::QuickDash
+            ))
+    {
+        return None;
+    }
     let dist_e = e.pos.distance(caster.pos);
     let wall_dist = nearest_ko_wall_dir(e.pos).1;
     let stag_pct = e.stagger / e.derived().max_stagger.max(1.0);
@@ -713,7 +877,7 @@ pub(crate) fn score_enemy_candidate_for_striker(
     let is_brawl_card = def.tags.contains(&MoveTag::Berserker)
         || def.tags.contains(&MoveTag::Slayer)
         || def.tags.contains(&MoveTag::Nemesis)
-        || matches!(def.id, CardId::BodyCheck | CardId::BellRinger | CardId::BullRush)
+        || matches!(def.id, CardId::BodyCheck | CardId::BellRinger)
         || is_character_brawl_card(caster.id, def.id);
 
     if is_brawl_card {
@@ -781,21 +945,125 @@ pub(crate) fn choose_target_and_score_inner(
     let core_in_offense = arena.core.pos.x * fwd > 120.0;
     let core_danger = arena.core.pos.x * fwd < -320.0;
 
+    // 4-Layer Scoring Pipeline: Layer 1 (Kit) -> Layer 2 (Role) -> Layer 3 (Coach Tactics) -> Layer 4 (Wit)
     let score_candidate = |target: MoveTarget, base_score: f32| -> f32 {
-        if let Some(s_idx) = striker_idx_opt {
-            let s_focus = arena.strikers[s_idx].focus_order;
-            let mut s = base_score + strategy_target_nudge(s_focus, def, target, side);
-            s = score_teammate_combo_synergy(arena, s_idx, def, target, s);
-            if arena
-                .point_tactic(side)
-                .is_some_and(|t| t.card_id == CardId::ExploitOpening && t.target == target)
-            {
-                s += 1.3;
+        let Some(s_idx) = striker_idx_opt else {
+            return base_score;
+        };
+        let st = &arena.strikers[s_idx];
+        let wit_f = st.derived().wit_factor;
+        let slot = st.role;
+
+        // Layer 2: Role nudge (Goalie / Midfield / Forward)
+        let role_nudge = match slot {
+            RoleSlot::Goalie => {
+                if target == MoveTarget::Core
+                    && (core_danger
+                        || (arena.core.pos.x * fwd < -120.0 && arena.core.vel.x * fwd < -60.0))
+                {
+                    0.95
+                } else if matches!(def.category, CardCategory::DefensePlay)
+                    || def.tags.contains(&MoveTag::Wall)
+                {
+                    if core_danger || arena.core.pos.x * fwd < 0.0 {
+                        0.70
+                    } else {
+                        0.25
+                    }
+                } else if matches!(target, MoveTarget::Striker { team, .. } if team != side) {
+                    if let MoveTarget::Striker { team, slot: es } = target {
+                        if arena.striker(team, es).pos.x * fwd > -180.0 {
+                            -1.15
+                        } else {
+                            0.25
+                        }
+                    } else {
+                        0.0
+                    }
+                } else {
+                    0.0
+                }
             }
-            s
-        } else {
-            base_score
+            RoleSlot::Midfield => {
+                if def.tags.contains(&MoveTag::Support)
+                    || def.tags.contains(&MoveTag::ShotCaller)
+                    || def.tags.contains(&MoveTag::Marked)
+                    || matches!(target, MoveTarget::Striker { team, .. } if team == side)
+                {
+                    0.45
+                } else if target == MoveTarget::Core && arena.core.pos.x.abs() < 420.0 {
+                    0.35
+                } else {
+                    0.0
+                }
+            }
+            RoleSlot::Striker => {
+                if target == MoveTarget::Core {
+                    if core_in_offense || open_goal {
+                        0.55
+                    } else {
+                        0.35
+                    }
+                } else if matches!(target, MoveTarget::Striker { team, .. } if team != side) {
+                    0.35
+                } else {
+                    0.0
+                }
+            }
+        };
+
+        // Layer 3: Coach Tactics (FocusOrder + active Coach point tactic + teammate combo synergy)
+        let focus_nudge = strategy_target_nudge(st.focus_order, def, target, side);
+        let mut tactic_nudge = 0.0_f32;
+        if let Some(pt) = arena.point_tactic(side) {
+            if pt.card_id == CardId::ExploitOpening && pt.target == target {
+                tactic_nudge += 1.30;
+            } else if pt.card_id == CardId::PowerPlay
+                && (target == MoveTarget::Core || core_in_offense)
+            {
+                tactic_nudge += 0.40;
+            } else if pt.card_id == CardId::DefensiveFormation
+                && (matches!(def.category, CardCategory::DefensePlay)
+                    || matches!(target, MoveTarget::Striker { team, .. } if team == side))
+            {
+                tactic_nudge += 0.55;
+            }
         }
+        let synergy_score = score_teammate_combo_synergy(arena, s_idx, def, target, base_score);
+        let synergy_delta = synergy_score - base_score;
+        let coach_nudge = focus_nudge + tactic_nudge + synergy_delta;
+
+        // Layer 4: Wit modulates strategic adherence (Role, Coach Tactics, Synergy) & target prioritization cleanly without impairing mechanical aim
+        let kit_score = base_score;
+        let tactical_scaled = (role_nudge + coach_nudge) * (0.45 + 0.55 * wit_f);
+        let strategic_read = match target {
+            MoveTarget::Striker { team, slot: es } if team != side => {
+                let e = arena.striker(team, es);
+                let stag_pct = e.stagger / e.derived().max_stagger.max(1.0);
+                let wall_dist = nearest_ko_wall_dir(e.pos).1;
+                let dist_e = st.pos.distance(e.pos);
+                if wit_f >= 0.45 {
+                    let vuln = if stag_pct < 0.45 || (stag_pct < 0.72 && wall_dist < 165.0) {
+                        0.65
+                    } else {
+                        0.0
+                    };
+                    (wit_f - 0.45) * vuln
+                } else {
+                    let myopia = if dist_e <= 145.0 {
+                        0.30
+                    } else if dist_e > 340.0 {
+                        -0.35
+                    } else {
+                        0.0
+                    };
+                    (0.45 - wit_f) * myopia
+                }
+            }
+            MoveTarget::Core if open_goal && wit_f >= 0.45 => (wit_f - 0.45) * 0.45,
+            _ => 0.0,
+        };
+        kit_score + tactical_scaled + strategic_read
     };
 
     let check_reach = |slot: RoleSlot, target: MoveTarget| -> bool {
@@ -831,7 +1099,9 @@ pub(crate) fn choose_target_and_score_inner(
                         | CardEffect::SpawnFireRing { .. },
                     ) => true,
                     Some(CardEffect::Blueprint(bp)) => {
-                        bp.melee.is_some() || bp.dash.is_some() || bp.projectile.is_some()
+                        (bp.melee.is_some() && bp.add_self_swarm == 0)
+                            || bp.dash.is_some()
+                            || bp.projectile.is_some()
                     }
                     _ => false,
                 };
@@ -860,12 +1130,24 @@ pub(crate) fn choose_target_and_score_inner(
                 }
             }
             let base = match def.id {
-                CardId::CoachsOverdrive => 9.3,
-                CardId::PowerPlay if open_goal || core_in_offense => 9.0,
-                CardId::PowerPlay => 7.6,
-                CardId::DefensiveFormation if core_danger => 8.7,
-                CardId::DefensiveFormation => 7.1,
-                CardId::TacticalPress => 8.1,
+                CardId::CoachsOverdrive | CardId::CoachTempoSurge => 9.3,
+                CardId::PowerPlay | CardId::DuoTwinBlitz | CardId::DuoCrossfireVolley
+                    if open_goal || core_in_offense =>
+                {
+                    9.0
+                }
+                CardId::PowerPlay | CardId::DuoTwinBlitz | CardId::DuoCrossfireVolley => 8.2,
+                CardId::DefensiveFormation
+                | CardId::CoachEmergencyBarrier
+                | CardId::DuoFortressCounter
+                    if core_danger =>
+                {
+                    8.9
+                }
+                CardId::DefensiveFormation
+                | CardId::CoachEmergencyBarrier
+                | CardId::DuoFortressCounter => 7.4,
+                CardId::TacticalPress | CardId::CoachBreakaway => 8.2,
                 _ if untargeted_fallback_base_for_striker(def.id).is_some() => {
                     untargeted_fallback_base_for_striker(def.id).unwrap()
                 }
@@ -883,6 +1165,25 @@ pub(crate) fn choose_target_and_score_inner(
                         } else {
                             4.5
                         }
+                    } else {
+                        5.0
+                    }
+                }
+                CardId::BasicBlock => {
+                    if let Some(slot) = striker_idx_opt
+                        .map(|si| arena.strikers[si].role)
+                        .or(match def.owner {
+                            CardOwner::Striker(s) => Some(s),
+                            CardOwner::Manager => None,
+                        })
+                    {
+                        let s = arena.striker(side, slot);
+                        let threat = s.stagger / s.derived().max_stagger < 0.78
+                            || core_danger
+                            || arena.strikers.iter().any(|e| {
+                                e.team == enemy && !e.is_ko() && e.pos.distance(s.pos) < 240.0
+                            });
+                        if s.guard < 90.0 && threat { 7.85 } else { 4.4 }
                     } else {
                         5.0
                     }
@@ -990,7 +1291,7 @@ pub(crate) fn choose_target_and_score_inner(
                         continue;
                     };
                     sc
-                } else if def.id == CardId::ExploitOpening {
+                } else if matches!(def.id, CardId::ExploitOpening | CardId::CoachShutdownHex) {
                     8.4
                 } else if stag_pct < 0.55 || target_e.has_status(StatusKind::Staggered) {
                     8.7
@@ -1022,11 +1323,14 @@ pub(crate) fn choose_target_and_score_inner(
             };
 
             if slot == RoleSlot::Goalie && card_has_movement_effect(def) {
-                if !check_reach(slot, MoveTarget::Core) {
+                if check_reach(slot, MoveTarget::Core)
+                    && goalie_movement_intercept(arena, side, def).is_some()
+                {
+                    return Some((MoveTarget::Core, score_candidate(MoveTarget::Core, 10.65)));
+                }
+                if arena.is_goal_open(side) && arena.core.pos.x * fwd > -520.0 {
                     return None;
                 }
-                return goalie_movement_intercept(arena, side, def)
-                    .map(|_| (MoveTarget::Core, score_candidate(MoveTarget::Core, 9.6)));
             }
 
             let caster = arena.striker(side, slot);
@@ -1034,7 +1338,7 @@ pub(crate) fn choose_target_and_score_inner(
                 return None;
             }
             let dist_core = caster.pos.distance(arena.core.pos);
-            let is_projectile_shot = (matches!(def.category, CardCategory::RangedPlay)
+            let is_projectile_shot = matches!(def.category, CardCategory::RangedPlay)
                 || def.effects.iter().any(|e| {
                     matches!(
                         e,
@@ -1044,12 +1348,8 @@ pub(crate) fn choose_target_and_score_inner(
                             | CardEffect::TrueShotVolley { .. }
                             | CardEffect::AerialSalvo { .. }
                             | CardEffect::SpawnButterflies { .. }
-                    )
-                }))
-                && !def
-                    .effects
-                    .iter()
-                    .any(|e| matches!(e, CardEffect::BlinkAndShoot { .. }));
+                    ) || matches!(e, CardEffect::Blueprint(bp) if bp.projectile.is_some())
+                });
             let core_forward_shot_ok =
                 if allow_backward_core_projectile_for_striker(arena, caster.id, def, fwd, core_danger)
             {
@@ -1058,7 +1358,10 @@ pub(crate) fn choose_target_and_score_inner(
                 let c_idx = striker_idx_opt
                     .or_else(|| arena.striker_index(side, slot))
                     .unwrap_or(0);
-                let (_, windup) = card_windup_tier_and_secs(def, slot);
+                let (_, windup) = super::windup::card_windup_tier_and_secs_for_striker(
+                    &arena.strikers[c_idx],
+                    def,
+                );
                 let pred_c = predict_ability_aim_pos(arena, c_idx, def, MoveTarget::Core, windup);
                 (arena.core.pos - caster.pos).normalize_or(Vec2::ZERO).x * fwd >= 0.10
                     && (pred_c - caster.pos).normalize_or(Vec2::ZERO).x * fwd >= 0.10
@@ -1083,12 +1386,18 @@ pub(crate) fn choose_target_and_score_inner(
             };
             let skip_core_for_combust = should_skip_core_candidate_for_striker(&core_ctx, def);
             let aligned_wall_core = has_special_aligned_core_setup(arena, side, caster, def);
+            let min_charge = if def.id == CardId::EstelleWarpShot {
+                25.0
+            } else {
+                56.0
+            };
             let skip_core_for_take_aim = def.take_aim
                 && !open_goal
                 && !core_danger
-                && (take_aim_charge < 58.0
+                && (take_aim_charge < min_charge
                     || (!aligned_wall_core
-                        && take_aim_charge < 99.5
+                        && def.id != CardId::EstelleWarpShot
+                        && take_aim_charge < 70.0
                         && caster.stamina < caster.derived().max_stamina - 4.0
                         && !core_in_offense));
             if core_forward_shot_ok
@@ -1221,6 +1530,19 @@ pub(crate) fn choose_target_and_score_inner(
                     score_enemy_candidate_for_striker(arena, caster, def, e, take_aim_charge)
                 {
                     candidates.push((tgt, enemy_base));
+                }
+            }
+
+            // 3. Evaluate teammate candidates for beam/storm support abilities (e.g. Era Treasured Ally)
+            for (tgt, ally_base) in
+                score_ally_in_core_or_char_for_striker(arena, side, caster, def, &check_reach)
+            {
+                let t_pos = match tgt {
+                    MoveTarget::Striker { team, slot: s } => arena.striker(team, s).pos,
+                    _ => caster.pos,
+                };
+                if !would_blast_core_toward_own_goal(arena, side, caster.pos, def, t_pos, tgt) {
+                    candidates.push((tgt, ally_base));
                 }
             }
 

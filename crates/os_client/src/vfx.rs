@@ -239,6 +239,9 @@ pub fn move_choreography_for_caster(
                 | CardId::Brace
                 | CardId::SnapPass
                 | CardId::FocusUp
+                | CardId::BasicSmack
+                | CardId::BasicDash
+                | CardId::BasicBlock
                 | CardId::Custom(_)
         ) {
             let pal = striker_visual_identity(id);
@@ -344,6 +347,42 @@ pub fn move_choreography(card_id: CardId) -> MoveChoreography {
             gold,
             emerald,
         ),
+        CardId::BasicSmack => choreo(
+            [(3, 0), (3, 1), (0, 2), (0, 0)],
+            0.34,
+            HeavyLunge,
+            vfx_spec(SlashesImpacts, 12, 1, DirectionalFront, 0.68, true, false),
+            None,
+            14,
+            15,
+            8,
+            ACCENT_CLUB,
+            prism,
+        ),
+        CardId::BasicDash => choreo(
+            [(2, 0), (2, 1), (2, 2), (0, 1)],
+            0.38,
+            ShadowGlide,
+            vfx_spec(SlashesImpacts, 15, 1, DashTrail, 0.68, false, false),
+            None,
+            14,
+            15,
+            8,
+            sky,
+            prism,
+        ),
+        CardId::BasicBlock => choreo(
+            [(2, 0), (2, 1), (0, 2), (0, 3)],
+            0.36,
+            GuardBrace,
+            vfx_spec(SlashesImpacts, 14, 1, OverheadCrest, 0.72, true, false),
+            None,
+            14,
+            15,
+            11,
+            emerald,
+            prism,
+        ),
         CardId::TacticalPress => choreo(
             [(8, 0), (8, 1), (8, 2), (8, 3)],
             0.50,
@@ -416,6 +455,90 @@ pub fn move_choreography(card_id: CardId) -> MoveChoreography {
             ACCENT_RIVAL,
             gold,
         ),
+        CardId::CoachEmergencyBarrier => choreo(
+            [(8, 2), (8, 0), (8, 3), (8, 1)],
+            0.52,
+            GuardBrace,
+            vfx_spec(SlashesImpacts, 14, 2, OverheadCrest, 0.92, true, false),
+            None,
+            14,
+            15,
+            11,
+            emerald,
+            sky,
+        ),
+        CardId::CoachTempoSurge => choreo(
+            [(8, 1), (8, 0), (8, 2), (8, 3)],
+            0.50,
+            RallyCommand,
+            vfx_spec(SlashesImpacts, 15, 2, OverheadCrest, 0.88, true, false),
+            None,
+            14,
+            15,
+            11,
+            sky,
+            emerald,
+        ),
+        CardId::CoachShutdownHex => choreo(
+            [(8, 2), (8, 3), (8, 0), (8, 1)],
+            0.52,
+            RallyCommand,
+            vfx_spec(CeremonyTelegraphs, 11, 1, OverheadCrest, 0.90, true, false),
+            None,
+            14,
+            12,
+            11,
+            ACCENT_RIVAL,
+            Color::srgb(0.62, 0.38, 1.0),
+        ),
+        CardId::CoachBreakaway => choreo(
+            [(8, 0), (8, 2), (8, 3), (8, 1)],
+            0.50,
+            UppercutRise,
+            vfx_spec(SlashesImpacts, 12, 2, OverheadCrest, 0.90, true, false),
+            None,
+            14,
+            15,
+            11,
+            ACCENT_CLUB,
+            gold,
+        ),
+        CardId::DuoTwinBlitz => choreo(
+            [(8, 1), (8, 2), (8, 3), (8, 0)],
+            0.54,
+            UppercutRise,
+            vfx_spec(Emblems, 11, 1, OverheadCrest, 0.94, true, false),
+            None,
+            14,
+            12,
+            11,
+            gold,
+            ACCENT_CLUB,
+        ),
+        CardId::DuoCrossfireVolley => choreo(
+            [(8, 3), (8, 1), (8, 0), (8, 2)],
+            0.54,
+            RallyCommand,
+            vfx_spec(Emblems, 11, 1, OverheadCrest, 0.94, true, false),
+            None,
+            14,
+            12,
+            11,
+            sky,
+            gold,
+        ),
+        CardId::DuoFortressCounter => choreo(
+            [(8, 3), (8, 2), (8, 1), (8, 0)],
+            0.54,
+            GuardBrace,
+            vfx_spec(SlashesImpacts, 14, 3, OverheadCrest, 0.94, true, false),
+            None,
+            14,
+            15,
+            11,
+            emerald,
+            gold,
+        ),
         CardId::Custom(_) => choreo(
             [(6, 0), (6, 1), (6, 2), (6, 3)],
             0.52,
@@ -481,11 +604,26 @@ pub fn telegraph_style_for_card(card_id: CardId) -> TelegraphStyle {
     }
 
     match card_id {
-        CardId::SnapPass => TelegraphStyle::Sniper,
-        CardId::QuickDash | CardId::TacticalPress => TelegraphStyle::TempoWind,
-        CardId::PowerStrike | CardId::BodyCheck | CardId::Brace => TelegraphStyle::HeavyBrawl,
-        CardId::FocusUp | CardId::SecondWind | CardId::CoachsOverdrive | CardId::DefensiveFormation | CardId::PowerPlay => TelegraphStyle::CommandAura,
-        CardId::ExploitOpening => TelegraphStyle::ArcaneHex,
+        CardId::SnapPass | CardId::DuoCrossfireVolley => TelegraphStyle::Sniper,
+        CardId::QuickDash
+        | CardId::BasicDash
+        | CardId::TacticalPress
+        | CardId::CoachTempoSurge
+        | CardId::CoachBreakaway => TelegraphStyle::TempoWind,
+        CardId::PowerStrike
+        | CardId::BodyCheck
+        | CardId::Brace
+        | CardId::BasicSmack
+        | CardId::BasicBlock => TelegraphStyle::HeavyBrawl,
+        CardId::FocusUp
+        | CardId::SecondWind
+        | CardId::CoachsOverdrive
+        | CardId::DefensiveFormation
+        | CardId::PowerPlay
+        | CardId::CoachEmergencyBarrier
+        | CardId::DuoTwinBlitz
+        | CardId::DuoFortressCounter => TelegraphStyle::CommandAura,
+        CardId::ExploitOpening | CardId::CoachShutdownHex => TelegraphStyle::ArcaneHex,
         CardId::Custom(_) => {
             let def = card_def(card_id, CardOwner::Striker(RoleSlot::Striker));
             if def.take_aim || def.tags.contains(&MoveTag::Sniper) {
@@ -543,6 +681,7 @@ impl Material2d for AnimeVfxMaterial {
 pub struct ActiveCutInBanner {
     pub team: TeamSide,
     pub striker_id: StrikerId,
+    pub is_coach: bool,
     pub category: os_core::CardCategory,
     pub striker_name: String,
     pub move_name: String,
@@ -870,6 +1009,20 @@ pub fn spawn_and_tick_vfx(
         ),
     >,
 ) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        for (ent, _, _) in &vfx_q {
+            commands.entity(ent).despawn_recursive();
+        }
+        for (ent, _, _, _) in &vfx_sprite_q {
+            commands.entity(ent).despawn_recursive();
+        }
+        for (ent, _, _, _) in &ghost_q {
+            commands.entity(ent).despawn_recursive();
+        }
+        tracker.seen_events = match_res.match_state.events.len();
+        return;
+    }
+
     let dt = time.delta_secs();
     if tracker.super_freeze_cooldown > 0.0 {
         tracker.super_freeze_cooldown = (tracker.super_freeze_cooldown - dt).max(0.0);
@@ -951,13 +1104,18 @@ pub fn spawn_and_tick_vfx(
                             | CardId::JulietteSlamDown
                             | CardId::KaiInfernus
                             | CardId::KaiSalvo
-                            | CardId::Somersault
-                            | CardId::GigaBlast
+                            | CardId::KaiKingsPlan
+                            | CardId::DubuWallOfTofu
+                            | CardId::DubuTofuFortress
+                            | CardId::DubuPinball
                             | CardId::EstelleFanOfIce
                             | CardId::EstelleTrueShot
-                            | CardId::CrystalThorns
-                            | CardId::MagicMaelstrom
-                            | CardId::XMaximus
+                            | CardId::EraEvilVortex
+                            | CardId::EraSacredVortex
+                            | CardId::EraSwarmDestruction
+                            | CardId::XBloodGod
+                            | CardId::XSlayer
+                            | CardId::XIronWall
                     );
                     if tier >= 2 {
                         let move_def = card_def(card_id, CardOwner::Striker(slot));
@@ -978,6 +1136,7 @@ pub fn spawn_and_tick_vfx(
                             tracker.active_cut_in = Some(ActiveCutInBanner {
                                 team,
                                 striker_id: caster_st.id,
+                                is_coach: false,
                                 category: move_def.category,
                                 striker_name: caster_st.name.clone().to_uppercase(),
                                 move_name: move_def.name.to_uppercase(),
@@ -989,6 +1148,7 @@ pub fn spawn_and_tick_vfx(
                             tracker.active_cut_in = Some(ActiveCutInBanner {
                                 team,
                                 striker_id: caster_st.id,
+                                is_coach: false,
                                 category: move_def.category,
                                 striker_name: caster_st.name.clone().to_uppercase(),
                                 move_name: move_def.name.to_uppercase(),
@@ -1296,7 +1456,42 @@ pub fn spawn_and_tick_vfx(
                     tracker.shake_trauma = (tracker.shake_trauma + 0.14).min(1.0);
                 }
                 EventTag::KingsPlanActivated { .. } => {}
-                EventTag::Card => {}
+                EventTag::Card => {
+                    let parsed = ev
+                        .message
+                        .strip_prefix("[You] Coach plays ")
+                        .map(|rest| (TeamSide::Player, rest))
+                        .or_else(|| {
+                            ev.message
+                                .strip_prefix("[Rival] Coach plays ")
+                                .map(|rest| (TeamSide::Opponent, rest))
+                        });
+                    if let Some((team, rest)) = parsed {
+                        let move_name = rest.split(" -> ").next().unwrap_or(rest).trim();
+                        let can_show = tracker
+                            .active_cut_in
+                            .as_ref()
+                            .is_none_or(|c| c.subtitle != "SIGNATURE SPECIAL");
+                        if can_show && !move_name.is_empty() {
+                            tracker.active_cut_in = Some(ActiveCutInBanner {
+                                team,
+                                striker_id: StrikerId::Juliette,
+                                is_coach: true,
+                                category: os_core::CardCategory::CoachTactic,
+                                striker_name: if team == TeamSide::Player {
+                                    "CLUB COACH"
+                                } else {
+                                    "RIVAL COACH"
+                                }
+                                .to_string(),
+                                move_name: move_name.to_uppercase(),
+                                subtitle: "COACH TACTIC",
+                                elapsed: 0.0,
+                                duration: 1.35,
+                            });
+                        }
+                    }
+                }
                 EventTag::AbilityCast(_) => {}
                 EventTag::PowerOrb => {}
                 EventTag::BurnCombust { .. } => {

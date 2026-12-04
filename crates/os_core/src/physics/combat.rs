@@ -281,10 +281,14 @@ pub fn apply_hit_to_striker_ext(
                     let atk_rad = arena.strikers[atk_idx].derived().radius;
                     let atk_vec = (old_pos - atk_pos).normalize_or(arena.strikers[atk_idx].facing);
                     let raw_behind = atk_pos - atk_vec * (atk_rad + vic_rad + 24.0);
+                    let v_fwd = v_team.forward_x();
+                    let max_x_fwd = if v_slot == RoleSlot::Goalie {
+                        -185.0
+                    } else {
+                        ARENA_HALF_W - vic_rad
+                    };
                     let dest = Vec2::new(
-                        raw_behind
-                            .x
-                            .clamp(-ARENA_HALF_W + vic_rad, ARENA_HALF_W - vic_rad),
+                        (raw_behind.x * v_fwd).clamp(-ARENA_HALF_W + vic_rad, max_x_fwd) * v_fwd,
                         raw_behind
                             .y
                             .clamp(-ARENA_HALF_H + vic_rad, ARENA_HALF_H - vic_rad),
@@ -355,6 +359,18 @@ pub fn apply_hit_to_striker_ext(
         return false;
     }
 
+    if arena.strikers[victim_idx].consume_one_unbreakable() {
+        let name = arena.strikers[victim_idx].name.clone();
+        let v_pos = arena.strikers[victim_idx].pos;
+        events.push(SimEvent {
+            step: step_num,
+            message: format!("{} UNBREAKABLE!", name),
+            world_pos: Some(v_pos),
+            tag: EventTag::HeavyHit,
+        });
+        return false;
+    }
+
     // Reactive Stamina Evade: triggers when dodging incoming dangerous enemy moves
     let phys_ev = crate::data_db::physics_config();
     let eff_evade_cost = arena.strikers[victim_idx].effective_evade_cost(phys_ev.evade_stamina_cost);
@@ -403,11 +419,12 @@ pub fn apply_hit_to_striker_ext(
                             && e.pos.distance(vpos) <= 880.0
                             && e.status_stacks(StatusKind::Burn) >= 0.9
                     })));
+        let can_pay_and_keep_finisher = !saving_combo_finisher
+            || arena.infinite_stamina_sandbox
+            || (arena.strikers[victim_idx].stamina - eff_evade_cost >= 50.0);
         let wall_ko_danger =
             near_wall && raw_knockback >= if saving_combo_finisher { 380.0 } else { 230.0 };
-        let soupy_nimble = arena.strikers[victim_idx].has_status(StatusKind::SoupyBroth)
-            && (raw_damage >= 75.0 || raw_knockback >= 180.0);
-        if wall_ko_danger || threatens_break || low_stag_launch || soupy_nimble {
+        if wall_ko_danger || threatens_break || (low_stag_launch && can_pay_and_keep_finisher) {
             let kb_norm = if knockback_dir.length_squared() > 1e-5 {
                 knockback_dir.normalize()
             } else {
@@ -464,9 +481,9 @@ pub fn apply_hit_to_striker_ext(
         kb_mult *= 0.60;
     }
     if arena.strikers[victim_idx].has_status(StatusKind::OffenseStance) {
-        kb_mult *= 1.28;
+        kb_mult *= 1.16;
     } else if arena.strikers[victim_idx].has_status(StatusKind::DefenseStance) {
-        kb_mult *= 0.68;
+        kb_mult *= 0.60;
     }
 
     let mut attacker_pow_mult = 1.0_f32;
@@ -499,9 +516,9 @@ pub fn apply_hit_to_striker_ext(
             wildfire_catalyst = arena.strikers[i].has_awakening(AwakeningId::WildfireCatalyst);
             cursed_ground = arena.strikers[i].has_awakening(AwakeningId::CursedGround);
             if arena.strikers[i].has_status(StatusKind::OffenseStance) {
-                kb_mult *= 1.32;
+                kb_mult *= 1.38;
             } else if arena.strikers[i].has_status(StatusKind::DefenseStance) {
-                kb_mult *= 0.75;
+                kb_mult *= 0.82;
             }
 
             if arena.strikers[i].has_awakening(AwakeningId::CloseQuartersFury) && dist <= 230.0 {
@@ -563,6 +580,23 @@ pub fn apply_hit_to_striker_ext(
 
             arena.strikers[i].combo_hits += 1;
             arena.strikers[i].combo_timer = 4.2;
+            if arena.strikers[i].last_cast_upgraded {
+                dmg_mult *= 1.20;
+                kb_mult *= 1.10;
+            }
+            if arena
+                .point_tactic(atk_team.opposite())
+                .is_some_and(|t| {
+                    t.card_id == crate::cards::CardId::CoachShutdownHex
+                        && t.target
+                            == crate::cards::MoveTarget::Striker {
+                                team: atk_team,
+                                slot: atk_slot,
+                            }
+                })
+            {
+                dmg_mult *= 0.75;
+            }
             if arena.strikers[i].has_awakening(AwakeningId::RelentlessTempo)
                 && arena.strikers[i].combo_hits % 3 == 0
             {
@@ -579,24 +613,35 @@ pub fn apply_hit_to_striker_ext(
     let victim_team = arena.strikers[victim_idx].team;
     let victim_slot = arena.strikers[victim_idx].role;
     if let Some((atk_team, _)) = attacker {
-        if arena
-            .point_tactic(atk_team)
-            .is_some_and(|t| t.card_id == crate::cards::CardId::PowerPlay)
-        {
-            dmg_mult *= 1.20;
-            kb_mult *= 1.20;
+        if let Some(pt) = arena.point_tactic(atk_team) {
+            match pt.card_id {
+                crate::cards::CardId::PowerPlay => {
+                    dmg_mult *= 1.20;
+                    kb_mult *= 1.20;
+                }
+                crate::cards::CardId::DuoTwinBlitz => {
+                    dmg_mult *= 1.18;
+                    kb_mult *= 1.18;
+                }
+                _ => {}
+            }
         }
     }
-    if arena.point_tactic(victim_team.opposite()).is_some_and(|t| {
-        t.card_id == crate::cards::CardId::ExploitOpening
-            && t.target
-                == crate::cards::MoveTarget::Striker {
-                    team: victim_team,
-                    slot: victim_slot,
-                }
-    }) {
-        dmg_mult *= 1.25;
-        kb_mult *= 1.25;
+    if let Some(pt) = arena.point_tactic(victim_team.opposite()) {
+        if pt.target
+            == (crate::cards::MoveTarget::Striker {
+                team: victim_team,
+                slot: victim_slot,
+            })
+        {
+            if pt.card_id == crate::cards::CardId::ExploitOpening {
+                dmg_mult *= 1.25;
+                kb_mult *= 1.25;
+            } else if pt.card_id == crate::cards::CardId::CoachShutdownHex {
+                dmg_mult *= 1.20;
+                kb_mult *= 1.20;
+            }
+        }
     }
     let max_stag = arena.strikers[victim_idx].derived().max_stagger.max(1.0);
     let mut combust_dmg = 0.0_f32;
@@ -644,11 +689,22 @@ pub fn apply_hit_to_striker_ext(
     let was_staggered = arena.strikers[victim_idx].has_status(StatusKind::Staggered);
     let was_burning = arena.strikers[victim_idx].status_stacks(StatusKind::Burn) > 0.0 || combust_stacks > 0.0;
     let mut victim_kb_resist = arena.strikers[victim_idx].derived().knockback_resist;
-    if arena
-        .point_tactic(victim_team)
-        .is_some_and(|t| t.card_id == crate::cards::CardId::DefensiveFormation)
+    if let Some(pt) = arena.point_tactic(victim_team) {
+        match pt.card_id {
+            crate::cards::CardId::DefensiveFormation
+            | crate::cards::CardId::CoachEmergencyBarrier => {
+                victim_kb_resist = (victim_kb_resist + 0.20).min(0.90);
+            }
+            crate::cards::CardId::DuoFortressCounter => {
+                victim_kb_resist = (victim_kb_resist + 0.25).min(0.90);
+            }
+            _ => {}
+        }
+    }
+    if arena.team_has_relic(victim_team, CoachRelicId::TouchlineMegaphone)
+        && victim_pos.distance(arena.sideline_coach(victim_team).pos) <= 300.0
     {
-        victim_kb_resist = (victim_kb_resist + 0.20).min(0.90);
+        victim_kb_resist = (victim_kb_resist + 0.12).min(0.90);
     }
 
     let (hp_dmg, guard_absorbed) = absorb_stagger_damage(&mut arena.strikers[victim_idx], final_dmg);

@@ -9,6 +9,12 @@ pub fn sync_draft_modal(
     mut ui_mats: ResMut<Assets<PersonaUiMaterial>>,
     mut modal_q: Query<(Entity, Option<&Children>, &mut Node), With<DraftModalRoot>>,
 ) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        if let Ok((_, _, mut root_node)) = modal_q.get_single_mut() {
+            root_node.display = Display::None;
+        }
+        return;
+    }
     if !match_res.draft_dirty {
         return;
     }
@@ -35,15 +41,22 @@ pub fn sync_draft_modal(
 
     let prompt_slot = match prompt {
         DraftPrompt::Awakening { slot } | DraftPrompt::Card { slot } => slot,
+        DraftPrompt::CoachCard => RoleSlot::Striker,
     };
     let ps = &match_res.club.strikers[prompt_slot.index()];
     let arena_st = match_res.match_state.arena.striker(TeamSide::Player, prompt_slot);
-    let portrait = pixel_assets.striker_bust_hd(ps.id);
+    let portrait = match prompt {
+        DraftPrompt::CoachCard => {
+            pixel_assets.coach_bust_hd(TeamSide::Player, match_res.club.coach_gender)
+        }
+        _ => pixel_assets.striker_bust_hd(ps.id),
+    };
     let _s_accent = striker_accent_color(ps.id);
     let queue_len = match_res.draft_queue.len();
     let header_col = match prompt {
         DraftPrompt::Awakening { .. } => ACCENT_VIOLET,
         DraftPrompt::Card { .. } => ACCENT_CLUB,
+        DraftPrompt::CoachCard => ACCENT_GOLD,
     };
 
     commands.entity(root_ent).with_children(|bg| {
@@ -88,6 +101,7 @@ pub fn sync_draft_modal(
                         let title = match prompt {
                             DraftPrompt::Awakening { .. } => format!("{} · AWAKENING", sname),
                             DraftPrompt::Card { .. } => format!("{} · MOVE DRAFT", sname),
+                            DraftPrompt::CoachCard => "COACH · MILESTONE TACTIC".to_string(),
                         };
                         left.spawn((
                             Text::new(title),
@@ -219,8 +233,111 @@ pub fn sync_draft_modal(
                             });
                         }
                     }
+                    DraftPrompt::CoachCard => {
+                        for (idx, &cid) in match_res.coach_card_choices.iter().enumerate() {
+                            let def = card_def(cid, CardOwner::Manager);
+                            row.spawn((
+                                Button,
+                                ImageNode::new(pixel_assets.card_violet_plate.clone()),
+                                Node {
+                                    width: Val::Px(242.0),
+                                    height: Val::Px(326.0),
+                                    padding: UiRect::new(
+                                        Val::Px(22.0),
+                                        Val::Px(22.0),
+                                        Val::Px(6.0),
+                                        Val::Px(16.0),
+                                    ),
+                                    flex_direction: FlexDirection::Column,
+                                    justify_content: JustifyContent::SpaceBetween,
+                                    ..default()
+                                },
+                                UiHoverTint {
+                                    base: Color::WHITE,
+                                    hover: Color::srgb(1.12, 1.10, 1.04),
+                                },
+                                DraftChoiceBtn(idx),
+                            ))
+                            .with_children(|c| {
+                                c.spawn(Node {
+                                    width: Val::Percent(100.0),
+                                    height: Val::Px(22.0),
+                                    align_items: AlignItems::Center,
+                                    ..default()
+                                })
+                                .with_child((
+                                    Text::new("COACH TACTIC"),
+                                    txt(&fonts.display, 10.0),
+                                    TextColor(PAPER_BG),
+                                ));
+
+                                c.spawn(Node {
+                                    width: Val::Percent(100.0),
+                                    flex_grow: 1.0,
+                                    padding: UiRect::vertical(Val::Px(14.0)),
+                                    flex_direction: FlexDirection::Column,
+                                    align_items: AlignItems::Center,
+                                    justify_content: JustifyContent::SpaceEvenly,
+                                    ..default()
+                                })
+                                .with_children(|body| {
+                                    body.spawn((
+                                        ImageNode::new(pixel_assets.cat_coach_icon.clone()),
+                                        Node {
+                                            width: Val::Px(56.0),
+                                            height: Val::Px(56.0),
+                                            ..default()
+                                        },
+                                    ));
+                                    body.spawn(Node {
+                                        width: Val::Percent(100.0),
+                                        flex_direction: FlexDirection::Column,
+                                        row_gap: Val::Px(6.0),
+                                        ..default()
+                                    })
+                                    .with_children(|mid| {
+                                        mid.spawn((
+                                            Text::new(def.name.to_uppercase()),
+                                            txt(&fonts.display, 18.5),
+                                            TextColor(AHTEN_INK),
+                                        ));
+                                        mid.spawn((
+                                            Text::new(clean_card_summary(&def, None)),
+                                            txt(&fonts.regular, 11.5),
+                                            TextColor(AHTEN_INK_SOFT),
+                                        ));
+                                    });
+                                });
+
+                                c.spawn(Node {
+                                    width: Val::Percent(100.0),
+                                    height: Val::Px(28.0),
+                                    align_items: AlignItems::Center,
+                                    ..default()
+                                })
+                                .with_child((
+                                    Text::new("PLAYBOOK"),
+                                    txt(&fonts.display, 10.5),
+                                    TextColor(ACCENT_GOLD),
+                                ));
+                            });
+                        }
+                    }
                     DraftPrompt::Card { slot } => {
                         let tiers = striker_unlock_tiers(ps.id);
+                        let mut deck_tags = Vec::new();
+                        if match_res.season_run.is_some() {
+                            for &dc in &ps.deck {
+                                let ddef = card_def(dc, CardOwner::Striker(slot));
+                                if ddef.origin == os_core::CardOrigin::Signature {
+                                    for t in ddef.tags {
+                                        if !deck_tags.contains(&t) {
+                                            deck_tags.push(t);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         for (idx, &cid) in match_res.card_choices.iter().enumerate() {
                             let def = card_def(cid, CardOwner::Striker(slot));
                             let tier = tiers
@@ -228,6 +345,8 @@ pub fn sync_draft_modal(
                                 .find(|(_, tc)| *tc == cid)
                                 .map(|(lvl, _)| *lvl)
                                 .unwrap_or(1);
+                            let has_synergy = match_res.season_run.is_some()
+                                && def.tags.iter().any(|t| deck_tags.contains(t));
                             let tags: Vec<&str> = def.tags.iter().take(2).map(|t| t.label()).collect();
 
                             row.spawn((
@@ -362,6 +481,12 @@ pub fn sync_draft_modal(
                                             txt(&fonts.display, 11.0),
                                             TextColor(ACCENT_CLUB),
                                         ));
+                                    } else if has_synergy {
+                                        bot.spawn((
+                                            Text::new("HYBRID SYNERGY"),
+                                            txt(&fonts.display, 10.5),
+                                            TextColor(ACCENT_GOLD),
+                                        ));
                                     }
                                 });
                             });
@@ -376,6 +501,43 @@ pub fn sync_draft_modal(
                     ..default()
                 })
                 .with_children(|acts| {
+                    let rerolls_left = match_res
+                        .season_run
+                        .as_ref()
+                        .map(|r| r.draft_rerolls_remaining)
+                        .unwrap_or(0);
+                    if rerolls_left > 0 && matches!(prompt, DraftPrompt::Card { .. }) {
+                        acts.spawn((
+                            Button,
+                            MaterialNode(ui_mats.add(strike_btn_material(
+                                AHTEN_CARD,
+                                ACCENT_GOLD,
+                                ACCENT_GOLD,
+                            ))),
+                            Node {
+                                padding: UiRect::new(
+                                    Val::Px(18.0),
+                                    Val::Px(20.0),
+                                    Val::Px(6.0),
+                                    Val::Px(8.0),
+                                ),
+                                ..default()
+                            },
+                            UiHoverMat {
+                                base_fill: AHTEN_CARD,
+                                hover_fill: ACCENT_GOLD,
+                                base_border: ACCENT_GOLD,
+                                hover_border: PAPER_BG,
+                            },
+                            RerollDraftBtn,
+                        ))
+                        .with_child((
+                            Text::new(format!("REROLL ({})", rerolls_left)),
+                            txt(&fonts.display, 14.0),
+                            TextColor(ACCENT_GOLD),
+                        ));
+                    }
+
                     acts.spawn((
                         Button,
                         MaterialNode(ui_mats.add(strike_btn_material(
@@ -458,6 +620,12 @@ pub fn sync_scoreboard_modal(
     mut ui_mats: ResMut<Assets<PersonaUiMaterial>>,
     mut modal_q: Query<(Entity, Option<&Children>, &mut Node), With<ScoreboardModalRoot>>,
 ) {
+    if match_res.app_screen != crate::state::AppScreen::LiveMatch {
+        if let Ok((_, _, mut root_node)) = modal_q.get_single_mut() {
+            root_node.display = Display::None;
+        }
+        return;
+    }
     if !match_res.scoreboard_dirty {
         return;
     }
@@ -594,8 +762,13 @@ pub fn sync_scoreboard_modal(
                         ..default()
                     })
                     .with_children(|right| {
+                        let rival_title = match_res
+                            .season_run
+                            .as_ref()
+                            .map(|r| r.upcoming_rival.club_name.to_uppercase())
+                            .unwrap_or_else(|| "CLARION".to_string());
                         right.spawn((
-                            Text::new("CLARION"),
+                            Text::new(rival_title),
                             txt(&fonts.display, 23.0),
                             TextColor(ACCENT_RIVAL),
                         ));

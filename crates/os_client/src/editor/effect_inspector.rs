@@ -7,27 +7,20 @@ pub(super) enum EffectKind {
     DashHit,
     SpawnProjectile,
     InstantBeam,
-    BlinkAndShoot,
     LeapSlam,
-    SpawnCreation,
     HealSelfStagger,
     GainSelfEnergy,
     GainGuard,
     GainDodge,
-    GainRollMomentum,
     ApplySelfStatus,
     ApplyAllyStatus,
     ApplyEnemyStatus,
     RestoreAllyStamina,
     RestoreTeamStamina,
-    DrawCards,
     MarkNemesis,
-    SpawnTofuDish,
     SpawnButterflies,
     AmplifyTeamBuffs,
-    ManipulateCore,
     SelfSacrificeStaggerPct,
-    StepBackFromEnemies,
     SpawnFireRing,
     TempoFlurry,
     JudoGrapple,
@@ -53,32 +46,25 @@ pub(super) enum EffectKind {
 }
 
 impl EffectKind {
-    pub(super) const ALL: [EffectKind; 47] = [
+    pub(super) const ALL: [EffectKind; 40] = [
         EffectKind::MeleeStrike,
         EffectKind::DashHit,
         EffectKind::SpawnProjectile,
         EffectKind::InstantBeam,
-        EffectKind::BlinkAndShoot,
         EffectKind::LeapSlam,
-        EffectKind::SpawnCreation,
         EffectKind::HealSelfStagger,
         EffectKind::GainSelfEnergy,
         EffectKind::GainGuard,
         EffectKind::GainDodge,
-        EffectKind::GainRollMomentum,
         EffectKind::ApplySelfStatus,
         EffectKind::ApplyAllyStatus,
         EffectKind::ApplyEnemyStatus,
         EffectKind::RestoreAllyStamina,
         EffectKind::RestoreTeamStamina,
-        EffectKind::DrawCards,
         EffectKind::MarkNemesis,
-        EffectKind::SpawnTofuDish,
         EffectKind::SpawnButterflies,
         EffectKind::AmplifyTeamBuffs,
-        EffectKind::ManipulateCore,
         EffectKind::SelfSacrificeStaggerPct,
-        EffectKind::StepBackFromEnemies,
         EffectKind::SpawnFireRing,
         EffectKind::TempoFlurry,
         EffectKind::JudoGrapple,
@@ -109,27 +95,20 @@ impl EffectKind {
             EffectKind::DashHit => "Dash Hit",
             EffectKind::SpawnProjectile => "Spawn Projectiles",
             EffectKind::InstantBeam => "Instant Beam",
-            EffectKind::BlinkAndShoot => "Blink & Shoot",
             EffectKind::LeapSlam => "Leap Slam",
-            EffectKind::SpawnCreation => "Spawn Creation",
             EffectKind::HealSelfStagger => "Heal Self Stagger",
             EffectKind::GainSelfEnergy => "Gain Energy",
             EffectKind::GainGuard => "Gain Guard",
             EffectKind::GainDodge => "Gain Dodge",
-            EffectKind::GainRollMomentum => "Gain Roll Momentum",
             EffectKind::ApplySelfStatus => "Apply Self Status",
             EffectKind::ApplyAllyStatus => "Apply Ally Status",
             EffectKind::ApplyEnemyStatus => "Apply Enemy Status",
             EffectKind::RestoreAllyStamina => "Restore Ally Stamina",
             EffectKind::RestoreTeamStamina => "Restore Team Stamina",
-            EffectKind::DrawCards => "Draw Cards",
             EffectKind::MarkNemesis => "Mark Nemesis",
-            EffectKind::SpawnTofuDish => "Spawn Tofu Dish",
             EffectKind::SpawnButterflies => "Spawn Butterflies",
             EffectKind::AmplifyTeamBuffs => "Amplify Team Buffs",
-            EffectKind::ManipulateCore => "Manipulate Core",
             EffectKind::SelfSacrificeStaggerPct => "Self Sacrifice Stagger%",
-            EffectKind::StepBackFromEnemies => "Step Back",
             EffectKind::SpawnFireRing => "Spawn Fire Ring",
             EffectKind::TempoFlurry => "Tempo Flurry",
             EffectKind::JudoGrapple => "Judo Grapple",
@@ -179,9 +158,9 @@ impl EffectKind {
                 count: 1,
                 spread_rad: 0.0,
                 burst_interval: 0.0,
-                speed: 840.0,
+                speed: 1600.0,
                 radius: 15.0,
-                lifetime: 1.0,
+                lifetime: 0.65,
                 damage: 130.0,
                 knockback: 260.0,
                 core_speed: 860.0,
@@ -208,13 +187,6 @@ impl EffectKind {
                 drain_enemy_stamina: 0.0,
                 per_buffed_ally_dmg: 0.0,
             },
-            EffectKind::BlinkAndShoot => CardEffect::BlinkAndShoot {
-                damage: 130.0,
-                knockback: 260.0,
-                core_speed: 900.0,
-                spin_overcharge: false,
-                refund_stam_on_core: 0.0,
-            },
             EffectKind::LeapSlam => CardEffect::LeapSlam {
                 radius: 115.0,
                 damage: 165.0,
@@ -223,10 +195,6 @@ impl EffectKind {
                 spawn_creation: false,
                 burn_aoe: 0.0,
                 ignite_core: false,
-            },
-            EffectKind::SpawnCreation => CardEffect::SpawnCreation {
-                radius: 44.0,
-                duration: 4.5,
             },
             EffectKind::HealSelfStagger => CardEffect::HealSelfStagger {
                 base: 120.0,
@@ -240,10 +208,6 @@ impl EffectKind {
             EffectKind::GainDodge => CardEffect::GainDodge {
                 charges: 1,
                 duration: 3.5,
-            },
-            EffectKind::GainRollMomentum => CardEffect::GainRollMomentum {
-                stacks: 1.0,
-                duration: 4.5,
             },
             EffectKind::ApplySelfStatus => CardEffect::ApplySelfStatus {
                 status: StatusKind::Haste,
@@ -266,15 +230,7 @@ impl EffectKind {
                 restore_stagger: 160.0,
             },
             EffectKind::RestoreTeamStamina => CardEffect::RestoreTeamStamina(18.0),
-            EffectKind::DrawCards => CardEffect::DrawCards(1),
             EffectKind::MarkNemesis => CardEffect::MarkNemesis { duration: 4.5 },
-            EffectKind::SpawnTofuDish => CardEffect::SpawnTofuDish {
-                count: 1,
-                heal_stagger: 170.0,
-                restore_stamina: 12.0,
-                grant_wildfire: false,
-                grant_supercharge: false,
-            },
             EffectKind::SpawnButterflies => CardEffect::SpawnButterflies {
                 count: 3,
                 damage: 70.0,
@@ -287,15 +243,7 @@ impl EffectKind {
                 team_guard: 60.0,
                 self_supercharge_if_two: true,
             },
-            EffectKind::ManipulateCore => CardEffect::ManipulateCore {
-                redirect_to_goal: false,
-                min_speed: 900.0,
-                curve_spin: 420.0,
-                accel_duration: 2.0,
-                overcharge: false,
-            },
             EffectKind::SelfSacrificeStaggerPct => CardEffect::SelfSacrificeStaggerPct(0.15),
-            EffectKind::StepBackFromEnemies => CardEffect::StepBackFromEnemies(110.0),
             EffectKind::SpawnFireRing => CardEffect::SpawnFireRing {
                 radius: 175.0,
                 thickness: 26.0,
@@ -481,27 +429,20 @@ pub(super) fn effect_kind(e: &CardEffect) -> EffectKind {
         CardEffect::DashHit { .. } => EffectKind::DashHit,
         CardEffect::SpawnProjectile { .. } => EffectKind::SpawnProjectile,
         CardEffect::InstantBeam { .. } => EffectKind::InstantBeam,
-        CardEffect::BlinkAndShoot { .. } => EffectKind::BlinkAndShoot,
         CardEffect::LeapSlam { .. } => EffectKind::LeapSlam,
-        CardEffect::SpawnCreation { .. } => EffectKind::SpawnCreation,
         CardEffect::HealSelfStagger { .. } => EffectKind::HealSelfStagger,
         CardEffect::GainSelfEnergy(_) => EffectKind::GainSelfEnergy,
         CardEffect::GainGuard { .. } => EffectKind::GainGuard,
         CardEffect::GainDodge { .. } => EffectKind::GainDodge,
-        CardEffect::GainRollMomentum { .. } => EffectKind::GainRollMomentum,
         CardEffect::ApplySelfStatus { .. } => EffectKind::ApplySelfStatus,
         CardEffect::ApplyAllyStatus { .. } => EffectKind::ApplyAllyStatus,
         CardEffect::ApplyEnemyStatus { .. } => EffectKind::ApplyEnemyStatus,
         CardEffect::RestoreAllyStamina { .. } => EffectKind::RestoreAllyStamina,
         CardEffect::RestoreTeamStamina(_) => EffectKind::RestoreTeamStamina,
-        CardEffect::DrawCards(_) => EffectKind::DrawCards,
         CardEffect::MarkNemesis { .. } => EffectKind::MarkNemesis,
-        CardEffect::SpawnTofuDish { .. } => EffectKind::SpawnTofuDish,
         CardEffect::SpawnButterflies { .. } => EffectKind::SpawnButterflies,
         CardEffect::AmplifyTeamBuffs { .. } => EffectKind::AmplifyTeamBuffs,
-        CardEffect::ManipulateCore { .. } => EffectKind::ManipulateCore,
         CardEffect::SelfSacrificeStaggerPct(_) => EffectKind::SelfSacrificeStaggerPct,
-        CardEffect::StepBackFromEnemies(_) => EffectKind::StepBackFromEnemies,
         CardEffect::SpawnFireRing { .. } => EffectKind::SpawnFireRing,
         CardEffect::TempoFlurry { .. } => EffectKind::TempoFlurry,
         CardEffect::JudoGrapple { .. } => EffectKind::JudoGrapple,
@@ -684,23 +625,6 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
                 ui.add(egui::DragValue::new(chill_stacks).prefix("Chill: ").speed(0.5));
             });
         }
-        CardEffect::BlinkAndShoot {
-            damage,
-            knockback,
-            core_speed,
-            spin_overcharge,
-            refund_stam_on_core,
-        } => {
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(damage).prefix("Dmg: ").speed(2.0));
-                ui.add(egui::DragValue::new(knockback).prefix("KB: ").speed(5.0));
-                ui.add(egui::DragValue::new(core_speed).prefix("Core: ").speed(5.0));
-            });
-            ui.horizontal(|ui| {
-                ui.checkbox(spin_overcharge, "Overcharge");
-                ui.add(egui::DragValue::new(refund_stam_on_core).prefix("CoreStam+: ").speed(1.0));
-            });
-        }
         CardEffect::LeapSlam {
             radius,
             damage,
@@ -722,12 +646,6 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
                 ui.checkbox(ignite_core, "Ignite");
             });
         }
-        CardEffect::SpawnCreation { radius, duration } => {
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(radius).prefix("Rad: ").speed(1.0));
-                ui.add(egui::DragValue::new(duration).prefix("Dur: ").speed(0.2));
-            });
-        }
         CardEffect::HealSelfStagger { base, resilience_mult } => {
             ui.horizontal(|ui| {
                 ui.add(egui::DragValue::new(base).prefix("BaseHeal: ").speed(5.0));
@@ -736,8 +654,7 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
         }
         CardEffect::GainSelfEnergy(e)
         | CardEffect::RestoreTeamStamina(e)
-        | CardEffect::SelfSacrificeStaggerPct(e)
-        | CardEffect::StepBackFromEnemies(e) => {
+        | CardEffect::SelfSacrificeStaggerPct(e) => {
             ui.add(egui::DragValue::new(e).prefix("Value: ").speed(1.0));
         }
         CardEffect::GainGuard { base, per_combo } => {
@@ -749,12 +666,6 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
         CardEffect::GainDodge { charges, duration } => {
             ui.horizontal(|ui| {
                 ui.add(egui::DragValue::new(charges).prefix("Charges: ").range(1..=5));
-                ui.add(egui::DragValue::new(duration).prefix("Dur: ").speed(0.2));
-            });
-        }
-        CardEffect::GainRollMomentum { stacks, duration } => {
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(stacks).prefix("Stacks: ").speed(0.5));
                 ui.add(egui::DragValue::new(duration).prefix("Dur: ").speed(0.2));
             });
         }
@@ -780,28 +691,8 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
                 ui.add(egui::DragValue::new(restore_stagger).prefix("Heal: ").speed(5.0));
             });
         }
-        CardEffect::DrawCards(n) => {
-            ui.add(egui::DragValue::new(n).prefix("Draw: ").range(0..=5));
-        }
         CardEffect::MarkNemesis { duration } => {
             ui.add(egui::DragValue::new(duration).prefix("Dur: ").speed(0.2));
-        }
-        CardEffect::SpawnTofuDish {
-            count,
-            heal_stagger,
-            restore_stamina,
-            grant_wildfire,
-            grant_supercharge,
-        } => {
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(count).prefix("Count: ").range(1..=4));
-                ui.add(egui::DragValue::new(heal_stagger).prefix("Heal: ").speed(5.0));
-                ui.add(egui::DragValue::new(restore_stamina).prefix("Stam: ").speed(1.0));
-            });
-            ui.horizontal(|ui| {
-                ui.checkbox(grant_wildfire, "Wildfire");
-                ui.checkbox(grant_supercharge, "Supercharge");
-            });
         }
         CardEffect::SpawnButterflies {
             count,
@@ -829,23 +720,6 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
                 ui.add(egui::DragValue::new(extra_duration).prefix("+Dur: ").speed(0.2));
                 ui.add(egui::DragValue::new(team_guard).prefix("TeamGrd: ").speed(5.0));
                 ui.checkbox(self_supercharge_if_two, "SelfSuper2+");
-            });
-        }
-        CardEffect::ManipulateCore {
-            redirect_to_goal,
-            min_speed,
-            curve_spin,
-            accel_duration,
-            overcharge,
-        } => {
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(min_speed).prefix("MinSpd: ").speed(10.0));
-                ui.add(egui::DragValue::new(curve_spin).prefix("Curve: ").speed(10.0));
-                ui.add(egui::DragValue::new(accel_duration).prefix("Accel: ").speed(0.2));
-            });
-            ui.horizontal(|ui| {
-                ui.checkbox(redirect_to_goal, "To Goal");
-                ui.checkbox(overcharge, "Overcharge");
             });
         }
         CardEffect::SpawnFireRing {
@@ -1231,27 +1105,160 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
         }
         CardEffect::Blueprint(bp) => {
             ui.label("Composable Data Blueprint:");
+            ui.horizontal_wrapped(|ui| {
+                ui.add(egui::DragValue::new(&mut bp.guard_gain).prefix("Guard: ").speed(4.0));
+                ui.add(
+                    egui::DragValue::new(&mut bp.unbreakable_stacks)
+                        .prefix("Unbrk: ")
+                        .range(0..=3),
+                );
+                ui.add(
+                    egui::DragValue::new(&mut bp.cleanse_status_immune_secs)
+                        .prefix("Immune: ")
+                        .speed(0.2),
+                );
+                ui.add(
+                    egui::DragValue::new(&mut bp.channel_windup_secs)
+                        .prefix("ChWind: ")
+                        .speed(0.02),
+                );
+                ui.checkbox(&mut bp.stop_core_on_cast, "StopCoreCast");
+                ui.add(egui::DragValue::new(&mut bp.curse_all_enemies).prefix("CurseAll: ").range(0..=5));
+                ui.add(egui::DragValue::new(&mut bp.empower_all_allies).prefix("EmpAll: ").range(0..=3));
+                ui.add(egui::DragValue::new(&mut bp.add_self_swarm).prefix("AddSwarm: ").range(0..=5));
+                ui.add(egui::DragValue::new(&mut bp.swarm_release_aoe_radius).prefix("SwRelR: ").speed(4.0));
+                ui.add(egui::DragValue::new(&mut bp.swarm_release_damage).prefix("SwRelDmg: ").speed(2.0));
+                ui.add(egui::DragValue::new(&mut bp.swarm_release_knockback).prefix("SwRelKB: ").speed(5.0));
+                ui.add(egui::DragValue::new(&mut bp.swarm_release_core_speed).prefix("SwRelCore: ").speed(10.0));
+                ui.add(egui::DragValue::new(&mut bp.swarm_flight_base_secs).prefix("SwFlyBase: ").speed(0.05));
+                ui.add(egui::DragValue::new(&mut bp.swarm_flight_per_stack_secs).prefix("SwFly/Stk: ").speed(0.05));
+                ui.checkbox(&mut bp.refill_stamina, "RefillStam");
+                ui.checkbox(&mut bp.requires_ko_ally, "ReqKOAlly");
+                ui.add(egui::DragValue::new(&mut bp.draw_cards).prefix("Draw: ").range(0..=6));
+                ui.add(
+                    egui::DragValue::new(&mut bp.self_hp_drain_max_pct)
+                        .prefix("DrainHP%: ")
+                        .speed(0.05)
+                        .range(0.0..=0.95),
+                );
+                ui.add(
+                    egui::DragValue::new(&mut bp.giant_growth_secs)
+                        .prefix("Grow: ")
+                        .speed(0.2),
+                );
+                ui.add(
+                    egui::DragValue::new(&mut bp.headhunter_stat_buff_secs)
+                        .prefix("HHBuff: ")
+                        .speed(0.2),
+                );
+            });
             if let Some(proj) = bp.projectile.as_mut() {
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     ui.add(egui::DragValue::new(&mut proj.count).prefix("ProjCnt: ").range(1..=12));
                     ui.add(egui::DragValue::new(&mut proj.speed).prefix("Spd: ").speed(10.0));
+                    ui.add(egui::DragValue::new(&mut proj.radius).prefix("Rad: ").speed(1.0));
+                    ui.add(egui::DragValue::new(&mut proj.lifetime).prefix("Life: ").speed(0.05));
                     ui.add(egui::DragValue::new(&mut proj.damage).prefix("Dmg: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut proj.knockback).prefix("KB: ").speed(5.0));
                     ui.add(egui::DragValue::new(&mut proj.core_speed).prefix("Core: ").speed(10.0));
+                    ui.checkbox(&mut proj.pierce_players, "PiercePl");
+                    ui.checkbox(&mut proj.pierce_core, "PierceCore");
+                    ui.add(egui::DragValue::new(&mut proj.curse_stacks_on_hit).prefix("CurseHit: ").range(0..=5));
+                    ui.add(egui::DragValue::new(&mut proj.ally_empower_on_pass).prefix("EmpPass: ").range(0..=3));
+                    ui.add(egui::DragValue::new(&mut proj.scale_radius_per_swarm).prefix("SwRad+: ").speed(1.0));
+                    ui.add(egui::DragValue::new(&mut proj.scale_dmg_pct_per_swarm).prefix("SwDmg%: ").speed(0.02));
+                    ui.checkbox(&mut proj.consume_all_swarm, "ClearSwarm");
                 });
             }
             if let Some(melee) = bp.melee.as_mut() {
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
+                    ui.add(egui::DragValue::new(&mut melee.swings).prefix("Swings: ").range(1..=6));
+                    ui.add(egui::DragValue::new(&mut melee.swing_interval).prefix("Int: ").speed(0.02));
                     ui.add(egui::DragValue::new(&mut melee.range).prefix("Rng: ").speed(4.0));
                     ui.add(egui::DragValue::new(&mut melee.half_width).prefix("HalfW: ").speed(2.0));
                     ui.add(egui::DragValue::new(&mut melee.damage).prefix("Dmg: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut melee.knockback).prefix("KB: ").speed(5.0));
                     ui.add(egui::DragValue::new(&mut melee.core_speed).prefix("Core: ").speed(10.0));
+                    ui.checkbox(&mut melee.is_radial, "Radial");
+                    ui.checkbox(&mut melee.is_beam, "Beam");
+                    ui.add(egui::DragValue::new(&mut melee.shrink_secs).prefix("Shrink: ").speed(0.1));
+                    ui.add(egui::DragValue::new(&mut melee.curse_stacks_on_hit).prefix("CurseHit: ").range(0..=5));
+                    ui.add(egui::DragValue::new(&mut melee.ally_empower_on_hit).prefix("EmpHit: ").range(0..=3));
+                    ui.add(egui::DragValue::new(&mut melee.stun_secs).prefix("Stun: ").speed(0.05));
+                    ui.add(
+                        egui::DragValue::new(&mut melee.windup_charge_max)
+                            .prefix("ChgMax: ")
+                            .speed(0.05),
+                    );
+                    ui.add(
+                        egui::DragValue::new(&mut melee.blood_rage_lifesteal_max)
+                            .prefix("BRHeal: ")
+                            .speed(0.05),
+                    );
+                    ui.add(
+                        egui::DragValue::new(&mut melee.blood_rage_kb_mult)
+                            .prefix("BRKb: ")
+                            .speed(0.05),
+                    );
+                    ui.add(
+                        egui::DragValue::new(&mut melee.edge_sweetspot_dmg_mult)
+                            .prefix("EdgeDmg: ")
+                            .speed(0.05),
+                    );
+                    ui.add(egui::DragValue::new(&mut melee.headhunter_range_per_ko).prefix("HHRng: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut melee.headhunter_windup_speed_per_ko).prefix("HHSpd: ").speed(0.02));
+                    ui.checkbox(&mut melee.pull_first_target, "PullFirst");
+                    ui.add(egui::DragValue::new(&mut melee.unbreakable_on_any_hit).prefix("UnbrkHit: ").range(0..=3));
+                    ui.add(egui::DragValue::new(&mut melee.close_sweetspot_dist).prefix("SweetD: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut melee.close_sweetspot_kb_mult).prefix("SweetKB: ").speed(0.05));
+                    ui.add(egui::DragValue::new(&mut melee.unbreakable_on_close_sweetspot).prefix("SweetUnbrk: ").range(0..=3));
                 });
             }
             if let Some(dash) = bp.dash.as_mut() {
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     ui.add(egui::DragValue::new(&mut dash.distance).prefix("Dist: ").speed(5.0));
                     ui.add(egui::DragValue::new(&mut dash.speed).prefix("Spd: ").speed(10.0));
                     ui.add(egui::DragValue::new(&mut dash.damage).prefix("Dmg: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut dash.knockback).prefix("KB: ").speed(5.0));
+                    ui.add(egui::DragValue::new(&mut dash.core_speed).prefix("Core: ").speed(10.0));
+                    ui.add(
+                        egui::DragValue::new(&mut dash.grapple_stun_secs)
+                            .prefix("Stun: ")
+                            .speed(0.1),
+                    );
+                    ui.add(
+                        egui::DragValue::new(&mut dash.pinball_max_bounces)
+                            .prefix("Bounces: ")
+                            .range(0..=6),
+                    );
+                    ui.checkbox(&mut dash.stop_on_first_hit, "StopHit");
+                    ui.checkbox(&mut dash.stop_core_dead, "StopCore");
+                    ui.checkbox(&mut dash.drag_targets, "Drag");
+                    ui.add(
+                        egui::DragValue::new(&mut dash.blood_rage_range_mult)
+                            .prefix("BRRng: ")
+                            .speed(0.05),
+                    );
+                    ui.add(
+                        egui::DragValue::new(&mut dash.headhunter_speed_per_ko)
+                            .prefix("HHSpd: ")
+                            .speed(10.0),
+                    );
+                });
+            }
+            if let Some(leap) = bp.leap.as_mut() {
+                ui.horizontal_wrapped(|ui| {
+                    ui.add(egui::DragValue::new(&mut leap.range).prefix("LeapRng: ").speed(5.0));
+                    ui.add(egui::DragValue::new(&mut leap.radius).prefix("AoER: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut leap.damage).prefix("Dmg: ").speed(2.0));
+                    ui.add(egui::DragValue::new(&mut leap.knockback).prefix("KB: ").speed(5.0));
+                    ui.add(egui::DragValue::new(&mut leap.core_speed).prefix("Core: ").speed(10.0));
+                    ui.add(egui::DragValue::new(&mut leap.stun_secs).prefix("Stun: ").speed(0.05));
+                    ui.add(
+                        egui::DragValue::new(&mut leap.tempo_per_hit)
+                            .prefix("TempoHit: ")
+                            .range(0..=3),
+                    );
                 });
             }
             if let Some(spawn) = bp.spawn.as_mut() {
@@ -1259,6 +1266,8 @@ pub(super) fn draw_effect_fields(ui: &mut egui::Ui, eff: &mut CardEffect, idx: u
                     ui.add(egui::DragValue::new(&mut spawn.range).prefix("Rng: ").speed(4.0));
                     ui.add(egui::DragValue::new(&mut spawn.radius).prefix("SpawnR: ").speed(2.0));
                     ui.add(egui::DragValue::new(&mut spawn.duration).prefix("Dur: ").speed(0.2));
+                    ui.checkbox(&mut spawn.bracket_fortress, "Bracket");
+                    ui.checkbox(&mut spawn.rock_hard, "RockHard");
                 });
             }
         }
