@@ -1,5 +1,7 @@
 # Omega Strikers · Club Manager
 
+For a new development session, use the [project handoff and restart prompt](START-HERE.md).
+
 A single-player coaching roguelite for Windows. Draft three strikers, build their personal decks and coach each point from the sideline. The first team to three goals wins a match. See the [build guide](docs/BUILDS.md) for opening picks and move combinations.
 
 The preview includes 21 draftable strikers, 63 build paths and four courts. All 21 use the supplied portrait and animation files. The full arena lineup is still in development.

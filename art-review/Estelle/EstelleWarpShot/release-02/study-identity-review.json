@@ -1,0 +1,38 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_gale",
+  "sha256": "b4afac68120546fd62b7f52f6c008e00f3e3e24bd543b71e3b184824a328e93c",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The screen-right face-framing lock vanishes behind the shoulder. Restore the distinct pale hooked return beside the cheek and over the collar.",
+    "Both rose motifs contract into small spirals. Carry angular, interlocking outer petals across the shoulder cloth.",
+    "The underbust fitting loses its separate lower spear point. Restore the layered setting around and below the dark inset.",
+    "The cyan glove stops abruptly at the palm heel. Continue the blue transition into the dark sleeve along the wrist."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept has roughly seven hair-inclusive head heights, a long waist and athletic thighs. In the goal the eye line is about one third of a head above the chin.",
+      "observed": "The study keeps that eye-to-chin interval, tapered jaw and tall neck. The narrow waist, nearer thigh and projected arm register with the window and wide stance. The compact projected shoulder span follows the forward cast."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "Concept and ensemble show a distinct second curl crossing the near shoulder. In the goal it hooks up beside the cheek guard. Large angular petals spread from the rose center down and across the white mantle.",
+      "observed": "The main blue forelock crosses the face, but the opposite light strand runs behind the screen-right rose and ends there. Both shoulder centers read as tight round coils above stacked curved folds. The missing outer petal network is clearest on the matched near shoulder. Plum returns, dark suit, white thigh inserts and single slash on her right thigh agree."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The goal and concept set a dark chest inset inside an upper chevron and a distinct lower metal cradle ending in a long point. The bright fingers fade through blue over the heel of the hand into the sleeve.",
+      "observed": "The underbust ornament is a single shallow hollow diamond with no projecting lower fin. Four cyan rings sit on the correct two waist rows. The left palm and thumb agree with the labeled palmar view on slide 29, but a sharp border across the heel separates the entire bright hand from a dark forearm. At 88 pixels it reads like a separate cyan piece. The pearl and mole remain distinct from the high cheek guard at full size."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal combines narrowed violet-blue eyes and a small asymmetric smile. The running portrait directs her gaze down the lane ahead of her movement.",
+      "observed": "Both irises shift toward screen right under angled upper lids. The raised mouth corner and relaxed jaw give a knowing, controlled release. At 224 pixels the gaze and separated casting fingers work together. At 88 the paired gesture and turn still carry the direction."
+    }
+  }
+}

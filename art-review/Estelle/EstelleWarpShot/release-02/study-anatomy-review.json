@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "figure_gale",
+  "sha256": "b4afac68120546fd62b7f52f6c008e00f3e3e24bd543b71e3b184824a328e93c",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The standing concept places the pelvis between the planted boots. In construction.png the left foot advances toward the viewer, with contact hatching at both heels and both forefeet.",
+      "observed": "The weight line from the neck through the waist stays inside the stance, closer to the forward left support. The left hip sits over the more flexed near leg. The painted waist and thigh roots retain this lateral offset at both card sizes. Foot contact is established in the wide drawing and falls outside the painted crop."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept shows a long neck above a tapered rib cage. The running illustration shows how the neck seats behind the jaw inside the collar. The ensemble and goal art show the chest turning relative to the hip line.",
+      "observed": "The upright jaw centers over the collar opening. The sternum turns toward screen left of the waist center, with more flank visible on screen right. The nearer left shoulder comes forward over that side of the chest. The small head turn and both pupils carry attention back toward the paired cast. The collar, chest and waist remain connected at 224 and 88 pixels."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The goal arm projects across the chest with the forearm overlapping the upper sleeve. In window.png the reach comes toward us, with a shallow dip from the left shoulder to the elbow and a rise from there to the wrist. The concept and running view locate the sleeve markings above the bent elbow.",
+      "observed": "The left sleeve emerges inside the white shoulder opening. The rounded forearm overlaps the dark chevrons, with the underside of the elbow below both the shoulder center and the wrist. The narrower wrist continues the rising axis. The dark sleeve recess and lighter forearm separate the two lengths even in reduction. On screen left the right upper arm drops behind the chest, bends below the bands and exits through straight forearm between about y=915 and 1065. Its continuation in the wide drawing clears the hip."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Clunie, Hands Palmar View, slide 29, https://www.dclunie.com/papers/SIIM2017_Clunie_DICOMMultipleClinicalSpecialties.pdf#page=29. The left palm has the thumb on the viewer's left with fingers upright. The goal shows the paired gesture from the opposite surface. The model gives the oblique palm and staggered folded digits for this view.",
+      "observed": "Rotating the left palm clockwise into the shot puts the broad thumb base at upper left. The thumb bends inward above the palm, clear of the curled fingers. Index and middle extend up-right to separate tips near (869,329) and (892,366). The ring finger turns back over the palm to (750,474), the shorter little finger below it to (763,510). Both have distinct knuckle turns and terminal pads. The paired tips and lower folded group remain separate at 224 and 88 pixels. In the wide drawing the free right wrist extends down-left into a palm with thumb on the screen-left edge, four separated relaxed fingers and the middle reaching lowest. That hand is beyond the study edge."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The concept shows the high outer hip and narrowing thighs. The wide drawing places the nearer left knee lower and the right knee farther out to screen left. The nested window cuts both legs above their knee centers.",
+      "observed": "The broad left thigh overlaps the inner edge of the receding right thigh from the groin down. Their contours separate below the overlap and exit the bottom in two distinct runs at both reductions. Continuing those axes in the wide view leads to the near knee in front of the left ankle and the far knee above the outward-turned right boot. Both kneecaps face along their respective foot directions."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The wide construction places the viewer on the left-arm side. The nested view retains the head, casting chain and proximal thighs. The goal illustrates a longer lateral reach, while the ensemble shows the near shoulder overlapping the torso in depth.",
+      "observed": "The large screen-right shoulder, overlapping forearm and broader near thigh agree on which side advances. From the shoulder near (460,505) through the elbow around (610,535) to the wrist near (740,460), both projected arm segments are about 150 pixels, each roughly half the corresponding free-arm span in the wide drawing. The successive overlaps explain the shortening. The hand clears the face and right edge at both card sizes. Chin, elbow, hip junction and limb exits register with the supplied window."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_gale",
+  "sha256": "b4afac68120546fd62b7f52f6c008e00f3e3e24bd543b71e3b184824a328e93c",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The paired fingertips lose emphasis against the bright roses and near thigh. Carry their light through the palm into the sleeve and quiet the competing highlights.",
+    "The lower lids, face curl and waist fittings keep hard edges through the light. Taper those edges and let neighboring colors meet directly.",
+    "Both roses repeat the same tight white spiral and stepped highlights. Vary the petal planes with the shoulder turn and merge their shadows into the fabric."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 7,
+      "reference": "In the goal painting, pale blue hair and the pearl mantle form broad connected lights above a dark sweep of arm and torso. The eye and luminous hand interrupt those masses. The ensemble preserves this broad grouping even on the small figure.",
+      "observed": "The whole study looks like a different painter's finish. The smile and rightward release read, but bands of dark and light subdivide the hair, two bright rosettes flank the face and outlined hardware continues down the trunk. At 224 pixels the fingers separate. At 88 the cyan gesture survives, while the near thigh becomes the largest isolated light."
+    },
+    "edges": {
+      "score": 7,
+      "reference": "At equal eye spacing the goal's upper lash dominates. The lower edge fades near the inner corner and breaks into a small outer flick. Running also leaves much of the lower lid open. The forelock turns through neighboring blues with dark accents at overlaps.",
+      "observed": "The upper lashes lead and the mole, pearl and cheek guard separate well. Both lower lids have long dark wedges, especially under the screen-left eye. A narrow dark border follows the lit curl across the cheek and down past the shoulder. The repeated dark undersides of the waist chevrons give secondary trim similar insistence."
+    },
+    "values": {
+      "score": 7,
+      "reference": "The goal glove carries a broad bright plane from the fingers over the knuckles, then falls through blue into the sleeve. The concept also links the fingers to the arm with light. Most waist metal stays close in value to the suit except for brief glints.",
+      "observed": "Bright cyan ends in separate patches on the fingertips. A dark arc around the heel of the palm cuts the light off at the wrist. Both rows of silver waist trim stay conspicuous across the lit flank. The wide white thigh highlight and sharp white petal arcs compete with the narrow release."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal pairs warm peach skin, violet and cyan eyes, cool lavender cloth and a plum lining with airy sky blue across most of the upper hair. Indigo gathers deep under the locks. The concept and ensemble also keep the upper hair light.",
+      "observed": "The iris colors, nose light, cool fabric and plum returns are convincing. The hair behind the screen-left temple and flowing out of frame shifts quickly into dense violet blue, leaving icy cyan in narrow strips. A broad russet shadow around that eye darkens the face beside this already dark mass."
+    },
+    "brushwork": {
+      "score": 6,
+      "reference": "At matched shoulder width the goal rose has uneven, interrupted petal ridges. Broad translucent strokes follow the fabric into the trailing fold. Hair strokes overlap in changing widths, and small abrupt reflections pick out turns in the metal.",
+      "observed": "The two rose centers look coiled, with smooth nested white crescents and pointed gray wedges beneath. The mantle behind the casting arm changes to a smooth gradient with one long blade-shaped fold. Parallel polished bands on the crown and repeated narrow glints along the waist give hair, cloth and metal too similar a finish."
+    }
+  }
+}
