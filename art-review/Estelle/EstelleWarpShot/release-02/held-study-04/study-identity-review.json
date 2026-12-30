@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_opal",
+  "sha256": "dc1884683f56abcfcca2087f1c0da483e898a908109e6bef92220130a99e6619",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The crown sits too low above the central hairline. The broad wave over Estelle's right temple has narrowed to a single ribbon. Both ears and the full far eye now dominate the front view.",
+    "The white shoulder roses read as small spiral bosses with separate nested stripes. Carry the angular, overlapping petals across each shoulder and into the drape.",
+    "The upper arm bands, collar and waist trim have become thick raised bars. Restore the fine connected seams, tapered junctions and pointed lower setting of the chest diamond.",
+    "Both pearl studs are oversized against the face. The bright fingers stop at an abrupt dark division across the heel of the casting hand."
+  ],
+  "uncertainties": [
+    "The blue lock beside her anatomical left ear disappears behind the near rose. I cannot trace its curled end below or across the shoulder as in the concept, goal and ensemble."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 7,
+      "reference": "In estelle_goal.jpg the crown rises about 240 px above the central hairline over a hairline-to-chin distance of 335 px. The concept gives roughly 105 over 155. In ensemble.png a broad side wave and a thinner crossing strand frame the face.",
+      "observed": "The long torso, tapered waist, nearer thigh and foreshortened casting arm retain the window and wide construction. The crown rises only about 115 px over a 230 px face. At matched eye spacing the curled forelock leaves both eyes fully exposed. The lower crest and exposed temples change the silhouette even at 224 px."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept and running.png show large broken outlines of rose petals spreading over the shoulder. In the goal the petals open into the long white fold over a plum reverse. The concept shows the diagonal inset on her right thigh alone.",
+      "observed": "Navy suit, white hip panels, right thigh inset on screen left, dark leg chevrons and plum cape returns are correctly placed. On both shoulders the white lines coil tightly around a round center, then form discrete stacked V bands. At 224 px these look like striped caps and at 88 px the near rose reads as a bright circular spot."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "At equal fitting widths the goal shows slim upper arm latticework, thin waist lines and a distinct descending spur under the dark chest diamond. Four pointed cyan rings sit along the seams. The goal pearl is about one fifth of the visible eye width. Cyan fingers blend through blue into the forearm.",
+      "observed": "The high cheek guards, two collar pins, four cyan fasteners and prop-free left palm are present. The studs span closer to a quarter to a third of an eye. Heavy nested bars fill the collar, arm and waist. The chest setting ends in a short blunt V. At the wrist a dark curved edge separates the bright palm from the sleeve. The thumb sits on the correct side of the paired fingers."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and running profile show a veteran tracking play with winged lashes, the mole under her left eye and a small lift at the lip corner. The assigned release calls for a level chin and attention already on the opening to screen right.",
+      "observed": "The two irises shift right together, the chin stays level and the closed smile lifts slightly toward the cast. The mole on screen right remains distinct from the guard and pearl. The left index and middle fingers lead while the other arm drops away. At 224 px the gaze and smile hold. At 88 px the rightward release reads through the eye line and finger silhouette."
+    }
+  }
+}

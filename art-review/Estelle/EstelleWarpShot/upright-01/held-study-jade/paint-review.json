@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "warp_paint_jade",
+  "sha256": "f1c78aa607f597eaf7d2445df61f12821bfd0e604a050c510eb3e2db7503bab2",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Face and fringe. Keep the fine, hard lash tips. Break the dark lower contour of the forehead curl into blue reflected light, taper the cast shadow into the cheek and soften the brow's lower plane. Let some of the lid and iris edges merge under the lashes. The cutout brow, bright iris bands and continuous shadow around the curl compete with the eye.",
+    "Hair streaming left. Join the middle and lower locks into broader blue masses. Vary the width and softness of the light crossing them, losing some of the internal divisions. The repeated four-point cyan flashes and sharply hooked slivers currently describe each strand separately.",
+    "Both shoulder roses. Replace the concentric lavender steps with a few large planes turning around the shoulder. Carry a bright, irregular white line around selected petal lips, then feather and lose it down the folds into the cape. At card size the white design disappears into two pale disks.",
+    "Both gloves, especially the release hand. Carry luminous turquoise farther back over the paired fingers and around the bent tips, blend the blue through the back of the hand into the wrist and lose several interior knuckle edges. Keep the finger silhouettes precise. At present the wrist transition is a pointed blue patch and each joint is a separate chip of color.",
+    "Hips through boots. Reduce the matching diffuse white pools on the thighs. Paint the contact shadow along the pelvic armor, then carry the light across the white panels in broad angled strokes. Extend the cooler, more neutral satin reflections down the shins, breaking them at the ankle fittings. Reserve the sharpest value jumps for the raised knee rims. The dark inserts, thin calf streaks and bright smooth toe gradients currently dominate those material changes."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "The goal art combines a sharply drawn gaze and silhouette with quiet connected shapes across hair, forearm and drape. The concept carries that hierarchy through the full length of the legs. In ensemble, the eye line and illuminated sweep of hair still read on a tiny figure.",
+      "observed": "I would not attribute these paintings to the same illustrator. The study alternates tight angular inlays across hair, roses and hands with diffuse polished shading across the legs. At 180 by 270 the face and pointing silhouette survive, but the roses flatten, the release fingers lose luminosity and the white thighs draw the eye down."
+    },
+    "edges": {
+      "score": 6,
+      "reference": "At matched eye spacing in the goal portrait, the lower brow turns through a soft shadow, the upper lash stays crisp, and a slim curl edge comes and goes over the temple. In running the hairline dissolves into fine, warm-lit strokes.",
+      "observed": "The study has a crisp lash, but similarly definite borders on the brow, iris crescents, forehead curl and shadow beside the cheek. At matched glove width, the dark seam around the thumb and the blue joint boundaries stay insistent all the way across the palm."
+    },
+    "values": {
+      "score": 6,
+      "reference": "The goal shoulder has a bright petal network over broad, gently shaded lavender. In the concept the hip cloth is largely one light value, with shadow gathered at the pelvic seam and a long narrow highlight traversing each shin.",
+      "observed": "The lightest shoulder accents are broken into small triangles barely separated from their ground. Both thighs have large near-white central spots with smoky surrounds. The calf reflections fall away well above the ankles, leaving the boots dark until a sudden jump at the cyan trim."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal art sets saturated cyan finger pads against a blue-violet wrist, with a broad intermediate turquoise zone. The concept's lower suit moves toward charcoal and cool steel. The white roses retain distinct white light even in running's blue shadow.",
+      "observed": "The peach, violet, periwinkle and magenta families are close. Strong cyan is confined mostly to the very ends of the casting pair. The remaining hand is predominantly royal blue. Violet persists through the dark calf planes, and the roses have little separation between lilac and light."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At equal shoulder widths the goal rose has irregular white strokes that widen, drag and fade into translucent folds. The goal glove has soft overlapping marks bridging the knuckles. Broad hair strokes share light across adjoining locks.",
+      "observed": "Nested sharp wedges circle both roses, with a small star on the outer edge of the extended shoulder. Similar wedges describe the fingers, while repeated pinched cyan stars punctuate the swept hair. On the legs, soft oval shading ends in isolated line accents. The variation follows a pattern of shapes more than the changing surface of each material."
+    }
+  }
+}

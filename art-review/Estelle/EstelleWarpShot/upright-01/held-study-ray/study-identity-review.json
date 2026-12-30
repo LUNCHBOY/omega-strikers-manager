@@ -1,0 +1,41 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "warp_identity_ray",
+  "sha256": "ffa04d4cf33f95d167ed8ef44809c7bfbea2f5a5c5bba10cef286c95bd88b2f5",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At the visible right ear (screen left, x640-705, y470-550) the long blue curl cuts through the cheek piece. A black sliver by the pearl and a dark triangle by the jaw are all that describe its upper turn. Route the curl clear of the fitting, exposing the continuous rounded sweep from the high collar onto the cheek. Keep the pearl and the opposite cheek mole separate.",
+    "Across the shoulders and down screen left, the white mantle shrinks abruptly into two narrow, nearly parallel strips. At hip level the white edging takes up much of their width. The concept and goal show broad, tapering cape panels with substantial plum undersides. Carry the cloth width from the roses into the turn behind the arms, show the angled lining seams and delay the taper. Retain the leftward motion and the gap around the free hand.",
+    "On the casting glove (x1550-1700, y625-735) the thumb reads as a cyan spot inside the palm. The two curled tips terminate in a hook and a round bulb. Recover a continuous thumb from its base, separate the two bent finger ends with distinct folds and taper the glove tips as in the goal. Keep the extended pair and current aim.",
+    "At both knees, especially screen right, the upper chevron has an extra nested point and the center plate reads as a flat pale cap over a black shield. Restore the continuous angled metal face, small side cuts, violet inset and single wrapping upper rim from the concept and goal. Carry that angular construction into the boots. The screen-right toe in particular needs the deeper pointed blue V and narrower dark center shown front-on in the concept.",
+    "At matched eye spacing the near upper lash cuts across most of the colored iris, turning the gaze into two narrow pale slashes at reduced size. Open the near lid enough to see the violet-to-cyan iris turn toward the target, taper the lower outer lash and preserve the small lifted mouth. Use the goal for the eye aperture and running.png for the focus."
+  ],
+  "uncertainties": [
+    "The far cheek edge is obscured by the turn of the head and hair. The painting does not establish how the high collar returns there. Verify the exposed edge against the concept without adding another visible pearl or moving the mole."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "In estelle_concept.jpg the head including hair is roughly 260 px in an approximately 1790 px standing figure. The crotch to sole distance is about 55 percent of that height. The ensemble retains the high crown, mature angular jaw, tapered waist and long limbs.",
+      "observed": "The study measures roughly 368 px from crown to chin and 2530 px from crown to soles. The crotch to sole share is also about 55 percent. The relaxed hand reaches the upper thigh, the knee plates sit over the constructed knees and both feet meet the intended floor. The adult silhouette, rightward reach and trailing hair hold at 172 by 258 and 112 by 168."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept shows tall rose shoulders flowing into broad, purple-lined tails with angled inset seams. The goal shows the white edge rolling over that lining, a rounded cheek guard, one pearl at the exposed ear and the mole under Estelle's own left eye. The ensemble preserves a substantial light shoulder mass even at small scale.",
+      "observed": "The mole on screen right, pearl on screen left, forelock side, twin roses, throat studs and V, bust seams, sternum diamond, two pairs of cyan waist rings, hip borders and diagonal slash on her right thigh are present. The curl interrupts the cheek guard. The shoulder fabric contracts into ribbon-like tails and loses the lining seams. At 112 px wide they read as two cords beside the free arm."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The goal's unarmed left glove has two long fingers, a distinct opposing thumb, two bent digits with separate planes and a blue transition into the sleeve. The concept and goal show inset, faceted knee guards with one raised metal rim. The concept's boots have outside blue rails, paired instep tabs and sharply pointed blue toe bands.",
+      "observed": "Correct casting side, no prop, dark sleeves with angular bands, cyan fingers on both hands, five readable digits on the relaxed hand. At matched hand widths the casting thumb ends in an isolated patch and the curled tips merge into a hooked silhouette. The knee housings add nested peaks and largely lose the purple side inserts. The boot rails and tabs survive but the frontal toe is broad and shallow. At 112 px wide the cyan release is clear but its individual digits collapse."
+    },
+    "expression": {
+      "score": 8,
+      "reference": "In the goal and running art Estelle tracks the opening with a visible colored iris under a strong swept lash, raised brow and slight knowing smile. The acting notes call for a former champion enjoying the successful shot, shoulders loose and chin level.",
+      "observed": "The head, eyes and anatomical left arm aim screen right. The small asymmetric smile, level chin, lowered free arm and hair still moving left fit the landing. The near lash and broad black outer corner compress the iris into a thin streak. At matched eye spacing the expression is more of a squint than the goal's alert look. At small scale the gesture carries most of the direction."
+    }
+  }
+}

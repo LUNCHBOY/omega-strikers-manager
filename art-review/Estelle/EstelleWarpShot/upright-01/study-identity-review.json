@@ -1,0 +1,39 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "warp_identity_pine",
+  "sha256": "724cb403e05978c505deade3bf265640e1911856892fec8ff86ed89682b04b83",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Both shoulders, especially the casting side at x930 y640, read as low oval pads. Restore the high cupped white mantle with an outward-facing rose, tightly nested angular petals and a lower point folding into the cape. Keep the arm position. In the goal even the raised arm carries a substantial rose and a broad white fold.",
+    "The white cape facings disappear high behind the free arm. At x15–310 below y1100 the two long tails read as solid purple streamers. The goal carries a broad white returning edge all the way into the flying point. Show how the facing turns around the trailing fabric, taper it into the visible tip and preserve the magenta lining.",
+    "Both knee frames at y1650–1960 have extra high outer spikes and broad shield fronts. Restore the low wraparound outer bands, visible violet side recesses and inset, narrow, split-plane knee plates of the concept. Keep the separate dark sides and light central ridge visible at card size.",
+    "At y2390 both shins terminate in a horizontal color break. Continue the calf planes down the boot between the angular ankle fittings. On the front-facing foot at x940 narrow the flared toe and carry the concept's cyan light to the center point of the blue V. The blue side fins belong outside each ankle.",
+    "At equal standing height the free forearm and glove taper to an unusually thin strip while the lower legs and front boot have gained width. Recover the fuller wrist and palm silhouette and the finer lower-leg taper of the concept without moving the approved joints."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 8,
+      "reference": "In estelle_concept.jpg the crown-to-chin span is about 260 of 1790 px. The crotch is 45% down the standing figure and the knees about 65%. The relaxed wrist has comparable width to the slim ankle shaft. The front toe spans about 100 px.",
+      "observed": "The 367 px head over 2530 px and both leg landmarks match. She reads as an adult. The free wrist at y1330 is about 74 px across against a roughly 130 px ankle. The front toe spans about 160 px against an expected 141 at this height. At small scale the hanging hand looks slight against the heavier boots."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept shows a tall cheek collar, two collar studs, silver chest seams, a central diamond, four blue-ringed fittings on paired angled seams and a diagonal black dart only on her right white thigh. Goal and running show white rose shoulders continuing into folded cloth. The goal shows white outer fabric turning around the purple lining.",
+      "observed": "The collar, studs, chest, waist fittings, hip trim, thigh dart on screen left and dark chevron panels are present. Both roses flatten into broad spiral highlights and the lower fold is particularly short over her left arm. Both trailing lengths lose the white return. Hair and tails stream screen left, but the mantle loses its recognizable silhouette at card size."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The goal shows a bare spell gesture with paired glowing glove tips and faceted knee armor. The concept has low lateral knee bands, inset side joints, continuous shin planes, blue outer ankle fins, paired instep tabs and cyan-centered pointed toes.",
+      "observed": "Her anatomical left index and middle cast screen right without a prop. The relaxed glove fades to cyan at its tips. Outer fins and instep tabs are correctly sided. Both knee guards instead rise into secondary peaks over broad dark shields. The boot shafts break across the front and the toe centers remain largely blue."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal places a single beauty mark below her left eye, a pearl stud, sharply winged violet lids, luminous irises, a sweeping lock over her right eye and a restrained uneven smile. Running directs the eye decisively along the lane. Ensemble retains the low lids and swept forelock at reduced scale.",
+      "observed": "The mark remains below the screen-right eye despite the reversal of gaze. The pearl shows on the exposed right ear. Her right forelock sweeps under the nearer eye. Both irises favor screen right and the lifted far mouth corner gives the slight knowing smile. The mature, intent expression survives the matched face comparison and the head direction remains clear on the small card."
+    }
+  }
+}

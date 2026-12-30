@@ -1,0 +1,51 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "release_anatomy",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "fef05f88236a0cb919b780a276ac94086100a6d57eb8561edf49e5b4d4534c8a",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Alignment of the dressed portrait with the approved contour study. All measurements are in the 1024 by 1536 portrait. Knees, feet and free hand are evaluated through the approved full construction outside the model crop.",
+  "sources": {
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Approved full stance and crop, NFAA alignment, Functional Reach starting position.",
+      "observed": "The planted stance is carried into the portrait by the offset waist and the weight-bearing near thigh. The hip split remains near (338,1184). The drape behind the waist leaves the load-bearing contours identifiable. The lower-leg contacts remain outside the dressed crop."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74. Estelle concept and approved portrait.",
+      "observed": "The suit follows the contour through the ribs into the waist. At y=805 the right flank is x=533 against 532 in the construction. At y=860 the body spans x=279 to 528 against 279 to 527. The chest turns above the pelvis. The collar carries the neck to the same jaw and the eyes turn toward the lane."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Estelle goal and approved portrait elbow turns.",
+      "observed": "The near rose sits over the shoulder, with the patterned upper sleeve visible between the falling lock and the foreground forearm. The overlap starts around x=571 at y=530 against x=570 in the study. The low elbow turn remains distinct from the chevron. The free elbow exits the ribs below the cape and the forearm follows the approved left-edge crossing."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184. Estelle goal and approved hand construction.",
+      "observed": "The glove preserves the high left thumb base and inward bend, thenar curve and two offset aiming fingers. The ring fingertip returns over the palm and the little fingertip forms the lower edge. The transverse marks stay inside each digit. All five remain legible without relying on light or color. The opposite hand stays outside the card."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "TACO II p. 216 and the approved full leg chains and thigh overlap.",
+      "observed": "Both hip panels wrap the thigh origins. At y=1075 the dressed outside edges are x=185 and 612 against 184 and 611. At y=1180 they coincide at 139 and 621. The near leg remains in front and the four thigh exits at y=1530 lie within a pixel of the approved positions."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II pp. 82 and 216. Approved window and fitted model.",
+      "observed": "The hair crest leaves room at the top while the jaw, sightline, wrist and casting tips retain the camera placement. The far sleeve crosses the left edge clear of the elbow. The cape stays behind the action and leaves the intended crystal space on screen right open."
+    }
+  }
+}

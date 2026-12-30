@@ -12,6 +12,7 @@ name = "bake_pixel_assets"
 path = "src/bin/bake_pixel_assets/main.rs"
 
 [dependencies]
+serde = { workspace = true }
 os_core = { path = "../os_core" }
 bevy = { workspace = true }
 glam = { workspace = true }

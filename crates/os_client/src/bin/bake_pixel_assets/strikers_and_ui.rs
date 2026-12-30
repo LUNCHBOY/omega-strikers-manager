@@ -278,6 +278,12 @@ pub(super) fn synthesize_frame(poses: &PoseSet, spec: StrikerSpec, row: u32, col
 }
 
 pub(super) fn build_striker_sheet(raw_dir: &Path, out_dir: &Path, spec: StrikerSpec) {
+    // This legacy fallback only produces the six base rows. Never replace
+    // an authored atlas containing the four additional ability rows.
+    let out_path = out_dir.join("sprites").join(format!("{}_sheet.png", spec.key));
+    if out_path.exists() {
+        return;
+    }
     let fallback_base = open_raw_image(raw_dir, &format!("{}_sprite_raw", spec.key))
         .and_then(|dyn_img| {
             let mut rgba = dyn_img.to_rgba8();
@@ -329,7 +335,6 @@ pub(super) fn build_striker_sheet(raw_dir: &Path, out_dir: &Path, spec: StrikerS
             image::imageops::overlay(&mut sheet, &frame, (col * 128) as i64, (row * 128) as i64);
         }
     }
-    let out_path = out_dir.join("sprites").join(format!("{}_sheet.png", spec.key));
     sheet.save(&out_path).expect("save striker sheet");
 }
 
@@ -403,6 +408,10 @@ pub(super) fn downsample_square_area(src: &RgbaImage, size: u32) -> RgbaImage {
 }
 
 pub(super) fn build_portrait(raw_dir: &Path, out_dir: &Path, spec: StrikerSpec) {
+    let out_path = out_dir.join("portraits").join(format!("{}.png", spec.key));
+    if out_path.exists() {
+        return;
+    }
     let size = 128_u32;
     let mut out = if let Some(dyn_img) = open_raw_image(raw_dir, &format!("{}_portrait_raw", spec.key))
     {
@@ -433,7 +442,6 @@ pub(super) fn build_portrait(raw_dir: &Path, out_dir: &Path, spec: StrikerSpec) 
         }
     }
 
-    let out_path = out_dir.join("portraits").join(format!("{}.png", spec.key));
     out.save(&out_path).expect("save portrait");
 }
 
@@ -756,6 +764,10 @@ pub(super) fn extract_cell_emblem(sheet: &RgbaImage, col: u32, row: u32, out_pat
 pub(super) fn bake_anime_portraits_hd(portraits_dir: &Path) {
     let refs_dir = Path::new(REFS_DIR);
     for spec in STRIKERS {
+        let out_path = portraits_dir.join(format!("{}.png", spec.key));
+        if out_path.exists() {
+            continue;
+        }
         let src_path = refs_dir.join(format!("{}_ref.png", spec.key));
         let dyn_img = image::ImageReader::open(&src_path)
             .unwrap_or_else(|e| panic!("failed to open {:?}: {}", src_path, e))
@@ -854,7 +866,7 @@ pub(super) fn bake_anime_portraits_hd(portraits_dir: &Path) {
                 out.put_pixel(x, y, blend_over(bg, *hero_fg.get_pixel(x, y)));
             }
         }
-        out.save(portraits_dir.join(format!("{}.png", spec.key)))
+        out.save(out_path)
             .expect("save hd portrait");
     }
 }

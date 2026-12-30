@@ -1,0 +1,49 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "estelle_anatomy",
+  "sha256": "c2e33dae59b6846647b1b890ad86136a831c4d93db2802c079bb2e63eac4a400",
+  "previous": "cfb714190aba0808e1a853a8730b14f7bff2f0f4ebd0b2d701052b0583985220",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "On screen left the visible knee plate face centers around (250,907), on the inner side of the joint. The right patella projects around (211,911), on the outer side. Align the plate's front plane with the outward knee and toe, wrapping the trim around it. Recenter the other knee face around (445,910) and keep the leg contours consistent with that turn.",
+    "The free right arm loses its elbow in the hair and cape outlines. Restore an outside elbow turn near (187,516), a modest fold near (196,527) and a forearm that broadens below the joint before tapering toward the wrist. Keep the cape edges separate from that contour."
+  ],
+  "uncertainties": [
+    "The free sleeve has several competing lines around y=500 to 570. I cannot identify the elbow's hinge or follow an unambiguous contour across the fabric overlap."
+  ],
+  "scope": "Hold this costume drawing before color. Reassess the corrected model against the approved construction.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Approved construction.png standing base and figure.json heel, ball and toe anchors.",
+      "observed": "The feet still form a broad base, the screen-right boot lower and more frontal, the screen-left boot turning outward with a short heel block, arch and long forefoot. The two soles reach approximately y=1351 and y=1344. The hips remain over this interval. Both feet read as bearing weight."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Approved construction.png head, rib cage and pelvis, figure.json chin and hip projections, Estelle concept collar.",
+      "observed": "The jaw clears the near rose. The high collar brackets the neck without displacing the head. The torso fasteners carry a slight leftward shift through the narrowed waist and the bodice rejoins the thigh split around (350,657), close to the construction at (350,650). The pelvis can receive both upper legs. The chest seam and face orientation support the intended turn."
+    },
+    "arms": {
+      "score": 7,
+      "reference": "Approved construction.png elbow contours, figure.json right shoulder (259,348), elbow (191,522), wrist (155,674) and left elbow (633,349).",
+      "observed": "The raised left arm still extends beneath the rose and has a shallow change in contour above and below its elbow before tapering into the hand. On the other side the arm runs through several long curves parallel to the cape and hair. No reliable inner fold or outer elbow turn isolates the elbow at y=522. One edge meets a trailing contour around (145,570). The surviving wrist and hand do not establish which upper contour supplies them. The free arm needs its own uninterrupted silhouette through the elbow."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Approved hand contours and figure.json fingertip projections, checked against the paired release in estelle_goal.jpg.",
+      "observed": "Both hands retain five identifiable tips. The left index and middle reach screen right with the index above, the near thumb rounds over the palm, the ring curls near (841,362) and the little finger continues behind toward (830,373). On the free hand the shorter foreground thumb stops near y=737. Four staggered fingers continue to y=790, with clear air between the hand and thigh."
+    },
+    "legs": {
+      "score": 6,
+      "reference": "Construction.png knee fronts and shins, figure.json right knee (229,914), right patella (211,911), left knee (443,912), left patella (445,910).",
+      "observed": "Both central plate shapes turn toward the gap between the knees. The screen-left plate encloses its principal facet between x=232 and 268 at y=910, centered about 39 pixels inward of the approved kneecap and even on the opposite side of the knee center. The foot still points outward, so the viewer reads a twist in the shin. The screen-right facet centers about x=430 over a frontal foot. Preserve the existing toe directions and turn the front facets with the actual knee fronts."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Approved figure camera and the full 1024 by 1536 construction silhouette.",
+      "observed": "The source retains the crown, both hands, both shoes and the long horizontal reach. The rightward fingertips approach x=887, close to the intended release hand. The nearer boot remains lower. The perspective and framing explain the difference in apparent boot lengths. They do not explain the reversed knee facing or the missing elbow contour."
+    }
+  }
+}

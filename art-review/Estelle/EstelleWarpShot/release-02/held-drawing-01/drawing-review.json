@@ -1,0 +1,61 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "release_anatomy",
+  "previous": "a8700b449a31b80f92e52f3b1bc5f3735d4846bfac69cf07d4b83f5c6ef29734",
+  "sha256": "374c8f7bc371e46a916866febfe0971e65309ac1de865ae7be0a2bb6159dd548",
+  "window_sha256": "05a13b1d59198cede8d0f3e8d92652f182081b27f970ecef04dd72b771d3287c",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At card (760,408), full (1240,588), a transverse line at the base of the pointing index crosses its outside edge and projects into the open gap toward the thumb. Inset that crease within the finger. At card (724,500) two nearly coincident strokes fork on the lower wrist. Resolve the palm overlap into one deliberate edge."
+  ],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Functional Reach upright photo and NFAA stance. Full construction.",
+      "observed": "The two heels sit behind the broad forefeet on a common receding floor. The trunk settles inside their span, slightly onto the nearer side. Both knees stay soft."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74 and II p. 82. Estelle concept.",
+      "observed": "The neck opens into the clavicles and the near shoulder clears the jaw. The sternum and navel run toward the receding side while the near hip carries the thickest part of the thigh. Both views sustain the turn."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131 and Estelle goal. Both views.",
+      "observed": "The near upper arm descends from a clear socket. The rising forearm overlaps it at a distinct low elbow. The far arm emerges behind the ribs, bends toward screen left and meets a relaxed hand outside the waist in the wide view."
+    },
+    "hands": {
+      "score": 8,
+      "reference": "TACO I p. 184. Estelle goal. Both views and approved left hand projection.",
+      "observed": "Five digits on each hand. The near thumb is on the high side, the extended pair separates, and both short fingers return with the ring in front. A crease exits the index into the gap by the thumb and the lower palm has a doubled fork at the wrist. Both defects persist in the portrait. Keep the thumb web open and trim the two marks."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "TACO II pp. 166 and 170. Full figure and Estelle concept.",
+      "observed": "The near thigh crosses the far thigh high up. Each kneecap leads the joint toward its own toes, with the opposing indentation and calf behind it. The offset ankles and instep curves explain the two shoe directions."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Full 1792 by 3020 construction and nested 1024 by 1536 portrait.",
+      "observed": "The card keeps both elbow turns, all casting digits and the head. The left edge crosses the free forearm between joints. The change in scale from the receding boot to the foreground glove is coherent. The two files differ slightly at antialiased edges without a visible pose shift."
+    }
+  }
+}

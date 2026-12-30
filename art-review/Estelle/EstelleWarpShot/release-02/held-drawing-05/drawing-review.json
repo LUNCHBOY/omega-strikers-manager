@@ -1,0 +1,62 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "release_anatomy",
+  "previous": "90534bd36153e155d786478dfcfa577bd27ddf4047a85e86e36985b1237f1a96",
+  "sha256": "87b9c93e4ee64730326dfe5716c551ee5bc681c31a8fdb3566ad7115e19d0cb1",
+  "window_sha256": "a2073cb151cf2a2622e9f93def6228a2f814e754555c6c31b71491fd91e26fc1",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The casting little fingertip is drawn entirely inside a second lower rim. At card x=780 (full x=1260), the approved palm ends at y=504 and forearm at 501. The fingertip projects out to 519, so it must form the lower silhouette there. The ink closes the finger around y=508 and adds a rim below it at y=518. Carry the fingertip into the outside contour and meet the returning palm where it genuinely emerges. At x=800 the outside arc also dips to y=519 beyond both the palm (506) and finger (509)."
+  ],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "scope": "Unpainted full figure and card-window anatomy, assessed against the submitted spatial figure.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA stance and Functional Reach upright photograph. Full floor view.",
+      "observed": "The heel and ball contact strokes sit beneath each sole on one receding plane. The receiving hip drops into the flexed near knee, with the other foot supporting the far side."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept.",
+      "observed": "The belt slopes low on the near side while the near shoulder advances. The torso center carries this turn into the hips. The upright head clears the shoulder with space under the jaw."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Estelle goal and projected chains.",
+      "observed": "The near upper arm leaves a distinct cap and the proximal forearm overlaps it around x=572. The elbow underside and wrist taper establish a shallow rising reach. The far elbow turns outside the waist and the relaxed forearm continues clear of the hip."
+    },
+    "hands": {
+      "score": 8,
+      "reference": "TACO I p. 184. Approved palm and little finger volumes. Both image contours.",
+      "observed": "The thumb root, projecting thumb bend and the two aiming digits are identifiable. The ring finger folds across the palm and the free hand has five readable digits. The near little finger has an extra strip below its distal return in both views around card (780,513), full (1260,693). Here only the finger can supply the lower edge. Remove the duplicate contour and preserve the return thickness."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, TACO II pp. 166 and 170. Full stance.",
+      "observed": "The knee fronts turn toward each shoe with the folds behind them. The near shin recedes toward the heel while the far shin appears almost vertical. Each ankle leads into a distinct instep and sole."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Both submitted views.",
+      "observed": "The 1024 by 1536 window preserves the full reach and head and crosses the free forearm between joints. The far knee grazes the lower edge as expected from the wider view. The hand issue is present at the same camera position in both files."
+    }
+  }
+}

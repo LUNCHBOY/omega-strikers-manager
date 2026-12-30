@@ -1,0 +1,60 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "release_anatomy",
+  "previous": "28274f8c5dd8baabbfbc8695a42fac9e8f741e9cdc49f69ed9c042dd86237784",
+  "sha256": "27f04168f33a5141f2581229c063a7b34d2b2e9277b93c847e839d62c9112b39",
+  "window_sha256": "cdbe764754cb83d5d94da2e1d731bd05fce40849d45145994febec2cc8b8c1d0",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "scope": "Bare anatomy and framing for dressing only. Both full action and nested portrait inspected.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA stance and Functional Reach starting photograph. Estelle concept, full drawing.",
+      "observed": "The lead leg takes the deeper bend and returns to a broad heel below the near hip. The other foot spreads away, with its heel still down. The planted forefeet and pelvis between the soles support the settled release."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Both views.",
+      "observed": "The belt guide slopes down to the near side while the raised socket comes forward. The offset sternum and navel carry the turn into the pelvis. The upright head has neck room above both clavicles, with clear space below the jaw and a controlled turn toward the lane."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Estelle goal and approved figure.",
+      "observed": "The near shoulder has its own rounded cap, descending upper arm and distinct forearm overlap above the low elbow point. The forearm tapers and rises to the wrist in both views. On the far side, the upper arm emerges behind the ribs, changes direction beside the waist and continues to the free hand outside the hip."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184. Estelle goal and approved finger projection.",
+      "observed": "The casting thumb rises from a broad palm pad on the radial edge. Index and middle fingers aim along one lane with separate tips. The end-on ring knuckle turns visibly into the returning finger against the palm. The little finger folds below it with a separate tip. All five free digits are legible in the wide view, including the thumb overlapping the index side."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "TACO II pp. 166 and 170. Estelle concept and full drawing.",
+      "observed": "The near thigh overlaps the far one above the knees. Both kneecaps lead toward the forefeet, with the back folds on the opposite side. The deeper near bend, calf taper, ankle turns and two distinct instep angles agree with the geometry. The near toe cross-section is an interior guide. Omit that guide from the finished sole."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216 and approved full camera with inner 2:3 window.",
+      "observed": "The wide figure keeps both shoe contacts and the relaxed hand. The nested card crosses the free forearm away from the joints and cuts the thighs above the kneecaps. It preserves the low casting elbow, the separated finger shapes, head clearance and room for the release at right."
+    }
+  }
+}

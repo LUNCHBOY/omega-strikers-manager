@@ -1,0 +1,36 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "estelle_design",
+  "sha256": "795f8ed6d016854d7e8f2647ee8741054c101f1ce46a61f742df65a0e8f8c5ea",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Remove the small isolated second cheek spot at x341-342, y219-221 under the near eye. The model has clean skin here. Preserve the true mole at x409, y217 under Estelle's anatomical left eye, the far eye at screen right.",
+    "The pale panel on Estelle's left thigh now has a second light band matching the right. In the concept the left pale panel ends directly at the dark chevrons. Move its dark boundary up to the V near x415, y756 and restore the stepped seams below it using the model paths. Keep the pale diagonal band and short black wedge on her right thigh alone."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept and model give an adult figure about seven heads tall. The model places the chin at y271, hips meeting around y659 and knees centered around y905. The goal shows a high asymmetric crest and a hook turning past the right eye.",
+      "observed": "The crown gains a few pixels of fullness, with the chin, hips and knee centers still at the model landmarks. The narrow jaw, waist, long calves, hooked forelock and broad swept hair mass retain Estelle's proportions."
+    },
+    "costume": {
+      "score": 8,
+      "reference": "The concept and goal show one mole below her anatomical left eye. The model places it under the far eye and keeps the near cheek clear. The concept's right thigh bears a wedge and diagonal seam across pale fabric. The left pale panel is uninterrupted down to the dark stepped bands. The suit includes the high collar, two neckline studs, four cyan fittings and pale shoulder fabric with magenta lining.",
+      "observed": "The correct far mole remains, but a faint detached dot also appears beneath the other eye. The pearl, collar, studs, four fittings and two trailing cloth points are distinct. The right thigh retains the wedge. Both pale panels now have a light V band, shifting the dark band down on the left and reducing the dark chevron sequence."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "The model preserves the original paired shoulder roses, fitted gloves, independent knee caps inside peaked frames and blue ankle rails, instep tabs and angular toe surrounds. The goal shows luminous fingertips and a direct two-finger cast.",
+      "observed": "Both rose caps retain folded petals. The full gloves and cyan fingers follow the model with no separate weapon. Both knees retain their central plate and distinct upper and lower guards. The turned and forward boots retain rails, paired tabs and dark toe insets inside blue rims."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and ACTING.md establish a poised champion with an early read of the opening. The model directs her eyes screen right, past the two extended fingers, with a slight smile as the shot leaves.",
+      "observed": "The gaze, slight lift of the mouth corner, level chin, relaxed free arm and two-finger release remain consistent with the model. She appears quietly satisfied with the opening she took on landing."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "release_talent",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "8d4a32d6c1067ae80fcfd8892406191bb3a5df10f8f4fcd9c7e712411034b43a",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Keep the left thumb on its current side. Separate the two flexed fingertips in depth and show where each turns back toward the palm. Shorten the little finger's projected return so it tucks into the hand.",
+    "Restore the near mantle's volume over the deltoid. Carry its outer fold into a distinct cape edge and turn the lining back underneath it. Wrap the rose petals around that volume. The current flattened oval and loose arcs behind the arm lose the shoulder silhouette.",
+    "Bring the collar up the visible jaw to just below the ear. Reduce the earring to a small stud and route the forelock down past the cheek independently of it. The current curl joins the stud and cuts across the inner corner of the eye.",
+    "Give the irises enough visible area to hold the gaze on the lane. Preserve the small smile and recover the characteristic broad brow roots and angular lower lash accents."
+  ],
+  "uncertainties": [
+    "Behind the casting arm, the curved strips merge with the flank near the hip. The drawing leaves it unclear which edge belongs to the cape lining and which belongs to the hair."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 7,
+      "reference": "assets/ui/plays/estelle_concept.jpg, assets/ui/plays/estelle_goal.jpg, window.png, pose.md and the labeled palmar views on slide 29 of https://www.dclunie.com/papers/SIIM2017_Clunie_DICOMMultipleClinicalSpecialties.pdf#page=29",
+      "observed": "The crown-to-pelvis length is close to the concept's three head lengths. The upper-left thumb position agrees with the left palm turned clockwise into the cast. Both bent fingers lie almost parallel across the palm like extended strips, with the little finger ending outside the heel of the hand. Their joint creases do not establish the returning segments."
+    },
+    "costume": {
+      "score": 6,
+      "reference": "assets/ui/plays/estelle_concept.jpg, assets/ui/plays/estelle_goal.jpg and assets/ui/season/ensemble.png",
+      "observed": "The four waist fittings, sternum diamond and thigh chevrons identify the suit. The near shoulder covering is a shallow disc perched on the arm. In the goal illustration the rose occupies the rounded outer shoulder and the fabric sweeps continuously from its lower edge into the cape. The model loses that connection and the angular interlocking sleeve trim becomes parallel zigzags."
+    },
+    "equipment": {
+      "score": 6,
+      "reference": "docs/references/running.png, assets/ui/plays/estelle_goal.jpg, assets/ui/plays/estelle_concept.jpg and pose.md",
+      "observed": "The cast is correctly empty-handed. The fitted guard rising along the jaw below the visible ear is absent. The earring spans about 28 pixels against a 352-pixel head height, nearly twice the relative diameter of the small stud in the goal illustration. The lock bending into the stud makes it read as a hair fastening."
+    },
+    "expression": {
+      "score": 7,
+      "reference": "docs/ACTING.md, docs/references/running.png and assets/ui/plays/estelle_goal.jpg",
+      "observed": "The level chin, rightward gaze, beauty mark and slight upward turn of the mouth fit the release. Both irises are crowded against the right corners, with the near one pinched by the forelock and the far one compressed against the outer lash. The resulting sidelong squint loses the open, alert focus seen in the running profile. The fine arched brows also lose Estelle's distinct tapered wedge shape."
+    }
+  }
+}

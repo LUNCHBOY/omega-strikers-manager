@@ -1,0 +1,41 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "release_gesture",
+  "previous": "8ac4186b60b878820d3e7b26823894d6e60c97554871d2c99adbf0daed12d53e",
+  "sha256": "92ebbd752728911abc91a30bd5c87b9cf510d429b8152e6894fcd5f404244892",
+  "window_sha256": "01be86a98d89f9dfd35e2e213ec0ff14cae79be1e44cf1895a91ae805497e1bb",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Resolve the casting hand's orientation. The thumb is on the upper edge of the character's left hand, consistent with a back view, but the two flexed fingers curl visibly across the near surface as in a palm view. For this thumb placement, turn the lower fingers behind the knuckles and define the wrist.",
+    "Carry the upward direction through the elbow and forearm. Separate the wrist from the palm and show a clear overlap into the foreground. The level upper arm and bulbous elbow currently dominate the outline.",
+    "Show the landing load through both legs. Soften the nearly straight far leg, settle the hips and align the near knee with the foot so the stance reads as braced."
+  ],
+  "uncertainties": [
+    "The casting hand gives conflicting cues about which surface faces the viewer."
+  ],
+  "checks": {
+    "hands": {
+      "score": 5,
+      "reference": "Both hands have coherent thumb placement and finger flexion. Two extended fingers direct the cast toward the upper right.",
+      "observed": "The two tips separate clearly in both views. The visible curled digits contradict the thumb side of the left hand. Its forearm widens straight into the palm with little wrist definition. The trailing hand has five readable digits in the wide view."
+    },
+    "silhouette": {
+      "score": 7,
+      "reference": "The shoulder, elbow, wrist and two fingertips describe one continuous release toward the upper right foreground in the card crop.",
+      "observed": "Clear space separates the hand from the face. The near shoulder connects across the chest, but the arm runs nearly horizontally into a round elbow and the main upward turn comes at the fingers. The silhouette reads more as a sideways point. The intentional thigh crop leaves the cast visible."
+    },
+    "balance": {
+      "score": 7,
+      "reference": "A standing athlete carries the release over both feet after absorbing a landing.",
+      "observed": "The head and pelvis fall between the feet. The near knee bends inward while the far leg stays nearly straight and the hips stay high. The wide view reads as a relaxed staggered stance with little shared compression."
+    }
+  }
+}

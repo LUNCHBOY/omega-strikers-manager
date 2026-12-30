@@ -1,0 +1,35 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "release_balance",
+  "previous": "90534bd36153e155d786478dfcfa577bd27ddf4047a85e86e36985b1237f1a96",
+  "sha256": "65ca15fdf19d42eeb0620eefe776af2b4af76abfbf37713cb7d6330ea6aabaee",
+  "window_sha256": "6b27dd6d95549ea17fa521bb4a19769816b7365287b37e75b37e21f2cf0081fe",
+  "window": [480, 180, 1024, 1536],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The curled little finger hangs below the palm and nearly meets the wrist contour. Show its bend at the outside knuckle and tuck its tip into the palm so the folded pair reads as a grip.",
+    "The near ankle sits high above a steeply pointed foot. Give the supporting foot a clear bearing surface and show the knee taking weight over it so the release reads as settled."
+  ],
+  "uncertainties": [
+    "The near foot could be touching down on its toe or still descending. The far leg alone sits well to the left of the torso's weight."
+  ],
+  "checks": {
+    "hands": {
+      "score": 8,
+      "reference": "Two extended casting fingers aimed up-right, with the thumb and folded fingers individually traceable.",
+      "observed": "Both raised fingertips separate clearly against white. The thumb overlaps the palm cleanly. The ring and little fingers run almost straight back toward the wrist, with the little fingertip projecting under the hand. The lowered hand has five distinct digits in the wide view."
+    },
+    "silhouette": {
+      "score": 9,
+      "reference": "A continuous shoulder-to-fingertip gesture, clear of the head and torso in both views.",
+      "observed": "The forward shoulder overlaps the chest, the shortened upper arm leads into a visible elbow, and the forearm rises toward the isolated pair of fingertips. The crop preserves this entire line. The opposite arm clears the waist and exits the crop through the forearm."
+    },
+    "balance": {
+      "score": 7,
+      "reference": "A standing release after landing, with visible weight passing through flexed knees into planted support.",
+      "observed": "Both legs connect through the hips and bend at the knees. The torso sits between the ankles, closer to the near leg. That shin angles outward to a raised heel and a toe pointed sharply down, while the flatter far foot is offset well to the left. The body still reads as mid-step."
+    }
+  }
+}

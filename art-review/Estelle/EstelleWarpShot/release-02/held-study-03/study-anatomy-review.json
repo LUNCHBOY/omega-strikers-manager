@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "figure_halo",
+  "sha256": "65959273561a67b6e2d81965a36c99318a0572279c6c4a1a51657e459905de10",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The casting elbow loses its overlap at the underside of the sleeve around (600,575). The short upper arm and rising forearm read as one continuous taper at card size. Separate the turning forearm from the upper sleeve with a change of plane.",
+    "The left thumb and two flexed fingers lack readable joint transitions. Recover the thumb pad and web and show each folded finger turning separately around its knuckle before returning across the palm."
+  ],
+  "uncertainties": [
+    "At the outer edge of the glove around (842,457), the paint leaves the depth order of the ring and little finger bends unclear."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The NFAA alignment and stance demonstrations on PDF pages 9 and 12 and the starting position of Functional Reach show a stable base beneath an upright chest. The wide construction supplies the contacts outside the frame.",
+      "observed": "Both heels and forefeet meet the grid. The nearer anatomical left foot sits lower and to screen right. The pelvic center near x=870 in the wide drawing lies between the ankles near x=600 and x=1030, slightly toward the nearer foot. The painted waist and hip stay over this base."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept and ensemble show the taper from rib cage to waist and the hips widening beneath it. Running shows how the upright neck carries the head above a low shoulder. The model gives the specific rib and pelvic turn.",
+      "observed": "The chin near (360,382) sits over the high collar. The chest center near x=320 shifts right through the waist toward the near hip. The nearer shoulder overlaps the rib cage and the far arm recedes behind it. The eye line leads right without tilting the head off the neck."
+    },
+    "arms": {
+      "score": 8,
+      "reference": "In window and model the near forearm overlaps the upper arm from roughly (607,456) around to (609,581). The goal original distinguishes foreshortened sleeve volumes by changes of contour and value. The concept shows the change of girth at the free elbow.",
+      "observed": "The left shoulder beneath the rose, elbow near (610,525) and wrist near (731,463) give credible projected lengths for a reach toward the viewer. Paint preserves the sleeve trim but blends the lower elbow turn into one arc from the drape to the wrist. At 216 and 128 pixels wide the hand seems to emerge straight from a single short sleeve volume. The free right arm bends down and out around (125,830), then crosses the left edge through forearm, clear of the abdomen."
+    },
+    "hands": {
+      "score": 7,
+      "reference": "Clunie slide 29 labels the left palmar thumb side and thenar pad. Model and window show a flexed thumb above that pad and two staggered finger returns below it. At matched glove scale, the goal and concept show distinct joint angles even through the blue light.",
+      "observed": "The radial side is correct for the turned left palm. Index and middle remain individually visible to (865,325) and (892,363). The cyan thumb runs diagonally across its root without a clear joint or web plane. Below, the two cyan tips are countable but the blue shafts run almost parallel into a shared rounded edge. The little finger loses its separate lower return against the heel of the hand. At 128 pixels wide they merge into a bright block. The free right hand is outside the painting. In the wide view its wrist continues down-left to a separate thumb and four relaxed fingers."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The concept establishes long thigh and shin proportions. Construction shows the different projected lengths of both legs, and window fixes the overlap and thigh exits.",
+      "observed": "The near left thigh passes in front at (337,1186) and continues toward the lower, nearer knee. The far right thigh narrows toward screen left. Both separate before the bottom edge, matching the window. In the wide view each patella turns toward its own forefoot, the far shin drops almost vertically, and the near shin angles back toward its heel."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The nested 1024 by 1536 window starts at (480,180) in the wide pose. Model fixes the three-quarter projection of the casting side. The goal original shows the compression of a reaching arm relative to head width.",
+      "observed": "The near thigh and shoulder retain the larger scale. The upper arm and forearm each project to about half the drawn skull height, with the wrist in front of the elbow and ample space beyond both fingertips. The head, pelvis and limb exits register with the window. At 216, 128 and 88 pixels wide the face and paired aim stay inside the frame."
+    }
+  }
+}

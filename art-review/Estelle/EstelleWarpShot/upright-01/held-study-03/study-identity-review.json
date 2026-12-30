@@ -1,0 +1,35 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "estelle_design",
+  "sha256": "d30874dfd0d8c60340e9dd0ea291de865be76ff13ac23c8d18e04a145e9eb065",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Restore the two curved interior seams of the navy bodice. In model.png the screen-left seam runs from beneath the hair near (281,370) through (268,404) to the lower trim near (290,446). The screen-right seam arcs from (389,356) through (350,399) to (342,440). Follow the model paths with narrow muted silver-violet piping and preserve the hair overlaps. The two short diagonal highlights in study.png leave both panel divisions absent."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept's crown-to-chin measurement scales to about 183 pixels at this standing height. The model places the chin near y271, crotch near y659 and knees near y905. The goal emphasizes a high swept crest and a long hook over the right eye.",
+      "observed": "The crown at y87 and chin at y271 span about 184 pixels. The hips, knees and foot contacts remain at the drawing's levels. The narrow adult jaw, waist, long calves, hooked forelock and swept blue hair mass retain Estelle's proportions."
+    },
+    "costume": {
+      "score": 8,
+      "reference": "Both estelle_concept.jpg and estelle_goal.jpg show separate curved strips crossing the front of the bodice to the trim above the central diamond. The model includes both curves. The original suit covers the throat up to the jaw and carries two studs, four round waist fittings and a short wedge and pale diagonal band on the right thigh only.",
+      "observed": "The closed navy neck and high cheek flange are present. The pearl is distinct and the single mole is below the far left eye at screen right. Both studs, the diamond, four cyan fittings, pale cloth with magenta returns and the asymmetric right thigh detail read correctly. The bodice retains its perimeter and center join, but both internal curved seams are missing. The diagonal reflections end well before the lower trim."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "The model carries the original paired rose shoulders, angular sleeve markings, fitted gloves, separate faceted knee caps and surrounds, ankle rails, instep tabs and framed toe inserts. The goal shows direct casting through luminous fingertips.",
+      "observed": "Both roses have nested petals. The angled sleeve markings remain visible and the gloves end in cyan fingers. The turned knee has a visible joint beside the cap. Both boots preserve the rails, two tabs and inset toe construction in their respective orientations. No separate weapon is present."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "ACTING.md and the goal show a composed champion who reads the opening early. The model has a level chin, gaze past the extended left fingers and a slight smile at release.",
+      "observed": "Her eyes track the opening to screen right. The chin is steady, her free arm hangs loose and a small smile accompanies the two-finger shot. The expression and intent agree with the approved drawing."
+    }
+  }
+}

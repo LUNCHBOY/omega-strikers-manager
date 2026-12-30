@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "estelle_anatomy",
+  "sha256": "9ea9481f2c1377b3eb20a49258242a913a951576a59462507c36df74ef462de4",
+  "previous": "b5cf9f172b304ecb270b7907ea9e37ab4273815181dce2b93987fb1552c43fa5",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "This 1024 by 1536 contour study may proceed to character design only. Costume, expression, effects, finished art, card presentation and release require separate decisions.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The grounded stance in estelle_concept.jpg, the standing release and the drawing's local floor guides.",
+      "observed": "I read a planted stance before tracing the joints. The screen-left boot shows separate forefoot and heel surfaces with an arch between them. The guide rises toward the heel. The screen-right shoe presents both sides of the front sole, with the center of its toe projecting a little beyond the ground guide. The nearer foot sits lower on the page. The pelvis remains above the space between the feet while both knees soften."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Estelle concept waist and pelvis, estelle_goal.jpg for the neck turn, then the approved figure's centerline.",
+      "observed": "The head turns toward the extended arm. Its jaw clears the raised shoulder. The neck broadens into two low shoulder slopes. The chest centerline passes to screen left of the pelvic center and returns through the waist. The outer hip contours run continuously into the thighs. The branching lines near (350,650) separate the two upper legs beneath the hip centers. The face contains orientation guides appropriate to this stage."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Estelle concept arm proportions, goal gesture, and the approved shoulder, elbow and wrist projections.",
+      "observed": "The left shoulder rounds into the extended upper arm. The shallow elbow bend near (633,349) has a fold above the arm axis and a lower turn under the joint. The forearm regains height and narrows into the wrist at about (779,329). On the other side, the upper arm clears the ribs, bends near (191,522) and descends toward the free hand. I can trace both arms from the neck slopes to the wrists without relying on the joint circles."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Paired fingers in estelle_goal.jpg and the anatomical left and right hand orientations of the approved construction.",
+      "observed": "The extended left hand shows two long fingers with separate tips, the longer middle finger below the index. The near thumb rises from the upper wrist edge, crosses the palm and ends separately around (819,334). The nearer bent ring finger has a complete rounded end at about (841,362). The little finger continues behind it to (830,372), with a distinct inner edge. On the relaxed right hand, the foreground thumb ends around (164,736), above four individually traceable tips. The longest reaches y=790. The little finger remains clear of the thigh. Both hands read as five digits."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept long leg silhouette and boots, then the approved figure's patella, ankle and foot axes.",
+      "observed": "Her right knee on screen left has a compact cap displaced toward the turned shoe, with the shin leaving below it and the calf expanding behind. Her left knee faces forward over the more frontal boot. The two cap positions agree with the expected projections near (211,911) and (445,910). I can follow each thigh into a single knee, then a long tapering shin, narrow ankle and instep. Neither calf reads as a second knee or a reversed shin."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Full-size supplied contour, Estelle concept proportions and the approved camera projection.",
+      "observed": "The entire head, two hands and both soles fit inside the source. The casting arm sits below the jaw, with clear space between. The arm recedes modestly through the forearm, and the curled fingers overlap in the same order as the palm turn. The boot on screen left gains visible length through its angle. The feet, pelvis and shoulder depths read from the same viewpoint. The two curled tips are distinct at this size. Check them again with the glove and at card scale."
+    }
+  }
+}

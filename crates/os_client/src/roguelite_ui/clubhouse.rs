@@ -110,31 +110,18 @@ pub fn render_clubhouse(
                 }
                 ClubEventTargetMode::Coach => vec![coach_bust.clone()],
             };
-            match art.event(offer.id) {
-                Some(img) => Scene {
-                    backdrop: img,
-                    scrim: 0.0,
-                    busts,
-                    nameplate: offer.id.name().to_uppercase(),
-                    nameplate_col: accent,
-                    line: crate::flavor::event_flavor(offer.id).to_string(),
-                },
-                None => Scene {
+            Scene {
                     backdrop: lounge.clone(),
-                    scrim: 0.35,
+                    scrim: 0.21,
                     busts,
                     nameplate: offer.id.name().to_uppercase(),
                     nameplate_col: accent,
                     line: crate::flavor::event_flavor(offer.id).to_string(),
-                },
             }
         }
         Mode::Result(beat) => {
             let cat = beat.event.category();
-            let (backdrop, scrim) = match art.event(beat.event) {
-                Some(img) => (img, 0.0),
-                None => (lounge.clone(), 0.35),
-            };
+            let (backdrop,scrim)=(lounge.clone(),0.21);
             match beat.speaker {
                 Some(id) => Scene {
                     backdrop,
@@ -186,7 +173,7 @@ pub fn render_clubhouse(
             ..default()
         })
         .with_children(|stage| {
-            spawn_busts(stage, &scene.busts);
+            spawn_busts(stage, &scene.busts, pixel_assets);
             if !matches!(mode, Mode::Draft(_)) {
                 spawn_dialogue(stage, fonts, ui_mats, &scene);
             }
@@ -212,55 +199,52 @@ pub fn render_clubhouse(
         });
 }
 
-fn spawn_busts(stage: &mut ChildBuilder, busts: &[Handle<Image>]) {
-    // Each bust sits in a clipped portrait window just left of the choice column, so the
-    // source art's hard crop edges are hidden behind clean window edges.
-    // (right offset, window width, window height, tint) per depth; back-most spawned first.
-    let base = RIGHT_COL_W + EDGE + 14.0;
-    let layout: &[(f32, f32, f32, f32)] = match busts.len() {
-        0 => &[],
-        1 => &[(base, 470.0, 660.0, 1.0)],
-        2 => &[(base, 400.0, 640.0, 1.0), (base + 414.0, 360.0, 600.0, 0.82)],
-        _ => &[
-            (base, 330.0, 620.0, 1.0),
-            (base + 340.0, 300.0, 580.0, 0.86),
-            (base + 650.0, 280.0, 540.0, 0.74),
-        ],
-    };
-    for (i, handle) in busts.iter().enumerate().take(layout.len()).rev() {
-        let (right, w, h, tint) = layout[i];
-        let mut img = ImageNode::new(handle.clone());
-        img.color = Color::srgb(tint, tint, tint + (1.0 - tint) * 0.35);
-        stage
-            .spawn((
+fn spawn_busts(stage: &mut ChildBuilder, busts: &[Handle<Image>], assets: &PixelArtAssets) {
+    if let [portrait] = busts {
+        use os_core::StrikerId;
+        // The striker art is cropped at both sides. Bleed those edges out of the
+        // scene, keeping each portrait's eyes near the middle of the visible area.
+        let crop = [
+            (StrikerId::Dubu, 29.0),
+            (StrikerId::X, 38.0),
+            (StrikerId::Era, 32.0),
+            (StrikerId::Juliette, 13.0),
+            (StrikerId::Estelle, 3.0),
+            (StrikerId::Kai, 6.0),
+        ];
+        if let Some((_, top)) = crop.iter().find(|(id, _)| assets.striker_bust_hd(*id) == *portrait) {
+            stage.spawn(Node {
+                position_type: PositionType::Absolute,
+                left: Val::Px(0.0),
+                right: Val::Px(RIGHT_COL_W + EDGE),
+                top: Val::Px(0.0),
+                bottom: Val::Px(EDGE + 171.0),
+                overflow: Overflow::clip(),
+                ..default()
+            }).with_child((
+                ImageNode::new(portrait.clone()),
                 Node {
                     position_type: PositionType::Absolute,
-                    right: Val::Px(right),
-                    bottom: Val::Px(EDGE + 40.0),
-                    width: Val::Px(w),
-                    height: Val::Px(h),
-                    border: UiRect::all(Val::Px(2.0)),
-                    overflow: Overflow::clip(),
+                    left: Val::Percent(-2.0),
+                    top: Val::Percent(-*top),
+                    width: Val::Percent(104.0),
+                    aspect_ratio: Some(1.0),
                     ..default()
                 },
-                BackgroundColor(Color::srgba(0.05, 0.07, 0.13, 0.55)),
-                BorderColor(Color::srgba(1.0, 1.0, 1.0, 0.18)),
                 PickingBehavior::IGNORE,
-            ))
-            .with_children(|win| {
-                win.spawn((
-                    img,
-                    Node {
-                        position_type: PositionType::Absolute,
-                        left: Val::Px((w - h) * 0.5),
-                        top: Val::Px(0.0),
-                        width: Val::Px(h),
-                        height: Val::Px(h),
-                        ..default()
-                    },
-                    PickingBehavior::IGNORE,
-                ));
-            });
+            ));
+            return;
+        }
+    }
+    let count = busts.len();
+    // Keep every participant inside their own lane above the dialogue.
+    let size = match count {1=>701., 2=>528., _=>352.};
+    for (i, handle) in busts.iter().enumerate().rev() {
+        let offset = if count == 1 {117.} else {i as f32 * size};
+        stage.spawn((ImageNode::new(handle.clone()),Node {
+            position_type:PositionType::Absolute,right:Val::Px(RIGHT_COL_W+EDGE+offset),
+            bottom:Val::Px(EDGE+123.),width:Val::Px(size),height:Val::Px(size),..default()
+        },PickingBehavior::IGNORE));
     }
 }
 
@@ -280,8 +264,8 @@ fn spawn_dialogue(
             ))),
             Node {
                 position_type: PositionType::Absolute,
-                left: Val::Px(EDGE),
-                right: Val::Px(RIGHT_COL_W + EDGE + 20.0),
+                left: Val::Px(0.0),
+                right: Val::Px(RIGHT_COL_W + EDGE),
                 bottom: Val::Px(EDGE),
                 height: Val::Px(172.0),
                 padding: UiRect::new(Val::Px(38.0), Val::Px(38.0), Val::Px(38.0), Val::Px(18.0)),
@@ -433,7 +417,10 @@ fn turn_header(
                 Button,
                 MaterialNode(ui_mats.add(strike_btn_material(fill, ACCENT_CLUB, AHTEN_BORDER))),
                 Node {
-                    padding: UiRect::axes(Val::Px(12.0), Val::Px(6.0)),
+                    width: Val::Px(112.0),
+                    height: Val::Px(36.0),
+                    justify_content: JustifyContent::Center,
+                    align_items: AlignItems::Center,
                     ..default()
                 },
                 UiHoverMat {
@@ -446,7 +433,7 @@ fn turn_header(
             ))
             .with_child((
                 Text::new(format!("REROLL ({})", run.turn_rerolls_remaining)),
-                txt(&fonts.display, 11.0),
+                txt(&fonts.display, 15.0),
                 TextColor(if can { ACCENT_CLUB } else { AHTEN_INK_SOFT }),
             ));
         }
@@ -478,7 +465,7 @@ fn spawn_choice_column(
             let cost = o.id.credit_cost();
             let affordable = club.club_funds >= cost;
             let fill = if selected {
-                Color::srgba(0.12, 0.18, 0.31, 0.98)
+                PAPER_BG
             } else {
                 AHTEN_CARD
             };
@@ -510,7 +497,7 @@ fn spawn_choice_column(
                 // Thumbnail (event illustration, or tinted category icon while art is pending)
                 row.spawn((
                     Node {
-                        width: Val::Px(200.0),
+                        width: Val::Px(112.0),
                         height: Val::Px(112.0),
                         flex_shrink: 0.0,
                         justify_content: JustifyContent::Center,
@@ -561,49 +548,49 @@ fn spawn_choice_column(
                             Some(b) if o.id.category() == os_core::ClubEventCategory::StoryChain => {
                                 tags.spawn((
                                     Text::new(b),
-                                    txt(&fonts.display, 11.0),
-                                    TextColor(accent),
+                                    txt(&fonts.display, 15.0),
+                                    TextColor(if selected { DARK_TEXT } else { accent }),
                                 ));
                             }
                             _ => {
                                 tags.spawn((
                                     Text::new(o.id.category().label()),
-                                    txt(&fonts.display, 11.0),
-                                    TextColor(accent),
+                                    txt(&fonts.display, 15.0),
+                                    TextColor(if selected { DARK_TEXT } else { accent }),
                                 ));
                             }
                         }
                         tags.spawn((
                             Text::new(o.id.target_mode().label()),
-                            txt(&fonts.display, 11.0),
-                            TextColor(AHTEN_INK_SOFT),
+                            txt(&fonts.display, 15.0),
+                            TextColor(if selected { AHTEN_CARD } else { AHTEN_INK_SOFT }),
                         ));
                         if cost > 0 {
                             tags.spawn((
                                 Text::new(format!("{} CR", cost)),
-                                txt(&fonts.display, 11.0),
-                                TextColor(if affordable { ACCENT_GOLD } else { ACCENT_RIVAL }),
+                                txt(&fonts.display, 15.0),
+                                TextColor(if !affordable { ACCENT_RIVAL } else if selected { DARK_TEXT } else { ACCENT_GOLD }),
                             ));
                         } else if let Some(b) = o.id.badge_tag() {
                             if o.id.category() != os_core::ClubEventCategory::StoryChain {
                                 tags.spawn((
                                     Text::new(b),
-                                    txt(&fonts.display, 11.0),
-                                    TextColor(crate::theme::ACCENT_VIOLET),
+                                    txt(&fonts.display, 15.0),
+                                    TextColor(if selected { AHTEN_CARD } else { crate::theme::ACCENT_VIOLET }),
                                 ));
                             }
                         }
                     });
                     info.spawn((
                         Text::new(o.id.name().to_uppercase()),
-                        txt(&fonts.display, 18.0),
-                        TextColor(if selected { PAPER_BG } else { AHTEN_INK }),
+                        txt(&fonts.display, 21.0),
+                        TextColor(if selected { DARK_TEXT } else { AHTEN_INK }),
                     ));
                     info.spawn((
                         Text::new(o.summary(club, run)),
-                        txt(&fonts.bold, 13.0),
+                        txt(&fonts.bold, 18.0),
                         TextLayout::new_with_linebreak(LineBreak::WordBoundary),
-                        TextColor(if selected { ACCENT_GOLD } else { AHTEN_INK_SOFT }),
+                        TextColor(if selected { AHTEN_CARD } else { AHTEN_INK }),
                     ));
                 });
             });
@@ -674,7 +661,7 @@ fn spawn_target_picker(
     .with_children(|tp| {
         tp.spawn((
             Text::new(label),
-            txt(&fonts.display, 12.0),
+            txt(&fonts.display, 15.0),
             TextColor(AHTEN_INK_SOFT),
         ));
 
@@ -742,7 +729,7 @@ fn spawn_target_picker(
                     None => AHTEN_BORDER,
                 };
                 let fill = if active {
-                    Color::srgba(0.12, 0.17, 0.29, 0.98)
+                    PAPER_BG
                 } else {
                     AHTEN_SURFACE
                 };
@@ -752,7 +739,7 @@ fn spawn_target_picker(
                     Node {
                         flex_grow: 1.0,
                         flex_basis: Val::Px(0.0),
-                        height: Val::Px(80.0),
+                        height: Val::Px(96.0),
                         padding: UiRect::all(Val::Px(5.0)),
                         flex_direction: FlexDirection::Row,
                         align_items: AlignItems::Center,
@@ -766,7 +753,7 @@ fn spawn_target_picker(
                         Button,
                         UiHoverMat {
                             base_fill: fill,
-                            hover_fill: AHTEN_CARD_HOVER,
+                            hover_fill: if active { PAPER_BG } else { AHTEN_CARD_HOVER },
                             base_border: border,
                             hover_border: ACCENT_GOLD,
                         },
@@ -775,14 +762,14 @@ fn spawn_target_picker(
                 }
                 tile.with_children(|t| {
                     let mut img = ImageNode::new(pixel_assets.striker_bust_hd(ps.id));
-                    if !active {
+                    if !active && !clickable {
                         img.color = Color::srgba(0.7, 0.72, 0.8, 0.6);
                     }
                     t.spawn((
                         img,
                         Node {
-                            width: Val::Px(68.0),
-                            height: Val::Px(68.0),
+                            width: Val::Px(60.0),
+                            height: Val::Px(60.0),
                             flex_shrink: 0.0,
                             ..default()
                         },
@@ -795,22 +782,22 @@ fn spawn_target_picker(
                     .with_children(|n| {
                         n.spawn((
                             Text::new(os_core::striker_template(ps.id).name.to_uppercase()),
-                            txt(&fonts.display, 13.0),
-                            TextColor(if active { AHTEN_INK } else { AHTEN_INK_SOFT }),
+                            txt(&fonts.display, 15.0),
+                            TextColor(if active { DARK_TEXT } else { AHTEN_INK }),
                         ));
                         match badge {
-                            Some((b, c)) => {
+                            Some((b, _)) => {
                                 n.spawn((
                                     Text::new(b),
-                                    txt(&fonts.display, 13.0),
-                                    TextColor(c),
+                                    txt(&fonts.display, 16.0),
+                                    TextColor(AHTEN_CARD),
                                 ));
                             }
                             None => {
                                 n.spawn((
-                                    Text::new(role.short_label().to_uppercase()),
-                                    txt(&fonts.bold, 10.0),
-                                    TextColor(AHTEN_INK_SOFT),
+                                    Text::new(role.display_role_name().to_uppercase()),
+                                    txt(&fonts.bold, 15.0),
+                                    TextColor(if active { AHTEN_CARD } else { AHTEN_INK_SOFT }),
                                 ));
                             }
                         }
@@ -1058,7 +1045,10 @@ fn spawn_done_column(
             flex_grow: 1.0,
             ..default()
         });
-        big_button(col, fonts, ui_mats, "MATCH DAY ->", CTA_BG, CTA_TEXT, true, RlGoPreMatchBtn);
+        let venue = os_core::Venue::for_round(run.run_seed, run.week, run.playoff_round);
+        col.spawn((Text::new(venue.name()), txt(&fonts.display, 26.), TextColor(ACCENT_GOLD)));
+        col.spawn((Text::new(venue.rule()), txt(&fonts.bold, 22.), TextColor(AHTEN_INK)));
+        big_button(col, fonts, ui_mats, "MATCH DAY", CTA_BG, CTA_TEXT, true, RlGoPreMatchBtn);
     });
 }
 
@@ -1128,7 +1118,12 @@ fn spawn_draft_overlay(
                             true,
                             *upgraded,
                             1,
-                            Some(("ADD TO DECK".to_string(), ACCENT_GOLD)),
+                            Some(({
+                                let ps = match_res.club.striker(*slot);
+                                if ps.deck.len() >= 14 || ps.deck.iter().filter(|&&card| card == cid).count() >= 4 {
+                                    "SAVE TO RESERVE".to_string()
+                                } else { "ADD TO DECK".to_string() }
+                            }, ACCENT_GOLD)),
                             false,
                         );
                         spawn_ccg_card(row, fonts, pixel_assets, ui_mats, spec, RlPickTurnBonusCardBtn(idx));
@@ -1168,7 +1163,7 @@ fn spawn_draft_overlay(
             ))
             .with_child((
                 Text::new("SKIP"),
-                txt(&fonts.display, 14.0),
+                txt(&fonts.display, 19.0),
                 TextColor(AHTEN_INK_SOFT),
             ));
         });

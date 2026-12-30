@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "warp_identity_lark",
+  "sha256": "c5790314a60374d3f10d9932a22bd24fed5f7d92489b1da100b0ed10bb648be2",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At the bridge of the nose the defining forelock ends in a short point above the mouth. A separate lock from behind the visible ear supplies the length over the shoulder. In the concept, goal and running originals the strand that crosses her right eye itself continues past the jaw. Carry that strand through in a long S over the right shoulder, keeping the eye, pearl and collar distinct.",
+    "Both white shoulder roses have small circular coils over broad smooth bands, especially the casting shoulder. In the concept and goal, angular petals overlap all the way from the bud to the edges of the cap. Restore those larger, interlocking outer petals and their angled lower tips so each shoulder reads as a rose at reduced size.",
+    "At the lower thighs, extra short chevrons stop inside the dark panels, notably the separate tick just above and to screen right of the left kneecap. Follow the concept's continuous nested seam paths around the thighs and remove the unattached strokes. Keep the single asymmetric stripe on her right thigh.",
+    "Both knee fittings read as dark, solid pointed gems in diamond frames. The concept has a stepped steel face with a light upper plane and recessed lower panel, plus a silver upper rim that turns outward and wraps around the leg. The goal close-up also shows the small dark cuts and segmented lower edge. Restore those plate divisions and the lateral return of each upper rim, particularly on the turned right leg."
+  ],
+  "uncertainties": [
+    "The cape panel leaving the screen-left shoulder narrows to a point by the hip while its partner trails to the lower thigh. The concept shows two long panels of comparable length. The short panel's turn into depth is unclear against white. Show the receding fold or extend its visible run to account for the length before adding any warp effects."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "In estelle_concept.jpg the hair crown to chin is about 259 px over a standing height of 1792 px. The crotch falls roughly 45% down the figure and the kneecaps about 64%. The goal face has a tapered adult jaw and narrow, widely spaced eyes.",
+      "observed": "About 368 px crown to chin over 2530 px standing height, or 6.9 heads as in the concept. Crotch and knee centers are near 45% and 65%. The high waist, long legs, full calves narrowing into slim ankles and adult face hold at full height. The reach and base follow the construction and model. The standing proportions survive reduction to 192 by 288 and 118 by 177."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "Concept and running views connect the right forelock to the shoulder. The shoulder roses carry pointed overlapping petals. The concept pairs two long lined tails with a high dark collar, silver bodice seams, hip trim, one right thigh slash and continuous nested thigh seams.",
+      "observed": "The swept blue mass and two white and plum tails travel screen left. The collar clears the pearl. The chest arcs, central diamond, hip trim and stripe on the anatomical right are present. The short bang breaks the original hair path, both rose centers read as spirals, and the lower thigh seam ends fragment above the knee guards. At small scale the white caps remain conspicuous but lose the petal design."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The concept shows twin neck studs, two pairs of cyan-rimmed waist fasteners, linked upper-arm bands, articulated knee shields, outside blue ankle rails and pointed blue toe trim. The goal shows the faceted knee plate in close-up and luminous unarmed paired fingers.",
+      "observed": "Both neck studs, four waist discs on paired Vs and interlocking sleeve bands are in place. The outer ankle rails, paired instep tabs and blue toe edges follow the foot turns. The left index and middle lead the cast, with two folded digits and a separate thumb. Both hands transition to cyan without a prop. The knee inserts lack the original stepped faces and wraparound top rims."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and running paintings give the experienced champion swept dark lashes, violet and cyan eyes, a small mark under her anatomical left eye, a pearl and a restrained, lifted smile directed toward the play. The pose asks for a settled release to screen right.",
+      "observed": "At matched eye spacing both irises sit toward screen right, following the left-hand release. The mole stays below the far left eye on screen right. The visible right pearl and cheek guard remain separate. Level chin, relaxed shoulders, low free hand and the slight rise at the mouth convey recognition of the opening. Hair and cape still stream left over a grounded stance. At 118 by 177 the aim and head turn carry the action, while the mouth is too small to convey the smile independently."
+    }
+  }
+}

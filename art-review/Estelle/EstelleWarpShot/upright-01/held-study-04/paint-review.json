@@ -1,0 +1,36 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "estelle_paint",
+  "sha256": "9184f5279048018357440d7de3bd6cedb545fdede11c4fd9fcfeafb557cbb912",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The soft blue reflection below the screen-right curl spreads across the center of the chest, flattening the two panels into one continuous surface. Break that reflection at the center with the suit's local navy. Give the screen-right reflection a defined edge and a taper on its lit plane. Keep the other panel quieter.",
+    "The two saturated blue wedges just behind the casting wrist have sharp tips at both ends and read as separate stripes. Let their wrist ends join the blue of the hand and lose an edge into the sleeve, or omit them. Preserve the broad cyan plane on the extended fingers."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "edges": {
+      "score": 9,
+      "reference": "With about 50 pixels between the irises, estelle_goal.jpg puts the darkest weight on the lashes and uses fine, sparse lines at the hair overlaps and jaw. In the goal glove, the finger separation loses contrast as it reaches the knuckles.",
+      "observed": "Upper lashes dominate the much finer jaw and pearl contours. The forelock turns through related blues and the collar stays distinct from the mole and pearl. At about 125 pixels from wrist to fingertips the division between the extended fingers tapers into local blue. The darker occlusion is under the thumb. The lowered glove has slightly more continuous finger lines."
+    },
+    "values": {
+      "score": 9,
+      "reference": "At roughly 155 pixels across the shoulder, estelle_goal.jpg and estelle_concept.jpg group the pale cloth into one dome with thin lit turns on the rose. In running.png the ridges remain selective even under strong side light. The suit and much of its trim stay together in shadow.",
+      "observed": "Both shoulder roses carry restrained highlights through the spiral and merge into broad cool shadows below. The knee surrounds, sleeve and waist seams stay secondary to the light cloth. In the 264-pixel-high comparison, the cyan hand, pale head and shoulders still separate clearly from the dark suit. The bright chest spot remains visible beneath the curl."
+    },
+    "palette": {
+      "score": 9,
+      "reference": "The goal uses turquoise fingertips, cobalt hand shadows, blue-gray cloth, dark indigo sleeves and warm skin. The concept and ensemble.png show a paler blue range through the face-framing curls.",
+      "observed": "Turquoise runs across both extended fingers into cobalt at the hand. The dark sleeves separate from the plum lining, and the roses stay cooler than the skin. Hair lights and irises are closer to the pale concept blues than to the more violet goal accents."
+    },
+    "brushwork": {
+      "score": 8,
+      "reference": "The goal's larger chest reflection has a bounded, tapering lit face and a soft falloff. A dark interval divides it from the smaller reflection. The concept also lets these reflections turn separately. In the goal the glove strokes overlap and broaden from the fingers through the knuckles before disappearing into navy.",
+      "observed": "The curved hair strokes, narrow petal turns, lengthwise calf lights and shared cyan plane of the extended fingers describe those surfaces. In the chest area around (320,393), one diffuse band bridges both panels. The blue spot at its right end is blended equally on all sides. At the casting wrist around (748,333), two hard blue marks stop short of the hand. These differences remain apparent with the originals reduced to the study's scale."
+    }
+  }
+}

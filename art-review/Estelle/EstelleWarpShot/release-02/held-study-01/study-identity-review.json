@@ -1,0 +1,36 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "release_outfit",
+  "sha256": "4f32ba5d231118c2ef1fb8aa36cca6f26ab8c1cbc331deda80fcd880982962d6",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Restore the forked collar trim between the two small studs. Remove the extra silver V below them. Restore the stepped inset and projecting lower point of the sternum fitting.",
+    "Carry the glove color through the wrist and along the folded digits to their cyan tips. The ring and little fingers currently fade in the opposite direction."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept measures roughly 3.1 crown-to-chin lengths from the top of the hair to the crotch. The ensemble retains a long neck, narrow waist and strong thighs. The model advances her left shoulder toward the viewer.",
+      "observed": "The study measures about 3.3 lengths in the angled stance. The chin, waist, hip point and projected hand stay registered to the model. The nearer rose and thigh are larger than their far counterparts. The face retains the goal portrait's tapered jaw and long narrow eyes at matched eye spacing."
+    },
+    "costume": {
+      "score": 8,
+      "reference": "The concept and running image show a small V above a branching metal strip with a descending central stem between two fine studs. Both concept and goal show a dark inset chevron over a diamond with a projecting metal point beneath the bust.",
+      "observed": "At x280-380, y445-560 the stem is gone, the studs are about a fifth of their separation instead of a tenth, and a third broad V crosses the upper chest. At x265-373, y710-795 a plain diamond loses the recessed step and extended tip. The white roses, plum cape returns, high cheek guards, pale thighs and dark slash on her anatomical right thigh are correctly placed."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "In the concept's open hand the curled fingertips brighten toward cyan over dark knuckles. In the goal painting the blue transition runs continuously into the sleeve, with cyan reaching the folded fingers as well as the pointing pair.",
+      "observed": "The left palm and thumb agree with slide 29 and the two raised fingers remain separate at 95 px card width. No prop is present. At x745-849, y425-506 the two folded fingers brighten at the outer bends and end in dark violet against the palm. A sharp curved edge separates the violet palm from the navy sleeve. Both pearls and all four cyan waist fittings are present."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal face has swept lashes, a mole below her left eye and a slight lift at one corner of the closed mouth. The running profile pairs the restrained smile with attention down the lane.",
+      "observed": "Both irises sit toward screen right under lowered upper lids. The slight smile rises toward the casting side, with the mole clear of the cheek guard and pearl. The periwinkle forelock crosses her right cheek. At reduced size the eyes and paired release still direct attention to the same opening."
+    }
+  }
+}

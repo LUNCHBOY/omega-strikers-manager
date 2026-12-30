@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "release_figure",
+  "sha256": "4f32ba5d231118c2ef1fb8aa36cca6f26ab8c1cbc331deda80fcd880982962d6",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At x759–817, y482–518 the painted little fingertip ends above a second, round-ended purple projection. The drawing gives that outer silhouette to the little finger itself. Reunite the tip and its underside, keeping the heel of the palm behind the return.",
+    "At x568–638, y459–589 the foreshortened left forearm loses its overlap with the upper arm in the dark sleeve. At card scale the sleeve reads as a single tapered extension from the shoulder opening. Restore the forearm's rounded near plane and the recession of the chevron band behind it."
+  ],
+  "uncertainties": [
+    "The extra rounded edge below the two folded fingers cannot be assigned confidently to a finger shadow or the heel of the palm in the painted hand."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "pose.md and construction.png show two planted feet, the nearer anatomical left bearing slightly more weight. The concept shows the standing proportions.",
+      "observed": "In the wide drawing both heels and forefeet meet the hatched ground. The pelvis falls between the ankles, nearer the screen-right support. The study keeps the waist over that stance and the head just to its left. Foot contacts are outside the portrait and were checked in the wide view."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "window.png, model.png and estelle_concept.jpg establish neck length and the shift from ribs to pelvis. The goal art and running profile show the head turning independent of the shoulders.",
+      "observed": "The chin at about (364,381) sits over the collar. The sternum shifts left toward the lower breastplate at (314,746) then the abdominal center returns toward (355,920). The larger near shoulder comes forward without pinching the neck. Eyes angle toward the right lane while the hip line retains its tilt."
+    },
+    "arms": {
+      "score": 8,
+      "reference": "In window.png and model.png the foreshortened forearm crosses the sleeve with a convex edge from the upper seam down toward (609,582). The goal painting differentiates the near forearm from the receding arm through value planes.",
+      "observed": "The approximate shoulder, elbow and wrist centers (467,516), (610,532), (740,460) allow the short projected lengths and slight rise. The dark paint merges the elbow turn with the upper sleeve at reduced size. On the far arm the elbow near (137,817) leads out and down, the forearm exits the left edge around y920–1065 and the wide view continues to a relaxed wrist clear of the hip."
+    },
+    "hands": {
+      "score": 7,
+      "reference": "Clunie slide 29, Hands Palmar View, https://www.dclunie.com/papers/SIIM2017_Clunie_DICOMMultipleClinicalSpecialties.pdf#page=29. Compare the left palm rotated clockwise with window.png and model.png. The goal art shows the two extended digits and two curled digits grouped at different depths.",
+      "observed": "Correct left palm orientation. The thumb rises from the upper radial side and folds inward clear of the returns. Index and middle end separately around (869,331) and (893,366). The ring returns toward (748,474). The lower blue return ends near (767,492), leaving a second projecting tip below it near (760,510). The model has a single terminal contour there. The downward right palm in the wide view has its thumb on screen left, four separated fingers and a continuous wrist. It lies outside the study."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "construction.png shows the near left knee lower in frame than the far right knee. window.png and the concept establish the thigh taper and the junction of the thighs.",
+      "observed": "Both thighs leave the lower frame in the established order. The near inner edge overlaps the far thigh down to about (304,1375), then a widening gap separates them. The wide far shin descends almost vertically and the nearer shin angles back toward screen right from the flexed knee. Both kneecaps turn toward their respective toes."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The 1024 by 1536 window starts at (480,180) in the wide construction. The pose calls for the left shoulder nearer the camera and an unobstructed release to the right.",
+      "observed": "The eyes, chin, waist, crotch and limb exits stay registered to the window. The left hand projects beyond the near shoulder, with about 130 pixels clear beyond the longest finger. At 205 and 143 pixels wide the two forward tips still separate from the head and cape. The elbow readability problem is local to the sleeve shading."
+    }
+  }
+}

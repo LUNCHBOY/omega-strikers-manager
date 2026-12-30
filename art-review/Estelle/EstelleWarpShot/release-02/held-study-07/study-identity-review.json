@@ -1,0 +1,38 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_quill",
+  "sha256": "9014ffe013cf8e956e25569f2e61b8dac3cc81faab781a39bab1448cdb6e2f97",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Both shoulder roses lose the nested angular petals and the white cloth reads lavender against blue hair. At 88 px the roses merge into the cape.",
+    "On the screen-left thigh the black inset ends in a point followed by disconnected gray strokes. Its diagonal seam should reach the inner chevron.",
+    "The casting sleeve loses the interlocking silver bands under the rose. The far arm bands and the frame below the chest fade into the suit.",
+    "The chin faces the spectator. At card size the eyes and chin do not establish the lane as clearly as the paired fingers do."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept places the chin about 2.1 head heights above the bottom point of the bodice. The goal has a deep lifted crown and roughly one third of the head below the eyes. The ensemble preserves a narrow waist and substantial thigh volume.",
+      "observed": "About 2.2 head heights from chin to bodice point and one third from eyes to chin. The crown rises about 19 px above the model, with the same hairline sweep. The window and wide drawing account for the compressed shoulder span, advanced left thigh and far forearm exit. The waist and hips retain their contrast at 224 px."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "In the goal and concept the white shoulder wraps have distinct pointed folds surrounding faceted rose centers and plum undersides. Running keeps the rose legible even in shade. The concept shows a continuous diagonal line from the black inset across her right white thigh.",
+      "observed": "The leftward hair sweep, white outer cape and plum returns occupy the intended sides. Both roses look like soft lavender coils at matched size. Their outer petals disappear at 224 px and the shoulders merge with the blue hair at 88 px. The violet thigh panels lose the white contrast. The screen-left inset stops near (208,1255) and its seam breaks before reaching the inner border."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The goal, running and concept show linked angular sleeve bands. The concept and goal show a silver lower chest frame with inset diamond, paired waist tracks and four cyan rings. The paired cast uses a gradient glove. Clunie slide 29 identifies the thumb side of the left palm.",
+      "observed": "With digits turned upright the visible palm has the thumb on viewer left, consistent with the anatomical left arm. Two cyan tips extend, two fold across the palm and the thumb is distinct. No prop. Both pearls, cheek guards, throat studs, hip trim and four rings are present. Under the nearer rose at (549,536) the linked bands collapse into a single fork. The far bands and the chest diamond are dark purple on navy and nearly disappear at 224 px. The free hand and lower leg fittings are outside the prescribed crop."
+    },
+    "expression": {
+      "score": 8,
+      "reference": "The goal pairs narrowed violet eyes and angular outer lashes with a subtle raised mouth corner. Running aligns the chin and gaze with travel. The brief calls for focus down the right lane before release.",
+      "observed": "The slim smile, high blue brows, dark upper lashes and mole below her anatomical left eye read correctly at matched size. The mole stays separate from the pearl and cheek guard. The irises shift slightly right but the equally exposed ears, centered nose and chin leave the face almost square to the viewer. At 224 px the smile carries more clearly than the target fixation. At 88 px only the hand clearly directs attention down the lane."
+    }
+  }
+}

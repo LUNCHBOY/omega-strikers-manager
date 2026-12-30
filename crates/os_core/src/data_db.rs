@@ -358,7 +358,10 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
     for sid in all_strikers() {
         let slug = crate::strikers::striker_slug(sid);
         let bundle_path = strikers_dir.join(format!("{}.json", slug));
-        if bundle_path.exists() && (!strikers_existed || is_newer(&bundle_path, &strikers_path)) {
+        // A newly installed kit can be older than an edited six-player mirror.
+        if bundle_path.exists()
+            && (!strikers.iter().any(|s| s.id == sid) || is_newer(&bundle_path, &strikers_path))
+        {
             if let Ok(raw) = std::fs::read_to_string(&bundle_path) {
                 if let Some((striker, _cards, skipped)) = parse_striker_bundle_resilient(&raw) {
                     if let Some(slot) = strikers.iter_mut().find(|s| s.id == striker.id) {
@@ -423,11 +426,17 @@ pub fn load_or_init_data_dir(dir: &Path) -> Result<(), String> {
     for sid in all_strikers() {
         let slug = crate::strikers::striker_slug(sid);
         let bundle_path = strikers_dir.join(format!("{}.json", slug));
-        if bundle_path.exists() && (!cards_existed || is_newer(&bundle_path, &cards_path)) {
+        let prefer_bundle = !cards_existed || is_newer(&bundle_path, &cards_path);
+        let missing = crate::strikers::striker_card_ids(sid)
+            .iter()
+            .any(|id| !cards.iter().any(|card| card.id == *id));
+        if bundle_path.exists() && (prefer_bundle || missing) {
             if let Ok(raw) = std::fs::read_to_string(&bundle_path) {
                 if let Some((_striker, b_cards, skipped)) = parse_striker_bundle_resilient(&raw) {
                     for c in b_cards {
-                        upsert_card(&mut cards, c);
+                        if prefer_bundle || !cards.iter().any(|existing| existing.id == c.id) {
+                            upsert_card(&mut cards, c);
+                        }
                     }
                     if skipped {
                         cards_skipped_legacy = true;

@@ -1,0 +1,93 @@
+{
+  "reviewer": "independent_visual_examiner",
+  "subject": "ZentaroBladeGuard",
+  "stage": "Illustration preflight only",
+  "artwork": "target/portrait-art/zentaro/guard-rebuild-a.png",
+  "sha256": "25ECC6E4D04A407469DC1A41A8057DFCE56AE0422B6C988768B74BBBB5372E36",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "references": [
+    {
+      "path": "assets/ui/plays/zentaro_concept.jpg",
+      "width": 1920,
+      "height": 1424,
+      "sha256": "CD55D542E4199E97CAFA3532E13F6B64E27D86F8B4E931F70949BDCC4150E9A2"
+    },
+    {
+      "path": "assets/ui/plays/zentaro_goal.jpg",
+      "width": 1920,
+      "height": 1920,
+      "sha256": "E15D49D9A551C4EF041736379649F9B6C77675BF42F1E39095A62428FF44540E"
+    }
+  ],
+  "frame": null,
+  "client_evidence_reviewed": false,
+  "scores": {
+    "anatomy": 8,
+    "movement": 8,
+    "perspective": 8,
+    "identity": 8,
+    "style": 8,
+    "acting": 7,
+    "readability": 8,
+    "execution": 8
+  },
+  "thresholds": {
+    "minimum_each": 9,
+    "final_tens": [
+      "anatomy",
+      "identity",
+      "style",
+      "execution"
+    ],
+    "averaging": false,
+    "anatomical_defect_or_material_ambiguity_veto": true
+  },
+  "decision": "HOLD_FOR_REVISION",
+  "proceed": false,
+  "final_approved": false,
+  "anatomy_veto": true,
+  "blocking": [
+    "The sword-side thumb appears as a separate nail and tip against the index finger with a very weak bridge into the wrapped palm. The elbow beneath the black sleeve has a broad outer corner but no comparably clear inside turn. Together these leave the two force-bearing grips insufficiently resolved for the anatomical gate.",
+    "The blade is short against its own handle relative to the supplied concept. The scabbard also projects markedly shorter than the blade. Depth could account for some of this but the visible planes do not reliably explain both changes.",
+    "The alert guard silhouette is stronger than the instant of interception. Mask, shoulder line and two arm positions need to show the same response to the incoming trajectory.",
+    "Material rendering and equipment specificity fall below the requested standard. Client readability and final approval remain unverified."
+  ],
+  "first_read": "A young masked swordsman in a wide stance, facing left with one upright blade catching a small bright star. The other hand carries a separate black sheath. I read readiness and a glint, with a possible deflection. The two thin streaks do not establish which way something has travelled.",
+  "findings": {
+    "anatomy": "The head seats over a short exposed neck in the scarf. The chest strap crosses a coherent rib cage. Three descending fastener pairs lead into the split waist panel and pelvis. The legs are clearly distinct. The raised sword arm and the sheathed side both admit plausible skeletons. The uncertainty concerns the visible transfer from wrist into the sword hand and from shoulder to elbow on the covered side. This is a veto on materially ambiguous construction. I see no basis for claiming an extra digit or a dislocation.",
+    "movement": "Both feet have credible contact. Bent, spread legs, lowered hips and a center of the torso comfortably within the base give a stable guard. The wrapped arm is bent so it could absorb pressure. Both halves of the stance feel similarly loaded, the hanging tassels barely depart from vertical and the upper body does little to register a sudden force from screen left. It reads better as a maintained position than the instant suggested by the spark.",
+    "perspective": "The left boot on screen sits lower and appears larger, and the ground and stand support a convincing plane. The sleeve hand overlaps the sheath and its mouth is a visible ellipse. What costs the point is the comparative scale of the drawn sword, hilt and sheath. A broad exposed blade face and modest width change provide little support for a major shortening of only the blade. The far end of the sheath narrows, so some recession is credible. The apparent length discrepancy is a construction question, not proof that the weapon cannot fit.",
+    "identity": "The large masked head relative to a slender chest, short compact trunk, slim arms and oversized cuffed boots read as a young fighter. A wide crouch shortens projected height, so exact age cannot be established. The twin crimson horns, angular black mask, white slit, forehead diamond, tooth pattern, tied white hair, two tassels, asymmetric sleeves, silver torso armor and red-trimmed shoes are specific to the originals. The near hand shows much less of the reference's fingerless red wrapping across the palm. The upper sleeve emblem is simplified to a zigzag. Its pale lining is much cleaner than the torn edge in the goal painting. Blade proportions and guard details also drift from the concept.",
+    "style": "The silhouette, red-black palette, restrained silver fasteners and pale hair are clear. The supplied goal painting has sharp secondary pink and violet edge light, bright shifting armor planes, broken ragged cloth edges and vivid pink blade illumination. The candidate uses broad flat gray-purple facets with similar edge treatment on hair, cloth and metal. The matte blade variant is supported by the concept. A fully glowing blade is unnecessary, but even the local contact light fails to influence the adjacent dark blade plane convincingly.",
+    "acting": "A masked character can act through the angle of the eye slit, jaw point, neck, shoulders and hands. The slit and chin face screen left, with the chin dipped. The contact star lies considerably higher than the mask and the jaw and shoulders seem settled. I cannot read him tracking that exact point or feeling a change of pressure. The supplied goal image has a much stronger compressed head-to-shoulder relationship. Preserve a disciplined attitude and show a precise act of checking the attack through a small head turn and opposed shoulder action.",
+    "readability": "At full size the vertical red blade against blue, bright mask slit and broad leg gap give good separation. At 152 and 272 pixels wide the two horns, sword, fist and pale hair survive. The left streak and contact lose emphasis while the open blue upper field remains unusually large. The lower hand sits immediately beside several dark shapes. In a top-biased card crop the mask and blade contact could survive while the hand gripping the scabbard and most of the stance are lost. A top-left cost badge could also compete with the incoming lines. These are risks, not observed client defects. No game evidence was available for this preflight.",
+    "execution": "Weapon edges and wrapping diamonds are clean and the scabbard mouth, braided red lip and cord are distinct. Directional creases at the covered elbow and a turning plane at the thumb are less specific than the nearby costume trim. The spark is a small flat star and two very long uniform rays. The arena and ground shadows are clean but general. More deliberate edge changes and reflected color should tie the contact, blade, mask and hand to the same light."
+  },
+  "joint_audit": [
+    "Image left is Zentaro's anatomical right. The short pointed black sleeve overlaps the wrapped upper arm near the shoulder. The upper arm descends left to an elbow near (335,787). The forearm rises left toward a wrist near (254,656). The inner bend and outside apex are consistent with a flexed elbow. The wrap follows the bend, although the outer elbow is sharply pointed.",
+    "The sword hand shows four stacked curled finger forms, with a small separate nail-bearing shape on the screen-right side just below the guard. The grip above and below the fist aligns. A tucked thumb is possible. The root disappears behind a very narrow dark strip where palm, hilt and wrap meet. The parallel fingers and tiny detached-looking thumb tip make the grip look less loaded than the arm. Resolve the thumb entering from the palm and visibly opposing the index finger. Preserve red wrap on the hand base and exposed fingertips as in both originals.",
+    "On screen right, the black upper arm leaves the shoulder almost horizontally. A high, squared outer drape near (875,557) implies the elbow. The fabric then falls over a wrist emerging around (788,730) toward the mouth of the scabbard. This route is possible but the upper sleeve corner could equally be a cloth flare. A compression fold on the inside of the bend and a taper back toward the wrist would localize the actual elbow. Do not add exposed anatomy through the costume.",
+    "The scabbard hand has four narrowing knuckle and finger shapes over the black tube. Its back runs continuously into the wrist. The thumb can be on the unseen side. The index presses just under the braided lip. The hand does not need an invented visible fifth tip. The planes already read better than the upright sword grip.",
+    "The wide trousers conceal the knee landmarks, but both thigh masses turn outward, each lower leg exits under its own knee and both red-edged boots point generally with the bend. The nearer left boot on screen turns left and the right boot turns right. Dark ankles enter the boot collars plausibly. Soles and attached shadows show two grounded contacts. No lower-body veto."
+  ],
+  "weapon_check": {
+    "continuity": "The pommel, diamond-wrapped handle, guard and blade form one unbroken center path through the right fist. The pointed blade has a red edge, a wavy upper boundary and sawtooth color breaks near the guard. The left hand holds an empty open black sheath with a cord at its mouth and cap at the opposite end. Its two visible sections align through the hand. I see no detached fragment, second blade or reversed weapon.",
+    "scale": "Approximate visual landmarks in original image pixels. Guard near (238,536), tip near (364,17), pommel near (205,823) give straight projected spans around 534 and 289 pixels, or 1.85 to 1. In the concept's separate red sword study, the tip near y=158, guard near y=814 and pommel near y=1101 give about 656 and 287 pixels, or 2.29 to 1. The candidate sheath mouth near (695,750) to cap near (990,1066) spans roughly 432 pixels. The concept's horizontal scabbard from about x=1065 to x=1700 spans roughly 635 pixels. These are estimates of projected extents, with uncertain endpoints and no physical lengths inferred.",
+    "implication": "The depicted sword has a relatively long handle and short exposed blade. The separate sheath could recede in depth. Compare the three sections as an assembly from one viewpoint. Correct the ratio while preserving a usable two-hand hilt. Do not infer wrong scale solely from the foreshortened scabbard."
+  },
+  "fixes": [
+    "Start at the sword hand. Show a clear thumb base under red fingerless wrapping, a pad crossing the index and distinct taper in the curled fingers. Keep the weapon axis continuous.",
+    "Clarify the opposing elbow with an inside pinch, a definite outside point and sleeve folds directed into the visible wrist. Keep the rear grip tucked against the scabbard mouth.",
+    "Check blade, guard, pommel and scabbard against the concept in one perspective. Recover the blade-to-handle proportion or provide an unambiguous spatial turn. Restore the asymmetric guard facets and more specific sleeve emblem.",
+    "Preserve the compact youthful build and stable legs. Align the mask with the incoming path, load the intercepting shoulder and let the opposite shoulder and tassels register that beat. Give the existing contact a visible local reflection. Avoid adding extra lines or equipment.",
+    "Vary edge weight, light the blade and mask with selective reflected color and distinguish hard armor from soft torn cloth. In the exact client captures check that the contact, eye slit and braced weapon hand remain clear above the title treatment, including beside the cost marker."
+  ],
+  "limitations": [
+    "Only the supplied candidate and two original local references were inspected for this preflight. No artist notes, alternative versions or other reviewers' decisions were consulted.",
+    "The small views were proportional reductions of the whole source, not client screenshots. The crop is unspecified and the readability score is provisional.",
+    "Age is a visual impression based on the supplied model. Two-dimensional spans cannot determine actual bone lengths, grip pressure or blade fit. No client, release or game approval is granted."
+  ]
+}

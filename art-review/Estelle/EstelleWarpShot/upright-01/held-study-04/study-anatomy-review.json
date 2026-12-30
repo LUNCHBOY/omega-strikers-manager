@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "estelle_anatomy",
+  "sha256": "9184f5279048018357440d7de3bd6cedb545fdede11c4fd9fcfeafb557cbb912",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomy of this full-size 1024 by 1536 study only. No approval of style, effects, card framing or release.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The floor guides and foot axes in construction.png, with the sole outlines of model.png.",
+      "observed": "Both feet remain planted. The boot on screen left presents a heel and longer outward forefoot, while the frontal boot ends slightly lower. Their bottom edges are at y=1347 and 1354, within two pixels of the model. The pelvic center remains between the feet and the upright reach leaves both knees soft."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Shoulder line and pelvic turn in construction.png and the neck, waist and hip outlines of model.png.",
+      "observed": "The turned jaw remains distinct from the collar and clears the raised shoulder. The shoulder roses sit on either side of the neck. The continuous chest highlight crosses the breastplate, but the central seam and four waist fasteners still describe the turn into the hips. The bodice point near (350,660) leaves the two thigh origins independently readable."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Approved shoulder, elbow and wrist contours in construction.png and model.png.",
+      "observed": "The free elbow is visible against the cape. The dark sleeve runs from x=157 to 211 at y=522, broadens slightly toward y=560 and narrows by y=630. The casting arm retains a shallow dip at the elbow, spanning y=322 to 376 at x=633, identical to the model. The blue marks follow the taper toward the wrist without interrupting the joint contour."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "The paired cast and opposite relaxed hand in construction.png and model.png.",
+      "observed": "Five digits can be distinguished on each hand. The casting index extends above the longer middle finger. The near thumb crosses the palm, and the curled ring and little fingers separate along a dark return near (834,357). The lower curled tip reaches y=373. On the free hand the thumb stops above four staggered fingertips. The longest ends at y=792, one pixel below the model. At y=766 the hand ends at x=183 and the thigh begins at x=207."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Approved kneecap, shin and ankle directions in construction.png and the armor placement in model.png.",
+      "observed": "The screen-left knee plate presents its front face toward the outward foot, while the other faces forward over the frontal shoe. At y=912 the study contours span x=184 to 265 and 402 to 481, near the construction spans of 186 to 269 and 402 to 485. Both calves widen below the plates and taper into the boot shafts. Neither highlight changes the direction of a shin."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The approved full portrait, arm projection and foot depth in construction.png and model.png.",
+      "observed": "The head, trailing hair, hanging fingers and soles all remain in frame. The casting hand reaches x=889 and spans y=296 to 373, within two pixels of the model edges. Its shallower forearm angle, the clear space below the jaw and the relative shoe lengths agree with the approved viewpoint."
+    }
+  }
+}

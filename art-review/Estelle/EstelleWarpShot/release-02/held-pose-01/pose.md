@@ -1,0 +1,15 @@
+# Estelle • Warp Shot • The release
+
+Author is Club Manager director. Estelle has reappeared through a split in the court light, absorbed the landing and spotted the lane. Her left index and middle fingers aim the departing crystal toward screen right. The face is engaged and confident with a restrained smile. The blue hair and white cape with plum returns follow her through the last edge of the warp on screen left.
+
+## Whole figure
+
+Both heels and both balls of the feet are down. The pelvis remains inside the two feet. The anatomical left foot is nearer and receives a little more weight. Knees have shallow flexion and travel over the second toes. The right foot turns outward slightly. Start with a target athlete's stance and low shoulders as in [NFAA alignment, pages 9 and 12](https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf). Check the whole body against Estelle's supplied concept and the standing phase in the [reach demonstration](https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf). The long axis of the head stays upright, with a small twist of the ribs relative to the pelvis. The chin and eyes turn along the lane before the hand opens.
+
+The casting shoulder is advanced, the elbow slightly below the shoulder and wrist. Aim the forearm and relaxed wrist slightly up and toward the spectator on the right. Turn the palm obliquely toward the floor and the camera. Show one thumb with a broad root emerging on the radial side. The paired fingers are distinctly offset. The ring and little fingers flex toward the palm at staggered depths, with the return of each distal segment legible. Keep the thumb clear of those returns. The arms carry no props. The other arm follows the near side of the hip in the wide view with a soft elbow and relaxed hand. Allow the free arm to leave the left edge across a straight section of forearm in the card window if needed.
+
+## Composition
+
+Retain a full anatomical drawing and a nested 2:3 card window from a single camera. Move the viewpoint toward Estelle's anatomical left so the paired cast projects into the right foreground. Use a three-quarter view of the cast with enough side view to separate finger shapes. The new card window runs from just above the head to mid-thigh. Keep the face, sleeve, elbow, wrist and release inside the card. Show the entire grounded pose in the wider reference, including all weight contacts, even when the lower legs are outside the intended portrait.
+
+Aim for the eyes near 38% across and 17% down, casting shoulder near 50% and 30%, elbow visible below the forearm, wrist about 65% and 33%, paired fingers about 81% and 29%, first crystal at 88% and 27%. Leave separation for a distinct crystal and a narrow beam continuing off the right edge. Keep a readable crossing of the portal lip with the trailing hair and cape behind the shoulder on screen left. Check the physical projection before placing any contours. These targets allow adjustment to keep all joints credible. No painting or effects at this stage.

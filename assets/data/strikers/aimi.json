@@ -1,0 +1,936 @@
+{
+  "striker": {
+    "id": "AiMi",
+    "name": "Ai.Mi",
+    "title": "The Girl Who Glitched",
+    "archetype": "Digital Playmaker",
+    "preferred_role": "Midfield",
+    "base_stats": {
+      "resilience": 45.0,
+      "power": 58.0,
+      "endurance": 60.0,
+      "speed": 75.0,
+      "wit": 77.0,
+      "radius": 24.0
+    },
+    "color_rgb": [
+      238,
+      97,
+      165
+    ],
+    "starter_cards": [
+      "AiMiPing",
+      "AiMiPing",
+      "AiMiPing",
+      "AiMiDoubleClick",
+      "AiMiDoubleClick",
+      "AiMiPacketBurst",
+      "AiMiPacketBurst",
+      "AiMiAutoRepeat",
+      "AiMiCursorHop",
+      "AiMiSpeedPatch"
+    ],
+    "archetype_names": [
+      "Rapid Fire",
+      "Glitch Step",
+      "Patch Notes"
+    ],
+    "archetype_decks": [
+      [
+        "AiMiPing",
+        "AiMiPing",
+        "AiMiPing",
+        "AiMiDoubleClick",
+        "AiMiDoubleClick",
+        "AiMiDoubleClick",
+        "AiMiPacketBurst",
+        "AiMiPacketBurst",
+        "AiMiAutoRepeat",
+        "AiMiAutoRepeat"
+      ],
+      [
+        "AiMiCursorHop",
+        "AiMiCursorHop",
+        "AiMiCursorHop",
+        "AiMiLagSpike",
+        "AiMiLagSpike",
+        "AiMiLagSpike",
+        "AiMiSkipFrame",
+        "AiMiSkipFrame",
+        "AiMiHardReset",
+        "AiMiHardReset"
+      ],
+      [
+        "AiMiSpeedPatch",
+        "AiMiSpeedPatch",
+        "AiMiSpeedPatch",
+        "AiMiDataCut",
+        "AiMiDataCut",
+        "AiMiDataCut",
+        "AiMiHotFix",
+        "AiMiHotFix",
+        "AiMiSystemUpdate",
+        "AiMiSystemUpdate"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "AiMiPing",
+      "name": "Ping",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1810.0,
+              "radius": 14.0,
+              "lifetime": 0.4,
+              "damage": 80.0,
+              "knockback": 160.0,
+              "core_speed": 810.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Flick a fast pixel bolt."
+    },
+    {
+      "id": "AiMiDoubleClick",
+      "name": "Double Click",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 2,
+              "burst_interval": 0.17,
+              "spread_rad": 0.0,
+              "speed": 1550.0,
+              "radius": 15.0,
+              "lifetime": 0.38,
+              "damage": 55.0,
+              "knockback": 110.0,
+              "core_speed": 760.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Send two quick pulses."
+    },
+    {
+      "id": "AiMiPacketBurst",
+      "name": "Packet Burst",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 3,
+              "burst_interval": 0.16,
+              "spread_rad": 0.0,
+              "speed": 1610.0,
+              "radius": 17.0,
+              "lifetime": 0.44,
+              "damage": 65.0,
+              "knockback": 125.0,
+              "core_speed": 855.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Stream three pulses down one lane."
+    },
+    {
+      "id": "AiMiAutoRepeat",
+      "name": "Auto Repeat",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 5,
+              "burst_interval": 0.19,
+              "spread_rad": 0.0,
+              "speed": 1660.0,
+              "radius": 18.0,
+              "lifetime": 0.5,
+              "damage": 70.0,
+              "knockback": 145.0,
+              "core_speed": 920.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Hold a lane with five rapid pulses."
+    },
+    {
+      "id": "AiMiCursorHop",
+      "name": "Cursor Hop",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": {
+              "range": 210.0,
+              "radius": 90.0,
+              "apex_height": 65.0,
+              "damage": 78.0,
+              "knockback": 160.0,
+              "core_speed": 770.0,
+              "tempo_per_hit": 0,
+              "tempo_self_draw_req": 0,
+              "stun_secs": 0.0
+            },
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Hop to a nearby intercept."
+    },
+    {
+      "id": "AiMiLagSpike",
+      "name": "Lag Spike",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1450.0,
+              "radius": 18.0,
+              "lifetime": 0.39,
+              "damage": 75.0,
+              "knockback": 145.0,
+              "core_speed": 790.0,
+              "pierce_players": false,
+              "slow_on_hit": true,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Slow the first rival hit."
+    },
+    {
+      "id": "AiMiSkipFrame",
+      "name": "Skip Frame",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RushPlay",
+      "tags": [
+        "Mobility"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": {
+              "distance": 298.0,
+              "speed": 1480.0,
+              "damage": 122.0,
+              "knockback": 265.0,
+              "core_speed": 895.0,
+              "shield_self": false,
+              "wall_bounce": false,
+              "stop_on_first_hit": false,
+              "stop_core_dead": false,
+              "grapple_stun_secs": 0.0,
+              "tempo_gain_on_hit": 0,
+              "tempo_self_draw_req": 0,
+              "pinball_max_bounces": 0,
+              "pinball_duration": 0.0,
+              "drag_targets": false,
+              "blood_rage_range_mult": 0.0,
+              "headhunter_speed_per_ko": 0.0
+            },
+            "leap": null,
+            "spawn": null,
+            "self_status": [
+              "Evading",
+              0.4,
+              1.0
+            ],
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Evade for 0.4s during a fast dash."
+    },
+    {
+      "id": "AiMiHardReset",
+      "name": "Hard Reset",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 255.0,
+              "half_width": 85.0,
+              "damage": 170.0,
+              "knockback": 420.0,
+              "core_speed": 1040.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 2.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Clear nearby rivals and cleanse for 2s."
+    },
+    {
+      "id": "AiMiSpeedPatch",
+      "name": "Speed Patch",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 3.2,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Boost one ally for 3.2s."
+    },
+    {
+      "id": "AiMiDataCut",
+      "name": "Data Cut",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 295.0,
+              "half_width": 36.0,
+              "damage": 81.0,
+              "knockback": 165.0,
+              "core_speed": 820.0,
+              "is_radial": false,
+              "is_beam": true,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Cut a narrow lane with a pixel ribbon."
+    },
+    {
+      "id": "AiMiHotFix",
+      "name": "Hot Fix",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "CoreDynamo",
+            "duration": 4.5,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 80.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Charge an ally’s next strike and gain 80 Guard."
+    },
+    {
+      "id": "AiMiSystemUpdate",
+      "name": "System Update",
+      "owner": {
+        "Striker": "Midfield"
+      },
+      "striker_hint": "AiMi",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl",
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1620.0,
+              "radius": 26.0,
+              "lifetime": 0.54,
+              "damage": 155.0,
+              "knockback": 305.0,
+              "core_speed": 1020.0,
+              "pierce_players": true,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 2.0,
+            "potency": 1.0,
+            "all_allies": true
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Pierce defenders and hasten the team for 2s."
+    }
+  ]
+}

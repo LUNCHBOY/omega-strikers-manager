@@ -475,13 +475,19 @@ pub fn sync_arena_pucks_and_popups(
                 if anim.current_id != Some(st.id) {
                     anim.current_id = Some(st.id);
                     sp.image = pixel_assets.striker_sheet(st.id);
+                    // Teams with pending artwork use their UI portrait as a match marker.
+                    sp.texture_atlas = (!pixel_assets.uses_portrait_marker(st.id)).then(|| TextureAtlas {
+                        layout: pixel_assets.striker_layout.clone(),
+                        index: atlas_idx,
+                    });
                 }
                 if let Some(atlas) = sp.texture_atlas.as_mut() {
                     atlas.index = atlas_idx;
                 }
                 sp.flip_x = flip_x;
                 sp.color = sprite_tint;
-                sp.custom_size = Some(Vec2::splat(sprite_size));
+                let marker = pixel_assets.uses_portrait_marker(st.id);
+                sp.custom_size = Some(Vec2::splat(if marker { sprite_size * 0.68 } else { sprite_size }));
                 stf.translation = Vec3::new(
                     sprite_offset.x,
                     sprite_size * 0.20 + sprite_offset.y + air_y,

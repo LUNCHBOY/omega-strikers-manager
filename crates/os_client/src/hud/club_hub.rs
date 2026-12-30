@@ -1782,14 +1782,7 @@ fn render_deck_builder_tab(
                         BorderColor(cat_col),
                     ))
                     .with_children(|row| {
-                        row.spawn((
-                            ImageNode::new(pixel_assets.card_category_icon(def.category, false)),
-                            Node {
-                                width: Val::Px(22.0),
-                                height: Val::Px(22.0),
-                                ..default()
-                            },
-                        ));
+                        crate::roguelite_ui::plays::thumbnail(row, pixel_assets, cid, 22.);
 
                         row.spawn(Node {
                             flex_grow: 1.0,
@@ -1945,6 +1938,7 @@ fn render_deck_builder_tab(
                             BorderColor(cat_col),
                         ))
                         .with_children(|row| {
+                            crate::roguelite_ui::plays::thumbnail(row, pixel_assets, cid, 22.);
                             row.spawn(Node {
                                 flex_grow: 1.0,
                                 flex_shrink: 1.0,
@@ -2055,6 +2049,7 @@ fn render_deck_builder_tab(
                                 ..default()
                             })
                             .with_children(|top| {
+                                crate::roguelite_ui::plays::thumbnail(top, pixel_assets, cid, 22.);
                                 top.spawn((
                                     Text::new(def.name.to_uppercase()),
                                     txt(&fonts.bold, 11.0),
@@ -2361,6 +2356,7 @@ fn render_shop_tab(
                         BorderColor(if sold { AHTEN_BORDER } else { ACCENT_CLUB }),
                     ))
                     .with_children(|row| {
+                        crate::roguelite_ui::plays::thumbnail(row, pixel_assets, cid, 22.);
                         row.spawn(Node {
                             flex_grow: 1.0,
                             flex_shrink: 1.0,

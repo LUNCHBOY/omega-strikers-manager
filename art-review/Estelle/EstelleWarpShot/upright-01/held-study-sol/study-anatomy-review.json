@@ -1,0 +1,47 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "warp_figure_sol",
+  "sha256": "1fdc96d7a26e823b0a3f680dbc0b8f4f5310e78a5f7a0491ebd679ceed926a01",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Anatomical left hand, around (1651,657) to (1684,653) in the 2048 x 3072 study. The near curled finger appears to branch from the underside of the extended finger above it. A thin white wedge beside the thumb cuts into its base, and its upper contour runs into the straight cyan finger. Carry the ring finger's proximal plane back into the knuckle row behind the thumb, close the stray white slit, and show the extended finger passing over that plane. Keep the separate triangular gap farther right between the two curls and preserve the paired aim."
+  ],
+  "uncertainties": [
+    "I can count five digits on the casting hand, but cannot independently trace the near hooked digit back to its own knuckle. The open space by the thumb and the overlap with the longer straight finger give conflicting attachment cues."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "pose.md and the construction place two full contacts under a slightly left-loaded pelvis. The standing concept gives the scale and depth of the pointed boots.",
+      "observed": "At screen left the right boot shows a heel block, shallow rise under the arch and separate forefoot contact. The almost head-on left toe sits a little lower. The ankles at roughly x400 and x940 bracket the pelvis near x700. The slight shift toward her left foot and extended left arm balance the hanging right arm. Neither boot reads as suspended."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept shows a long narrow waist below the rib cage. The running and ensemble images show the neck continuing up from between the shoulders as the head turns, even with the high collar.",
+      "observed": "The hip openings rise slightly toward screen right. The abdominal center travels up and left from the pelvis to the sternum, with more rib cage showing on the reaching side. The neck sits between the two shoulder masses and turns the chin clear of the near upper arm. The eyes finish the turn along the release direction."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The construction shows a shallow bend below the shoulder-to-wrist line and a second, more relaxed bend outside the opposite waist. The goal art gives the taper from the elbow to the casting glove.",
+      "observed": "The left upper arm emerges under the near rose, broad at the armpit, then narrows near x1240. The forearm swells beyond that pinch before tapering up to the wrist at x1550. The slight low point is visible in the silhouette. The right upper arm slopes out from the other shoulder toward the waist-height elbow at about (390,1020). The outer forearm swells below it and returns toward the wrist at (310,1330), leaving a white interval to the thigh."
+    },
+    "hands": {
+      "score": 7,
+      "reference": "In estelle_goal.jpg the extended pair, thumb and two shorter folded forms can each be followed back into the glove. The model places the folded fingers behind the thumb with a single small triangular opening between the bends.",
+      "observed": "The free right hand has a short thumb toward the thigh and four staggered ends. The nearest finger overlaps the longest one, then the other two curve inward successively. On the casting left hand the thumb crosses the near side of the glove and the two long fingers project cleanly right. The lower, more distant curl leaves the heel of the hand and turns back under the nearer curl. The nearer curl ends separately but its first segment appears to hang off the long lower finger. There is white at x1650–1653, y655–660 inside the junction beside the thumb. At 192 px wide the pair still aims clearly, but the curls resolve as one hook."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The standing concept has long lower legs, high calf fullness and a marked taper to the ankle. The construction turns the right knee and foot out together and presents the left knee nearly head-on.",
+      "observed": "From the right heel the shin angles slightly inward toward the knee. The outer calf rolls out below the hinge. The forward face of the guard lies to screen left of the hinge, toward the turned toe, and the thigh runs back up toward the right hip. The left shin continues the nearly frontal toe axis to the narrowing above the calf, with the thigh rising toward the near hip. The bend is shallow on this frontal side. The knee-to-sole distance is about 900 px against a crown-to-sole height of 2530 px, consistent with roughly 640 of 1790 px in the concept."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "pose.md asks for a long view from waist height with modest shortening of the reaching arm, both feet in the reward frame and both hands in the narrow frame. The concept supplies standing scale.",
+      "observed": "The two ankle widths stay close, the nearer foot sits slightly lower, and the extended arm retains separate upper and lower lengths. No abrupt magnification at the casting wrist. The figure fills about 82 percent of the height. In image-only views at 340 x 490 and 192 x 282 the soles and release remain inside. At 224 x 360 both hands also remain clear, with a little trailing fabric cropped at the left edge."
+    }
+  }
+}

@@ -158,11 +158,7 @@ pub fn handle_modal_interactions(
             match_res.scoreboard_open = false;
             match_res.scoreboard_dirty = true;
             if match_res.is_season_mode() {
-                match_res.pending_card_uid = None;
-                match_res.setup_open = false;
-                match_res.draft_open = false;
-                match_res.app_screen = crate::state::AppScreen::Clubhouse;
-                match_res.screen_dirty = true;
+                match_res.return_requested=true;
             } else {
                 match_res.toggle_setup();
             }
@@ -185,7 +181,7 @@ pub fn handle_modal_interactions(
             editor.open = !editor.open;
             if editor.open {
                 match_res.close_setup();
-                match_res.close_draft();
+                if match_res.draft_open {match_res.close_draft();}
             } else {
                 if editor.dirty {
                     if let Err(err) = os_core::save_data_dir(&data_dir.0) {
@@ -395,7 +391,10 @@ pub fn handle_season_interactions(
     }
     for interaction in &new_season_q {
         if *interaction == Interaction::Pressed {
-            match_res.begin_season_squad_draft();
+            // The career desk owns the confirmation for replacing an active save.
+            match_res.close_setup();
+            match_res.app_screen = crate::state::AppScreen::CareerDesk;
+            match_res.screen_dirty = true;
         }
     }
     for interaction in &exhibition_q {
@@ -764,7 +763,7 @@ pub fn handle_keyboard_shortcuts(
             match_res.scoreboard_open = false;
             match_res.scoreboard_dirty = true;
             match_res.close_setup();
-            match_res.close_draft();
+            if match_res.draft_open {match_res.close_draft();}
         } else {
             if editor.dirty {
                 if let Err(err) = os_core::save_data_dir(&data_dir.0) {
@@ -781,6 +780,12 @@ pub fn handle_keyboard_shortcuts(
         return;
     }
     if ctx.wants_keyboard_input() {
+        return;
+    }
+    if keys.just_pressed(KeyCode::F6) && !match_res.is_season_mode() && !editor.open
+        && matches!(match_res.match_state.phase,MatchPhase::CoachHuddle) {
+        let arena=&mut match_res.match_state.arena;
+        arena.venue=os_core::Venue::ALL[(arena.venue as usize + 1)%4];
         return;
     }
     if keys.just_pressed(KeyCode::Tab) {
@@ -801,7 +806,7 @@ pub fn handle_keyboard_shortcuts(
     if keys.just_pressed(KeyCode::KeyC) && match_res.pending_card_uid.is_none() {
         match_res.scoreboard_open = false;
         match_res.scoreboard_dirty = true;
-        match_res.toggle_setup();
+        if match_res.is_season_mode(){match_res.return_requested=true;}else{match_res.toggle_setup();}
         return;
     }
     if match_res.scoreboard_open {

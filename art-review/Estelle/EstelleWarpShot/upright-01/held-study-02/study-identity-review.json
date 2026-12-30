@@ -1,0 +1,35 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "estelle_design",
+  "sha256": "0cf3938ca40e10c36bfafe078a3aa53e2fa94f501e8320e462991660eeac480d",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Close the skin-colored V beneath the jaw. In the concept and running reference the dark suit covers the throat up to the jaw. Fill the inner triangular area bounded roughly by (351,260), (376,270) and (353,306) with the dark navy neck fabric, following the existing edges. Retain the jaw contour, cheek flange, V trim, studs, pearl and hair."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "At the study's standing height, the concept's 259-pixel crown-to-chin span scales to about 183 pixels. The approved model places the chin near y271, the crotch at y659 and the knee centers near y905. The goal shows a narrow mature jaw, high crest and a curling lock over the right eye.",
+      "observed": "The crown and chin span about 184 pixels. Hip and knee levels match the drawing. The adult facial proportions, narrow waist, long lower legs, arched forelock and broad trailing hair remain intact."
+    },
+    "costume": {
+      "score": 8,
+      "reference": "The concept and running image show a closed dark neck from the jaw into the bodice. The goal also shows dark material directly under the chin. The collar rises toward the pearl. One mole sits below Estelle's left eye. The short wedge and pale diagonal thigh band belong to her right leg alone.",
+      "observed": "The cheek flange reaches the pearl, but the study reveals a triangle of bare throat nearly 40 pixels deep inside the collar. This changes the closed neck to an open one. The single mole is correctly below the far eye at screen right. The studs, four cyan fittings, shoulder folds and magenta lining remain visible. The pale band and wedge sit on her right thigh alone, with stepped dark chevrons below both panels."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "The model carries forward the paired rose shoulders, angled sleeve markings, fitted gloves, separate knee caps, peaked surrounds, blue ankle rails, instep tabs and framed toe inserts. The goal shows luminous fingers casting directly.",
+      "observed": "Both pale roses have nested petals. The markings follow the upper arms and the fitted gloves end in cyan fingers. The turned knee shows the offset side joint around the central cap. Both boots preserve the blue rails, paired tabs and framed inserts in their respective orientations."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and ACTING.md establish a composed champion who finds an opening early. The model directs her gaze past the extended left fingers, with a small smile as the shot leaves.",
+      "observed": "Her narrow eyes track screen right, the chin stays level and the mouth lifts slightly. Her low free shoulder and relaxed hand preserve the controlled release from the new firing angle."
+    }
+  }
+}

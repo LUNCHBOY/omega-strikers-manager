@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "release_contact",
+  "previous": "90534bd36153e155d786478dfcfa577bd27ddf4047a85e86e36985b1237f1a96",
+  "sha256": "87b9c93e4ee64730326dfe5716c551ee5bc681c31a8fdb3566ad7115e19d0cb1",
+  "window_sha256": "a2073cb151cf2a2622e9f93def6228a2f814e754555c6c31b71491fd91e26fc1",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Resolve casting-hand laterality. The near arm comes from the figure’s left shoulder, but the exposed palm with the thumb above and to the left of the extended fingers reads as a right hand. Construct the left wrist, thumb base and curled fingers together in a single view.",
+    "Clarify the reach toward the viewer. The near upper arm overlaps the chest, but the forearm and fingers turn into a side-on point. Carry the foreshortening through the wrist and fingers."
+  ],
+  "uncertainties": [
+    "The viewer-facing curled fingers and placement of the thumb give conflicting cues about which surface of the hand is visible."
+  ],
+  "checks": {
+    "hands": {
+      "score": 6,
+      "reference": "The paired fingers, folded digits and thumb should belong unmistakably to the hand on the casting arm.",
+      "observed": "The extended pair separate clearly. The two folded digits lie across the visible palm, yet the thumb sits on the opposite edge from the expected left thumb. The relaxed hand has five distinct digits in the wide view."
+    },
+    "silhouette": {
+      "score": 8,
+      "reference": "Both views should show a continuous shoulder-to-fingertip reach into the upper right foreground.",
+      "observed": "The arm clears the face and the elbow overlaps the upper arm. The taper into a small wrist and two long side-view fingers weakens the foreground direction. The far arm separates from the waist before leaving the crop."
+    },
+    "balance": {
+      "score": 9,
+      "reference": "A standing release after absorbing a two-foot landing should retain weight over two grounded feet.",
+      "observed": "The wide view places the hips between staggered feet. Both knees bend and both soles meet the grid. The low far arm counters the raised arm."
+    }
+  }
+}

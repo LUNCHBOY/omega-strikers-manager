@@ -68,6 +68,9 @@ pub struct StadiumOuterDeck;
 #[derive(Component)]
 pub struct PitchBackdrop;
 
+mod court;
+pub use court::{setup_fields,sync_fields};
+
 #[derive(Component)]
 pub struct CoreMeshMarker;
 
@@ -241,12 +244,7 @@ pub struct ArenaAssets {
     pub core_orange_mat: Handle<ColorMaterial>,
     pub core_pink_mat: Handle<ColorMaterial>,
     pub core_cyan_mat: Handle<ColorMaterial>,
-    pub tele_juliette_mat: Handle<ColorMaterial>,
-    pub tele_dubu_mat: Handle<ColorMaterial>,
-    pub tele_kai_mat: Handle<ColorMaterial>,
-    pub tele_estelle_mat: Handle<ColorMaterial>,
-    pub tele_era_mat: Handle<ColorMaterial>,
-    pub tele_x_mat: Handle<ColorMaterial>,
+    pub telegraph_materials: std::collections::HashMap<StrikerId, Handle<ColorMaterial>>,
     pub telegraph_pool: Vec<Handle<vfx::AnimeVfxMaterial>>,
     pub telegraph_transforms: Vec<Transform>,
     pub telegraph_cursor: usize,
@@ -257,14 +255,7 @@ pub struct ArenaAssets {
 #[allow(dead_code)]
 impl ArenaAssets {
     pub fn striker_telegraph_mat(&self, id: StrikerId) -> Handle<ColorMaterial> {
-        match id {
-            StrikerId::Juliette => self.tele_juliette_mat.clone(),
-            StrikerId::Dubu => self.tele_dubu_mat.clone(),
-            StrikerId::Kai => self.tele_kai_mat.clone(),
-            StrikerId::Estelle => self.tele_estelle_mat.clone(),
-            StrikerId::Era => self.tele_era_mat.clone(),
-            StrikerId::X => self.tele_x_mat.clone(),
-        }
+        self.telegraph_materials[&id].clone()
     }
 }
 
@@ -315,12 +306,10 @@ pub fn setup_arena_scene(
         core_orange_mat: materials.add(Color::srgba(0.98, 0.44, 0.12, 0.94)),
         core_pink_mat: materials.add(Color::srgba(0.96, 0.20, 0.50, 0.94)),
         core_cyan_mat: materials.add(Color::srgba(0.0, 0.85, 1.0, 0.94)),
-        tele_juliette_mat: materials.add(vfx::striker_visual_identity(StrikerId::Juliette).primary.with_alpha(0.26)),
-        tele_dubu_mat: materials.add(vfx::striker_visual_identity(StrikerId::Dubu).primary.with_alpha(0.26)),
-        tele_kai_mat: materials.add(vfx::striker_visual_identity(StrikerId::Kai).primary.with_alpha(0.26)),
-        tele_estelle_mat: materials.add(vfx::striker_visual_identity(StrikerId::Estelle).primary.with_alpha(0.26)),
-        tele_era_mat: materials.add(vfx::striker_visual_identity(StrikerId::Era).primary.with_alpha(0.26)),
-        tele_x_mat: materials.add(vfx::striker_visual_identity(StrikerId::X).primary.with_alpha(0.26)),
+        telegraph_materials: os_core::all_strikers().into_iter().map(|id| {
+            let tint = vfx::striker_visual_identity(id).primary.with_alpha(0.26);
+            (id, materials.add(tint))
+        }).collect(),
         telegraph_pool: (0..TELEGRAPH_POOL_CAP)
             .map(|_| {
                 vfx_mats.add(vfx::AnimeVfxMaterial {
@@ -641,7 +630,8 @@ pub fn setup_arena_scene(
 pub fn update_pitch_viewport(
     windows: Query<&Window>,
     editor: Res<crate::editor::EditorState>,
-    _match_res: Res<MatchResource>,
+    match_res: Res<MatchResource>,
+    pixel_assets: Res<PixelArtAssets>,
     mut vp: ResMut<PitchViewport>,
     mut backdrop: Query<(&mut Transform, &mut Sprite), With<PitchBackdrop>>,
     mut outer_deck: Query<(&mut Transform, &mut Sprite), (With<StadiumOuterDeck>, Without<PitchBackdrop>)>,
@@ -682,7 +672,10 @@ pub fn update_pitch_viewport(
     vp.center = Vec2::new(world_cx, world_cy);
     vp.scale = scale;
 
+    let venue=match_res.match_state.arena.venue;
     for (mut tf, mut sp) in &mut outer_deck {
+        sp.color=if venue==os_core::Venue::Ahten {Color::WHITE}else{Color::srgb(0.69,0.72,0.81)};
+        sp.image=if venue==os_core::Venue::Ahten {pixel_assets.ahten_outer_deck.clone()}else{pixel_assets.skylines[venue as usize - 1].clone()};
         let base_w = ARENA_HALF_W * 2.0 * OUTER_DECK_PAD * scale;
         let base_h = ARENA_HALF_H * 2.0 * OUTER_DECK_PAD * scale;
         let cover = (w / base_w).max(avail_h / base_h).max(1.0);
@@ -691,6 +684,12 @@ pub fn update_pitch_viewport(
     }
 
     for (mut tf, mut sp) in &mut backdrop {
+        sp.color=match venue {
+            os_core::Venue::Ahten=>Color::WHITE,
+            os_core::Venue::Breakwater=>Color::srgb(0.72,1.,0.95),
+            os_core::Venue::Summit=>Color::srgb(0.88,0.94,1.),
+            os_core::Venue::Afterdark=>Color::srgb(0.87,0.63,0.94),
+        };
         tf.translation = Vec3::new(vp.center.x, vp.center.y, -5.0);
         sp.custom_size = Some(Vec2::new(
             ARENA_HALF_W * 2.0 * STADIUM_PAD * scale,

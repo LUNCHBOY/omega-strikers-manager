@@ -1,0 +1,53 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "release_anatomy",
+  "previous": "76a6463bbeab2b9787866295c0b7f4046c92735749ba9e930fe152318fef4c56",
+  "sha256": "36200ef7f63bb7b3175cb59dbeaca007167ce80feeb61a689869170287f140dd",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Geometry permits a construction drawing. Silhouette and visible joint turns remain separate drawing checks.",
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA PDF sheets 9 and 12. Functional Reach upright photograph. Approved stance.",
+      "observed": "Both heel and ball centers and edges meet the same floor. The pelvis at (70,-29) in plan is 28.7 units forward of the posterior support boundary. A rough segment mass estimate places the balance point near (52,24) within the stance and toward the receiving foot. This estimate does not measure forces."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept and goal.",
+      "observed": "A low left hip and high left socket oppose each other across the waist. The rib center comes 38 units forward from the pelvis into the release. The upright head turns 68 degrees from chest forward. The chin clears the near arm and the gaze aims beyond the casting fingers."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Oregon State section 9.6 figure 9.6.4.",
+      "observed": "Each arm measures 266 plus 239. Elbows flex 14.1 and 17.9 degrees. The near forearm approaches the camera, covering the elbow fold. Its lower outline around y=596 and overlap on the upper arm establish the low turn. The free elbow clears the ribs. The wrists continue within 3.4 and 9.9 degrees of the respective forearms."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal. TACO I p. 184. Both wrist axes and the complete digit chains.",
+      "observed": "The left palm normal crossed with the finger direction points along the left radial axis. The right hand has the opposite sign. Both agree with the radius and ulna landmarks. The left thumb springs from the high radial edge at (745,413), rises to (740,367) and folds toward the palm to (765,397). Keep the short projected middle section in front of its broad root. All digit segments join their named anchors and all roots sit within the palms. The two curled fingertips retain about eight pixels of clearance. Preserve the nearly end-on proximal ring knuckle."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, TACO II pp. 166 and 170. Upright physical stance references.",
+      "observed": "Thighs and shins measure 427 and 477 on each side. The 48.8 degree receiving bend and 27.6 degree far bend retain flexion on both sides of the landing. The near heel remains planted with the shin at 68.1 degrees to the shoe axis. In plan, the bend away from each hip-to-ankle line follows its own forefoot within 0.1 and 2.2 degrees. Both patellae lead the folds."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved nested 2:3 window.",
+      "observed": "All 107 projections match the offset camera to 0.001 pixel. The full view reaches the floor at y=2677.2. The portrait contains crown y=37, near shoulder (466,518), elbow (634,533), wrist (763,458) and release (939,329). It cuts the free forearm between joints and reaches close to the far knee. The release continues the middle fingertip axis."
+    }
+  }
+}

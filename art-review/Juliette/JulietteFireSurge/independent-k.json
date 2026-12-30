@@ -1,0 +1,27 @@
+{
+  "name": "independent_visual_examiner",
+  "sha256": "18461bb5a861ff800d536397193168424ca398bed11a5d8641ead0b76d84cf02",
+  "frame": [
+    0,
+    32,
+    1024,
+    1536
+  ],
+  "approved": true,
+  "blocking": [],
+  "scores": {
+    "execution": 10,
+    "style": 10,
+    "anatomy": 10,
+    "character_fidelity": 10
+  },
+  "anatomy": "The tilted head and neck flow into the hood. The zipper and chevrons wrap the rib cage and the two thigh roots separate under the hem. On her right a compressed fold above the hexagonal mount shows the concealed elbow bending into the gauntlet. On her left the inside sleeve pinches at the elbow, then opens to a rounded cuff and clenched glove. Four pads and curved fingers are visible. The thumb can be hidden inside that fist. Near knee shield, wrap, receding shin, ankle opening and shoe face turn together. The other leg has a smaller cap, round strap turns and distinct heel and toe. These chains are coherent at full size and survive framing.",
+  "equipment": "The single armored right arm has silver rails, a red central panel and two stepped chevrons over the dark end. The opposite hand is the smaller padded glove. The tied ponytail, red forelock, white streamers, under-eye marks, amber eyes, cheek plaster, red-lined cropped hoodie, chest bands, side zips and marked sleeve match the provided originals. Only her right thigh has the wide white wrap. Both thighs have plasters. The paired knee shields, red shin shells and angular red-trimmed white shoes agree across viewpoints.",
+  "acting": "She sees a route ahead and lights up as she drives into it. The open amber eyes track slightly up and off center, with lifted cheeks, exposed upper teeth and a delighted open smile. The pumping fist and leaned chest keep that excitement attached to physical effort. The image does not identify a particular teammate or target.",
+  "balance": "The left forefoot at screen right meets the dark contact shadow while its heel rises. The enlarged right knee is driving forward and its shoe clears the shadow. The hips and trunk are advancing through support in a credible stride.",
+  "movement": "The high left fist counters the right knee while the heavy right gauntlet swings low. The wide hot wake behind shoulder and hip and streaks of cool ground agree on rapid forward travel. The action reads as a fire dash without needing the rules to explain the gesture.",
+  "finish": "Varied highlight widths on the dark hair, softer pinched fabric, crisp gauntlet bevels, turning straps and hard knee-plate facets distinguish the materials. The flame catches the shoulder and thigh edge. The opposing cool light and softened ground shadow keep the figure grounded. The gold eyes and crisp lash accents remain dominant against the shadow of the forelock.",
+  "card_size": "Inspected the 1280 by 720 and 1600 by 900 renders of Reward, Forge, Deck and Starter. The face, both arm silhouettes and the hot gap between gauntlet and hip survive in every one. Reward and Deck preserve the forward knee prominently. Forge and Starter place the title over part of the plate, but the raised wrap and opposing fist carry the sprint. The lower tint subordinates both boots to readable copy. The cost corner takes only peripheral motion detail.",
+  "evidence": "art-review/Juliette/JulietteFireSurge/examiner-k.json",
+  "scope": "Independent illustration review for the specified image, frame and eight staging captures. Final build and overall release require separate review."
+}

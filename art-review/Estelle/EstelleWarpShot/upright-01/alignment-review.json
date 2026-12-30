@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "estelle_anatomy",
+  "sha256": "de0b861d66ed0b380daf498a9fc01ce316c086d3621656119939ac571fdf1315",
+  "previous": "cfb714190aba0808e1a853a8730b14f7bff2f0f4ebd0b2d701052b0583985220",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomical alignment of the supplied 1024 by 1536 line drawing only. No anatomical objection to the next color stage. Character fidelity, finish, card crops and release require their own decisions.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Approved construction.png foot planes and figure.json heel and forefoot contacts.",
+      "observed": "Both soles meet the same court in perspective. The screen-left foot has a distinct back heel and longer, outward-facing forefoot. The more frontal shoe on screen right is slightly lower, with sole corners visible on both sides of its point. The weight remains between them under the pelvis, with the slightly advanced left leg receiving the cast."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Approved head, shoulder and pelvic lines in construction.png and figure.json. Estelle concept for the high collar.",
+      "observed": "The jaw clears the shoulder rose and turns toward the cast. The two collar edges frame the neck between the caps. The sternum seam lies left of the pelvis center, with the fasteners following the waist turn. The bodice ends around (350,658), close to the drawn thigh split at (350,650). The hip width and upper-leg origins still accommodate both joints."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Approved construction.png arm contours. Figure.json projects the free elbow near (191,522), its wrist at (155,674), the casting elbow at (633,349) and its wrist at (779,329).",
+      "observed": "The free arm can be traced from under the far rose through two independent edges. The contours turn around x=160 and 214 at y=520, broaden to about x=146 through 208 at y=560 and taper to the wrist near x=152. The cape is clear of that outer bend. On the raised arm the sleeve wraps the small dip below the shoulder, and the forearm turns up toward the hand. Both elbows and wrist axes read through the garment."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Approved left and right finger projections in figure.json, construction.png and the original paired gesture in estelle_goal.jpg.",
+      "observed": "The left hand shows two separated extended fingertips with the index higher. The thumb emerges from the near edge and lies across the palm. The ring tip rounds off around (840,363) in front of the little tip around (830,372). The free hand retains its shorter foreground thumb near (163,736) and four progressively curved fingers with separate ends. The longest reaches about y=790 and the shortest remains clear of the thigh. I count five digits per hand."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Approved construction.png shin directions and figure.json projected right patella (211,914), left patella (445,910), ankles (207,1244) and (470,1249).",
+      "observed": "At y=912 the screen-left plate face spans about x=185 to 228, facing outward over the turned foot. The side plane and strap wrap back toward the inside. The screen-right front face spans x=413 to 463, enclosing the projected patella over the frontal shoe. The lower legs broaden below the knee plates and taper toward separate ankles. Each shin continues the direction of its own knee and instep."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Approved full portrait and camera in figure.json, checked against the 1024 by 1536 line source.",
+      "observed": "The crown, both hands, both soles and the trailing hair fit inside the source. The face stays above the extended arm with open space under the jaw. The paired fingers reach approximately x=887, with the same modest foreshortening and overlap order as the construction. Both boot views and the displaced far kneecap now read from one viewpoint. The small curled finger separation should remain visible through color."
+    }
+  }
+}

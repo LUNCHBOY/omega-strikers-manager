@@ -1,45 +1,28 @@
 use bevy::prelude::*;
 use os_core::{
     awakening_def, card_def, CardCategory, CardId, CardOwner, ClubEventCategory, ClubEventId,
-    ClubEventOffer, ClubRoster, CoachRelicId, SeasonRunState, StrikerEntity,
+    CoachRelicId, StrikerEntity,
 };
 
 use crate::hud::clean_card_summary;
-use crate::interactions::{UiHoverMat, UiHoverTint};
+
 use crate::pixel_art::PixelArtAssets;
 use crate::theme::{
-    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, ACCENT_RIVAL, ACCENT_VIOLET,
-    AHTEN_BORDER, AHTEN_CARD, AHTEN_CARD_HOVER, AHTEN_INK, AHTEN_INK_SOFT, AHTEN_SHELL,
-    AHTEN_SURFACE, COL_END, COL_PWR, COL_RES, COL_SPD, COL_WIT,
+    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, ACCENT_VIOLET, AHTEN_INK_SOFT, COL_END,
+    COL_PWR, COL_RES, COL_SPD, COL_WIT,
 };
-use crate::ui_style::{card_material, PersonaUiMaterial};
-
-const DARK_TEXT: Color = Color::srgb(0.045, 0.065, 0.115);
-const CARD_SHADOW: Color = Color::srgba(0.0, 0.0, 0.0, 0.88);
-
-#[derive(Clone, Copy)]
-pub enum CcgPlateStyle {
-    CyanPlate,
-    VioletPlate,
-    Material {
-        fill: Color,
-        accent: Color,
-        border: Color,
-    },
-}
+use crate::ui_style::PersonaUiMaterial;
 
 pub struct CcgCardSpec {
     pub width: f32,
     pub height: f32,
-    pub plate: CcgPlateStyle,
     pub cost_label: String,
     pub show_bolt: bool,
     pub cost_color: Color,
     pub count_badge: Option<String>,
-    pub upgraded: bool,
+    pub play_id: Option<CardId>,
+    pub illustration: Option<Handle<Image>>,
     pub art_icon: Handle<Image>,
-    pub art_icon_size: f32,
-    pub art_tint: Color,
     pub tags: Vec<String>,
     pub title: String,
     pub summary: String,
@@ -66,25 +49,29 @@ pub fn club_event_icon_and_accent(
         ClubEventId::IronBodyDrill | ClubEventId::GoalieCreaseClinic => {
             (pixel_assets.stat_res_icon.clone(), COL_RES)
         }
-        ClubEventId::HeavyHitClinic | ClubEventId::GravityChamber | ClubEventId::StrikerFinishingCamp => {
-            (pixel_assets.stat_pwr_icon.clone(), COL_PWR)
-        }
+        ClubEventId::HeavyHitClinic
+        | ClubEventId::GravityChamber
+        | ClubEventId::StrikerFinishingCamp => (pixel_assets.stat_pwr_icon.clone(), COL_PWR),
         ClubEventId::CardioCircuit | ClubEventId::FullSquadConditioning => {
             (pixel_assets.stat_end_icon.clone(), COL_END)
         }
         ClubEventId::SprintFootwork | ClubEventId::CryoReflexPod => {
             (pixel_assets.stat_spd_icon.clone(), COL_SPD)
         }
-        ClubEventId::TapeStudyLab | ClubEventId::MidfieldTempoLab | ClubEventId::ComebackFilmSession => {
-            (pixel_assets.stat_wit_icon.clone(), COL_WIT)
-        }
+        ClubEventId::TapeStudyLab
+        | ClubEventId::MidfieldTempoLab
+        | ClubEventId::ComebackFilmSession => (pixel_assets.stat_wit_icon.clone(), COL_WIT),
         ClubEventId::PlayoffChampionshipCamp => (pixel_assets.mvp_crown_icon.clone(), ACCENT_GOLD),
         _ => match ev.category() {
             ClubEventCategory::StatTraining => (pixel_assets.stat_pwr_icon.clone(), ACCENT_CLUB),
-            ClubEventCategory::Relationship => (pixel_assets.cat_tempo_icon.clone(), ACCENT_EMERALD),
+            ClubEventCategory::Relationship => {
+                (pixel_assets.cat_tempo_icon.clone(), ACCENT_EMERALD)
+            }
             ClubEventCategory::Credits => (pixel_assets.goal_crest_icon.clone(), ACCENT_GOLD),
             ClubEventCategory::StrikerCards => (pixel_assets.cat_strike_icon.clone(), ACCENT_CLUB),
-            ClubEventCategory::CoachPlaybook => (pixel_assets.cat_coach_icon.clone(), ACCENT_VIOLET),
+            ClubEventCategory::CoachPlaybook => {
+                (pixel_assets.cat_coach_icon.clone(), ACCENT_VIOLET)
+            }
             ClubEventCategory::StoryChain => (pixel_assets.mvp_crown_icon.clone(), ACCENT_VIOLET),
         },
     }
@@ -97,7 +84,7 @@ pub fn striker_move_ccg_spec(
     arena_st: Option<&StrikerEntity>,
     width: f32,
     height: f32,
-    use_full_plate: bool,
+    _use_full_plate: bool,
     upgraded: bool,
     count: usize,
     footer_label: Option<(String, Color)>,
@@ -105,28 +92,6 @@ pub fn striker_move_ccg_spec(
 ) -> CcgCardSpec {
     let def = card_def(card_id, owner);
     let accent = category_accent(def.category);
-    let plate = if use_full_plate {
-        if upgraded || def.stamina_cost >= 29.0 {
-            CcgPlateStyle::VioletPlate
-        } else {
-            CcgPlateStyle::CyanPlate
-        }
-    } else {
-        let border = if upgraded { ACCENT_GOLD } else { AHTEN_BORDER };
-        let fill = if disabled {
-            AHTEN_SURFACE
-        } else if upgraded {
-            Color::srgb(0.135, 0.125, 0.085)
-        } else {
-            AHTEN_CARD
-        };
-        CcgPlateStyle::Material {
-            fill,
-            accent: if upgraded { ACCENT_GOLD } else { accent },
-            border,
-        }
-    };
-
     let mut tags: Vec<String> = def
         .tags
         .iter()
@@ -140,15 +105,16 @@ pub fn striker_move_ccg_spec(
     CcgCardSpec {
         width,
         height,
-        plate,
-        cost_label: format!("{:.0}", def.stamina_cost),
+        cost_label: format!(
+            "{:.0}",
+            os_core::match_sim::apply_upgrade_discount(def.stamina_cost, upgraded)
+        ),
         show_bolt: true,
-        cost_color: ACCENT_EMERALD,
+        cost_color: if upgraded { ACCENT_GOLD } else { accent },
         count_badge: (count > 1).then(|| format!("x{}", count)),
-        upgraded,
+        play_id: Some(card_id),
+        illustration: None,
         art_icon: pixel_assets.card_category_icon(def.category, false),
-        art_icon_size: (width * 0.24).clamp(36.0, 56.0),
-        art_tint: if upgraded { ACCENT_GOLD } else { accent },
         tags,
         title: if upgraded {
             format!("{} +", def.name.to_uppercase())
@@ -167,34 +133,17 @@ pub fn coach_card_ccg_spec(
     card_id: CardId,
     width: f32,
     height: f32,
-    use_full_plate: bool,
+    _use_full_plate: bool,
     count: usize,
     footer_label: Option<(String, Color)>,
     disabled: bool,
 ) -> CcgCardSpec {
     let def = card_def(card_id, CardOwner::Manager);
     let is_duo = card_id.is_duo_combo();
-    let accent = if is_duo { ACCENT_GOLD } else { ACCENT_VIOLET };
-    let plate = if use_full_plate {
-        CcgPlateStyle::VioletPlate
-    } else {
-        CcgPlateStyle::Material {
-            fill: if disabled {
-                AHTEN_SURFACE
-            } else if is_duo {
-                Color::srgb(0.14, 0.12, 0.08)
-            } else {
-                AHTEN_CARD
-            },
-            accent,
-            border: if is_duo { ACCENT_GOLD } else { AHTEN_BORDER },
-        }
-    };
-
+    let accent = if is_duo { ACCENT_GOLD } else { ACCENT_CLUB };
     CcgCardSpec {
         width,
         height,
-        plate,
         cost_label: if is_duo {
             "DUO".to_string()
         } else {
@@ -203,15 +152,19 @@ pub fn coach_card_ccg_spec(
         show_bolt: false,
         cost_color: accent,
         count_badge: (count > 1).then(|| format!("x{}", count)),
-        upgraded: is_duo,
+        play_id: Some(card_id),
+        illustration: None,
         art_icon: if is_duo {
             pixel_assets.mvp_crown_icon.clone()
         } else {
             pixel_assets.cat_coach_icon.clone()
         },
-        art_icon_size: (width * 0.24).clamp(36.0, 54.0),
-        art_tint: accent,
-        tags: vec![if is_duo { "PAIR COMBO" } else { "SIDELINE TACTIC" }.to_string()],
+        tags: vec![if is_duo {
+            "PAIR COMBO"
+        } else {
+            "SIDELINE TACTIC"
+        }
+        .to_string()],
         title: def.name.to_uppercase(),
         summary: clean_card_summary(&def, None),
         footer_label,
@@ -230,102 +183,19 @@ pub fn awakening_ccg_spec(
     CcgCardSpec {
         width,
         height,
-        plate: CcgPlateStyle::VioletPlate,
         cost_label: def.badge.to_uppercase(),
         show_bolt: false,
         cost_color: ACCENT_GOLD,
         count_badge: None,
-        upgraded: true,
+        play_id: None,
+        illustration: pixel_assets.perks.get(&aid).cloned(),
         art_icon: pixel_assets.cat_coach_icon.clone(),
-        art_icon_size: 52.0,
-        art_tint: ACCENT_VIOLET,
         tags: vec!["AWAKENING".to_string()],
         title: def.name.to_uppercase(),
         summary: def.summary.to_string(),
         footer_label: Some(("PASSIVE PERK".to_string(), ACCENT_GOLD)),
         interactive: true,
         disabled: false,
-    }
-}
-
-pub fn club_event_ccg_spec(
-    pixel_assets: &PixelArtAssets,
-    club: &ClubRoster,
-    run: &SeasonRunState,
-    offer: &ClubEventOffer,
-    selected: bool,
-    width: f32,
-    height: f32,
-) -> CcgCardSpec {
-    let (icon, accent) = club_event_icon_and_accent(pixel_assets, offer.id);
-    let cost = offer.id.credit_cost();
-    let affordable = club.club_funds >= cost && run.outcome == os_core::RunOutcome::InProgress;
-    let mode_tag = offer.id.target_mode().label().to_string();
-    let cat_tag = offer.id.category().label().to_string();
-    let fill = if selected {
-        Color::srgb(0.145, 0.215, 0.365)
-    } else if affordable {
-        AHTEN_CARD
-    } else {
-        AHTEN_SURFACE
-    };
-    let border = if selected {
-        ACCENT_GOLD
-    } else if offer.id.category() == ClubEventCategory::StoryChain {
-        ACCENT_VIOLET
-    } else if affordable {
-        AHTEN_BORDER
-    } else {
-        Color::srgba(0.18, 0.22, 0.32, 0.6)
-    };
-    let cost_label = if cost > 0 {
-        format!("-{} CR", cost)
-    } else if let Some(tag) = offer.id.badge_tag() {
-        tag.to_string()
-    } else {
-        cat_tag.clone()
-    };
-    let cost_color = if cost > 0 {
-        if affordable {
-            ACCENT_GOLD
-        } else {
-            ACCENT_RIVAL
-        }
-    } else if offer.id.category() == ClubEventCategory::StoryChain {
-        ACCENT_VIOLET
-    } else {
-        accent
-    };
-    let footer = if selected {
-        Some(("SELECTED".to_string(), ACCENT_GOLD))
-    } else if !affordable {
-        Some(("LOCKED".to_string(), ACCENT_RIVAL))
-    } else {
-        None
-    };
-
-    CcgCardSpec {
-        width,
-        height,
-        plate: CcgPlateStyle::Material {
-            fill,
-            accent,
-            border,
-        },
-        cost_label,
-        show_bolt: false,
-        cost_color,
-        count_badge: None,
-        upgraded: selected || offer.id.category() == ClubEventCategory::StoryChain,
-        art_icon: icon,
-        art_icon_size: 40.0,
-        art_tint: accent,
-        tags: vec![mode_tag, cat_tag],
-        title: offer.id.name().to_uppercase(),
-        summary: offer.summary(club, run),
-        footer_label: footer,
-        interactive: true,
-        disabled: !affordable && !selected,
     }
 }
 
@@ -338,26 +208,16 @@ pub fn relic_ccg_spec(
     width: f32,
     height: f32,
 ) -> CcgCardSpec {
-    let accent = if sold { AHTEN_INK_SOFT } else { ACCENT_GOLD };
     let footer = if sold {
         ("SOLD".to_string(), AHTEN_INK_SOFT)
     } else if affordable {
         (format!("BUY {} CR", price), ACCENT_GOLD)
     } else {
-        (format!("{} CR", price), ACCENT_RIVAL)
+        (format!("{} CR", price), Color::srgb(1., 0.56, 0.63))
     };
     CcgCardSpec {
         width,
         height,
-        plate: CcgPlateStyle::Material {
-            fill: if sold {
-                AHTEN_SURFACE
-            } else {
-                Color::srgb(0.13, 0.12, 0.085)
-            },
-            accent,
-            border: if sold { AHTEN_BORDER } else { ACCENT_GOLD },
-        },
         cost_label: if sold {
             "OWNED".to_string()
         } else {
@@ -369,13 +229,12 @@ pub fn relic_ccg_spec(
         } else if affordable {
             ACCENT_GOLD
         } else {
-            ACCENT_RIVAL
+            Color::srgb(1., 0.56, 0.63)
         },
         count_badge: None,
-        upgraded: !sold,
+        play_id: None,
+        illustration: pixel_assets.relics.get(&relic).cloned(),
         art_icon: pixel_assets.mvp_crown_icon.clone(),
-        art_icon_size: 40.0,
-        art_tint: accent,
         tags: vec!["COACH RELIC".to_string()],
         title: relic.name().to_uppercase(),
         summary: relic.short_desc().to_string(),
@@ -385,317 +244,237 @@ pub fn relic_ccg_spec(
     }
 }
 
+// UI layout in design pixels. One material composites the frame, the original
+// illustration and the shade behind the rules. No separate image panel.
 pub fn spawn_ccg_card(
     parent: &mut ChildBuilder,
-    fonts: &UiFonts,
-    pixel_assets: &PixelArtAssets,
-    ui_mats: &mut Assets<PersonaUiMaterial>,
+    f: &UiFonts,
+    assets: &PixelArtAssets,
+    mats: &mut Assets<PersonaUiMaterial>,
     spec: CcgCardSpec,
     marker: impl Bundle,
 ) {
-    let compact = spec.height < 250.0;
-    let pad_x = if matches!(spec.plate, CcgPlateStyle::Material { .. }) {
-        11.0
+    use super::title_and_draft::area;
+    use crate::interactions::UiHoverMat;
+    use crate::ui_style::{col_vec4, PersonaUiUniforms};
+
+    let (w, h) = (spec.width, spec.height);
+    let compact = w < 250.;
+    let wide = w > h;
+    let large = h >= 395.;
+    let pad = if compact { 12. } else { 19. };
+    let usable = w - 2. * pad;
+    let foot = if spec.footer_label.is_none() {
+        0.
+    } else if large {
+        49.
     } else {
-        18.0
+        35.
     };
-    let pad_top = if matches!(spec.plate, CcgPlateStyle::Material { .. }) {
-        8.0
+    let play = spec
+        .play_id
+        .and_then(|id| assets.plays.get(&id).map(|p| (id, p)));
+    let accent = spec.cost_color;
+    let color = if spec.disabled {
+        Color::srgb(0.40, 0.46, 0.60)
     } else {
-        8.0
+        accent
     };
-    let pad_bot = if matches!(spec.plate, CcgPlateStyle::Material { .. }) {
-        9.0
+    let title_y = if large {
+        0.585
+    } else if wide {
+        0.435
+    } else if foot == 0. {
+        0.604
     } else {
-        14.0
+        0.538
     };
-
-    let node = Node {
-        width: Val::Px(spec.width),
-        height: Val::Px(spec.height),
-        flex_shrink: 0.0,
-        padding: UiRect::new(
-            Val::Px(pad_x),
-            Val::Px(pad_x),
-            Val::Px(pad_top),
-            Val::Px(pad_bot),
-        ),
-        flex_direction: FlexDirection::Column,
-        justify_content: JustifyContent::SpaceBetween,
-        overflow: Overflow::clip(),
-        ..default()
+    let (texture, uv, mode) = if let Some((id, art)) = play {
+        (
+            art.image.clone(),
+            art.face_uv(id, w / h),
+            if art.is_paper_study(id) { 1. } else { 0. },
+        )
+    } else {
+        let icon = spec
+            .play_id
+            .and_then(|id| assets.cards.get(&id).cloned())
+            .or(spec.illustration)
+            .unwrap_or(spec.art_icon);
+        let side = (h * title_y * if wide { 1.06 } else { 0.86 }).min(w * 0.81);
+        let uv = Vec4::new(
+            0.5 - w * 0.5 / side,
+            0.5 - h * (title_y * 0.53) / side,
+            w / side,
+            h / side,
+        );
+        (icon, uv, 2.)
     };
-
-    let build_inner = |card: &mut ChildBuilder| {
-        // 1. Top Header: Cost Pill + Stack/Upgrade Badges
-        card.spawn(Node {
-            width: Val::Percent(100.0),
-            height: Val::Px(22.0),
-            flex_shrink: 0.0,
-            flex_direction: FlexDirection::Row,
-            align_items: AlignItems::Center,
-            justify_content: JustifyContent::SpaceBetween,
-            ..default()
-        })
-        .with_children(|hdr| {
-            // Left Cost Pill
-            hdr.spawn((
-                Node {
-                    padding: UiRect::axes(Val::Px(6.0), Val::Px(2.0)),
-                    flex_direction: FlexDirection::Row,
-                    align_items: AlignItems::Center,
-                    column_gap: Val::Px(3.0),
-                    ..default()
-                },
-                BackgroundColor(AHTEN_SHELL),
-            ))
-            .with_children(|cost| {
-                if spec.show_bolt {
-                    cost.spawn((
-                        ImageNode::new(pixel_assets.stamina_bolt_icon.clone()),
-                        Node {
-                            width: Val::Px(11.0),
-                            height: Val::Px(11.0),
-                            ..default()
-                        },
-                    ));
-                }
-                cost.spawn((
-                    Text::new(spec.cost_label.clone()),
-                    txt(&fonts.display, 10.5),
-                    TextColor(spec.cost_color),
-                ));
-            });
-
-            // Right Stack / Upgrade Pills
-            hdr.spawn(Node {
-                flex_direction: FlexDirection::Row,
-                align_items: AlignItems::Center,
-                column_gap: Val::Px(4.0),
-                ..default()
-            })
-            .with_children(|badges| {
-                if let Some(ref cnt) = spec.count_badge {
-                    badges
-                        .spawn((
-                            Node {
-                                padding: UiRect::axes(Val::Px(5.0), Val::Px(1.5)),
-                                ..default()
-                            },
-                            BackgroundColor(ACCENT_CLUB),
-                        ))
-                        .with_child((
-                            Text::new(cnt.clone()),
-                            txt(&fonts.display, 10.0),
-                            TextColor(DARK_TEXT),
-                        ));
-                }
-                if spec.upgraded {
-                    badges
-                        .spawn((
-                            Node {
-                                padding: UiRect::axes(Val::Px(5.0), Val::Px(1.5)),
-                                ..default()
-                            },
-                            BackgroundColor(ACCENT_GOLD),
-                        ))
-                        .with_child((
-                            Text::new("+"),
-                            txt(&fonts.display, 10.5),
-                            TextColor(DARK_TEXT),
-                        ));
-                }
-            });
-        });
-
-        // 2. Upper-Mid Art Window + Tag Pills
-        let art_h = if compact { 60.0 } else { 86.0 };
-        card.spawn((
-            Node {
-                width: Val::Percent(100.0),
-                height: Val::Px(art_h),
-                flex_shrink: 0.0,
-                padding: UiRect::axes(Val::Px(6.0), Val::Px(4.0)),
-                border: UiRect::bottom(Val::Px(2.0)),
-                flex_direction: FlexDirection::Column,
-                align_items: AlignItems::Center,
-                justify_content: JustifyContent::SpaceBetween,
-                overflow: Overflow::clip(),
-                ..default()
-            },
-            BackgroundColor(Color::srgba(0.03, 0.045, 0.09, 0.85)),
-            BorderColor(spec.art_tint),
-        ))
-        .with_children(|art| {
-            art.spawn((
-                ImageNode::new(spec.art_icon.clone()),
-                Node {
-                    width: Val::Px(spec.art_icon_size),
-                    height: Val::Px(spec.art_icon_size),
-                    ..default()
-                },
-            ));
-            art.spawn(Node {
-                width: Val::Percent(100.0),
-                flex_direction: FlexDirection::Row,
-                justify_content: JustifyContent::Center,
-                column_gap: Val::Px(4.0),
-                overflow: Overflow::clip(),
-                ..default()
-            })
-            .with_children(|tags| {
-                for tag in spec.tags.iter().take(2) {
-                    tags.spawn((
-                        Node {
-                            padding: UiRect::axes(Val::Px(5.0), Val::Px(1.0)),
-                            ..default()
-                        },
-                        BackgroundColor(AHTEN_SURFACE),
-                    ))
-                    .with_child((
-                        Text::new(tag.clone()),
-                        txt(&fonts.bold, 8.2),
-                        TextColor(spec.art_tint),
-                    ));
-                }
-            });
-        });
-
-        // 3. Title Banner + Effect Panel
-        card.spawn(Node {
-            width: Val::Percent(100.0),
-            flex_grow: 1.0,
-            flex_basis: Val::Px(0.0),
-            min_height: Val::Px(0.0),
-            padding: UiRect::top(Val::Px(4.0)),
-            flex_direction: FlexDirection::Column,
-            justify_content: JustifyContent::FlexStart,
-            row_gap: Val::Px(3.0),
+    let cost = if spec.show_bolt {
+        format!("{} ST", spec.cost_label)
+    } else {
+        spec.cost_label
+    };
+    let cost_size = if large {
+        23.
+    } else if compact {
+        16.
+    } else {
+        18.
+    };
+    let cost_w = (cost.chars().count() as f32 * cost_size * 0.63 + pad * 1.5).min(w * 0.78);
+    let cost_h = if large { 44. } else { 31. };
+    let mut root = parent.spawn((
+        Button,
+        marker,
+        Node {
+            width: Val::Px(w),
+            height: Val::Px(h),
+            flex_shrink: 0.,
             overflow: Overflow::clip(),
             ..default()
-        })
-        .with_children(|mid| {
-            let title_col = if spec.disabled {
-                AHTEN_INK_SOFT
-            } else if spec.upgraded {
-                ACCENT_GOLD
-            } else {
-                AHTEN_INK
-            };
-            let title_size = if compact { 13.0 } else { 16.0 };
-            mid.spawn((
-                Text::new(spec.title.clone()),
-                txt(&fonts.display, title_size),
-                TextLayout::new_with_linebreak(LineBreak::WordBoundary),
-                TextColor(title_col),
-            ));
-            let body_size = if compact { 10.0 } else { 11.2 };
-            mid.spawn((
-                Text::new(spec.summary.clone()),
-                txt(&fonts.regular, body_size),
-                TextLayout::new_with_linebreak(LineBreak::WordBoundary),
-                TextColor(if spec.disabled {
-                    AHTEN_INK_SOFT.with_alpha(0.65)
-                } else {
-                    AHTEN_INK_SOFT
-                }),
-            ));
+        },
+        MaterialNode(mats.add(PersonaUiMaterial {
+            artwork: Some(texture),
+            uniforms: PersonaUiUniforms {
+                fill_color: col_vec4(color),
+                accent_color: Vec4::new(
+                    cost_w / w,
+                    cost_h / h,
+                    foot / h,
+                    if spec.disabled { 1. } else { 0. },
+                ),
+                border_color: Vec4::ZERO,
+                shadow_color: uv,
+                params: Vec4::new(8., title_y, mode, 0.),
+            },
+        })),
+    ));
+    if spec.interactive && !spec.disabled {
+        root.insert(UiHoverMat {
+            base_fill: color,
+            hover_fill: color,
+            base_border: Color::NONE,
+            hover_border: Color::WHITE,
         });
-
-        // 4. Optional Footer CTA / Price Pill
-        if let Some((ref flabel, fcol)) = spec.footer_label {
-            card.spawn((
+    }
+    root.with_children(|c| {
+        let cost_size = cost_size.min((cost_w - pad) * 1.62 / cost.chars().count().max(1) as f32);
+        let line = |parent: &mut ChildBuilder,
+                    value: String,
+                    font: &Handle<Font>,
+                    size: f32,
+                    ink: Color,
+                    node: Node| {
+            parent.spawn((node, PickingBehavior::IGNORE)).with_child((
+                Text::new(value),
+                txt(font, size),
+                TextColor(ink),
+                PickingBehavior::IGNORE,
+            ));
+        };
+        line(
+            c,
+            cost,
+            &f.display,
+            cost_size,
+            Color::WHITE,
+            area(pad * 0.68, 0., cost_w - pad * 0.68, cost_h),
+        );
+        if let Some(count) = spec.count_badge {
+            let mut n = area(w - pad - 46., 0., 46., cost_h);
+            n.justify_content = JustifyContent::End;
+            line(
+                c,
+                count,
+                &f.display,
+                if large { 22. } else { 17. },
+                Color::WHITE,
+                n,
+            );
+        }
+        let title_size: f32 = if large {
+            35.
+        } else if wide {
+            24.
+        } else if w < 200. {
+            20.
+        } else {
+            23.
+        };
+        let title_size = title_size
+            .min(usable / (0.63 * spec.title.chars().count() as f32))
+            .max(if large { 24. } else { 16. });
+        let detail = if large {
+            19.
+        } else if wide {
+            16.5
+        } else if h < 250. {
+            14.
+        } else {
+            15.5
+        };
+        // Anchor from the bottom. Long localised rules lift the title rather
+        // than spilling into the action or dropping the last line of text.
+        let lines = if large {
+            2.8
+        } else if wide {
+            2.65
+        } else if h < 230. {
+            2.6
+        } else {
+            3.5
+        };
+        c.spawn((
+            Node {
+                position_type: PositionType::Absolute,
+                left: Val::Px(pad),
+                width: Val::Px(usable),
+                bottom: Val::Px(foot + if large { 13. } else { 8. }),
+                flex_direction: FlexDirection::Column,
+                row_gap: Val::Px(if large { 4. } else { 2. }),
+                ..default()
+            },
+            PickingBehavior::IGNORE,
+        ))
+        .with_children(|copy| {
+            if large {
+                copy.spawn((
+                    Text::new(spec.tags.join("   /   ")),
+                    txt(&f.bold, 15.),
+                    TextColor(Color::WHITE.mix(&color, 0.47)),
+                    PickingBehavior::IGNORE,
+                ));
+            }
+            copy.spawn((
+                Text::new(spec.title),
+                txt(&f.display, title_size),
+                TextColor(Color::WHITE),
+                PickingBehavior::IGNORE,
+            ));
+            copy.spawn((
                 Node {
-                    width: Val::Percent(100.0),
-                    height: Val::Px(22.0),
-                    flex_shrink: 0.0,
-                    justify_content: JustifyContent::Center,
-                    align_items: AlignItems::Center,
-                    border: UiRect::top(Val::Px(1.5)),
+                    width: Val::Percent(100.),
+                    min_height: Val::Px(lines * detail * 1.2),
                     ..default()
                 },
-                BackgroundColor(AHTEN_SHELL),
-                BorderColor(fcol.with_alpha(0.7)),
+                PickingBehavior::IGNORE,
             ))
             .with_child((
-                Text::new(flabel.clone()),
-                txt(&fonts.display, 10.0),
-                TextColor(fcol),
+                Text::new(spec.summary),
+                txt(&f.regular, detail),
+                TextColor(Color::srgb(0.94, 0.96, 1.)),
+                PickingBehavior::IGNORE,
             ));
+        });
+        if let Some((name, ink)) = spec.footer_label {
+            let fs: f32 = if large { 19. } else { 15.5 };
+            let fs = fs
+                .min(usable / (0.54 * name.chars().count().max(1) as f32))
+                .max(13.);
+            let mut node = area(pad, h - foot, usable, foot);
+            node.justify_content = JustifyContent::Center;
+            line(c, name, &f.bold, fs, ink, node);
         }
-    };
-
-    match spec.plate {
-        CcgPlateStyle::CyanPlate => {
-            let mut ec = parent.spawn((
-                Button,
-                ImageNode::new(pixel_assets.card_cyan_plate.clone()),
-                node,
-                UiHoverTint {
-                    base: if spec.disabled {
-                        Color::srgba(0.65, 0.70, 0.78, 0.8)
-                    } else {
-                        Color::WHITE
-                    },
-                    hover: if spec.interactive && !spec.disabled {
-                        Color::srgb(1.12, 1.10, 1.04)
-                    } else {
-                        Color::WHITE
-                    },
-                },
-                marker,
-            ));
-            ec.with_children(build_inner);
-        }
-        CcgPlateStyle::VioletPlate => {
-            let mut ec = parent.spawn((
-                Button,
-                ImageNode::new(pixel_assets.card_violet_plate.clone()),
-                node,
-                UiHoverTint {
-                    base: if spec.disabled {
-                        Color::srgba(0.65, 0.70, 0.78, 0.8)
-                    } else {
-                        Color::WHITE
-                    },
-                    hover: if spec.interactive && !spec.disabled {
-                        Color::srgb(1.12, 1.10, 1.04)
-                    } else {
-                        Color::WHITE
-                    },
-                },
-                marker,
-            ));
-            ec.with_children(build_inner);
-        }
-        CcgPlateStyle::Material {
-            fill,
-            accent,
-            border,
-        } => {
-            let hover_fill = if spec.interactive && !spec.disabled {
-                AHTEN_CARD_HOVER
-            } else {
-                fill
-            };
-            let hover_border = if spec.interactive && !spec.disabled {
-                ACCENT_GOLD
-            } else {
-                border
-            };
-            let mut ec = parent.spawn((
-                Button,
-                MaterialNode(ui_mats.add(card_material(fill, accent, border, CARD_SHADOW, 0.0))),
-                node,
-                UiHoverMat {
-                    base_fill: fill,
-                    hover_fill,
-                    base_border: border,
-                    hover_border,
-                },
-                marker,
-            ));
-            ec.with_children(build_inner);
-        }
-    }
+    });
 }

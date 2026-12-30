@@ -12,6 +12,21 @@ pub enum StrikerId {
     Estelle,
     Era,
     X,
+    Juno,
+    Asher,
+    Atlas,
+    Luna,
+    Drekar,
+    AiMi,
+    Rune,
+    Zentaro,
+    Rasmus,
+    Finii,
+    Kazan,
+    Mako,
+    Nao,
+    Octavia,
+    Vyce,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -32,7 +47,7 @@ pub struct StrikerTemplate {
     pub archetype_decks: [Vec<CardId>; 3],
 }
 
-pub fn all_strikers() -> [StrikerId; 6] {
+pub fn all_strikers() -> [StrikerId; 21] {
     [
         StrikerId::Juliette,
         StrikerId::Dubu,
@@ -40,6 +55,21 @@ pub fn all_strikers() -> [StrikerId; 6] {
         StrikerId::Estelle,
         StrikerId::Era,
         StrikerId::X,
+        StrikerId::Juno,
+        StrikerId::Asher,
+        StrikerId::Atlas,
+        StrikerId::Luna,
+        StrikerId::Drekar,
+        StrikerId::AiMi,
+        StrikerId::Rune,
+        StrikerId::Zentaro,
+        StrikerId::Rasmus,
+        StrikerId::Finii,
+        StrikerId::Kazan,
+        StrikerId::Mako,
+        StrikerId::Nao,
+        StrikerId::Octavia,
+        StrikerId::Vyce,
     ]
 }
 

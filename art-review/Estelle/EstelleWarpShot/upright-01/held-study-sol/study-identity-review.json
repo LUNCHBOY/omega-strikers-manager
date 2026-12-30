@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "warp_identity_sol",
+  "sha256": "1fdc96d7a26e823b0a3f680dbc0b8f4f5310e78a5f7a0491ebd679ceed926a01",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At the lower ribs the side contours stay broad into the waist, making the torso more cylindrical than the concept at equal height. Recover the inward taper above the silver hip returns while keeping the established shoulder and pelvis turn.",
+    "At the throat the study stacks broad silver Vs and places faceted studs between them. Restore the narrow forked central fitting, short inset chevron and two small round studs on the dark side panels seen in the concept and running image. Reduce the visible ear stud to the goal pearl's scale, about 15 pixels at this eye spacing versus roughly 24 here.",
+    "The rose caps flatten into short pads, most visibly above the extended arm. Restore the rounded drape and white pointed outer return that carries the rose into the cape. Wrap the repeated linked bands around both upper sleeves under it. The isolated angles and crossing strokes leave the band structure incomplete.",
+    "At both rows of waist closures slim down the cyan points and rings, and continue the fine stepped seams out from the outer tips toward the flanks. In particular the two exposed screen-right ends stop in short dark spikes.",
+    "On her anatomical right thigh, screen left, run the single diagonal from the black side tab into the white panel's edge. Remove the extra nested V printed through the white. On both dark thighs restore the repeated fine overlapping seams down to the knee trim.",
+    "At both knees restore the long central shield, the peaked band that wraps out to the sides and the narrow lower frame with its purple side recesses. The short faceted center stones and the broad diamond cutout beside the screen-left knee change the hardware.",
+    "On both boots put the tall blue guard on the outside only. Restore the dark raised ankle pieces above it, the paired small instep tabs and fine blue inset at the toe. The front-facing boot at screen right shows the extra inner blue rail especially clearly."
+  ],
+  "uncertainties": [
+    "The lining from the casting shoulder disappears behind the torso near the waist. I cannot trace which of the two screen-left points belongs to that panel. Clarify its emergence behind the free arm and retain the long, separate cape tails through the leftward sweep."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 8,
+      "reference": "The standing concept is about 6.9 crown-to-chin lengths tall, with the crotch about 45 percent down the figure, full thighs, long tapered shins and a distinct waist under the ribcage. The ensemble retains that waist break through a turn.",
+      "observed": "The study measures about 2530 pixels over a 367-pixel head and places the crotch about 45 percent down. Adult scale, jaw, leg length and planted stance read well. The narrowest visible waist spans roughly 270 pixels or 0.74 head lengths, against about 160 over 260 in the concept. The weaker indentation remains visible at 240 pixels wide."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept and goal show a high dark cheek collar, raised rose folds flowing into white-edged magenta panels, linked upper-arm bands and fine seams running through the double waist closure. The concept places one diagonal tab on her right thigh and repeated stepped seams in the dark leg panels.",
+      "observed": "The cheek rise, blue forelock, chest piping, center diamond, white upper thighs and side of the black thigh tab agree. The hair and lining stream screen left. At 146 pixels wide the two rose shoulders read as separate disks. At matched width their outer drape is short, the sleeve bands fragment, the waist seams end early and the right white thigh carries an extra V."
+    },
+    "equipment": {
+      "score": 6,
+      "reference": "The goal shows a small pearl and a paired unarmed release. The concept gives the collar two round studs, the abdomen four fine cyan-rimmed closures, the knees elongated framed plates and each boot one outer rail plus two short blue tabs.",
+      "observed": "The anatomical left glove extends the correct pair toward screen right. The free hand hangs clear without a prop. Four fasteners and paired toe tabs are present. At matched eye spacing the pearl is oversized. The chest studs sit between thick bars, the cyan mounts flare broadly, both knee shields read as cut gems and both ankles carry two full blue rails. The second rail and chunky knee centers remain apparent in the compact view."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and running image show a poised adult with winged eyes, the mole below her anatomical left eye, an early look toward the lane and a slight confident smile. The pose calls for settled shoulders and a level chin after release.",
+      "observed": "The mark sits under the far eye on screen right, separate from the pearl on the visible right ear. Both irises track right under the lowered lids. The restrained upturn, lifted outer brow, level chin and loose free arm convey the intended confidence. At 240 pixels wide the head and fingertip direction agree. At 146 pixels wide direction and composure carry the acting more than the tiny mouth."
+    }
+  }
+}

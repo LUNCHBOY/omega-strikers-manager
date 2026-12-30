@@ -1,0 +1,33 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "estelle_design",
+  "sha256": "de0b861d66ed0b380daf498a9fc01ce316c086d3621656119939ac571fdf1315",
+  "previous": "cfb714190aba0808e1a853a8730b14f7bff2f0f4ebd0b2d701052b0583985220",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "In estelle_concept.jpg the crown to chin measures about 259 pixels over a standing height of 1792. At the study's height this corresponds to a 183-pixel head, a crotch about 570 pixels below the crown and knee centers about 810 pixels below it. The goal and running images keep a narrow adult jaw, high crest, hooked forelock and long swept lengths.",
+      "observed": "The crown at y88 and chin at y271 give 183 pixels over 1264. The crotch sits about 571 pixels below the crown and the knees about 820 below it. The torso, narrow waist and long calves retain the standing proportions. The forelock curves over her right brow toward the bridge of her nose. The hair sweeps behind the free shoulder and separates into broad turned ends."
+    },
+    "costume": {
+      "score": 9,
+      "reference": "The originals place a small mole under Estelle's anatomical left eye. A pearl sits clear of the high collar. The concept shows a double V neckline with two small studs, contoured bust seams, a center diamond, two pairs of pointed circular fasteners, a wedge on the right thigh alone and angled upper sleeve seams. Two tapered cloth panels descend from the shoulders. The goal shows how they lift and turn in motion.",
+      "observed": "The mole is under the far eye at screen right, with the near cheek clean. The curved collar rises in front of the visible pearl. The layered neckline, chest diamond, four linked fittings, angled sleeves and right thigh wedge at screen left are present. The small neckline studs can be picked out at the color stage. Cloth turns behind the extended arm and free shoulder, crosses behind the body and trails to two distinct points at screen left. The lifted tips have a shorter vertical drop than the hanging reference, consistent with the lateral sweep of her hair."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "The concept has rounded shoulder shells with overlapping rose petals, close-fitting full gloves, separate knee caps inside peaked upper guards and pointed lower surrounds, outer ankle rails, paired instep tabs and angular toe insets. The goal shows an exposed side joint beside the central knee plate and a two-finger cast from the glove.",
+      "observed": "Both shoulder roses have folded outer petals and small nested centers. The gloves continue into the fingers on the lowered right hand and extended left hand. There is no separate weapon. Both knee caps stand clear of their upper peaks and lower frames, with the side piece visible on the turned knee. Both boots have rails, paired tabs and a framed inset. The screen-left toe is rounder in three-quarter view. Keep the angular boundary of that inset and distinguish the facets of the knee caps in the color study."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "ACTING.md and the biography at https://omegastrikers.wiki.gg/wiki/Estelle describe a composed champion enjoying competition again. The goal and running images use narrow attentive eyes and a slight lifted mouth corner. Warp Shot releases a Charged Shot from the new angle on landing.",
+      "observed": "Her eyes find the lane to screen right along the two extended fingers. The chin stays level, the free shoulder drops and the small smile reads as satisfaction at a clean release. The trailing hair and cloth support the change of position. This decision covers the character design for a line and color study only. The finished scene still needs to establish the warp and the shot together."
+    }
+  }
+}

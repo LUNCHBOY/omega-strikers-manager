@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "release_character",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "fef05f88236a0cb919b780a276ac94086100a6d57eb8561edf49e5b4d4534c8a",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Turn the face into the rightward release. The ears, eye widths, cheek guards and brow arcs remain almost bilateral. The pupils alone carry most of the turn. Establish the near cheek, compress the far side and keep the eyes on the lane with a less pinched brow.",
+    "Recover the raised, folded forelock and its sweep across the brow and eye. The regular fan of arcs above the forehead and the open loop outside the screen-left temple lose the characteristic overlap of hair and face.",
+    "Construct the shoulder roses as folded petals wrapping the cloth. Both current centers are open drawn spirals. On the casting side the petal contours run into the sleeve bands, leaving the lower cape edge unclear.",
+    "Resolve the crossing at the screen-right end of the breastplate around (451,680). The rib trim crosses the curved panel seam and leaves a small triangle and projecting strokes. Fit the trim behind the panel and restore the nested central shield under the bust."
+  ],
+  "uncertainties": [
+    "The broad loop between the casting elbow and waist has three parallel returns. I cannot trace which edge belongs to the trailing cape and which belongs to the hair back to their separate attachments."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 8,
+      "reference": "assets/ui/plays/estelle_concept.jpg and assets/ui/season/ensemble.png establish a high swept crown, tapered face and long fitted figure. assets/ui/plays/estelle_goal.jpg shows the lifted front wave and unequal exposed cheek widths in a turn.",
+      "observed": "The waist taper, broad upper thighs and projected arm survive the window.png crop. The hair broadens evenly on both sides of the skull. The exposed face spans virtually the entire gap between the ears, with two equally full cheeks. The small central peak and many radiating lines flatten the lifted wave into a symmetrical part."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "assets/ui/plays/estelle_concept.jpg shows the nested underbust shield and fitted side seam, two paired waist fasteners, petalled shoulder drapes and split cape. docs/references/running.png shows how a rose turns over the advancing arm.",
+      "observed": "All four fasteners, the angled hip panels, leg bands and high collar are legible. The breastplate trim intersects the cup on the right and the central inset reads as stacked open V shapes. Both shoulders read as spiral badges. On the near arm the hair tip, flower and sleeve share an unresolved boundary. The cape return below the elbow is ambiguous."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "assets/ui/plays/estelle_goal.jpg and assets/ui/plays/estelle_concept.jpg show a continuous fitted casting glove, unarmed hand, pearl and raised cheek guards. pose.md specifies an open two-finger release before effects.",
+      "observed": "The fitted arm runs continuously to the fingertips. Two distinct fingers lead the shot, with separate curled fingers and thumb. No weapon or prop interferes with the cast. The pearl and cheek piece are individually visible, clear of the mole. The crystal and glow are outside this review."
+    },
+    "expression": {
+      "score": 8,
+      "reference": "docs/ACTING.md, pose.md, docs/references/running.png and assets/ui/plays/estelle_goal.jpg call for the champion spotting the opening and enjoying the release with level chin, easy focus and a small smile.",
+      "observed": "The restrained smile, level chin and rightward pupils register. The matched steep inward brow angles and winged eyes aimed out of a nearly frontal face give a challenging sideways glance. The cheek and chin still face the viewer while the hand has already released down the lane."
+    }
+  }
+}

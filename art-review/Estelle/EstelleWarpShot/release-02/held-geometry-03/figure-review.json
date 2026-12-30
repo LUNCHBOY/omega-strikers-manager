@@ -1,0 +1,55 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "release_anatomy",
+  "previous": "76a6463bbeab2b9787866295c0b7f4046c92735749ba9e930fe152318fef4c56",
+  "sha256": "61a0278a09ee190cd31f3baa90c272603d2ba56196d60039f6796b38ef6c943b",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The approved pose keeps the pelvis inside the two feet. Its floor projection (75, -29) lies about 12 model units behind the back edge of the actual heel contacts. Bring the pelvis forward or move the contacts back enough to enclose it, then solve both legs and check the stance again."
+  ],
+  "uncertainties": [],
+  "scope": "Spatial geometry only. The hold concerns the agreed pelvic placement. A person can balance with the hips behind the heels.",
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 8,
+      "reference": "Approved Whole figure requirement. NFAA PDF sheets 9 and 12. Functional Reach upright phase. Submitted flat sole profile.",
+      "observed": "Heel and ball contacts meet y=0. The most posterior heel corners in (x,z) are (-298.7,-41.1) and (240.2,-6.1). Their connecting line crosses x=75 at z=-16.8. Pelvis z=-29 is behind it. An approximate whole-body mass check gives (53,23) inside the stance, so the general balance remains plausible."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept.",
+      "observed": "The left hip drops 15 units as the left socket rises 12. The forward rib offset, upright neck and 68 degree turn from the chest allow the eyes to follow the lane. The jaw clears the rising arm."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131 and Oregon State section 9.6 figure 9.6.4.",
+      "observed": "Both chains measure 266 plus 239 with flexion of 16.9 and 17.9 degrees. The near forearm covers both marked elbow landmarks in this projection. Use its overlap and the visible low outline near y=614 to show the turn. The right elbow clears the ribs and the forearm exits the left side before the wrist."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal, TACO I p. 184 and submitted palm lofts.",
+      "observed": "All ten roots sit within the palm ellipses, maximum relative radius 0.923. Both wrists track the radial side. The left thumb bends across the palm, its distal volume covering the root in projection. Keep the broad outer base and the separate end plane evident. The ring and little fingers curl back with about three pixels of distal clearance. Preserve each return. The release continues directly from the middle fingertip."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle standing concept. TACO II pp. 166 and 170.",
+      "observed": "Each thigh measures 427 and shin 477. The near knee bends 42.3 degrees, the far knee 12.3. The near shin advances over the planted forefoot, with a 73.6 degree angle to the shoe axis. Both knee fronts turn with their respective toe directions. Preserve the distinct receiving and trailing sides when repositioning the pelvis."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216 and approved single-camera 2:3 portrait.",
+      "observed": "All 107 landmark projections agree within 0.001 pixel. The wide box contains both shoes to y=2727.3. The portrait contains the crown at y=35.4, near shoulder (462,514), elbow (642,550), wrist (765,491) and release (941,397). The far forearm intersects the edge between its joints."
+    }
+  }
+}

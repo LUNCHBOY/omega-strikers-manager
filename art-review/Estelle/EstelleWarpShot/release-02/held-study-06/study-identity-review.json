@@ -1,0 +1,36 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_dusk",
+  "sha256": "a69553eda557578f521e79a7379265425193fddcf345177818a9ee440061e667",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Both white shoulder roses lose their continuous petal turns. Most visible on the casting shoulder at image right, the center breaks into parallel bars and a white wedge. Restore the model's curled centers and overlapping petals in the painted values.",
+    "The flexed ring and little fingertips on the left glove have enclosed cyan slivers inside blue ends. They read as separate nail plates. Carry the cyan through the distal glove surfaces to the ends as in the goal painting. Both issues can be corrected in color without changing the unpainted model."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The goal face has narrow ascending eyes, a short taper from cheek to pointed chin and a tall swept crown. The standing concept and ensemble place a narrow waist between broad rose shoulders and strong thighs.",
+      "observed": "At matched eye spacing the tapered lower face, short nose to mouth interval and high forelock give the same adult read. The more frontal head exposes both ears. The dark waist, advancing left shoulder and larger near thigh keep the proportions of the window and wide figure. The crown and long trailing blue mass remain distinct at 224 and 88 px."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "In the concept, goal and running illustration the white shoulder drapes each carry a rose with petals winding inward. The outer petals turn into long cloth folds. The concept has a black diagonal tab and seam on the anatomical right white thigh alone.",
+      "observed": "The navy suit, plum cape returns, white thigh insets, screen-left tab and layered thigh chevrons agree. At matched shoulder width the screen-right rose center becomes three short bars behind an angular slash. The smaller screen-left center is a diamond of pale facets. The model shows the turns of both blooms. At 224 px they read as ridged caps and at 88 px only the white shoulder masses survive."
+    },
+    "equipment": {
+      "score": 8,
+      "reference": "The concept shows two pearls, dark cheek guards, twin collar studs, sleeve bands, a framed chest diamond and two pairs of cyan waist fittings. The goal's glove changes from blue to cyan across the ends of the curled fingers. The labeled left palm on Clunie slide 29 places the thumb on the index side at viewer left with the fingers upright.",
+      "observed": "The fittings are present on the correct sides, including the four pointed cyan rings and two pearls distinct from the cheek guards. The left thumb sits above the angled index and middle pair, consistent with the rotated palm. The empty hand and paired cast survive reduction. At matched glove scale the ring and little fingers each carry an isolated sharp cyan patch surrounded by blue to the very tips, suggesting added hardware absent from the originals."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal painting sets a small raised mouth corner below sharply winged lids. Running shows a steady gaze past the forelock and a beauty mark below the anatomical left eye. The release calls for a champion who has already spotted the lane.",
+      "observed": "The irises favor screen right, the chin stays level, the raised corner of the closed smile and relaxed shoulders convey a controlled release. The blue curl passes clear of the screen-right mole and pearl. At 224 px the smile and gaze support the two-finger aim. At 88 px the brow angle and bright separated fingertips carry the direction."
+    }
+  }
+}

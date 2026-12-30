@@ -548,8 +548,16 @@ pub fn sync_hud_roster(
             .map(|w| w.0)
             .or_else(|| st.armed_cards.first().map(|a| a.card_id));
         if let Some(cid) = active_cid {
-            let def = card_def(cid, CardOwner::Striker(sc.role));
-            img.image = pixel_assets.card_category_icon(def.category, false);
+            // A play may ship only its full illustration. Always reset the
+            // image rect when the next cast uses a standalone square icon.
+            *img = if let Some(icon) = pixel_assets.cards.get(&cid) {
+                ImageNode::new(icon.clone())
+            } else if let Some(play) = pixel_assets.plays.get(&cid) {
+                play.image_node(1.)
+            } else {
+                let def = card_def(cid, CardOwner::Striker(sc.role));
+                ImageNode::new(pixel_assets.card_category_icon(def.category, false))
+            };
             node.display = Display::Flex;
         } else {
             node.display = Display::None;
@@ -1065,15 +1073,7 @@ pub fn sync_hud_feed_and_hand(
                             ..default()
                         })
                         .with_children(|left| {
-                            left.spawn((
-                                ImageNode::new(pixel_assets.card_category_icon(def.category, true)),
-                                Node {
-                                    width: Val::Px(18.0),
-                                    height: Val::Px(18.0),
-                                    flex_shrink: 0.0,
-                                    ..default()
-                                },
-                            ));
+                            crate::roguelite_ui::plays::thumbnail(left, &pixel_assets, inst.id, 24.);
                             left.spawn((
                                 Text::new(format!(
                                     "{}{}",

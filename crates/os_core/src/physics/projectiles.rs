@@ -695,9 +695,7 @@ pub(super) fn step_orbs_projectiles_and_core(
             arena.core.vel = arena.core.vel.normalize() * spd;
         } else {
             let drag = if arena.core.spin_boost_timer > 0.0 { 0.12 } else { 0.42 };
-            if arena.core.vel.length() > 380.0 {
-                arena.core.vel *= (-drag * sub_dt).exp();
-            }
+            arena.venue.apply(arena.core.pos, &mut arena.core.vel, sub_dt, drag, phys.max_core_speed);
         }
 
         // 6a. Sub-step reactive Basic Strikes (prevents fast shots passing between striker ticks)

@@ -1,0 +1,37 @@
+{
+  "reviewer": "surge_h_director (independent AI visual reviewer)",
+  "sha256": "2862539374c0548a32c07844f5c3adc910af7a027bbbbd85249ecaecdc96c9d8",
+  "frame": [0, 110, 1024, 1536],
+  "scores": {
+    "anatomy": 10,
+    "movement": 9,
+    "perspective": 9,
+    "identity": 10,
+    "style": 9,
+    "acting": 10,
+    "readability": 9,
+    "execution": 9
+  },
+  "blocking": [],
+  "proceed": true,
+  "final_approved": false,
+  "final_release_findings": [
+    "Style. The draft comparison shows sharper and more numerous lavender shadow wedges on the white sleeves and jacket hem than in the goal portrait. Join the small wedges around the inner elbows and hem into broader grey planes. Let a few of the dark sleeve and ribbon edges taper. Keep the heavier lash line and angular nose light.",
+    "Execution. The outside of the right gauntlet runs into the left card edge in both deck captures. Leave a small strip of background outside the rail in that narrower view. Keep the gap between the rail and the advancing thigh. Recheck any framing change in all eight views."
+  ],
+  "evidence": {
+    "anatomy": "The smaller left shoe contacts the ground at the start of the flame trail. Its ankle, shin and knee stack under the receding thigh. The forward right hip emerges from under the raised jacket hem and leads into the wrapped thigh. The raised knee overlaps the thigh, and the shin continues diagonally into the suspended, toe-down shoe. The sternum twists toward the advancing left shoulder against the right hip. The neck has clearance inside the collar. The left sleeve compresses on the inside of the elbow with the point below and outside it. A continuous forearm reaches the cuff, then the back of the fist. Four curled finger forms carry four tabs, the little finger closest to the cuff. The thumb folds on the far side. The right shoulder sweeps back into a short projected upper sleeve, with fabric bunching behind the elbow end of the shell. The change of direction into the long rails is clear. I find no unresolved anatomical break.",
+    "movement": "She is accelerating toward the viewer, driving the wrapped knee and opposite fist while the heavy arm swings back. Her weight is already moving beyond the supporting boot and the free foot can swing through to land. The leftward ribbon and rightward ponytail fan apart, which slightly disperses the otherwise strong forward movement.",
+    "perspective": "The lead thigh comes toward the viewer, shortening its projected length while enlarging the kneepad and shoe compared with the planted side. The right upper arm turns away into the elbow while the casing shows its outside face. The shell reads somewhat flatter than the feet and knees because only a thin side plane is visible, but the overlap of the cap and sleeve explains the direction.",
+    "identity": "The warm complexion, paired eye marks, amber eyes, cheek dressing, high dark red-brown ponytail, bright forelock and white ties identify Juliette. The hoodie has the high lined collar, shoulder eyelets, red piping and side zips. The wrap is on her right thigh. The small left glove shows the tabs on its back. The outer right housing has the pointed red inset and two nesting angled silver plates. Each carries one triangle directed toward the rounded bumper. The rails run back to the bent elbow and account for the concealed grip.",
+    "style": "The lash weight, warm face against the dark collar, bright nose plane and separate red hair accent reproduce the goal portrait's focal hierarchy. In the squad view the original and card read as the same athlete. The small hard-edged sleeve folds, continuous dark outline on the raised arm and smooth hair highlights give the new portrait a slightly more graphic finish than the original.",
+    "acting": "The eyes pick up an opening just ahead to image right. The lifted gaze, open grin and tightly pumping fist describe the excitement of getting there first. The expression remains readable at the smaller forge size.",
+    "readability": "Inspected all eight client PNGs at 1280x720 and 1600x900. The first reward shows the full swinging casing and wrapped lead knee. The first forge upgrade and lower-left draft option preserve the eyes, grin, small fist and both elbow turns. The first active deck card keeps both arrow plates visible despite losing the outermost rail edge. The bottom gradient hides the foot flare, so the upper flame streak and rising knee carry the fiery dash at small size.",
+    "execution": "The bright jacket separates cleanly from the sky, and the cost misses the face and elbow. The first reward and forge upgrade show clear prices, effects and titles. The deck uses the tightest horizontal crop and cuts the far left contour by the lower housing. The gesture and equipment still read. This is a finish issue for final review."
+  },
+  "limitations": [
+    "The exterior view covers the right hand, transverse handle, red lining and two internal straps shown in running.png. The left thumb is on the concealed palm side. These are ordinary occlusions.",
+    "The neighboring moves use icons. The supplied captures support an action comparison against those symbols only.",
+    "This decision allows the illustration to continue. Style and execution remain below the final release threshold."
+  ]
+}

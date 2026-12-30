@@ -1,0 +1,177 @@
+{
+  "reviewer": "independent_visual_examiner",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "frame": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "thresholds": {
+    "minimum_each": 9,
+    "final_tens": [
+      "anatomy",
+      "identity",
+      "style",
+      "execution"
+    ],
+    "averaging": false,
+    "anatomical_defect_or_material_anatomical_ambiguity_veto": true
+  },
+  "subject": "ZentaroBladeGuard",
+  "artwork": "target/portrait-art/zentaro/guard-rebuild-c.png",
+  "sha256": "9D74612344F1B5A64E1979C94C6848DC9F1175B6E3BEF8972CE2D72DAADE6571",
+  "scores": {
+    "anatomy": 10,
+    "movement": 9,
+    "perspective": 9,
+    "identity": 8,
+    "style": 6,
+    "acting": 9,
+    "readability": 9,
+    "execution": 8
+  },
+  "blocking": [
+    "Style falls short of the goal painting. Dark enclosing lines and regular facets extend across hair, blade, armor and cloth.",
+    "The abbreviated torn sleeve and cuff, altered blade detailing and simplified sword fittings reduce design fidelity.",
+    "Finish needs material-specific edges and contrast. See docs/SPLASH-EDGE-REVIEW.md."
+  ],
+  "proceed": false,
+  "final_approved": false,
+  "anatomy_veto": false,
+  "decision": "HOLD_FOR_REVISION",
+  "first_read": "A masked swordsman intercepts a line of fire high on the left. His raised hand sits below the point of impact, his free arm draws the open sheath back and both feet brace. The blade separates from the horns.",
+  "move_check": "The data grants a guard for 2.2 seconds. The held interception is consistent with it. There is no visible counterattack. The beam is a source of pressure in the picture. I draw no conclusion about projectile interception mechanics.",
+  "findings": {
+    "anatomy": "Both shoulder-to-wrist chains, grips, leg bends and points of contact are clear. The cuff hides the base of the bare thumb, with the other fingers visibly hooked over the sheath and enough palm on its far side to close the grip. No material structural ambiguity.",
+    "movement": "The blade opposes incoming pressure close to the guard, with the elbow bent and hips carried over a planted base. The sheath is drawn inside the return elbow. The fully lateral far elbow is slightly theatrical for an economical guard.",
+    "perspective": "The blade and hilt form a coherent arc with a visible sliver of sky between pommel and upper arm. The oblique guard, open sheath mouth and raised far foot position in the picture support depth. Sword and sheath differ somewhat in projected length. See equipment check.",
+    "identity": "Youth reads through the large head, compact trunk and slim limbs. Two dark red horns, white tied spikes, red wraps, two tassels, split armor and winged boot cuffs identify Zentaro. The concept and goal have distinctly ragged flared dark sleeves and a torn irregular lining. C substitutes a narrow clean zigzag cuff and a trimmed cap on the wrapped arm. The guard and pommel lose their asymmetric hooks and the blade loses the stair-step near its base.",
+    "style": "At comparable mask scale the goal groups white spikes into broad lit planes with occasional pink accents and vanishing internal edges. C gives nearly every lock a dark contour and similarly shaped pale stripe. The goal blade relies on hot pink light with a delicate edge. C wraps the blade in a dark border and repeats a slim pink glint. The goal armor has a broad reflected flare that wipes out portions of the fastening edges. C outlines nearly every ring and plate division uniformly.",
+    "acting": "The head faces directly up the incoming line and the bent wrist is set behind the guard. This is focused and trained. The raised far elbow adds display. The mask precludes reading the boy's facial expression or inferring an exact age.",
+    "readability": "All eight layouts retain the line, contact glint, sword hand and mask, even when the tip sits under the stamina tab and the lower figure goes dark. The smallest cards lose fine equipment information. The core defense action survives.",
+    "execution": "Silhouette and contact are carefully separated and weapon continuity holds. The single tidy star, clean white zigzag cuff and repeated trouser facets have a uniform finish at odds with the ragged cloth, lit armor and broken reflected marks of the reference."
+  },
+  "joint_audit": [
+    "Neck emerges from the scarf and connects to the rear of the jaw. Head turns toward the threat while shoulders and pelvis counterturn. The collar leaves enough room for the turn.",
+    "His right shoulder is under the short dark sleeve on image-left. Red upper arm travels out and down toward the low elbow around (290,780). The forearm rises to the wrist around (220,555), leaving a wedge of sky inside the bend. Wrap overlaps explain the compression. The shoulder recedes relative to the lifted fist.",
+    "Four wrapped proximal fingers with exposed tips curl over the hilt below the guard. A small opposing skin plane appears beyond the top pair. The hilt exits along the little-finger side. The wrist stays behind the grip and clear of the handle.",
+    "His left shoulder under the silver crest leads into the raised black sleeve. The elbow around (910,560) turns back toward the cuff near (795,690). The bare back of the hand faces us. Four fingers hook over the diagonal scabbard, thumb on its far side. The knuckle progression and wrist axis make the occlusion credible.",
+    "The split armor tracks the rib cage over the pelvis. Both thighs open and knees flex under loose trousers. The near shin drops toward the image-left boot and the far leg inclines toward the other outward boot. Both sole lines sit on the court. Shadow, knee direction and toe angle support the broad base."
+  ],
+  "equipment_check": "Approximate source coordinates. Tip (53,17) to guard (219,454) projects to about 468 px. Guard to pommel (333,635) projects to about 214 px. A ratio near 2.2 is consistent with the concept's roughly 2.3. The open sheath from (669,640) to (992,1125) projects to about 583 px. Depth and angle can account for the difference. I would reinforce taper toward the blade tip before concluding the sheath is oversized. There is no visible break through either grip.",
+  "lezhin": {
+    "edition": "Taco, Point Character Drawing, Lezhin Entertainment, original two-volume set, ISBN 9791163988199",
+    "listing": "https://www.yes24.com/Product/Goods/103972774",
+    "inspected_pages": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "scope": "Applications of the illustrated studies visible in the public preview. The criteria and ratings are my own.",
+    "checks": [
+      "Vol. 1 pp. 63, 74. Separating chest and pelvic blocks explains the leftward upper-body rotation over a centered wide base.",
+      "Vol. 1 p. 131. Comparing shoulder reach in different directions makes sense of the short projected red upper arm and longer laterally extended dark sleeve. Both elbows are traceable.",
+      "Vol. 1 p. 184. Finger end planes and separations are readable around each cylinder. The far thumb can sit behind the sheath without a visible tip.",
+      "Vol. 2 pp. 103, 170. Hair locks converge toward crown and tie, though their painted divisions are overly regular. Comparing top and side planes on the two toes supports paired planted feet."
+    ]
+  },
+  "captures": [
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_deck_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "B85BF1074975BE0AFB0AB154435E7BB9BD6A4C6BE6FC2217EDE6E42DB24398D2",
+      "layout": "deck",
+      "observation": "Blade rises into the stamina tab and the sheath end exits on the right. The beam, contact spark, mask and two hands stay distinct. Boots are dim below the copy."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_deck_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "C0FCB47B07F768D1BC85C190A3C82F367A81E0517593B3E158FE479F9EA0BD09",
+      "layout": "deck",
+      "observation": "Cleaner white hair and dark mask separation. The spark remains clear of the tab. The sword tip and sheath ferrule are obscured, leaving enough of the diagonal to show the block."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_forge_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6664D9A98F68D4DBC3BDE341E43DF3CA85F56F1EEF34804A33D8C7ADF804ECEC",
+      "layout": "forge",
+      "observation": "At small size the red arm is still separate from the mask and the beam stops at a bright dot. Title overlaps the waist. The individual fingers and sheath mouth become very small."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_forge_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "1D9452303DBDB2D9BF98AFFC81B96C01D41BAAEE26675E38D7C494C2D8D47656",
+      "layout": "forge",
+      "observation": "Sword grip and dark sleeve are more distinct. Sky opening under the far elbow protects the bent silhouette. The tip disappears into the tab and elbow stays above the title."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_reward_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "C31F85F021D8546B21BFE5427BC8434042D90CE676037B4A60F0E872792B075C",
+      "layout": "reward",
+      "observation": "The contact point reads immediately. The bare hand still separates from the sheath and sleeve. Stance is clear despite darkened knees and feet. The price covers the upper blade."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_reward_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8CCB3D627BA37BCE65D1428CB59FAB498F3B3F78BCB0AEC1210875C67DAC3759",
+      "layout": "reward",
+      "observation": "Strongest view of both grips, the guard hardware and pale tail. The entire sheath fits. Title crosses the knees, leaving the active arm and weapon readable above."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_starter_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "C2FC9847F710AC7C1A0D885C01B5EDF5A9D5A86EDDD425F2B763E42B2EBFB7E5",
+      "layout": "starter",
+      "observation": "Selected lower-left card. The mask and red bent arm survive. Spark is clear. The side-by-side large portrait emphasizes a different shirt cuff, light on the breastplate and blade edge."
+    },
+    {
+      "path": "target/proofs/7092510F5353-3D3FB2FAB498/proof_starter_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "1E36225F4C30414033561E8BF62F30D379F09D7D75F1A256819993D79E81D8A6",
+      "layout": "starter",
+      "observation": "Clear beam stop, hair and open space within each elbow bend. Name crosses the belt and the feet are low contrast. Darker, thinner lit blade band than the prominent goal portrait."
+    }
+  ],
+  "references": [
+    {
+      "path": "assets/ui/plays/zentaro_concept.jpg",
+      "width": 1920,
+      "height": 1424,
+      "sha256": "CD55D542E4199E97CAFA3532E13F6B64E27D86F8B4E931F70949BDCC4150E9A2"
+    },
+    {
+      "path": "assets/ui/plays/zentaro_goal.jpg",
+      "width": 1920,
+      "height": 1920,
+      "sha256": "E15D49D9A551C4EF041736379649F9B6C77675BF42F1E39095A62428FF44540E"
+    },
+    {
+      "path": "docs/ACTING.md",
+      "sha256": "31A73A5029B7CF5580B084FCA55320280726D4F5358C8E64DBADD71E230BE007",
+      "scope": "Zentaro direction"
+    },
+    {
+      "path": "assets/data/strikers/zentaro.json",
+      "sha256": "E84D36A371A018BE5E518FBD8DA527BDC749D67D4AB4C95AE65D0B67B6A903AF",
+      "scope": "ZentaroBladeGuard"
+    }
+  ],
+  "fixes": [
+    "Retain the grip spacing, spark location and lower base. Restore torn sleeve points and ragged cuff lining, the angular guard projection, angled pommel and stepped blade pattern.",
+    "Group lit hair into wider masses. Let pink light replace part of the dark blade outline. Use a single strong reflected plane across the armor and selective colored edges at the sleeve turns. Vary the trouser folds with short interrupted paint marks.",
+    "Preserve the line of attack and open elbow spaces in the eight proofs. Recheck the armor glint against the contact glint so the block remains first."
+  ],
+  "limitations": [
+    "This is a still. Estimated projected spans cannot establish true weapon length. Clothing occludes parts of the knees and upper arm, with the joint paths recoverable from surrounding contours.",
+    "The masked model prevents direct expression or exact age verification. The running ensemble provides no unambiguous masked Zentaro likeness. No game or release approval."
+  ]
+}

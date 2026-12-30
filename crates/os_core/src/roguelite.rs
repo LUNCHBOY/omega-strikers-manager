@@ -1,13 +1,11 @@
 use serde::{Deserialize, Serialize};
 
-use crate::archetype_cards::striker_unlock_tiers;
 use crate::awakenings::{awakening_def, awakening_pool_for_striker, AwakeningId};
 use crate::campaign::{grant_xp_and_level_up, ClubRoster, CoachGender, PersistentStriker};
 use crate::cards::{card_def, lcg_next_u64, CardId, CardOrigin, CardOwner, MoveTag};
 use crate::match_sim::MatchState;
 use crate::roster::{all_strikers, StrikerId};
 use crate::stats::{RoleSlot, TeamSide};
-use crate::strikers::striker_card_ids;
 
 /// Slay-the-Spire style Sideline Coach relics/badges unlocked across a Roguelite Season Run.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -160,6 +158,21 @@ fn striker_order_idx(id: StrikerId) -> usize {
         StrikerId::Estelle => 3,
         StrikerId::Era => 4,
         StrikerId::X => 5,
+        StrikerId::Juno => 6,
+        StrikerId::Asher => 7,
+        StrikerId::Atlas => 8,
+        StrikerId::Luna => 9,
+        StrikerId::Drekar => 10,
+        StrikerId::AiMi => 11,
+        StrikerId::Rune => 12,
+        StrikerId::Zentaro => 13,
+        StrikerId::Rasmus => 14,
+        StrikerId::Finii => 15,
+        StrikerId::Kazan => 16,
+        StrikerId::Mako => 17,
+        StrikerId::Nao => 18,
+        StrikerId::Octavia => 19,
+        StrikerId::Vyce => 20,
     }
 }
 
@@ -844,7 +857,7 @@ const CANONICAL_CLUB_TEMPLATES: [CanonicalClubTemplate; 6] = [
         archetype_paths: [1, 1, 0],
     },
     CanonicalClubTemplate {
-        name: "Team SSR",
+        name: "Skyline Athletic",
         lineup: [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette],
         archetype_paths: [2, 2, 1],
     },
@@ -860,6 +873,86 @@ const CANONICAL_CLUB_TEMPLATES: [CanonicalClubTemplate; 6] = [
     },
 ];
 
+fn rival_lineup(
+    player: [StrikerId; 3],
+    template: [StrikerId; 3],
+    mut draw: u64,
+) -> [StrikerId; 3] {
+    let mut available: Vec<_> = all_strikers()
+        .into_iter()
+        .filter(|id| !player.contains(id))
+        .map(|id| (id, crate::roster::striker_template(id).preferred_role))
+        .collect();
+    // Break ties per fixture without consuming the playoff relic draw.
+    for i in (1..available.len()).rev() {
+        let j = (lcg_next_u64(&mut draw) >> 32) as usize % (i + 1);
+        available.swap(i, j);
+    }
+    // Fill every natural role before using a substitute out of position.
+    // Otherwise a missing keeper can take the only available midfielder.
+    let mut slots = [None; 3];
+    for role in RoleSlot::ALL {
+        let i = role.index();
+        let best = available
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, preferred))| *preferred == role)
+            .max_by_key(|(_, (id, _))| *id == template[i]);
+        if let Some((index, _)) = best {
+            slots[i] = Some(available.remove(index).0);
+        }
+    }
+    for (slot, preferred) in slots.iter_mut().zip(template) {
+        if slot.is_none() {
+            let index = available.iter().position(|&(id, _)| id == preferred).unwrap_or(0);
+            *slot = Some(available.remove(index).0);
+        }
+    }
+    slots.map(Option::unwrap)
+}
+
+/// In each Striker's path order. Later picks complement the first as the season progresses.
+fn rival_awakening_order(id: StrikerId, path: usize) -> [AwakeningId; 3] {
+    use AwakeningId::*;
+    let paths = match id {
+        StrikerId::Juliette => [
+            [SparkOfIgnition, WildfireCatalyst, CloseQuartersFury],
+            [RelentlessTempo, IronFootwork, CloseQuartersFury],
+            [IronFootwork, CloseQuartersFury, MirageDrive],
+        ],
+        StrikerId::Dubu => [
+            [FiveStarChef, ImmovableObject, CoreOverclock],
+            [ImmovableObject, CoreOverclock, IronFootwork],
+            [PerpetualRoll, IronFootwork, ImmovableObject],
+        ],
+        StrikerId::Kai => [
+            [SparkOfIgnition, WildfireCatalyst, CoreOverclock],
+            [CoreOverclock, MirageDrive, CloseQuartersFury],
+            [CaptainPresence, CoreOverclock, MirageDrive],
+        ],
+        StrikerId::Estelle => [
+            [DeadeyeScope, CoreOverclock, CurvedTrajectory],
+            [AbsoluteZero, DeadeyeScope, CoreOverclock],
+            [CurvedTrajectory, CoreOverclock, DeadeyeScope],
+        ],
+        StrikerId::Era => [
+            [CursedGround, CurvedTrajectory, KaleidoscopeSwarm],
+            [FaeBlessing, CaptainPresence, CurvedTrajectory],
+            [KaleidoscopeSwarm, CurvedTrajectory, CaptainPresence],
+        ],
+        StrikerId::X => [
+            [DeathlessRage, CloseQuartersFury, Headhunter],
+            [Headhunter, CloseQuartersFury, DeathlessRage],
+            [ImmovableObject, CloseQuartersFury, DeathlessRage],
+        ],
+        _ => {
+            let pool = awakening_pool_for_striker(id);
+            return [pool[path], pool[3 + path], pool[3 + (path + 1) % 3]];
+        }
+    };
+    paths[path]
+}
+
 /// Generates a non-overlapping canonical rival club scaled to `week_idx` (1..=8) or `playoff_round` (0..=2).
 pub fn generate_canonical_rival(
     player_ids: [StrikerId; 3],
@@ -871,36 +964,18 @@ pub fn generate_canonical_rival(
         ^ ((week_idx as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15))
         ^ (playoff_round.unwrap_or(99) as u64).wrapping_mul(0xBF58_476D_1CE4_E5B9);
 
-    let tpl_offset = ((lcg_next_u64(&mut rng) >> 32) as usize) % CANONICAL_CLUB_TEMPLATES.len();
-    let tpl_idx = (tpl_offset + week_idx as usize + playoff_round.unwrap_or(0) as usize)
-        % CANONICAL_CLUB_TEMPLATES.len();
-    let tpl = &CANONICAL_CLUB_TEMPLATES[tpl_idx];
-
-    // Strict Non-Overlap Substitution: never allow any player Striker or duplicate on the rival team
-    let pool_unpicked: Vec<StrikerId> = all_strikers()
-        .into_iter()
-        .filter(|sid| !player_ids.contains(sid))
-        .collect();
-    let fallback_all = all_strikers();
-
-    let mut lineup = tpl.lineup;
-    let mut chosen: Vec<StrikerId> = Vec::with_capacity(3);
-    for i in 0..3 {
-        let cand = tpl.lineup[i];
-        if !player_ids.contains(&cand) && !chosen.contains(&cand) {
-            lineup[i] = cand;
-            chosen.push(cand);
-        } else {
-            let sub = pool_unpicked
-                .iter()
-                .copied()
-                .find(|s| !chosen.contains(s))
-                .or_else(|| fallback_all.into_iter().find(|s| !chosen.contains(s)))
-                .unwrap_or(cand);
-            lineup[i] = sub;
-            chosen.push(sub);
-        }
+    // Deal a schedule once per seed. The last two weeks are return fixtures,
+    // and each playoff round faces a different club from the remaining four.
+    let mut order = std::array::from_fn::<_, { CANONICAL_CLUB_TEMPLATES.len() }, _>(|i| i);
+    let mut draw = seed;
+    for i in (1..order.len()).rev() {
+        let j = (lcg_next_u64(&mut draw) >> 32) as usize % (i + 1);
+        order.swap(i, j);
     }
+    let fixture = playoff_round.map_or(week_idx.saturating_sub(1) as usize, |p| 8 + p as usize);
+    let tpl = &CANONICAL_CLUB_TEMPLATES[order[fixture % order.len()]];
+
+    let lineup = rival_lineup(player_ids, tpl.lineup, rng);
 
     let stat_bonus_all = match playoff_round {
         Some(0) => 17.0,
@@ -931,11 +1006,11 @@ pub fn generate_canonical_rival(
 
     for i in 0..3 {
         let sid = lineup[i];
-        let path_idx = (tpl.archetype_paths[i] + playoff_round.unwrap_or(0) as usize) % 3;
+        let path_idx = (tpl.archetype_paths[i] + fixture / order.len() + playoff_round.unwrap_or(0) as usize) % 3;
         let full_archetype = crate::archetype_cards::build_archetype_preset_deck(sid, path_idx);
         let deck: Vec<CardId> = if playoff_round.is_none() && week_idx <= 1 {
             // Week 1 rookie opponents mix basics + 4 tier-1 signatures
-            let sigs: Vec<CardId> = striker_unlock_tiers(sid)
+            let sigs: Vec<CardId> = crate::archetype_cards::striker_path_unlock_tiers(sid, path_idx)
                 .iter()
                 .filter(|(lvl, _)| *lvl <= 1)
                 .map(|(_, c)| *c)
@@ -973,10 +1048,7 @@ pub fn generate_canonical_rival(
             full_archetype
         };
 
-        let pool = awakening_pool_for_striker(sid);
-        for a_i in 0..awk_count.min(pool.len()) {
-            awakenings[i].push(pool[a_i]);
-        }
+        awakenings[i] = rival_awakening_order(sid, path_idx)[..awk_count].to_vec();
 
         if upgrade_target_total > 0 {
             let mut upg: Vec<(CardId, usize)> = Vec::new();
@@ -1030,6 +1102,180 @@ pub fn generate_canonical_rival(
         awakenings,
         upgraded_copies,
         relics,
+    }
+}
+
+#[cfg(test)]
+mod rival_tests {
+    use super::*;
+
+    #[test]
+    fn every_club_fields_available_specialists_without_duplicates_or_overlap() {
+        let ids = all_strikers();
+        let role = |id| crate::roster::striker_template(id).preferred_role;
+        for a in 0..ids.len() {
+            for b in a + 1..ids.len() {
+                for c in b + 1..ids.len() {
+                    let player = [ids[a], ids[b], ids[c]];
+                    for club in &CANONICAL_CLUB_TEMPLATES {
+                        let lineup = rival_lineup(player, club.lineup, 720331);
+                        for slot in RoleSlot::ALL {
+                            let i = slot.index();
+                            let picked = lineup[i];
+                            assert!(!player.contains(&picked));
+                            assert!(!lineup[..i].contains(&picked));
+                            if ids.iter().any(|&id| !player.contains(&id) && role(id) == slot) {
+                                assert_eq!(role(picked), slot, "{player:?} vs {lineup:?}");
+                            }
+                            let original = club.lineup[i];
+                            if !player.contains(&original) && role(original) == slot {
+                                assert_eq!(picked, original);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn substitutions_vary_by_fixture_and_replay_from_the_same_seed() {
+        use StrikerId::*;
+        let player = [Dubu, Estelle, Juliette];
+        let mut lineups = std::collections::HashSet::new();
+        for seed in 0..16 {
+            let lineup = rival_lineup(player, player, seed);
+            assert_eq!(lineup, rival_lineup(player, player, seed));
+            lineups.insert(lineup);
+        }
+        assert!(lineups.len() > 1);
+    }
+
+    #[test]
+    fn rival_awakenings_are_legal_and_follow_the_active_deck() {
+        use StrikerId::*;
+        for id in all_strikers() {
+            let mut leads = std::collections::HashSet::new();
+            for path in 0..3 {
+                let picks = rival_awakening_order(id, path);
+                assert!(leads.insert(picks[0]));
+                for (i, pick) in picks.iter().enumerate() {
+                    assert!(awakening_pool_for_striker(id).contains(pick));
+                    assert!(!picks[..i].contains(pick));
+                }
+            }
+        }
+
+        for player in [[Dubu, Estelle, Juliette], [Era, Kai, X]] {
+            for (round, bonus, count) in [(0, 17.0, 2), (1, 20.0, 3), (2, 24.0, 3)] {
+                let rival = generate_canonical_rival(player, 8, Some(round), 720331);
+                assert_eq!(rival.stat_bonus_all, bonus);
+                for (i, id) in rival.lineup.into_iter().enumerate() {
+                    let deck = rival.custom_decks[i].as_ref().unwrap();
+                    let presets = crate::roster::striker_template(id).archetype_decks;
+                    let path = presets.iter().position(|preset| preset == deck).unwrap();
+                    let choices = rival_awakening_order(id, path);
+                    assert_eq!(rival.awakenings[i].as_slice(), &choices[..count]);
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod progression_tests {
+    use super::*;
+
+    fn season() -> (ClubRoster, SeasonRunState) {
+        new_season_run(
+            "Test",
+            [
+                (StrikerId::Dubu, CardId::DubuIronStance),
+                (StrikerId::Estelle, CardId::EstelleFrigidBeam),
+                (StrikerId::Juliette, CardId::JulietteFirePunch),
+            ],
+            CoachGender::Male,
+            720331,
+        )
+    }
+
+    #[test]
+    fn path_guidance_and_weighted_draws_respect_unlocks_and_copy_caps() {
+        for id in all_strikers() {
+            let mut ps = PersistentStriker::from_starter(id, RoleSlot::Striker);
+            for level in 1..=3 {
+                ps.level = level;
+                ps.sync_level_unlocks();
+                let unlocked = ps.draftable_archetype_cards();
+                for path in 0..3 {
+                    ps.path = path;
+                    let preferred = crate::archetype_cards_for_path(id, path);
+                    for seed in 0..16 {
+                        let rolled = roll_hybrid_draft_choices(&ps, seed);
+                        let guided = ps.guide_draft(rolled, seed);
+                        assert!(preferred.contains(&guided[0]));
+                        for choices in [rolled, guided] {
+                            for (i, card) in choices.iter().enumerate() {
+                                assert!(unlocked.contains(card), "{id:?} level {level}: {card:?}");
+                                assert!(!choices[..i].contains(card));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Cap both starter signatures in the preferred path and a third move.
+        let mut ps = PersistentStriker::from_starter(StrikerId::Juliette, RoleSlot::Striker);
+        let pool = ps.draftable_archetype_cards();
+        ps.deck = pool[..3].iter().flat_map(|&id| [id; 4]).collect();
+        let picks = ps.guide_draft(roll_hybrid_draft_choices(&ps, 19), 19);
+        assert!(pool[3..].iter().all(|id| picks.contains(id)));
+    }
+
+    #[test]
+    fn invalid_choice_preserves_pending_reward_and_full_deck_receives_upgraded_reserve() {
+        let (mut club, mut run) = season();
+        let slot = RoleSlot::Striker;
+        let ps = club.striker_mut(slot);
+        let choices = roll_hybrid_draft_choices(ps, 9);
+        for &id in &[choices[0], choices[1]] {
+            ps.receive_copy(id, false);
+            ps.receive_copy(id, false);
+        }
+        assert_eq!(ps.deck.len(), 14);
+        run.pending_turn_draft = Some(TurnBonusDraft::StrikerCard { slot, choices, upgraded: true });
+        let before = (run.clone(), club.clone());
+        assert!(run.resolve_turn_bonus_draft(&mut club, Some(3)).is_err());
+        assert_eq!(run, before.0);
+        assert_eq!(club, before.1);
+        let result = run.resolve_turn_bonus_draft(&mut club, Some(2)).unwrap();
+        assert!(result.contains("reserve"));
+        assert_eq!(club.striker(slot).reserve, vec![(choices[2], true)]);
+        assert_eq!(run.turns_remaining, before.0.turns_remaining - 1);
+        assert!(run.pending_turn_draft.is_none());
+    }
+
+    #[test]
+    fn week_eight_and_knockout_stages_use_separate_replayable_streams() {
+        let (club, mut run) = season();
+        run.week = 8;
+        let mut seeds = std::collections::HashSet::new();
+        let mut rerolls = std::collections::HashSet::new();
+        for round in [None, Some(0), Some(1), Some(2)] {
+            run.playoff_round = round;
+            assert!(seeds.insert(run.turn_roll_seed(73)));
+            let draw = |mut stage: SeasonRunState| {
+                (0..8).map(|salt| {
+                    stage.draft_rerolls_remaining = 1;
+                    stage.reroll_hybrid_draft_choices(club.striker(RoleSlot::Goalie), salt).unwrap()
+                }).collect::<Vec<_>>()
+            };
+            let choices = draw(run.clone());
+            let checkpoint = serde_json::to_vec(&run).unwrap();
+            assert_eq!(choices, draw(serde_json::from_slice(&checkpoint).unwrap()));
+            assert!(rerolls.insert(choices));
+        }
     }
 }
 
@@ -1364,6 +1610,7 @@ pub fn new_season_run(
     for (i, (sid, starter_card)) in starters.into_iter().enumerate() {
         let slot = RoleSlot::ALL[i];
         let mut ps = PersistentStriker::from_starter(sid, slot);
+        ps.choose_starter_path(starter_card);
         ps.deck = vec![
             CardId::BasicSmack,
             CardId::BasicSmack,
@@ -1438,9 +1685,13 @@ fn pick_weighted_distinct_cards(
         picked.push(cid);
     }
 
-    while picked.len() < 3 {
-        let fallback = fallback_pool[picked.len() % fallback_pool.len()];
-        picked.push(fallback);
+    for &fallback in fallback_pool {
+        if picked.len() == 3 {
+            break;
+        }
+        if !picked.contains(&fallback) {
+            picked.push(fallback);
+        }
     }
 
     [picked[0], picked[1], picked[2]]
@@ -1462,7 +1713,7 @@ pub fn roll_coach_draft_choices(club: &ClubRoster, seed: u64) -> [CardId; 3] {
 
 /// Draws 3 distinct signature cards for `ps`, weighted 3x toward `MoveTag`s already present in `ps.deck`.
 pub fn roll_hybrid_draft_choices(ps: &PersistentStriker, seed: u64) -> [CardId; 3] {
-    let all_sigs = striker_card_ids(ps.id);
+    let eligible = ps.eligible_signature_picks();
     let mut active_tags: Vec<MoveTag> = Vec::new();
     for &cid in &ps.deck {
         let def = card_def(cid, CardOwner::Striker(ps.role));
@@ -1475,10 +1726,9 @@ pub fn roll_hybrid_draft_choices(ps: &PersistentStriker, seed: u64) -> [CardId; 
         }
     }
 
-    let mut candidates: Vec<(CardId, u32)> = all_sigs
+    let candidates: Vec<(CardId, u32)> = eligible
         .iter()
         .copied()
-        .filter(|&cid| ps.deck.iter().filter(|&&c| c == cid).count() < 4)
         .map(|cid| {
             let def = card_def(cid, CardOwner::Striker(ps.role));
             let matches_tag = def.tags.iter().any(|t| active_tags.contains(t));
@@ -1487,12 +1737,10 @@ pub fn roll_hybrid_draft_choices(ps: &PersistentStriker, seed: u64) -> [CardId; 
         })
         .collect();
 
-    if candidates.len() < 3 {
-        candidates = all_sigs.iter().copied().map(|cid| (cid, 1)).collect();
-    }
-
     let rng = seed ^ ((ps.role.index() as u64 + 1).wrapping_mul(0x517C_C1B7_2722_0A95));
-    pick_weighted_distinct_cards(candidates, all_sigs, rng)
+    // A legal 14-card deck can cap at most three of six level-one moves.
+    // Preserve the level gate even with an oversized legacy deck.
+    pick_weighted_distinct_cards(candidates, &ps.draftable_archetype_cards(), rng)
 }
 
 fn find_first_upgradable_card(ps: &PersistentStriker, prefer_signature: bool) -> Option<CardId> {
@@ -1509,10 +1757,16 @@ fn find_first_upgradable_card(ps: &PersistentStriker, prefer_signature: bool) ->
 }
 
 impl SeasonRunState {
+    // Week remains 8 for the entire postseason. Reserve zero for regular play
+    // so the zero-based quarterfinal doesn't replay Week 8's random streams.
+    fn playoff_seed_offset(&self) -> u64 {
+        self.playoff_round.map_or(0, |round| u64::from(round) + 1)
+    }
+
     fn turn_roll_seed(&self, salt: u64) -> u64 {
         self.run_seed
             .wrapping_add((self.week as u64 + 1) * 0x9E37_79B9)
-            .wrapping_add((self.playoff_round.unwrap_or(0) as u64 + 1) * 0xBF58_476D)
+            .wrapping_add((self.playoff_seed_offset() + 1) * 0xBF58_476D)
             .wrapping_add((self.turns_remaining as u64 + 1) * 0x517C_C1B7)
             .wrapping_add((self.recent_events.len() as u64 + 1) * 7919)
             .wrapping_add(salt)
@@ -1557,24 +1811,23 @@ impl SeasonRunState {
         club: &mut ClubRoster,
         choice_idx: Option<usize>,
     ) -> Result<String, &'static str> {
+        if choice_idx.is_some_and(|idx| idx >= 3) {
+            return Err("Bonus card choice index out of range");
+        }
         let Some(draft) = self.pending_turn_draft.take() else {
             return Err("No pending turn bonus card draft");
         };
         let summary = match (draft, choice_idx) {
             (TurnBonusDraft::StrikerCard { slot, choices, upgraded }, Some(idx)) => {
-                let cid = choices[idx.min(choices.len().saturating_sub(1))];
+                let cid = choices[idx];
                 let ps = club.striker_mut(slot);
-                ps.deck.push(cid);
-                if !ps.unlocked_cards.contains(&cid) {
-                    ps.unlocked_cards.push(cid);
-                }
-                if upgraded {
-                    ps.upgrade_card(cid);
-                }
+                let prev_reserve = ps.reserve.len();
+                ps.receive_copy(cid, upgraded);
+                let destination = if ps.reserve.len() > prev_reserve { "reserve" } else { "deck" };
                 let cname = card_def(cid, CardOwner::Striker(slot)).name;
                 let plus = if upgraded { "+" } else { "" };
                 format!(
-                    "Drafted {}{} into {}'s deck",
+                    "Drafted {}{} into {}'s {destination}",
                     cname,
                     plus,
                     slot.display_role_name()
@@ -1584,7 +1837,7 @@ impl SeasonRunState {
                 format!("Skipped bonus card for {}", slot.display_role_name())
             }
             (TurnBonusDraft::CoachCard { choices }, Some(idx)) => {
-                let cid = choices[idx.min(choices.len().saturating_sub(1))];
+                let cid = choices[idx];
                 club.manager_deck.push(cid);
                 let cname = card_def(cid, CardOwner::Manager).name;
                 format!("Added {} to Coach Playbook", cname)
@@ -2055,7 +2308,7 @@ impl SeasonRunState {
                 })
                 .unwrap_or(target_a);
                 if let Some(cid) = find_duplicatable_sig(club.striker(slot)) {
-                    club.striker_mut(slot).deck.push(cid);
+                    club.striker_mut(slot).receive_copy(cid,false);
                     let cname = card_def(cid, CardOwner::Striker(slot)).name;
                     format!(
                         "{}: Duplicated {} for {}",
@@ -2523,6 +2776,7 @@ impl SeasonRunState {
         let seed = self
             .run_seed
             .wrapping_add((self.week as u64) * 7919)
+            .wrapping_add(self.playoff_seed_offset() * 0xBF58_476D)
             .wrapping_add((self.draft_rerolls_remaining as u64 + 1) * 104729)
             .wrapping_add(salt);
         Ok(roll_hybrid_draft_choices(ps, seed))
@@ -2537,6 +2791,10 @@ impl SeasonRunState {
     ) -> Result<Vec<String>, &'static str> {
         if self.outcome != RunOutcome::InProgress {
             return Err("Season run is already finished");
+        }
+
+        if self.pending_turn_draft.is_some() {
+            return Err("Resolve pending bonus card choice first");
         }
 
         let player_won = match_state.arena.player_score > match_state.arena.opponent_score;
@@ -2639,23 +2897,9 @@ impl SeasonRunState {
             let mut rng = self
                 .run_seed
                 .wrapping_add((self.week as u64) * 3571)
-                .wrapping_add((self.playoff_round.unwrap_or(0) as u64 + 1) * 9973);
+                .wrapping_add((self.playoff_seed_offset() + 1) * 9973);
 
-            let start_slot = ((self.week + self.playoff_round.unwrap_or(0)) as usize) % 3;
-            for offset in 0..3 {
-                let ps = &mut club.strikers[(start_slot + offset) % 3];
-                let pool = awakening_pool_for_striker(ps.id);
-                if let Some(&awk) = pool.iter().find(|a| !ps.awakenings.contains(a)) {
-                    ps.awakenings.push(awk);
-                    logs.push(format!(
-                        "Milestone Awakening: {} gained {}",
-                        ps.role.display_role_name(),
-                        awakening_def(awk).name
-                    ));
-                    break;
-                }
-            }
-
+            // The client queues an interactive Awakening draft for these milestones.
             if self.playoff_round.is_none() || player_won {
                 let unowned: Vec<CoachRelicId> = CoachRelicId::ALL
                     .into_iter()
@@ -2734,7 +2978,7 @@ impl SeasonRunState {
         let mut next_rng = self
             .run_seed
             .wrapping_add((self.week as u64) * 0x9E37_79B9)
-            .wrapping_add((self.playoff_round.unwrap_or(0) as u64 + 1) * 0xBF58_476D);
+            .wrapping_add((self.playoff_seed_offset() + 1) * 0xBF58_476D);
         self.current_turn_offers = roll_turn_event_offers_internal(club, self, &mut next_rng);
         self.shop = roll_weekly_shop(club, self.shop.cuts_used, &mut next_rng);
         self.upcoming_rival = generate_canonical_rival(

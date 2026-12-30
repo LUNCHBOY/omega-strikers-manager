@@ -1,0 +1,31 @@
+{
+  "subject": "JulietteFireSurge",
+  "revision": "9367ee90cf21417c258e4be197bb84dacea3aa9ffa5045220b5acb357f7d8bc6",
+  "sha256": "b45047314b6dce593457cd9eee5a49e5b34e620bbab425d224a861c3effee130",
+  "frame": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "artist": "surge_original",
+  "reviewer": "Club Manager director",
+  "approved": false,
+  "blocking": [
+    "The dark lower point of the right housing and white sleeve do not meet in a readable elbow. The figure at card size appears to be running alongside the armor. Show the upper arm turning into the housing, with air between the inside of the elbow and the waist.",
+    "Reward cuts the toe and deck clips the left edge of the support foot. Starter and forge leave the near knee to the right of the title but the small line of rules crosses the return of the shin. Place the entire planted foot farther inside the left and bottom edges.",
+    "The high-contrast ring around the two plates and the uniform dark return down the white rail remain very obvious at forge size. Let lit rail planes meet the adjacent red on color, with a thin accent at the actual inset.",
+    "The small glove has three visible tabs. The left forearm ends at a fist with too little information to verify the missing tab. Restore the four-finger arrangement and shoulder-to-cuff panel seam visible in the concept."
+  ],
+  "positive": "The expression, warm cheek, thin forelock accents and taper of the ponytail are closer to the supplied goal. The size of the shell is convincing. The cost clears both face and bumper in the eight captures.",
+  "captures": {
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_deck_JulietteFireSurge-1280x720.png": "3e83edebd9a45c4c1bacbe6d5e1fe2f82cba39240fa7fa1cc9a00cfc6adf3a02",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_deck_JulietteFireSurge-1600x900.png": "182a970aee30ecb1dc1d1cddd6663bce72d73ca57c45e15d857eeea35ba957cd",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_forge_JulietteFireSurge-1280x720.png": "280753ca40a6b1c05f88883920a9d4d922bf65f18d1ffa0af7aa10a1c2c525bf",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_forge_JulietteFireSurge-1600x900.png": "125c5ae7966f3725344684304c8327b8905ae11a58e526b5c6026a4a7856133a",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_reward_JulietteFireSurge-1280x720.png": "6a834b21669a4ac4d1d45a5e9689d8b78610e90ac1b70ab71c0a7e1ddaa62fbf",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_reward_JulietteFireSurge-1600x900.png": "4a8290fdd114c0a28b965761add23f77b4b431c3d1e0c121bd768e27706e3ec6",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_starter_JulietteFireSurge-1280x720.png": "4eafee62b3a3127628972a63b31e724770ea31a7b9ffeabf50f86e986776c79d",
+    "target/proofs/7092510F5353-01E46B44A0EE/proof_starter_JulietteFireSurge-1600x900.png": "f7934e7ddbd678c422772c9f2bb9fed37dd41a6d4c46897ace1e67a326a4dd50"
+  }
+}

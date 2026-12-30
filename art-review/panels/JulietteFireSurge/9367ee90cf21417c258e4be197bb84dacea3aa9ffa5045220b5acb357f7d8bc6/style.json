@@ -1,0 +1,48 @@
+{
+  "subject": "JulietteFireSurge",
+  "revision": "9367ee90cf21417c258e4be197bb84dacea3aa9ffa5045220b5acb357f7d8bc6",
+  "sha256": "b45047314b6dce593457cd9eee5a49e5b34e620bbab425d224a861c3effee130",
+  "frame": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "role": "style",
+  "reviewer": "paint_specialist",
+  "approved": false,
+  "veto": true,
+  "uncertainties": [],
+  "blocking": [
+    "The lit edges of the hood cords and jacket retain continuous plum outlines where the splash paintings let adjacent light planes merge.",
+    "The jacket, shorts and armor share a muted violet cast. The cool reflected light and broad high-value accents that distinguish their materials in the splash paintings are missing.",
+    "The red gauntlet insert and white side rails have little of the directional dry brushwork visible on the concept at equal width."
+  ],
+  "checks": {
+    "matched_scale": {
+      "score": 9,
+      "reference": "At about 88 px between iris centers, goal and running have broken gold accents inside the lower irises and an irregular transition from the top lid into the shaded sclera. Ensemble uses tiny flecks and gaps along the lower lid.",
+      "observed": "At the same spacing, the hot gold and heavy tapered upper lash are close to goal. Both irises have a smoother amber crescent and a single round white dot. The bright eye accents survive all eight deck, forge, starter and reward captures at 720p and 900p."
+    },
+    "edge_weight": {
+      "score": 8,
+      "reference": "At about 130 px across the silver knee face, running and concept put the thickest dark edge under the plate. The fasteners read as crescents, with the light side of each ring tapering to almost nothing.",
+      "observed": "At that width the raised knee has a strong dark lower bevel, but the fasteners are almost fully traced gray rings, even on the bright top facet. The slim bright accent inside each ring gives them a repeated embossed finish."
+    },
+    "lost_edges": {
+      "score": 7,
+      "reference": "In running, the white cord crossing the sunlit chest nearly disappears against the jacket and reappears against gray. In goal, a dark line under the hood gives way to pale blue along its lit outer turn.",
+      "observed": "Both cords stay edged in dark mauve across the white chevron. Their edges are almost as continuous on the brightest shoulder as over the gray folds. Even the small forge and starter views retain those separate lines."
+    },
+    "color_planes": {
+      "score": 7,
+      "reference": "Goal groups a near-white triangular jacket reflection above slate blue shorts with broad cyan reflections. Running pools lilac in the lower jacket under an almost white chest. Ensemble carries a band of warm light across the sleeve.",
+      "observed": "The chevron has crisp facets, but the jacket whites, steel rails and dark shorts all lean toward the same dusty violet. In both reward sizes a narrow pale stripe on the shorts is the only strong light break beneath the jacket."
+    },
+    "brushwork": {
+      "score": 7,
+      "reference": "At roughly 245 px across the gauntlet cap, concept shows short diagonal scuffs cut into the crimson inset, broken pale strokes along the rails and a stippled dome highlight. Goal uses broad overlapping cool strokes on the dome.",
+      "observed": "At equal cap width the inset has one clean red bevel and a long smooth crimson field. A few faint strokes remain on the right rail. The dome highlight resolves as a single purple wedge. The cheek paint has a more convincing feathered end."
+    }
+  }
+}

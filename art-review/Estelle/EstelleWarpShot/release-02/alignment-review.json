@@ -1,0 +1,51 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "release_anatomy",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "bbe7147a5d0ebe8f4149d3ae42020fd2c381c51a7898f12dd5347fce46438d12",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomical alignment of the unpainted model against the full pose in construction.png and the nested 1024 by 1536 window.png. Measurements refer to the portrait. Only the full construction establishes the off-frame contacts.",
+  "sources": {
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA sheets 9 and 12, standing reach demonstration and gridded base in construction.png.",
+      "observed": "Both heels and balls make contact in the wide view. The pelvis remains within this base, biased toward the nearer flexed left leg. The dressed hips and spine occupy the same space above that base, with the cape trailing behind the landing."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, rib turn and waist contours in window.png.",
+      "observed": "The neck and upper chest turn into the advanced left shoulder. The near flank follows x546 at y700, then x530 at y830 and y890 in both views. The opposite waist runs through x268 at y830 and x288 at y890, within a pixel of the approved contour. The cape separates from both flanks."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Standing reach, TACO I p. 131 and bare arm overlaps in window.png.",
+      "observed": "The projecting shoulder piece wraps the sleeve. The forearm overlaps that sleeve at x573 around y543, matching the bare elbow turn at x574. The low elbow rises toward the wrist. The opposite arm bends outward, follows x61 to x185 at y830 and exits the frame across the forearm, clear of the hip."
+    },
+    "hands": {
+      "score": 10,
+      "reference": "TACO I p. 184 and both hand chains in construction.png.",
+      "observed": "The left palm turns toward the viewer with one broad radial thumb, an open web, two individually offset aiming fingers and two readable folded returns. Finger contours at y374 agree within a pixel of the approved projection. The relaxed right hand in the full drawing lies beside the far hip outside the portrait."
+    },
+    "legs": {
+      "score": 10,
+      "reference": "TACO II pp. 166 and 170, both knee and ankle paths in the wide drawing and visible thigh contours in window.png.",
+      "observed": "The thigh division meets at x337 around y1183. At y1530 the four contours cross at x30, 190, 297 and 536 versus x30, 191, 297 and 536. The near thigh overlaps the far thigh without interruption. These axes lead to the flexed knees and outward turned far foot in the wide drawing."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II pp. 82 and 216, the head axis, intended shot line and nested framing in pose.md and window.png.",
+      "observed": "The nose near (369,299) and chin near (361,384) follow the projected facial axis. Both eyes track screen right beneath the brows with a restrained smile as Estelle releases the shot. The hair clears the top, the casting fingertips retain their separation and room for the crystal remains to their right. The same crop runs across both thighs."
+    }
+  }
+}

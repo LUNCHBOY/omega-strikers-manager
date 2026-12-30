@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "estelle_anatomy",
+  "sha256": "d30874dfd0d8c60340e9dd0ea291de865be76ff13ac23c8d18e04a145e9eb065",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomy and alignment of the supplied 1024 by 1536 color study. This review excludes style, later effects, card crops and release.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Sole and stance guides in construction.png and model.png.",
+      "observed": "The turned boot retains its heel, arch and forefoot. The frontal boot bears on both sides of the point and sits lower on the page. The bottom edges reach y=1347 and 1354, each two pixels below the corresponding line drawing. The torso stays upright over the interval between the feet, consistent with the planted landing."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Construction shoulder and pelvis axes and the approved collar, chest and hip contours in model.png.",
+      "observed": "The chin turns toward the cast and separates clearly from the dark collar. The neck joins low shoulders without a visible kink. The chest seam and four fasteners describe a slight twist back toward the pelvis beneath the head. The waist opens into two separate thigh origins around the bodice point at y=660."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The elbow turns and wrist positions in construction.png and the sleeve edges in model.png.",
+      "observed": "The free elbow remains distinct from the cape. Its sleeve spans x=157 to 211 at y=522, widens below the elbow and tapers toward the wrist. The casting sleeve at x=633 occupies y=322 to 376, matching the line model. The forearm rises gently from there to a narrower wrist. The blue highlights follow the forearms without obscuring either bend."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "The two palm orientations, knuckle arcs and overlaps in construction.png and model.png.",
+      "observed": "Five digits remain readable on each hand. The near left thumb crosses the palm beneath the extended index and middle pair. The folded ring finger overlaps the little finger, with a blue dividing edge around x=834 at y=357 and separate rounded tips. On the free hand, the thumb ends above four staggered fingers. The longest finger ends at y=793, two pixels below the model. The hand clears the thigh by about 24 pixels at y=766."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Approved kneecap directions, shin taper and boot placement in construction.png and model.png.",
+      "observed": "The screen-left knee face follows the outward foot. The second face presents frontally above the shorter boot view. At y=912 the knee silhouettes span x=184 to 265 and x=403 to 480, within four pixels of the model edges. The calf highlights begin beneath the plates and follow the leg volumes. Both lower legs narrow into intact ankles."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Full portrait and projected reach in the approved anatomical and costume drawings.",
+      "observed": "The crown, free hand, active fingertips and both soles stay inside the portrait. The raised hand reaches x=888 and spans y=297 to 373, within one pixel of the line model on all three edges. The shoulder clears the jaw and the overlapping near thumb and folded fingers retain the expected depth order. The difference between the boot views remains consistent with this camera."
+    }
+  }
+}

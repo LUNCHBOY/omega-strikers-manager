@@ -1,0 +1,45 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "warp_paint_sol",
+  "sha256": "1fdc96d7a26e823b0a3f680dbc0b8f4f5310e78a5f7a0491ebd679ceed926a01",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Hair from the crown to the screen-left tips breaks into individually inked ribbons with repeated pointed shine marks. Group the rear locks into a quieter blue-violet shadow. Let broad strokes turn with the waves, merge some internal boundaries and reserve the sharp pale breaks for the lit crests near the face.",
+    "At the face, the near lower lid is a heavy continuous black shelf and the forehead beneath the forelock has only a narrow strip of shadow. Taper the liner into the inner corner, separate the fine lower-lid accent from the lash and paint a broader warm cast shadow beneath the lock. Soften the nose glint at its perimeter.",
+    "Both shoulder roses have a blurred central coil amid very sharp white shards. Carry curved ridges through the middle petals, lose portions into the pale lavender light, soften the surrounding planes and lighten the dark outer rim where it faces the light.",
+    "Both gloves have dark, closed finger contours and abrupt little cyan facets. On the casting hand especially, let luminous color flow from the extended pair over the knuckles with overlapping blue strokes. Thin the outline in the light and retain the clearest dark separations at overlaps. Keep the resting hand quieter.",
+    "At the sternum, waist and hips, the trim reads as flat strips and four equally bright cyan badges. Reduce the cyan to fine rims with short highlights. Let metal catch narrow broken lights and disappear in shadow. Carry a broader reflected plane through the dark suit beneath the fittings.",
+    "From the thigh panels through the boots, repeated angular flashes and long centered gradients flatten the change of material. Turn softer, directional planes around the thighs and calves. Place the sharpest reflections on the knee bevels and toe caps. Merge the sawtooth magenta shapes in the trailing cape into a broad, lower-contrast fold."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 5,
+      "reference": "In estelle_goal.jpg, crisp facial accents and the casting silhouette sit within broadly painted hair, glove and shoulder masses. Even the small Estelle in ensemble.png has continuous light across her hair and upper body.",
+      "observed": "The figure reads as Estelle and the release remains legible at 192 by 288 and 128 by 192. At normal size, inked boundaries, cutout highlights and smooth gradient fills dominate nearly every material. The result does not look painted by the same illustrator."
+    },
+    "edges": {
+      "score": 5,
+      "reference": "At matched eye spacing in the goal and concept, the outer lash is decisive while the inner lid tapers and the shadow beneath the brow softens. In running.png strands dissolve into the rear hair mass. The goal retains a fine silhouette around the luminous fingertips.",
+      "observed": "The heavy near lower lash, hard nose plane and small polygonal ear shadows all stay sharply defined. Dark dividing lines follow even the pale forelock and rear waves. At matched glove width, the extended fingers have a conspicuous blue border and the thumb is almost completely traced."
+    },
+    "values": {
+      "score": 6,
+      "reference": "The concept groups the abdomen and forearms into deep shadow with slender intermittent reflections. A large light turns around each thigh. In the goal the rose is a pale, closely grouped form with a few bright ridges.",
+      "observed": "At small scale the paired shoulders become two contrasting spiral discs and four waist lights puncture the dark torso. The bright resting fingertips compete with the casting pair. The calves carry similar long central lights while the fronts of the feet go flat and dark."
+    },
+    "palette": {
+      "score": 7,
+      "reference": "The goal pairs cool periwinkle hair and cyan tips with a warm reddish temple shadow, violet reflected light under the suit and restrained gray metal. The concept's cyan waist rims are very fine against almost neutral dark panels.",
+      "observed": "The main hair, skin and navy hues are close. The shadow under the fringe is much paler, the waist ornaments carry large fields of saturated blue and the glove jumps from cobalt to pure cyan in steps. Strong berry zigzags in the cape draw color attention away from the head."
+    },
+    "brushwork": {
+      "score": 4,
+      "reference": "At matching shoulder widths the goal and concept show irregular, overlapping arcs of white paint on translucent lavender petals. The goal's glove has layered strokes across the joints. The concept varies soft leg reflections, narrow metal glints and broad cape folds.",
+      "observed": "The roses alternate hazy centers with knife-edged triangular petals. Short angular chips repeat on the gloves, hair and white thighs. The breastplate and shins have isolated soft streaks laid across flat facets. Similar marks across those surfaces obscure their different materials."
+    }
+  }
+}

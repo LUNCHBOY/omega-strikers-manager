@@ -23,6 +23,7 @@ pub fn handle_nav_and_title_actions(
     mut match_res: ResMut<MatchResource>,
     mut editor: ResMut<EditorState>,
     mut app_exit: EventWriter<AppExit>,
+    career: Res<crate::career::Career>,
     new_run_q: Query<&Interaction, (Changed<Interaction>, With<RlTitleNewRunBtn>)>,
     cont_q: Query<&Interaction, (Changed<Interaction>, With<RlTitleContinueBtn>)>,
     exhib_q: Query<&Interaction, (Changed<Interaction>, With<RlTitleExhibitionBtn>)>,
@@ -35,14 +36,14 @@ pub fn handle_nav_and_title_actions(
     for i in &new_run_q {
         if *i == Interaction::Pressed {
             editor.open = false;
-            match_res.begin_season_squad_draft();
+            match_res.app_screen = AppScreen::CareerDesk;
+            match_res.screen_dirty = true;
         }
     }
     for i in &cont_q {
         if *i == Interaction::Pressed {
             editor.open = false;
-            match_res.app_screen = AppScreen::Clubhouse;
-            match_res.screen_dirty = true;
+            career.resume(&mut match_res);
         }
     }
     for i in &exhib_q {
@@ -143,8 +144,7 @@ pub fn handle_clubhouse_and_shop_actions(
         .iter()
         .any(|i| *i == Interaction::Pressed);
     if enter_club {
-        match_res.app_screen = AppScreen::Clubhouse;
-        match_res.screen_dirty = true;
+        crate::career::sign_contract(&mut match_res);
     }
 
     let mut sel_striker = None;
@@ -244,6 +244,8 @@ pub fn handle_clubhouse_and_shop_actions(
 
     for (i, b) in &deck_str_q {
         if *i == Interaction::Pressed {
+            match_res.deck_page=0;
+            match_res.reserve_open=false;
             match_res.deck_view_coach = false;
             match_res.deck_builder_slot = b.0;
             match_res.screen_dirty = true;
@@ -305,6 +307,7 @@ pub fn handle_matchflow_and_draft_actions(
     }
     if let Some(slot) = shop_slot {
         match_res.shop_target_slot = slot;
+        match_res.shop_page = 0;
         match_res.screen_dirty = true;
     }
 
@@ -330,7 +333,9 @@ pub fn handle_matchflow_and_draft_actions(
 
     for i in &go_vs_q {
         if *i == Interaction::Pressed {
-            match_res.app_screen = AppScreen::PreMatchVs;
+            match_res.app_screen = if match_res.season_run.as_ref().is_some_and(|r|r.pending_turn_draft.is_some()){
+                AppScreen::Clubhouse
+            }else{AppScreen::PreMatchVs};
             match_res.screen_dirty = true;
         }
     }
@@ -375,7 +380,8 @@ pub fn handle_matchflow_and_draft_actions(
     }
     for i in &sum_new_q {
         if *i == Interaction::Pressed {
-            match_res.begin_season_squad_draft();
+            match_res.app_screen = AppScreen::CareerDesk;
+            match_res.screen_dirty = true;
         }
     }
     for i in &sum_title_q {

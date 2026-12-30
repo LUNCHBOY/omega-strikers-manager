@@ -3,21 +3,21 @@ pub mod bracket_and_matchflow;
 pub mod ccg_card;
 pub mod clubhouse;
 pub mod decks_and_shop;
+pub mod desk;
 pub mod interactions;
+pub(crate) mod plays;
 pub mod title_and_draft;
 
 use bevy::prelude::*;
 use os_core::{CardId, FocusOrder, RoleSlot, RunOutcome, StrikerId};
 
-use crate::interactions::UiHoverMat;
 use crate::pixel_art::PixelArtAssets;
 use crate::state::{AppScreen, MatchResource};
 use crate::theme::{
-    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, ACCENT_RIVAL, AHTEN_BORDER,
-    AHTEN_CARD, AHTEN_CARD_HOVER, AHTEN_INK, AHTEN_INK_SOFT, AHTEN_SURFACE, CTA_BG, CTA_TEXT,
-    PAPER_BG,
+    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, AHTEN_CARD, AHTEN_CARD_HOVER,
+    AHTEN_INK, AHTEN_INK_SOFT, PAPER_BG,
 };
-use crate::ui_style::{strike_btn_material, PersonaUiMaterial};
+use crate::ui_style::PersonaUiMaterial;
 
 pub use interactions::{
     handle_clubhouse_and_shop_actions, handle_matchflow_and_draft_actions,
@@ -239,345 +239,128 @@ pub(super) fn spawn_backdrop_layer(
 
 pub(super) fn spawn_season_top_nav(
     parent: &mut ChildBuilder,
-    match_res: &MatchResource,
-    fonts: &UiFonts,
-    pixel_assets: &PixelArtAssets,
-    ui_mats: &mut Assets<PersonaUiMaterial>,
+    s: &MatchResource,
+    f: &UiFonts,
+    _: &PixelArtAssets,
+    _: &mut Assets<PersonaUiMaterial>,
 ) {
-    let club = &match_res.club;
-    let active = match_res.app_screen;
-
+    use title_and_draft::*;
     parent
         .spawn((
             Node {
-                width: Val::Percent(100.0),
-                height: Val::Px(56.0),
-                flex_shrink: 0.0,
-                padding: UiRect::axes(Val::Px(14.0), Val::Px(6.0)),
-                border: UiRect::bottom(Val::Px(2.0)),
-                flex_direction: FlexDirection::Row,
-                align_items: AlignItems::Center,
-                justify_content: JustifyContent::SpaceBetween,
-                column_gap: Val::Px(10.0),
-                overflow: Overflow::clip(),
+                height: Val::Px(72.),
+                width: Val::Percent(100.),
+                flex_shrink: 0.,
+                justify_content: JustifyContent::Center,
                 ..default()
             },
-            BackgroundColor(Color::srgba(0.035, 0.052, 0.105, 0.96)),
-            BorderColor(AHTEN_BORDER),
+            BackgroundColor(NAVY),
         ))
-        .with_children(|nav| {
-            // Left: Club Identity + Week Badge + AP Pips + Gold + Relics
-            nav.spawn(Node {
-                flex_direction: FlexDirection::Row,
-                align_items: AlignItems::Center,
-                column_gap: Val::Px(8.0),
-                flex_shrink: 0.0,
+        .with_children(|bar| {
+            bar.spawn(Node {
+                width: Val::Px(1600.),
+                height: Val::Px(72.),
                 ..default()
             })
-            .with_children(|left| {
-                left.spawn((
-                    Text::new(club.club_name.to_uppercase()),
-                    txt(&fonts.display, 18.0),
-                    TextColor(AHTEN_INK),
-                ));
-
-                if let Some(ref run) = match_res.season_run {
-                    let (badge_txt, badge_col) = match run.outcome {
-                        RunOutcome::Champion => ("CHAMPIONS".to_string(), ACCENT_GOLD),
-                        RunOutcome::MissedPlayoffs | RunOutcome::EliminatedPlayoffs { .. } => {
-                            (format!("{}-{}", run.wins, run.losses), ACCENT_RIVAL)
-                        }
-                        RunOutcome::InProgress => {
-                            if let Some(pr) = run.playoff_round {
-                                let rnd = match pr {
-                                    0 => "QF",
-                                    1 => "SF",
-                                    _ => "FINAL",
-                                };
-                                (format!("{} · {}-{}", rnd, run.wins, run.losses), ACCENT_GOLD)
-                            } else {
-                                (
-                                    format!("WK {}/8 · {}-{}", run.week, run.wins, run.losses),
-                                    ACCENT_CLUB,
-                                )
-                            }
-                        }
-                    };
-                    left.spawn((
-                        Node {
-                            padding: UiRect::axes(Val::Px(7.0), Val::Px(3.0)),
-                            ..default()
-                        },
-                        BackgroundColor(AHTEN_SURFACE),
-                    ))
-                    .with_child((
-                        Text::new(badge_txt),
-                        txt(&fonts.display, 11.0),
-                        TextColor(badge_col),
-                    ));
-
-                    // Pick-3 Turns pill (5 Regular Season / 3 Post-Season)
-                    left.spawn((
-                        Node {
-                            padding: UiRect::axes(Val::Px(7.0), Val::Px(3.0)),
-                            flex_direction: FlexDirection::Row,
-                            align_items: AlignItems::Center,
-                            column_gap: Val::Px(4.0),
-                            ..default()
-                        },
-                        BackgroundColor(AHTEN_SURFACE),
-                    ))
-                    .with_children(|tp| {
-                        let has_draft = run.pending_turn_draft.is_some();
-                        let turn_lbl = if has_draft {
-                            "DRAFT".to_string()
+            .with_children(|row| {
+                if let Some(r) = &s.season_run {
+                    let week = r
+                        .playoff_round
+                        .map(|i| format!("PLAYOFF {}", i + 1))
+                        .unwrap_or_else(|| format!("WEEK {}", r.week));
+                    label(
+                        row,
+                        &f.display,
+                        week,
+                        24.,
+                        PAPER_BG,
+                        area(37., 14., 167., 47.),
+                    );
+                    label(
+                        row,
+                        &f.bold,
+                        format!(
+                            "{}W   {}L     /     {} TURN{}",
+                            r.wins, r.losses, r.turns_remaining, if r.turns_remaining == 1 { "" } else { "S" }
+                        ),
+                        19.,
+                        ACCENT_CLUB,
+                        area(195., 21., 236., 38.),
+                    );
+                    let chains = r
+                        .chain_progress
+                        .iter()
+                        .filter(|&&v| v == 1 || v == 2)
+                        .count();
+                    let info = format!(
+                        "{} CR     {} RELIC{}",
+                        s.club.club_funds,
+                        s.club.relics.len(),
+                        if s.club.relics.len() == 1 { "" } else { "S" }
+                    );
+                    label(
+                        row,
+                        &f.bold,
+                        if chains > 0 {
+                            format!(
+                                "{info}    {chains} CHAIN{}",
+                                if chains == 1 { "" } else { "S" }
+                            )
                         } else {
-                            format!("TURNS {}/{}", run.turns_remaining, run.turns_total)
-                        };
-                        let pip_col = if run.playoff_round.is_some() {
-                            ACCENT_GOLD
-                        } else {
-                            ACCENT_EMERALD
-                        };
-                        tp.spawn((
-                            Text::new(turn_lbl),
-                            txt(&fonts.display, 11.0),
-                            TextColor(if run.turns_remaining > 0 || has_draft {
-                                pip_col
+                            info
+                        },
+                        17.,
+                        ACCENT_GOLD,
+                        area(421., 23., 231., 34.),
+                    );
+                    if r.outcome == RunOutcome::InProgress {
+                        action(
+                            row,
+                            f,
+                            RlGoPreMatchBtn,
+                            if r.pending_turn_draft.is_some() {
+                                "FINISH DRAFT"
                             } else {
-                                AHTEN_INK_SOFT
-                            }),
-                        ));
-                        for idx in 0..run.turns_total.min(5) {
-                            let filled = idx < run.turns_remaining;
-                            tp.spawn((
-                                Node {
-                                    width: Val::Px(7.0),
-                                    height: Val::Px(10.0),
-                                    ..default()
-                                },
-                                BackgroundColor(if filled {
-                                    pip_col
-                                } else {
-                                    Color::srgba(0.16, 0.22, 0.34, 0.65)
-                                }),
-                            ));
-                        }
-                    });
-
-                    let active_chains = run.chain_progress.iter().filter(|&&c| c == 1 || c == 2).count();
-                    if active_chains > 0 {
-                        left.spawn((
-                            Node {
-                                padding: UiRect::axes(Val::Px(7.0), Val::Px(3.0)),
-                                ..default()
+                                "MATCH DAY"
                             },
-                            BackgroundColor(AHTEN_SURFACE),
-                        ))
-                        .with_child((
-                            Text::new(format!("CHAINS: {}", active_chains)),
-                            txt(&fonts.display, 10.5),
-                            TextColor(crate::theme::ACCENT_VIOLET),
-                        ));
+                            19.,
+                            area(1268., 10., 178., 52.),
+                            PINK,
+                        );
                     }
                 }
-
-                // Credits pill
-                left.spawn((
-                    Node {
-                        padding: UiRect::axes(Val::Px(7.0), Val::Px(3.0)),
-                        flex_direction: FlexDirection::Row,
-                        align_items: AlignItems::Center,
-                        column_gap: Val::Px(4.0),
-                        ..default()
-                    },
-                    BackgroundColor(AHTEN_SURFACE),
-                ))
-                .with_children(|g| {
-                    g.spawn((
-                        ImageNode::new(pixel_assets.goal_crest_icon.clone()),
-                        Node {
-                            width: Val::Px(13.0),
-                            height: Val::Px(13.0),
-                            ..default()
-                        },
-                    ));
-                    g.spawn((
-                        Text::new(format!("{} CR", club.club_funds)),
-                        txt(&fonts.display, 11.5),
-                        TextColor(ACCENT_GOLD),
-                    ));
-                });
-
-                // Relics pill
-                left.spawn((
-                    Node {
-                        padding: UiRect::axes(Val::Px(7.0), Val::Px(3.0)),
-                        flex_direction: FlexDirection::Row,
-                        align_items: AlignItems::Center,
-                        column_gap: Val::Px(4.0),
-                        ..default()
-                    },
-                    BackgroundColor(AHTEN_SURFACE),
-                ))
-                .with_children(|r| {
-                    r.spawn((
-                        ImageNode::new(pixel_assets.mvp_crown_icon.clone()),
-                        Node {
-                            width: Val::Px(13.0),
-                            height: Val::Px(13.0),
-                            ..default()
-                        },
-                    ));
-                    let relic_lbl = if club.relics.len() == 1 {
-                        "1 RELIC".to_string()
-                    } else {
-                        format!("{} RELICS", club.relics.len())
-                    };
-                    r.spawn((
-                        Text::new(relic_lbl),
-                        txt(&fonts.bold, 10.0),
-                        TextColor(if club.relics.is_empty() {
-                            AHTEN_INK_SOFT
-                        } else {
-                            ACCENT_GOLD
-                        }),
-                    ));
-                });
-            });
-
-            // Center: 4 Skewed Navigation Blades
-            nav.spawn(Node {
-                flex_direction: FlexDirection::Row,
-                align_items: AlignItems::Center,
-                column_gap: Val::Px(6.0),
-                ..default()
-            })
-            .with_children(|tabs| {
-                for (screen, label) in [
+                for (idx, (screen, name)) in [
                     (AppScreen::Clubhouse, "CLUBHOUSE"),
                     (AppScreen::SquadDecks, "DECKS"),
                     (AppScreen::ClubShop, "SHOP"),
                     (AppScreen::SeasonBracket, "SEASON"),
-                ] {
-                    let is_active = active == screen;
-                    let fill = if is_active { ACCENT_CLUB } else { AHTEN_CARD };
-                    let border = if is_active { PAPER_BG } else { AHTEN_BORDER };
-                    let accent = if is_active { ACCENT_GOLD } else { ACCENT_CLUB };
-                    tabs.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(fill, accent, border))),
-                        Node {
-                            padding: UiRect::new(
-                                Val::Px(11.0),
-                                Val::Px(13.0),
-                                Val::Px(6.0),
-                                Val::Px(7.0),
-                            ),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: fill,
-                            hover_fill: if is_active {
-                                ACCENT_CLUB
-                            } else {
-                                AHTEN_CARD_HOVER
-                            },
-                            base_border: border,
-                            hover_border: ACCENT_CLUB,
-                        },
+                ]
+                .into_iter()
+                .enumerate()
+                {
+                    action(
+                        row,
+                        f,
                         RlNavBtn(screen),
-                    ))
-                    .with_child((
-                        Text::new(label),
-                        txt(&fonts.display, 11.5),
-                        TextColor(if is_active { DARK_TEXT } else { AHTEN_INK }),
-                    ));
-                }
-            });
-
-            // Right: MATCH DAY -> CTA + TITLE button
-            nav.spawn(Node {
-                flex_direction: FlexDirection::Row,
-                align_items: AlignItems::Center,
-                column_gap: Val::Px(6.0),
-                flex_shrink: 0.0,
-                ..default()
-            })
-            .with_children(|right| {
-                let can_play = match_res
-                    .season_run
-                    .as_ref()
-                    .is_some_and(|r| r.outcome == RunOutcome::InProgress);
-                if can_play {
-                    right
-                        .spawn((
-                            Button,
-                            MaterialNode(ui_mats.add(strike_btn_material(
-                                CTA_BG,
-                                ACCENT_GOLD,
-                                PAPER_BG,
-                            ))),
-                            Node {
-                                padding: UiRect::new(
-                                    Val::Px(13.0),
-                                    Val::Px(15.0),
-                                    Val::Px(6.0),
-                                    Val::Px(7.0),
-                                ),
-                                justify_content: JustifyContent::Center,
-                                align_items: AlignItems::Center,
-                                ..default()
-                            },
-                            UiHoverMat {
-                                base_fill: CTA_BG,
-                                hover_fill: ACCENT_GOLD,
-                                base_border: PAPER_BG,
-                                hover_border: PAPER_BG,
-                            },
-                            RlGoPreMatchBtn,
-                        ))
-                        .with_child((
-                            Text::new("MATCH ->"),
-                            txt(&fonts.display, 12.0),
-                            TextColor(CTA_TEXT),
-                        ));
-                }
-
-                right
-                    .spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_SURFACE,
-                            AHTEN_BORDER,
-                            AHTEN_BORDER,
-                        ))),
-                        Node {
-                            padding: UiRect::new(
-                                Val::Px(10.0),
-                                Val::Px(12.0),
-                                Val::Px(6.0),
-                                Val::Px(7.0),
-                            ),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
+                        name,
+                        17.,
+                        area(660. + idx as f32 * 147., 13., 141., 46.),
+                        if screen == s.app_screen {
+                            PAPER_BG
+                        } else {
+                            AHTEN_CARD
                         },
-                        UiHoverMat {
-                            base_fill: AHTEN_SURFACE,
-                            hover_fill: AHTEN_CARD_HOVER,
-                            base_border: AHTEN_BORDER,
-                            hover_border: ACCENT_CLUB,
-                        },
-                        RlReturnTitleBtn,
-                    ))
-                    .with_child((
-                        Text::new("TITLE"),
-                        txt(&fonts.display, 11.0),
-                        TextColor(AHTEN_INK_SOFT),
-                    ));
+                    );
+                }
+                action(
+                    row,
+                    f,
+                    RlReturnTitleBtn,
+                    "TITLE",
+                    17.,
+                    area(1458., 13., 108., 46.),
+                    NAVY,
+                );
             });
         });
 }
@@ -588,6 +371,7 @@ pub fn sync_roguelite_screen(
     fonts: Res<UiFonts>,
     pixel_assets: Res<PixelArtAssets>,
     asset_server: Res<AssetServer>,
+    career: Res<crate::career::Career>,
     data_dir: Res<crate::editor::DataDirResource>,
     mut ui_mats: ResMut<Assets<PersonaUiMaterial>>,
     mut root_q: Query<(Entity, Option<&Children>, &mut Node), With<RogueliteScreenRoot>>,
@@ -623,58 +407,94 @@ pub fn sync_roguelite_screen(
 
     let screen = match_res.app_screen;
     let art = art::ArtCtx::new(&asset_server, &data_dir.0);
-    commands.entity(root_ent).with_children(|root| match screen {
-        AppScreen::TitleMenu => {
-            title_and_draft::render_title_menu(root, &match_res, &fonts, &pixel_assets, &mut ui_mats);
-        }
-        AppScreen::SquadDraft => {
-            title_and_draft::render_squad_draft(root, &match_res, &fonts, &pixel_assets, &mut ui_mats);
-        }
-        AppScreen::Clubhouse => {
-            clubhouse::render_clubhouse(root, &match_res, &fonts, &pixel_assets, &art, &mut ui_mats);
-        }
-        AppScreen::SquadDecks => {
-            decks_and_shop::render_squad_decks(root, &match_res, &fonts, &pixel_assets, &mut ui_mats);
-        }
-        AppScreen::ClubShop => {
-            decks_and_shop::render_club_shop(root, &match_res, &fonts, &pixel_assets, &mut ui_mats);
-        }
-        AppScreen::SeasonBracket => {
-            bracket_and_matchflow::render_season_bracket(
-                root,
-                &match_res,
-                &fonts,
-                &pixel_assets,
-                &mut ui_mats,
-            );
-        }
-        AppScreen::PreMatchVs => {
-            bracket_and_matchflow::render_pre_match_vs(
-                root,
-                &match_res,
-                &fonts,
-                &pixel_assets,
-                &mut ui_mats,
-            );
-        }
-        AppScreen::PostMatchRewards => {
-            bracket_and_matchflow::render_post_match_rewards(
-                root,
-                &match_res,
-                &fonts,
-                &pixel_assets,
-                &mut ui_mats,
-            );
-        }
-        AppScreen::RunSummary => {
-            bracket_and_matchflow::render_run_summary(
-                root,
-                &match_res,
-                &fonts,
-                &pixel_assets,
-                &mut ui_mats,
-            );
-        }
-        AppScreen::LiveMatch => {}
-    });
+    commands
+        .entity(root_ent)
+        .with_children(|root| match screen {
+            AppScreen::CareerDesk => {
+                desk::render(root, &career, &fonts, &pixel_assets, &mut ui_mats)
+            }
+            AppScreen::TitleMenu => {
+                title_and_draft::render_title_menu(
+                    root,
+                    &career,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::SquadDraft => {
+                title_and_draft::render_squad_draft(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::Clubhouse => {
+                clubhouse::render_clubhouse(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &art,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::SquadDecks => {
+                decks_and_shop::render_squad_decks(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::ClubShop => {
+                decks_and_shop::render_club_shop(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::SeasonBracket => {
+                bracket_and_matchflow::render_season_bracket(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::PreMatchVs => {
+                bracket_and_matchflow::render_pre_match_vs(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::PostMatchRewards => {
+                bracket_and_matchflow::render_post_match_rewards(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::RunSummary => {
+                bracket_and_matchflow::render_run_summary(
+                    root,
+                    &match_res,
+                    &fonts,
+                    &pixel_assets,
+                    &mut ui_mats,
+                );
+            }
+            AppScreen::LiveMatch => {}
+        });
 }

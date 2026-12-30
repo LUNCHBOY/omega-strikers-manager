@@ -1,0 +1,60 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "release_anatomy",
+  "previous": "90534bd36153e155d786478dfcfa577bd27ddf4047a85e86e36985b1237f1a96",
+  "sha256": "5b29f48122f001f815c0399690ebdd4457d4ef44e3f5ebc2b79d40b867039b35",
+  "window_sha256": "aba418483137c6c87a16fcef4b922fe95f01209ca1b6ca0fd7e463b6bd9a3aa4",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "scope": "Current full contour and nested window for dressing only. Preserve the hand, elbow and shoe planes through the costume.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA stance, Functional Reach upright photograph and approved floor contacts.",
+      "observed": "Both heels and both ball areas sit over contact hatching on the receding floor. The pelvis settles between them and nearer the flexed left leg. The far foot turns out to brace the opposite side, with the torso upright through the release."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept and both submitted views.",
+      "observed": "The sternum and navel track the far side of the rib and pelvic masses. The low left hip carries into the near thigh below the rising shoulder. The jaw clears the shoulder and the turned head stays supported over the neck opening."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131, Oregon State section 9.6. Projected shoulder, elbow and wrist chains.",
+      "observed": "The near socket has a distinct cap. A descending upper-arm contour meets the advancing forearm at the curved overlap near portrait x=572. Its underside turns below the rising wrist. Retain that depth cue through the sleeve. The other arm emerges behind the ribs, folds beside the waist and extends to a relaxed hand outside the hip."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184, Estelle goal, approved palm and digit volumes. Both contours.",
+      "observed": "The left thumb comes from the upper radial edge and folds toward the viewer over its pad. The extended pair remains distinct beyond the thumb. The ring finger returns over the palm, while the curled little fingertip itself supplies the low outer contour near card (780,517). The two ends and their folds read separately. The wide drawing shows the opposite palm, overlapping thumb and four free digits."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle standing concept. TACO II pp. 166 and 170. Full construction.",
+      "observed": "The thigh contours separate above the far knee. Each knee has its cap facing along the shoe and its compressed fold behind. The near shin slopes back from the deeper bend to a stable heel. The far calf tapers to a nearly vertical ankle. Both shoes show the turn across the instep and forefoot. The toe section lines are guides for volume."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Full 1792 by 3020 construction and 1024 by 1536 portrait.",
+      "observed": "The camera preserves the enlarged near glove, smaller receding hand and different shoe scales. The nested crop retains the head, near elbow, wrist, fingers and crystal interval. It crosses a straight section of free forearm. The lower edge grazes the far knee while crossing the near thigh, consistent with the wider stance."
+    }
+  }
+}

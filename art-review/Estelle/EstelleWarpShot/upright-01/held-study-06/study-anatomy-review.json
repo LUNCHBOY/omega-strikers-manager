@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "warp_figure_iris",
+  "sha256": "2ed29e7f1b46a64858acc10b22adc5ed39a533791bc4951bf1d7528cfb9c5a5a",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Anatomical right hand, screen left. The model's short outer fingertip near (151,782) has merged into the longest cyan finger. Restore its separate end and overlap, then trace four staggered fingers plus the thumb from the palm.",
+    "Anatomical left hand, screen right. The thumb extends across the small finger's bend near (833,347). Restore the shorter thumb and the visible proximal segment and corner behind it so each curled digit can be followed into the palm."
+  ],
+  "uncertainties": [
+    "The two downward tips of the casting hand are visible. The lower tip appears to emerge from the thumb tip, leaving the course of the little finger unclear."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "pose.md standing base and construction.png ground guides. Lezhin Vol. 2 pp. 166 and 170 on heel and forefoot.",
+      "observed": "The screen-left boot shows a heel and broad forefoot contact. The other boot faces forward and ends slightly lower. The pelvis sits just to the casting side of the midpoint between the ankles, consistent with a small load shift."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "construction.png rib and hip axes, estelle_concept.jpg center seams and Lezhin Vol. 1 pp. 63 and 74.",
+      "observed": "The chest diamond lies screen left of the pelvis center. The nearer chest panel is wider and its shoulder slightly higher. The waist joins the two hip origins without a kink. The jaw clears the shoulder as the head turns toward the release."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "pose.md, construction.png shoulder to wrist axes and Lezhin Vol. 1 p. 131.",
+      "observed": "The reaching upper arm emerges under the rose and dips to the elbow before rising slightly to the wrist. The opposite sleeve leaves the rib cage, bends outside the waist and tapers toward the hip. Both lengths remain credible and the resting hand clears the thigh."
+    },
+    "hands": {
+      "score": 5,
+      "reference": "model.png and construction.png finger contours, estelle_goal.jpg paired release and Lezhin Vol. 1 p. 184 on fingertip planes.",
+      "observed": "The resting glove ends in three long digits plus a thumb. The short outer finger's end plane is gone. On the casting glove the extended pair separates, but the longer painted thumb covers the bend that distinguished the two folded finger chains."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "construction.png hip, patella and ankle positions, model.png plate angles and estelle_concept.jpg leg proportions.",
+      "observed": "The screen-left thigh angles outward to a turned knee and the shin continues on a shallower diagonal to the outward boot. The other knee faces forward above its ankle. The asymmetric plates and calf tapers preserve these directions, with no visible inversion or buckling."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "pose.md long lens and portrait framing, model.png and Lezhin Vol. 2 pp. 210 and 216.",
+      "observed": "The figure spans about 83 percent of the portrait height. Both soles remain visible, the near shoulder is wider and the arm projects mostly in profile. The small boot height difference and modest hand scale are consistent with the same distant viewpoint."
+    }
+  }
+}

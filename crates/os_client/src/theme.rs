@@ -101,19 +101,19 @@ pub const SURFACE_CARD_DISABLED: Color = PAPER_DISABLED;
 pub const SURFACE_CARD_QUEUED: Color = PAPER_QUEUED;
 
 // Dark Night-Stadium Broadcast Tokens
-pub const AHTEN_SHELL: Color = Color::srgb(0.051, 0.071, 0.125); // #0D1220 Deep obsidian modal/HUD shell
-pub const AHTEN_SURFACE: Color = Color::srgb(0.071, 0.098, 0.173); // #12192C Recessed carbon well
-pub const AHTEN_CARD: Color = Color::srgb(0.098, 0.137, 0.235); // #19233C Elevated carbon-indigo card
-pub const AHTEN_CARD_HOVER: Color = Color::srgb(0.141, 0.196, 0.329); // #243254 Crisp slate-blue hover
+pub const AHTEN_SHELL: Color = Color::srgb(0.084,0.095,0.235);
+pub const AHTEN_SURFACE: Color = Color::srgb(0.103,0.13,0.278);
+pub const AHTEN_CARD: Color = Color::srgb(0.166,0.212,0.396);
+pub const AHTEN_CARD_HOVER: Color = Color::srgb(0.267,0.33,0.60);
 pub const AHTEN_TRACK: Color = Color::srgb(0.031, 0.047, 0.082); // #080C15 Deep gauge track
 pub const AHTEN_BORDER: Color = Color::srgb(0.173, 0.235, 0.376); // #2C3C60 Specular steel border
 pub const AHTEN_INK: Color = Color::srgb(0.949, 0.969, 1.0); // #F2F7FF Crisp ice-white primary text
-pub const AHTEN_INK_SOFT: Color = Color::srgb(0.545, 0.620, 0.769); // #8B9EC4 Cool steel-slate muted text
+pub const AHTEN_INK_SOFT: Color = Color::srgb(0.735,0.795,0.93);
 
 // Strict 2-Team + Gold/Mint Accents
-pub const ACCENT_CLUB: Color = Color::srgb(0.094, 0.643, 1.0); // #18A4FF Electric Cyan-Blue
-pub const ACCENT_RIVAL: Color = Color::srgb(1.0, 0.165, 0.345); // #FF2A58 Hot Crimson
-pub const ACCENT_GOLD: Color = Color::srgb(1.0, 0.702, 0.098); // #FFB319 Ignition Gold
+pub const ACCENT_CLUB: Color = Color::srgb(0.24,0.814,1.0);
+pub const ACCENT_RIVAL: Color = Color::srgb(0.96,0.075,0.36);
+pub const ACCENT_GOLD: Color = Color::srgb(1.0,0.805,0.205);
 pub const ACCENT_EMERALD: Color = Color::srgb(0.133, 0.898, 0.604); // #22E59A Stamina Mint
 pub const ACCENT_VIOLET: Color = Color::srgb(0.557, 0.369, 1.0); // #8E5EFF Arcane Violet
 

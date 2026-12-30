@@ -1,0 +1,53 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "release_anatomy",
+  "previous": "76a6463bbeab2b9787866295c0b7f4046c92735749ba9e930fe152318fef4c56",
+  "sha256": "3ff34ebd28ce8a56c9a0aaf566f652a4ce700a7d6baaede3562986a31abbef7e",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Spatial construction only. Joint reprojection, local cross sections, projected separations and line-of-sight intersections were evaluated numerically. The drawing and its card crop need their own reviews.",
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Functional Reach first photo, NFAA PDF sheets 9 and 12, Estelle standing concept.",
+      "observed": "Both heel and ball centers and their inner and outer limits lie at y=0 on the sole profiles. Neither boot goes below the floor. The pelvis at x=49, z=0 is inside the stance. An approximate segment mass check gives ground x=37, z=25, consistent with extra load on the near foot. The still pose does not measure actual forces."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept and goal.",
+      "observed": "The left hip sits 11.3 units lower and the left shoulder 12 higher. The ribs turn about three degrees in plan from the pelvis. Neck base, upright skull and jaw clear the shoulder. A 68 degree head turn from the chest allows the eyes to lead toward the shot. The gaze passes within ten units of the projected path in space beyond the hand."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Oregon State section 9.6 figure 9.6.4. Estelle goal.",
+      "observed": "Each arm measures 266 plus 239. The left elbow bends 27.5 degrees and the right 17.9. The forearm roll brings each radial landmark to the correct thumb side. Wrist deflections of 1.7 and 9.9 degrees keep the casting hand aligned and the other relaxed. At the near elbow the proximal forearm covers the inside fold, leaving the low turn around y=654 exposed. The far upper arm emerges behind the ribs well above its elbow."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184, Estelle goal and approved pose.",
+      "observed": "All ten roots sit inside the palms at relative elliptical radii 0.286 through 0.923. Segment lengths match side to side. The near thumb projects upward with a broad base. The extended tips separate by about 42 pixels. The ring and little chains curl toward the palm by 28/88/49 and 38/91/52 degrees. The ring proximal segment points almost down the sightline and spans only 4.8 pixels. Establish that knuckle as a near end plane. Both returns are visible ahead of the palm with about five pixels between distal volumes. Preserve their separate contours. The free fingers flex progressively toward the little finger."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, NFAA stance, TACO II pp. 166 and 170.",
+      "observed": "Both thighs measure 427 and both shins 477. Flexion is 31.9 degrees at the receiving left knee and 11.5 at the right. Patella directions agree with each heel to forefoot axis within 4.4 degrees. Ankle angles to the forefeet of 77.6 and 88.9 degrees support the difference in loading. Both ankle blocks connect to their boots, with lower lateral landmarks and visible kneecaps."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved single camera and nested portrait.",
+      "observed": "All 107 landmark projections agree within 0.001 pixel using the offset principal point. The wide box contains the full stance through y=2750. The portrait includes crown y=26.7, near elbow (594,593), raised thumb tip (764,330), both casting fingers and release (939,356). The middle fingertip to crystal follows the hand axis. The free forearm crosses screen left between elbow and wrist."
+    }
+  }
+}

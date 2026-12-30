@@ -1,0 +1,156 @@
+{
+  "JulietteFirePunch": {
+    "reviewer": "Independent art director",
+    "sha256": "d26284a7bfef3dc86652b517e0a7e9db72c5cd4bd219f1022c38f09058b25495",
+    "frame": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "scores": {
+      "anatomy": 6,
+      "movement": 7,
+      "perspective": 7,
+      "identity": 9,
+      "style": 8,
+      "acting": 9,
+      "readability": 8,
+      "execution": 7
+    },
+    "blocking": [
+      "The raised cuff meets the punching sleeve without a readable forearm turn from the elbow below.",
+      "The crop loses the transfer from the rear foot through the hip to the leading shoulder.",
+      "The ribbon and sleeve contours compete with the eye."
+    ],
+    "proceed": false
+  },
+  "JulietteFireSurge": {
+    "reviewer": "Independent art director",
+    "sha256": "a0b07db863304892fdcfedac4379faac684c9168831259e66ed2885f6e123038",
+    "frame": [
+      0,
+      110,
+      1024,
+      1536
+    ],
+    "scores": {
+      "anatomy": 9,
+      "movement": 9,
+      "perspective": 9,
+      "identity": 9,
+      "style": 8,
+      "acting": 9,
+      "readability": 9,
+      "execution": 8
+    },
+    "blocking": [
+      "The broad dark cheek bars, dense hair highlights and hard ribbon edges outweigh the finer goal portrait accents."
+    ],
+    "proceed": false
+  },
+  "EstelleChargedShot": {
+    "reviewer": "Independent art director",
+    "sha256": "58d2e4f7fdd530b32f139f5474821175526c704bb3abb9b618c7a63bfa711876",
+    "frame": [
+      0,
+      0,
+      1254,
+      627
+    ],
+    "scores": {
+      "anatomy": 9,
+      "movement": 8,
+      "perspective": 8,
+      "identity": 9,
+      "style": 8,
+      "acting": 9,
+      "readability": 7,
+      "execution": 8
+    },
+    "blocking": [
+      "The widely planted pelvis and upright palm hold the crystal without a decisive release.",
+      "The card edge truncates the beam and the dark forge fade swallows the casting elbow.",
+      "Soft, even shading loses the change of plane at the wrist and cheek."
+    ],
+    "proceed": false
+  },
+  "EstelleWarpShot": {
+    "reviewer": "Independent art director",
+    "sha256": "255fda547df52632e7e432ed12d1b25019a559c87118d477f2e7a05b0a5017d8",
+    "frame": [
+      0,
+      116,
+      1024,
+      1536
+    ],
+    "scores": {
+      "anatomy": 5,
+      "movement": 7,
+      "perspective": 6,
+      "identity": 8,
+      "style": 8,
+      "acting": 9,
+      "readability": 7,
+      "execution": 6
+    },
+    "blocking": [
+      "The aiming forearm meets the jaw and breastplate with no clear elbow or upper arm leading into a shoulder.",
+      "The pointing hand has no clear thumb opposition and the forward knee lies against the chest.",
+      "The card cuts away the landing contact and the lower opening."
+    ],
+    "proceed": false
+  },
+  "ZentaroFlashCut": {
+    "reviewer": "Independent art director",
+    "sha256": "b829a9086746017d251d5717b2e9f78e94d968fd7ac44203483be97aad0d6b32",
+    "frame": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "scores": {
+      "anatomy": 6,
+      "movement": 8,
+      "perspective": 7,
+      "identity": 8,
+      "style": 8,
+      "acting": 9,
+      "readability": 7,
+      "execution": 7
+    },
+    "blocking": [
+      "The wrapped wrist runs nearly along the hilt without a readable palm crossing the grip.",
+      "The pommel nearly meets the lead knee and the scabbard projects shorter than the blade with little depth evidence.",
+      "The card loses the entire scabbard action and the foot driving the dash."
+    ],
+    "proceed": false
+  },
+  "ZentaroBladeGuard": {
+    "reviewer": "Independent art director",
+    "sha256": "9bd72abc912d074a267d356b6612786b8ee9818e45126a155eedc9dda8bbcd85",
+    "frame": [
+      0,
+      148,
+      751,
+      1354
+    ],
+    "scores": {
+      "anatomy": 7,
+      "movement": 8,
+      "perspective": 7,
+      "identity": 9,
+      "style": 8,
+      "acting": 9,
+      "readability": 8,
+      "execution": 8
+    },
+    "blocking": [
+      "The short wrapped reach lacks a clear elbow overlap to establish depth.",
+      "The flared sleeve conceals the bend into the sheath wrist.",
+      "The compact crop hides the supporting stance and crowds the blade against the cost tab."
+    ],
+    "proceed": false
+  }
+}

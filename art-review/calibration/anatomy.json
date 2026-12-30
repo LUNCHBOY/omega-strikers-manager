@@ -1,0 +1,92 @@
+{
+  "stage": "calibration",
+  "reviewer": "motion_calibration",
+  "scope": "Anatomy and movement only. Character likeness and finish carry no weight.",
+  "card": "JulietteFireSurge",
+  "source": "target/portrait-art/juliette/surge-k.png",
+  "sha256": "18461BB5A861FF800D536397193168424CA398BED11A5D8641EAD0B76D84CF02",
+  "native_size": [1024, 1536],
+  "decision": "hold",
+  "approved": false,
+  "scale": 10,
+  "scores": {
+    "anatomy": 7,
+    "movement": 7,
+    "support_and_balance": 7,
+    "torso_and_neck": 9,
+    "arm_chains": 9,
+    "hands": 8,
+    "leg_chains": 7,
+    "feet": 7,
+    "projection": 7,
+    "movement_at_card_size": 7
+  },
+  "references": [
+    "assets/ui/plays/juliette_concept.jpg",
+    "assets/ui/plays/juliette_goal.jpg",
+    "docs/references/running.png",
+    "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "https://www.clipstudio.net/how-to-draw/archives/156164",
+    "https://www.clipstudio.net/how-to-draw/archives/156318"
+  ],
+  "method": "Sides belong to the runner. I used the TACO samples on the shoulder and pelvic axes, arm reach and the relationship between knee height, foot pitch and visible shoe planes. I compared the standing proportions with the projected segments and checked the moving silhouette again in each capture.",
+  "observations": {
+    "movement": "The raised right knee and left fist oppose the low armored right arm. With the streaks ignored, I read a runner coming toward me. The chest aims to screen right while the next foot sweeps far to screen left. A cut to the left and a straight surge remain competing readings.",
+    "support_and_balance": "The left forefoot meets the shadow at lower right and the heel lifts. The shoe, ankle and extended left knee lead back up and left to the hip. The pelvis sits well to the left of that support. This could be a lateral push, but the next step needs to show where the body will be caught.",
+    "torso_and_neck": "The neck rises between the shoulder masses. The jaw clears the forward fist. The sternum moves right of the waist, the right shoulder draws back and the right thigh advances under it. The torso accommodates that counterturn.",
+    "arm_chains": "Her right sleeve runs out to screen left. The upper contour turns down, the inner sleeve bunches and the cuff enters the housing. On her left, the upper arm slopes down and out, the forearm overlaps it above the elbow fold, and the wrist continues up toward the cheek. Both elbows have evidence beyond a sleeve marking.",
+    "hands": "The raised left glove shows four curled finger divisions and four dorsal tabs. The thumb could tuck behind the index side, but its base and overlap are hidden. The running reference shows the right fist wrapped around a crossbar. The outside shell here conceals that wrist, thumb and grip. No extra finger is evident and I cannot independently verify the closed grips.",
+    "leg_chains": "The near right thigh projects forward in a short arc. Its wrap turns over the knee and the calf emerges from behind the knee on the left. The space closes too quickly on the inside to show where the knee folds relative to the advancing thigh. The front of the pad sits to the right of the calf. The only strong indication of a turn toward screen right is the pad itself. On the support side the thigh tapers behind the raised leg and the calf continues toward the lifted heel.",
+    "feet": "The airborne right ankle and pointed toe continue down and left, with most of the upper shoe visible and little heel. The toe is far outside the projected knee. I cannot see whether the shin is folding rearward with the foot pointed down or the whole leg is stepping outward. The left shoe shows a side plane and a short flat contact under the toe.",
+    "projection": "The right thigh is substantially shorter in projection than the left. The wider near knee and overlap of the wrap support foreshortening. The projected right shin then spans roughly 300 pixels against about 220 on the support side, allowing for uncertainty at the hinges. That difference can follow from depth. The missing evidence is the direction of the fold at the near knee and how the ankle turns out of that plane. The standing sheet establishes lengths and the running reference shows the heel returning behind the bent knee."
+  },
+  "proof_directory": "target/proofs/7092510F5353-DEBDEC4079C6",
+  "proofs": [
+    {
+      "file": "proof_reward_JulietteFireSurge-1280x720.png",
+      "sha256": "8000FB7B29BE0747B1099AB95D3445CEC61164BD43C6449D64D42DB9BC12331D",
+      "observation": "The raised knee is clear above the title. The title crosses the near shin and far knee. Both boots are dark beneath the rules."
+    },
+    {
+      "file": "proof_reward_JulietteFireSurge-1600x900.png",
+      "sha256": "40F0FB45C26EA5A12BD12AD8D33FA4073BCB56A778C81AF86D50C28D5455B60C",
+      "observation": "The larger view separates the glove from the face and the knee from the shorts. The rule line crosses the boots and the toe contact is faint."
+    },
+    {
+      "file": "proof_forge_JulietteFireSurge-1280x720.png",
+      "sha256": "743E10F53FF9866312B4E538D09A66EE1EEB264D669FA6D933E77B3219D7A2C7",
+      "observation": "The arm pump survives. The title covers the near knee and the upgrade strip competes with the toe contact."
+    },
+    {
+      "file": "proof_forge_JulietteFireSurge-1600x900.png",
+      "sha256": "46EDF906CB375864CF2C0C6223D01F20BF60CD2EB62F71380F6BD9C264FB5E91",
+      "observation": "The thigh wrap survives just above the lettering. The knee bend remains under the name and the support toe reaches the upgrade text."
+    },
+    {
+      "file": "proof_starter_JulietteFireSurge-1280x720.png",
+      "sha256": "8B90D6B0AF46A392477C8BC23DE4BAC9E28BC9D08CAC86E9A41AF666B1BB198B",
+      "observation": "The bent arms frame the head. The near kneecap lies under the name and the two ankles are separated from their shins by several lines of text."
+    },
+    {
+      "file": "proof_starter_JulietteFireSurge-1600x900.png",
+      "sha256": "E398FF772DC7E192913745A53CD84F4DE1D179A02F3E2B3DFBE9694E0A7BF032",
+      "observation": "The opposed arm positions and raised thigh still read as running. The name bisects the raised knee and the footer rule crosses the boots."
+    },
+    {
+      "file": "proof_deck_JulietteFireSurge-1280x720.png",
+      "sha256": "82683E6ACBF07B5A6AA685F8A7CD2EFE0CBE2F2798FF6D61CEE4D16AFEC111DD",
+      "observation": "Both knees remain discernible. The near shin disappears into the title and the support shoe sits behind the effect text."
+    },
+    {
+      "file": "proof_deck_JulietteFireSurge-1600x900.png",
+      "sha256": "732D3143EBFCEBAD398B3D8D658895BE3CC941AB592B8CA3CBDE5BB844B77638",
+      "observation": "The near knee and both arm bends are clear. The support forefoot extends below the text, but the airborne ankle is broken up by the title and rules."
+    }
+  ],
+  "blocking": [
+    "The near knee, ankle and shoe do not establish one recoverable next step from the left forefoot push. This is unresolved projection, not a confirmed dislocation.",
+    "Both grips remain partly or wholly concealed. The right wrist and handle relationship cannot be verified from this angle.",
+    "The starter and forge titles cover the knee fold at both sizes."
+  ],
+  "required_change": "Establish the intended direction from the planted toe through the pelvis. Show the near thigh turning into the hinge, the return of the calf behind it and the heel relative to the next landing. Check the concealed wrist and grip in a second view of that same pose. Place the knee fold above the smallest title and reassess all four views at both sizes."
+}

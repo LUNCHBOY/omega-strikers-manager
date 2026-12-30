@@ -1,0 +1,6 @@
+# Review decisions refer to the exact bytes of source files and prior decisions.
+art-review/**/*.json -text
+art-review/**/*.md -text
+art-review/**/*.svg -text
+art-review/**/*.js -text
+art-review/**/*.html -text

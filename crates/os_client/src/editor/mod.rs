@@ -441,16 +441,33 @@ pub(super) fn striker_label(id: StrikerId) -> &'static str {
         StrikerId::Estelle => "Estelle",
         StrikerId::Era => "Era",
         StrikerId::X => "X",
+        StrikerId::Juno => "Juno",
+        StrikerId::Asher => "Asher",
+        StrikerId::Atlas => "Atlas",
+        StrikerId::Luna => "Luna",
+        StrikerId::Drekar => "Drek'Ar",
+        StrikerId::AiMi => "Ai.Mi",
+        StrikerId::Rune => "Rune",
+        StrikerId::Zentaro => "Zentaro",
+        StrikerId::Rasmus => "Rasmus",
+        StrikerId::Finii => "Finii",
+        StrikerId::Kazan => "Kazan",
+        StrikerId::Mako => "Mako",
+        StrikerId::Nao => "Nao",
+        StrikerId::Octavia => "Octavia",
+        StrikerId::Vyce => "Vyce",
     }
 }
 
 pub(super) fn sync_live_arena_from_db(match_res: &mut MatchResource) {
+    // An active season owns its trained stats and the rival's difficulty bonuses.
+    let persistent = match_res.is_season_mode() && !match_res.match_state.arena.lab_sandbox_mode;
     let arena = &mut match_res.match_state.arena;
     for st in &mut arena.strikers {
         let tpl = striker_template(st.id);
         st.name = tpl.name.clone();
         st.color_rgb = tpl.color_rgb;
-        st.base_stats = tpl.base_stats;
+        if !persistent { st.base_stats = tpl.base_stats; }
         let d = st.derived();
         st.stagger = st.stagger.min(d.max_stagger);
         st.stamina = st.stamina.min(d.max_stamina);

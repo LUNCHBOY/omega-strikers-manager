@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "estelle_anatomy",
+  "sha256": "03fd341b1419ebe76e3d3bae8b993d75c48d1eae665043358ea78c9cb7a68b0b",
+  "previous": "b5cf9f172b304ecb270b7907ea9e37ab4273815181dce2b93987fb1552c43fa5",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "The inspected 1024 by 1536 unpainted contour drawing may proceed to character design only. This decision excludes costume, finished acting, effects, painting, card readability and release.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Standing stance in estelle_concept.jpg, the approved landing gesture and the supplied drawing's floor guides.",
+      "observed": "The silhouette reads as a supported upright reach. The screen-left shoe shows a distinct heel, raised arch and longer forefoot angled away. The nearer screen-right shoe presents its short front plane and both outer corners. Its sole falls slightly lower on the page. Neither boot balances on a pointed tip. The head and pelvis stay over the interval between the feet as the casting side receives the reach."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Estelle concept for torso length and waist, estelle_goal.jpg and running.png for the head turn and neck clearance.",
+      "observed": "The jaw turns right on the page with a visible interval beneath it. The neck broadens into both shoulder slopes without breaking the contour. The upper chest centerline lies to the left of the pelvis centerline and turns smoothly back through the waist. The lower rib arc and opposing hip curves describe a small twist. The two thighs emerge independently from the pelvis. The face has construction guides only, as appropriate for this decision."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Estelle concept arm taper, Estelle goal active arm, and the approved figure's projection checked after the silhouette.",
+      "observed": "Her left shoulder cap flows into the upper arm toward screen right. The elbow drops slightly, with the inner fold above the joint and the lower contour turning back up into a narrower wrist. Her right elbow bends outside the waist, and the forearm descends toward a free hand visibly separated from her thigh. Both shoulders join the torso under their own contours. The bends read around (633,349) and (191,522) on the source, consistent with the intended elbow locations."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Paired cast in estelle_goal.jpg, relaxed fingertips in estelle_concept.jpg and the approved hand orientations.",
+      "observed": "I can count five digits on each hand. The casting index ends higher than the longer middle finger. The thumb starts on the near edge at the wrist, crosses the palm and rounds off separately below the pair near (818,333). The curled ring finger overlaps the little finger. A short inner edge and two distinct lower tips at approximately (839,365) and (831,372) resolve that overlap. The free hand has a shorter foreground thumb ending above four fingertips in a staggered cascade. Its little finger remains clear of the thigh. Preserve the small return edge of the curled fingers during costume work."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The long lower legs, knee armor placement and foot axes in estelle_concept.jpg, followed by the approved projected joints.",
+      "observed": "The screen-left knee cap sits toward the outside of the leg in the direction of the turned foot. The screen-right cap faces forward above the front-facing shoe. Both upper calves broaden below the knees, then taper to narrow ankles. The apparent shin lengths stay close even as the boot views differ. The knee contours, shin lines and instep directions consistently indicate the front of each limb."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Current full-size construction silhouette, the original Estelle proportions, then the approved figure's camera and landmark projection.",
+      "observed": "The unobstructed drawing contains the skull, both fingertips of the cast, the relaxed hand and both soles. The high arm runs under the jaw with open space between them. The paired fingers separate toward the tips, and the foot on screen left gains visible length through its turn. The diagonal facial guide, curved upper chest and slight difference in sole height agree with one viewpoint. The tightest overlap is at the two curled fingers, which remain distinguishable in this source."
+    }
+  }
+}

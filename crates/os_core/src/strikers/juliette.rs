@@ -251,7 +251,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> Option<CardDef> {
                 },
             }],
             exhausts: false,
-            summary: "180Â° front roundhouse kick [Combust]: detonates all Burn before knockback.".to_string(),
+            summary: "180° front roundhouse kick [Combust]: detonates all Burn before knockback.".to_string(),
         },
         // --- Juliette Tempo Brawler ---
         CardId::JulietteTempoPunch => CardDef {
@@ -338,7 +338,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> Option<CardDef> {
                 core_speed: 825.0,
             }],
             exhausts: false,
-            summary: "Req Tempo 3. Flurry + 360Â° roundhouse finisher (+1 Tempo per part that hits).".to_string(),
+            summary: "Req Tempo 3. Flurry + 360° roundhouse finisher (+1 Tempo per part that hits).".to_string(),
         },
         CardId::JulietteTempoCounter => CardDef {
             id,

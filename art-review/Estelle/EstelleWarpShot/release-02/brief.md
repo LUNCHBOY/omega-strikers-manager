@@ -1,0 +1,15 @@
+# Estelle • Warp Shot • Director inspection
+
+Judge the assigned specialty independently. The owner has found reviews far too lenient. Assess the entire current image against the full original standard as a first submission. Give no credit for progress, effort, previous grades, or intention. Inspect only the images listed here and the supplied references. No older drawings or prior opinions. The coordinator and artist have no vote.
+
+Inspect study.png with view_image. Read pose.md and examine model.png and window.png here for the approved silhouette and perspective. The wide construction.png establishes contacts beyond the crop. Compare against the supplied assets/ui/plays/estelle_goal.jpg and estelle_concept.jpg, docs/references/running.png and assets/ui/season/ensemble.png. Use the originals for all character and paint decisions. The [labeled hands on slide 29](https://www.dclunie.com/papers/SIIM2017_Clunie_DICOMMultipleClinicalSpecialties.pdf#page=29) show the two palms for chirality. Compare at normal scale, matched feature sizes and reduced card scale. This is a color study on white before court, portal or shot effects. The finished card requires at least 9/10 on every check. Each color study check needs 9/10 or above with no uncertainties or defects.
+
+Use comparison.png for side-by-side checks of the actual goal and study at matched scale and the study at 224 and 88 pixels wide. Inspect the full originals as well. The board preserves left and right. Judge the full study first. Each check needs its own comparison. Describe where a feature occurs and what you see. A fault or an unresolved detail blocks approval regardless of the numeric scores.
+
+| stage | required checks | specialty |
+| --- | --- | --- |
+| paint | overall_match, edges, values, palette, brushwork | First establish whether the entire illustration could be painted by the same artist. Then compare eyes, gloves, metal, hair, cloth and rose drapes at matched sizes, shape grouping, lighting, line hierarchy and brush quality. |
+| study-anatomy | support, torso, arms, hands, legs, camera | Assess every anatomical chain, weight, depth, wrist and digit. Check the extended arm projection, cropped limb exits and body registration. |
+| study-identity | proportions, costume, equipment, expression | Check every side, visible fitting, silhouette, shape, color and feature of Estelle's design. She is the experienced champion reading the opening and firing a controlled paired cast into the right lane with a small, knowing smile. |
+
+Save only STAGE-review.json here. JSON fields are subject EstelleWarpShot, stage from table, reviewer your task name without the /root/ prefix, sha256 the hash of study.png, previous 95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8, approved boolean, veto boolean, blocking and uncertainties arrays, checks object keyed by every required check. Each check has a numeric score, reference and observed strings with specific evidence. Document defects and their locations. Never average. No images in chat. Report concise findings.

@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "warp_figure_mint",
+  "sha256": "c5790314a60374d3f10d9932a22bd24fed5f7d92489b1da100b0ed10bb648be2",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Anatomical left knee, screen right, around (885,1830) in the 2048 × 3072 study. The thigh, face of the guard and shin form a straight column with no clear depth change at the knee. It reads as a locked standing leg at card size. Keep the toe and hip positions. Show the knee coming slightly forward over the second toe by turning the lower thigh into the top of the guard and letting the upper shin visibly recede beneath the kneecap. Keep the bend shallow.",
+    "Casting hand, around (1680,709). The ring finger ends against the little finger along nearly the same diagonal. Both have one sharp turn and a straight, round-ended return. The two returns coalesce into one hooked shape on reduction. Give the nearer ring fingertip a distinct turn back toward the palm and tuck the little fingertip at a different depth. Preserve the open space under the extended pair and make the knuckle overlap clear at small size."
+  ],
+  "uncertainties": [
+    "Forward flexion of the loaded knee is ambiguous in this near-frontal view. The painted contours do not distinguish slight flexion from full extension."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "pose.md and construction.png place both soles down, the anatomical left foot a little nearer, and the pelvis just leftward in her own frame. estelle_concept.jpg establishes the boot height and pointed toe shape.",
+      "observed": "The screen-left boot shows separate heel and forefoot bearing edges, with the toe turned out. The front-facing boot ends about 12 px lower. Ankle centers near x400 and x940 bracket the hip midpoint near x702. The small shift toward the casting side and the outstretched arm give a believable left bias. Neither foot appears airborne."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "estelle_concept.jpg shows the neck seated between the shoulders and the waist taper. running.png shows the jaw separating from the shoulder through the head turn. ensemble.png shows how the chest turns relative to the hips.",
+      "observed": "From the pelvis near x702, the lower abdomen and sternum move slightly screen left, returning through the collar to the head. The larger near chest plane and raised near shoulder contour show a turn above the quieter hips. The chin clears the near shoulder. The eyes finish the turn without a neck kink or a sideways lean."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "estelle_goal.jpg links the casting shoulder, forearm and paired fingers in a single thrust. pose.md and construction.png specify a longer side view and a relaxed opposite arm.",
+      "observed": "From the left shoulder near (905,668) the arm runs through the low elbow near (1240,698) and back to the wrist near (1545,658). The forearm swells just beyond the elbow and tapers into a nearly straight wrist. On screen left the other shoulder near (515,698) leads to the visible elbow near (380,1025), then the wrist near (310,1330). The hand hangs clear of the thigh, with a gentle change of direction at the elbow."
+    },
+    "hands": {
+      "score": 8,
+      "reference": "At comparable hand widths estelle_goal.jpg groups the extended pair against a compact, stepped pair of curled knuckles with an independent thumb. The rotation and stagger in pose.md and model.png place the thumb on the visible side here.",
+      "observed": "The left index leads slightly upward, the middle reaches farther and the thumb crosses from a separate base. The ring and little proximal segments have separate bends, but the ring tip meets the little finger along its return. The distal turns disappear into a single hook at 196 × 294. On the hanging right hand the thumb ends by the finger roots, the index overlaps the longest middle, and the ring and shortest little finger step back toward the thigh. All ten digits can be counted at full size."
+    },
+    "legs": {
+      "score": 8,
+      "reference": "estelle_concept.jpg supplies the long lower legs and high calf masses in a standing pose. pose.md requires a little landing flexion on both sides. construction.png places the near knee almost head-on.",
+      "observed": "From the screen-left ankle near x400 the shin climbs to a knee near x445 and the thigh angles in to the hip near x578. The offset kneecap faces the turned-out boot. From the screen-right ankle near x940 through the knee near x885 to the hip near x828, the shaft directions are almost identical. A frontal bend can project this way, but the broad flat guard and continuous contours leave no clear sign of compression on the receiving side. Both calves taper at the expected height."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "pose.md calls for a waist-height long lens with about 84 percent figure height, both hands clear and only moderate shortening. model.png establishes the intended silhouette and margins.",
+      "observed": "Crown to sole spans about y175–2707, or 82.4 percent of the frame. The visible insteps, slight depth offset at the soles and restrained size difference between hands suit the long view. From full size down to 128 × 192 the head, casting direction, free hand gap and both boots remain in frame. The extended pair ends about 272 px inside the full right edge."
+    }
+  }
+}

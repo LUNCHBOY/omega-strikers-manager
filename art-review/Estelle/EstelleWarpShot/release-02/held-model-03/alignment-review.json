@@ -1,0 +1,51 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "release_anatomy",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "e65eb87f90f8cfd4d90140e723cfa957354ef75b87ccf1845f6ea2f99a9c2bde",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomical alignment of model.png with the approved 1024 by 1536 window. The free hand, lower legs and shoe contacts fall outside the dressed frame. Their support comes from the approved full construction.",
+  "sources": {
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA stance, Functional Reach upright phase and approved full figure.",
+      "observed": "The offset hips and the receiving thigh remain under the turned torso. The suit apex near (338,1184) retains the split between the advancing and receding legs. Both continue toward the original planted stance without shifting their crop exits."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept and approved portrait.",
+      "observed": "The collar surrounds the upright neck under the turned jaw. The breastplate follows the rib turn and leaves room for the advancing socket. At y=860 the suit edges are x=279 and 528 against 279 and 527 in the approved window. At y=960 both outlines span x=263 to 558. The side panels carry the bend into the pelvis."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Approved shoulder and elbow contours. Estelle goal.",
+      "observed": "The rose covers the near socket. The sleeve extends from under it to a separate curved forearm overlap at x=571, y=530, within a pixel of the approved turn. The lower arc runs into the rising wrist. The receding arm emerges beneath the far shoulder and its elbow turns beside the waist, with the forearm exiting at the intended edge."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184. Approved glove projection and Estelle goal.",
+      "observed": "The thumb rises from its broad pad and bends in front of the palm. The extended pair retains distinct tips and a shared direction. The ring finger folds across the palm and the little fingertip forms the lower silhouette. At y=350 the aiming finger edges remain within a pixel of the construction. Keep the ends distinct through the glove rendering."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Approved full construction and nested portrait. TACO II p. 216.",
+      "observed": "The hip trim follows both thighs with the near one in front. At y=1075 the outer thigh edges fall at x=185 and 612 against 184 and 611 in the study. At y=1530 the four leg edges lie at 29, 189, 296 and 535, within one pixel of each approved exit."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II pp. 82 and 216. Approved portrait framing.",
+      "observed": "The gaze turns along the projected release and the chin retains clearance above the sleeve. Hair and cape cross the left edge, leaving the face and casting hand unobstructed. The nearer glove and receding elbow keep their scale, with space beyond the paired fingers for the crystal."
+    }
+  }
+}

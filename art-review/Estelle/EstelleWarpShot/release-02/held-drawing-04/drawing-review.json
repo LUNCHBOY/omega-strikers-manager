@@ -1,0 +1,60 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "release_anatomy",
+  "previous": "90534bd36153e155d786478dfcfa577bd27ddf4047a85e86e36985b1237f1a96",
+  "sha256": "65ca15fdf19d42eeb0620eefe776af2b4af76abfbf37713cb7d6330ea6aabaee",
+  "window_sha256": "6b27dd6d95549ea17fa521bb4a19769816b7365287b37e75b37e21f2cf0081fe",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "scope": "Unpainted anatomical contours in the full figure and nested card. Clothing and final presentation require independent checks.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA stance and Functional Reach starting photograph. Approved foot contacts in the wide view.",
+      "observed": "Both soles have a grounded heel block and broad forefoot. The pelvis stays over the base between them. The near hip settles into the more flexed knee as the far leg braces out to the left. The upper body remains steady above this landing."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept.",
+      "observed": "The waist guide falls toward the receiving hip opposite the shoulder slope. The chest and navel turn toward screen left, giving the near shoulder room to come forward. The neck supports an upright head turned into the lane, with clear separation between the jaw and the shoulder."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131, Oregon State section 9.6 and projected anatomy.",
+      "observed": "The left socket has its own rounded cap and a continuous upper arm below it. The curved overlap around portrait x=572 locates the advancing forearm. The turn along the underside is shallow. Retain the overlap and the short lower elbow arc when dressing. The far arm emerges behind the ribs, turns beside the waist and meets the relaxed hand outside the right hip."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal glove, TACO I p. 184 and approved finger projection.",
+      "observed": "The left thumb rises from the radial side, turns toward the viewer and folds back across a broad thumb pad. The two long fingers extend beyond it. The near ring knuckle turns forward, bringing the ring tip back across the palm. The little finger returns lower with its own tip. Both views distinguish these five digits. The wide view shows the other thumb alongside four relaxed fingers."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle standing concept. TACO II pp. 166 and 170. Full construction.",
+      "observed": "The two thighs separate before the far knee, allowing each kneecap and the opposite fold to be read independently. The far shin descends almost vertically and the near shin recedes to its heel. The calf tapers, ankle landmarks and instep planes carry both turns into the shoes. Keep the inner toe section guides out of the final sole detail."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved 1792 by 3020 full view and 1024 by 1536 nested window.",
+      "observed": "The card retains the entire casting chain, head and space for the crystal. It cuts the right forearm between joints and reaches the upper edge of the far knee. The full view confirms that knee and both feet. The two images register at the approved offset, with minor differences in edge sampling."
+    }
+  }
+}

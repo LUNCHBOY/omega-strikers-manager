@@ -91,9 +91,7 @@ pub fn predict_core_trajectory(arena: &ArenaState, horizon_secs: f32) -> Vec2 {
             vel = vel.normalize() * spd;
         } else {
             let drag = if spin_boost > 0.0 { 0.12 } else { 0.42 };
-            if vel.length() > 380.0 {
-                vel *= (-drag * dt).exp();
-            }
+            arena.venue.apply(pos, &mut vel, dt, drag, phys.max_core_speed);
         }
 
         if pos.y <= -ARENA_HALF_H + r {

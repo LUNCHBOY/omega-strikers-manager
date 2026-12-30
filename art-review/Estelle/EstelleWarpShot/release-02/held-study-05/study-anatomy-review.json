@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "figure_air",
+  "sha256": "8ac52a592eaba74ad43ebacc52d083406d5675c4e9f6fdc12350a36c75e8fefb",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Casting palm, x724–779 y421–501. The paint loses the curved heel overlapping the forearm and the turn under the thumb mound that establish the palm plane in model.png. A continuous blue streak runs from the sleeve into the thumb. Restore the heel overlap and turn the light across the thumb base.",
+    "Ring and little fingers, x748–849 y420–517. Two almost straight parallel strips of light run from the outer bends back to the wrist. The little fingertip projects past the palm, with its edge barely meeting the sleeve. Separate the depths of the two folds and show where each last segment turns inward against the palm."
+  ],
+  "uncertainties": [
+    "The little finger's distal pad could be hanging below the hand or folding across its heel. The full painting and matched glove view leave that relationship unresolved."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "construction.png shows both heel and forefoot contacts. The upright starting position in the Functional Reach sheet and the NFAA alignment drill on PDF page 9 show a level base under the reaching shoulder.",
+      "observed": "The pelvis sits between the two footprints and closer to the near left leg. The chest shifts slightly back toward the far leg as the casting arm advances. The study keeps this stack through the waist and hip outlines. The feet are visible only in the wide drawing."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "window.png shows the near left shoulder in front of the ribs. estelle_concept.jpg and ensemble.png show the neck emerging between the shoulder masses and the chest turning above a narrow waist. running.png shows the jaw clearing the raised collar.",
+      "observed": "The near shoulder overlaps the upper chest while the far upper arm passes behind it. The collar point, breastplate diamond and two waist chevrons track the slight turn down toward the pelvis. The head stays upright with room to turn above the casting shoulder. At matched face size the eyes direct attention screen right."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The wide drawing and window place the left elbow below the wrist and shoulder. In estelle_goal.jpg the sleeve narrows on the way out of the elbow. The NFAA page 12 extension keeps the shoulder low.",
+      "observed": "A short wedge of upper sleeve emerges from the near shoulder opening. The top contour dips and the rounded forearm overlaps the sleeve below it, then tapers up and right to the wrist. On screen left the far arm drops behind the chest, bends outward at the elbow crease and crosses the edge along the forearm, clear of either joint."
+    },
+    "hands": {
+      "score": 7,
+      "reference": "The labeled left palm on [Clunie slide 29](https://www.dclunie.com/papers/SIIM2017_Clunie_DICOMMultipleClinicalSpecialties.pdf#page=29) puts the thumb on the upper-left side after rotation into this aim. model.png separates its mound from the palm heel and marks both returning fingers. The matched goal glove shows a distinct change of plane at the folded knuckles.",
+      "observed": "Five digits and the correct left thumb are present. The thumb folds clear of the separately pointed index and middle fingers. The painted heel blends into the forearm and the two lower fingers read as long parallel bars with rounded ends. The outer knuckles have highlights but the last bends lose their depth even at matched size. At 224 pixels the pair still aims clearly. At 88 pixels the lower folds merge. The free right hand lies outside the crop, with a continuous wrist, one thumb and four hanging fingers visible in construction.png."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "estelle_concept.jpg shows the broad thigh roots tapering to separate knees. construction.png and window.png establish the stagger, near thigh overlap and bottom exits.",
+      "observed": "The wider screen-right thigh overlaps the inner edge of the far thigh below the pelvis. Both taper toward their separate exits. In the wide view the nearer knee bends toward the left-pointing forefoot and the shin angles back to its ankle. The far thigh travels farther screen left to a knee above a nearly vertical shin and outward-turned foot. The painted contours preserve these directions."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The nested window uses the wide drawing's viewpoint from Estelle's left. The goal original and the matched comparison show how the nearer sleeve and hand project in front of the trunk.",
+      "observed": "The larger near shoulder, overlap of forearm on upper arm and broader near thigh agree about which side advances. The eyes, cast, free forearm exit and thigh split register with the window. Both reduced views retain the face, elevated paired fingertips and space beyond them. The widest hair contour comes closer to the top edge than in the model but stays inside."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "release_silhouette",
+  "previous": "a8700b449a31b80f92e52f3b1bc5f3735d4846bfac69cf07d4b83f5c6ef29734",
+  "sha256": "374c8f7bc371e46a916866febfe0971e65309ac1de865ae7be0a2bb6159dd548",
+  "window_sha256": "05a13b1d59198cede8d0f3e8d92652f182081b27f970ecef04dd72b771d3287c",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The casting thumb hooks back onto the forearm contour at the wrist. The two lower fingers hang below the palm in long parallel arcs. Establish the thumb base and fold the last two digits into a compact grip so the extended pair dominates.",
+    "The upper arm and forearm meet in a broad oval with little change in direction. The forearm narrows into a small hand, making the shot read across the page. Clarify the elbow overlap and bring the hand forward in perspective.",
+    "Both knees bunch toward screen left and the inside calves nearly touch. Put the pelvis over a visibly loaded leg and separate the recovering leg so the landing reads in silhouette."
+  ],
+  "uncertainties": [
+    "The casting hand's thumb placement and the fingers curling across its visible face give conflicting cues about which side of the hand is facing us.",
+    "The staggered feet can support a standing pose, but the drawing does not make clear which leg just took the landing."
+  ],
+  "checks": {
+    "hands": {
+      "score": 6,
+      "reference": "Two clearly paired casting fingers, a coherent wrist and palm turn, and a readable relaxed trailing hand.",
+      "observed": "The wide view shows five digits on each hand and a continuous trailing wrist. In the crop the casting pair fans apart, the thumb almost closes against the wrist and two long curled tips compete with the pointing pair."
+    },
+    "silhouette": {
+      "score": 7,
+      "reference": "Traceable limb connections and a clear right-foreground release in both views.",
+      "observed": "The head clears the casting arm. The far shoulder is narrow but traceable behind the chest, and its forearm exits the crop cleanly. The near shoulder overlaps the torso clearly, but the elbow and wrist give weak depth cues. Both thighs connect through to the knees and ankles in the wide view, with a narrow sliver between the calves."
+    },
+    "balance": {
+      "score": 6,
+      "reference": "A standing release immediately after landing, with the body visibly absorbing weight through a planted foot.",
+      "observed": "The head and waist stack upright over the hips. Both knees bend in the same direction and the feet point left while the arm reaches right. The stance is plausible at rest, but the nearly level pelvis and similar leg bends leave the landing indistinct."
+    }
+  }
+}

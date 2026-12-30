@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Estelle · Warp Shot · Study comparison</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; width:1200px; background:#edf0f5; color:#303448; font:500 16px/36px "Segoe UI",sans-serif }
+  header,section { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; text-align:center }
+  figure { position:relative; margin:0; height:300px; background:white; overflow:hidden }
+  figure img { position:absolute; left:50%; top:50%; transform-origin:top left }
+  section { margin-bottom:2px }
+  footer { display:flex; justify-content:space-evenly; align-items:center; background:white; height:376px }
+</style>
+<header><strong>Goal illustration</strong><strong>Warp Shot</strong></header>
+<script>
+const goal = "../../../../assets/ui/plays/estelle_goal.jpg", study = "study.png"
+// Source coordinates in original pixels. Match eye spacing, then hand and rose widths.
+for (const [a,b] of [
+  [[1012,406,.875],[374,262,1.42]],
+  [[451,632,.753],[805,418,1.50]],
+  [[1290,693,.71],[481,510,1.31]],
+  [[984,1180,.75],[392,816,1.17]]
+]) {
+  const row = document.body.appendChild(document.createElement("section"))
+  for (const [src,[x,y,k]] of [[goal,a],[study,b]]) {
+    const im = row.appendChild(document.createElement("figure")).appendChild(new Image())
+    im.src = src
+    im.style.transform = 'scale('+k+') translate(-'+x+'px,-'+y+'px)'
+  }
+}
+const line = document.body.appendChild(document.createElement("footer"))
+for (const [src,w] of [[goal,358],[study,224],["model.png",224],[study,88],["model.png",88]]) {
+  const im = line.appendChild(new Image())
+  im.src = src
+  im.width = w
+}
+</script>

@@ -14,6 +14,7 @@ pub fn is_signature_special(id: CardId) -> bool {
         || estelle::is_signature_special(id)
         || era::is_signature_special(id)
         || x::is_signature_special(id)
+        || crate::strikers::expansion::card_index(id).is_some_and(|(_, index)| index % 4 == 3)
 }
 
 pub fn card_windup_tier_and_secs(def: &crate::cards::CardDef, role: RoleSlot) -> (u8, f32) {

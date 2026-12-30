@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "warp_figure_jade",
+  "sha256": "f1c78aa607f597eaf7d2445df61f12821bfd0e604a050c510eb3e2db7503bab2",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Anatomical left glove, x1540–1775, y597–739. The thumb lies flat across the same blue mass as the palm, ending at the junction of the middle and ring fingers. Its base and tip depend on interior lines that disappear at card size. The ring finger runs along the middle finger before bending, and the little finger starts under the heel of the palm as a separate hook. Turn the thumb slightly toward us and separate the pad from the web with a clear overlapping plane. Attach ring and little fingers along one receding knuckle arc, fold their tips back toward the palm and open a wedge below the extended pair closer to the web. Keep the pointing axis and the stagger of the tips.",
+    "Anatomical left knee, screen right, x795–970, y1655–1990. The front plate bridges an almost perfectly straight thigh and shin with no clear overlap describing the knee coming forward. At 160 × 240 the supporting leg reads as a rigid post. Preserve the hip, boot and knee tracking. Turn the upper rim of the guard around the lower thigh and show the underside overlapping the receding shin so the intended shallow bend reads from the front."
+  ],
+  "uncertainties": [
+    "The screen-right knee faces the viewer. Its exact flexion cannot be inferred from its projected centerline alone. The issue is the lack of a visible depth cue for the soft landing."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "pose.md and construction.png place both heels and forefeet down, anatomical left slightly nearer and bearing slightly more load. The concept shows the angular armored sole.",
+      "observed": "Ankles are near x400 and x940 with the pelvis near x700, slightly to screen right of their midpoint. The far boot turns out with heel and forefoot visible, the near boot faces us and reaches about 12 px lower. The chest stays between the feet and the stance is stable."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept shows the breastbone set in from the nearer shoulder, with the waist turning back toward the hips. The running profile and ensemble show the neck carrying a turn independently of the shoulders.",
+      "observed": "The collar, breastplate center and waist fittings trace a shallow curve from x675 through x635 and back toward the pelvis at x700. The screen-right shoulder comes forward while the opposite sleeve recedes behind the ribs. Neck and chin turn across the chest without meeting the raised arm. The gaze continues toward the release."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "pose.md and construction.png set the near elbow just under the reach line and the free elbow outside the waist. The goal shows the forearm tapering into the casting wrist.",
+      "observed": "Left shoulder near (905,668), elbow (1260,697), wrist (1550,658) give a slight dip and an almost straight approach to the hand. The right shoulder near (518,695) leads to the visible elbow around (380,1030), then to (310,1330). The forearm turns inward gently and leaves space between the glove and thigh."
+    },
+    "hands": {
+      "score": 6,
+      "reference": "In estelle_goal.jpg the paired fingers share a direction, the thumb has a distinct root and the two flexed fingers close toward the palm as one staggered group. The concept separates the relaxed thumb from the fingers.",
+      "observed": "Five tips can be counted on each hand at full size. On the casting hand the index ends above and slightly short of the middle. The ring and little fingers each turn down and back but hang open in two isolated hooks. The thumb crosses the palm with little separation at its base. At 160 × 240 the thumb merges and the curved tips compete with the pointing pair. The free thumb lies by the thigh side of the palm. The other four tips cascade with the middle longest, index alongside it and ring and little stepping back. Their silhouette clears the thigh."
+    },
+    "legs": {
+      "score": 7,
+      "reference": "The concept sets long lower legs, high calf fullness and narrow ankles. The approved landing asks for both knees yielding gently over their own toes.",
+      "observed": "The far hip, knee and ankle follow x578, x455 and x400. The turned kneecap agrees with the outward boot. The near side follows approximately (828,1228), (882,1815), (940,2485), almost a single straight line. The near guard faces front, and the calf emerges symmetrically below it without conveying the small change of depth at the joint. Leg lengths and calf tapers otherwise fit the concept."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "pose.md specifies a long lens at waist height with roughly 84 percent figure height and a readable lateral reach. Model.png locates the silhouette.",
+      "observed": "Crown to sole spans about 2532 of 3072 px, or 82.4 percent. The two gloves remain inside the central width with nearly equal side margins. Both boots and the pointing direction survive at 160 × 240 and 96 × 144. No abrupt enlargement of wrist or feet relative to the head disrupts the long-lens view."
+    }
+  }
+}

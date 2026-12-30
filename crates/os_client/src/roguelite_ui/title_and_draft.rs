@@ -1,1001 +1,425 @@
-use bevy::prelude::*;
-use os_core::{card_def, stat_grade, CardOwner, RoleSlot, RunOutcome, StrikerId, TeamSide};
+use super::ccg_card::{spawn_ccg_card, striker_move_ccg_spec};
+use super::*;
+use crate::interactions::UiHoverColors;
+use os_core::{card_def, CardOwner, TeamSide};
 
-use crate::interactions::UiHoverMat;
-use crate::pixel_art::PixelArtAssets;
-use crate::state::MatchResource;
-use crate::theme::{
-    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, ACCENT_RIVAL, AHTEN_BORDER,
-    AHTEN_CARD, AHTEN_CARD_HOVER, AHTEN_INK, AHTEN_INK_SOFT, AHTEN_SHELL, AHTEN_SURFACE, COL_END,
-    COL_PWR, COL_RES, COL_SPD, COL_WIT, CTA_BG, CTA_TEXT, PAPER_BG,
-};
-use crate::ui_style::{
-    modal_shell_material, stat_gauge_material, strike_btn_material, sub_panel_material,
-    PersonaUiMaterial,
-};
+pub(super) const NAVY: Color = Color::srgb(0.084, 0.095, 0.235);
+pub(super) const PINK: Color = Color::srgb(0.96, 0.075, 0.36);
 
-use super::ccg_card::category_accent;
-use super::{
-    grade_color, spawn_backdrop_layer, striker_accent_color, RlCycleDraftStrikerBtn,
-    RlEnterClubhouseBtn, RlReturnTitleBtn, RlSelectDraftStrikerBtn, RlSelectStarterCardBtn,
-    RlTitleContinueBtn, RlTitleExhibitionBtn, RlTitleMoveLabBtn, RlTitleNewRunBtn, RlTitleQuitBtn,
-    RlToggleCoachGenderBtn, DARK_TEXT,
-};
-
-pub fn render_title_menu(
-    parent: &mut ChildBuilder,
-    match_res: &MatchResource,
-    fonts: &UiFonts,
-    pixel_assets: &PixelArtAssets,
-    ui_mats: &mut Assets<PersonaUiMaterial>,
+pub(super) fn area(x: f32, y: f32, w: f32, h: f32) -> Node {
+    Node {
+        position_type: PositionType::Absolute,
+        left: Val::Px(x),
+        top: Val::Px(y),
+        width: Val::Px(w),
+        height: Val::Px(h),
+        align_items: AlignItems::Center,
+        ..default()
+    }
+}
+pub(super) fn label(
+    p: &mut ChildBuilder,
+    font: &Handle<Font>,
+    title: impl Into<String>,
+    size: f32,
+    color: Color,
+    node: Node,
 ) {
-    spawn_backdrop_layer(parent, pixel_assets.bg_title_stadium.clone(), 0.30);
-
-    // Dark left vignette scrim for crisp typography contrast
-    parent.spawn((
-        Node {
-            position_type: PositionType::Absolute,
-            left: Val::Px(0.0),
-            top: Val::Px(0.0),
-            width: Val::Percent(58.0),
-            height: Val::Percent(100.0),
-            ..default()
-        },
-        BackgroundColor(Color::srgba(0.02, 0.03, 0.065, 0.78)),
+    p.spawn((
+        Text::new(title.into()),
+        txt(font, size),
+        TextColor(color),
+        node,
         PickingBehavior::IGNORE,
     ));
+}
+pub(super) fn art_at(p: &mut ChildBuilder, img: Handle<Image>, x: f32, y: f32, size: f32) {
+    p.spawn((
+        ImageNode::new(img),
+        area(x, y, size, size),
+        PickingBehavior::IGNORE,
+    ));
+}
+pub(super) fn state_color(bg: Color) -> (BackgroundColor, UiHoverColors) {
+    (
+        BackgroundColor(bg),
+        UiHoverColors {
+            base_bg: bg,
+            hover_bg: if bg == PAPER_BG {
+                ACCENT_CLUB
+            } else if bg == PINK {
+                Color::srgb(1., 0.25, 0.46)
+            } else {
+                AHTEN_CARD_HOVER
+            },
+            base_border: bg,
+            hover_border: ACCENT_GOLD,
+        },
+    )
+}
+pub(super) fn action(
+    p: &mut ChildBuilder,
+    f: &UiFonts,
+    tag: impl Component,
+    name: &str,
+    size: f32,
+    mut node: Node,
+    bg: Color,
+) {
+    node.justify_content = JustifyContent::Center;
+    p.spawn((
+        Button,
+        tag,
+        node,
+        state_color(bg),
+        BorderRadius::all(Val::Px(9.)),
+    ))
+    .with_child((
+        Text::new(name),
+        txt(&f.display, size),
+        TextColor(if bg == PAPER_BG { NAVY } else { Color::WHITE }),
+        PickingBehavior::IGNORE,
+    ));
+}
+pub(super) fn stage() -> Node {
+    Node {
+        width: Val::Px(1600.),
+        height: Val::Px(900.),
+        align_self: AlignSelf::Center,
+        margin: UiRect::vertical(Val::Auto),
+        ..default()
+    }
+}
 
-    let can_continue = match_res
-        .season_run
-        .as_ref()
-        .is_some_and(|r| r.outcome == RunOutcome::InProgress);
+pub fn render_title_menu(
+    root:&mut ChildBuilder, career:&crate::career::Career, f:&UiFonts,
+    a:&PixelArtAssets, _mats:&mut Assets<PersonaUiMaterial>,
+) {
+    // Keep the entire ensemble visible. The wordmark sits below the central face.
+    root.spawn((Node { position_type:PositionType::Absolute,width:Val::Percent(100.),height:Val::Percent(100.),..default() }, BackgroundColor(NAVY),PickingBehavior::IGNORE));
+    root.spawn(stage()).with_children(|p|{
+        p.spawn((ImageNode::new(a.bg_ensemble.clone()),area(0.,0.,1600.,900.),PickingBehavior::IGNORE));
+        p.spawn((ImageNode::new(a.season_logo.clone()),area(504.,385.,592.,377.),PickingBehavior::IGNORE));
+        if let Some(err)=&career.error {
+           p.spawn((area(0.,0.,1600.,45.),BackgroundColor(NAVY))).with_child((Text::new(err),txt(&f.bold,20.),TextColor(ACCENT_GOLD)));
+        }
+        let resume=career.saved().is_some();
+        p.spawn((area(0.,786.,1600.,114.),BackgroundColor(NAVY.with_alpha(0.96)))).with_children(|bar|{
+           let primary=area(600.,12.,400.,86.);
+           if resume {
+              action(bar,f,RlTitleContinueBtn,&career.continue_label(),27.,primary,PINK);
+              action(bar,f,RlTitleNewRunBtn,"NEW SEASON",23.,area(301.,23.,258.,63.),NAVY);
+           } else{
+              action(bar,f,RlTitleNewRunBtn,"START CAREER",34.,primary,PINK);
+           }
+           action(bar,f,RlTitleExhibitionBtn,"EXHIBITION",23.,area(61.,23.,219.,63.),NAVY);
+           action(bar,f,RlTitleMoveLabBtn,"MOVE LAB",23.,area(1078.,23.,201.,63.),NAVY);
+           action(bar,f,RlTitleQuitBtn,"QUIT",20.,area(1380.,23.,134.,63.),NAVY);
+        });
+    });
+}
 
-    parent
-        .spawn(Node {
-            width: Val::Percent(100.0),
-            height: Val::Percent(100.0),
-            padding: UiRect::axes(Val::Px(56.0), Val::Px(42.0)),
-            flex_direction: FlexDirection::Row,
-            justify_content: JustifyContent::SpaceBetween,
-            align_items: AlignItems::Center,
-            column_gap: Val::Px(28.0),
-            ..default()
-        })
-        .with_children(|row| {
-            // Left Lockup + Skewed Action Blades
-            row.spawn(Node {
-                width: Val::Px(450.0),
-                flex_shrink: 0.0,
-                flex_direction: FlexDirection::Column,
-                justify_content: JustifyContent::Center,
-                row_gap: Val::Px(18.0),
-                ..default()
-            })
-            .with_children(|left| {
-                left.spawn(Node {
-                    flex_direction: FlexDirection::Column,
-                    row_gap: Val::Px(2.0),
-                    ..default()
-                })
-                .with_children(|hdr| {
-                    hdr.spawn((
-                        Text::new("OMEGA STRIKERS"),
-                        txt(&fonts.display, 50.0),
-                        TextColor(PAPER_BG),
-                    ));
-                    hdr.spawn((
-                        Text::new("CLUB MANAGER"),
-                        txt(&fonts.display, 34.0),
-                        TextColor(ACCENT_CLUB),
-                    ));
-                });
+// Reserve three rows for the roster. Center partial rows independently and
+// fit every column inside the card, even as the roster grows.
+fn portrait_cell(index: usize, count: usize) -> (f32, f32, f32) {
+    let columns = count.div_ceil(3).max(1);
+    let row = index / columns;
+    let visible = (count - row * columns).min(columns);
+    let step = (488. / columns as f32).floor().min(69.);
+    let size = step - 6.;
+    let x = 662. - (visible as f32 * step - 6.) / 2. + (index % columns) as f32 * step;
+    let y = 745. - (3. * step - 6.) / 2. + row as f32 * step;
+    (x.round(), y.round(), size)
+}
 
-                // Skewed Blade Menu Stack
-                left.spawn(Node {
-                    width: Val::Px(280.0),
-                    flex_direction: FlexDirection::Column,
-                    row_gap: Val::Px(10.0),
-                    ..default()
-                })
-                .with_children(|btns| {
-                    btns.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            CTA_BG,
-                            ACCENT_GOLD,
-                            PAPER_BG,
-                        ))),
-                        Node {
-                            width: Val::Percent(100.0),
-                            padding: UiRect::axes(Val::Px(22.0), Val::Px(13.0)),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: CTA_BG,
-                            hover_fill: ACCENT_GOLD,
-                            base_border: PAPER_BG,
-                            hover_border: PAPER_BG,
-                        },
-                        RlTitleNewRunBtn,
-                    ))
-                    .with_child((
-                        Text::new("NEW SEASON"),
-                        txt(&fonts.display, 18.0),
-                        TextColor(CTA_TEXT),
-                    ));
+// Two starting moves per build. Keep the pair in one column so the selection
+// tab clears the next row and the action indices still match the unlock list.
+fn signature_cell(i: usize) -> (f32, f32, f32, f32) {
+    (950. + (i / 2) as f32 * 200., 198. + (i % 2) as f32 * 344., 192., 295.)
+}
 
-                    if can_continue {
-                        btns.spawn((
-                            Button,
-                            MaterialNode(ui_mats.add(strike_btn_material(
-                                ACCENT_CLUB,
-                                ACCENT_GOLD,
-                                PAPER_BG,
-                            ))),
-                            Node {
-                                width: Val::Percent(100.0),
-                                padding: UiRect::axes(Val::Px(22.0), Val::Px(11.0)),
-                                justify_content: JustifyContent::Center,
-                                align_items: AlignItems::Center,
-                                ..default()
-                            },
-                            UiHoverMat {
-                                base_fill: ACCENT_CLUB,
-                                hover_fill: ACCENT_EMERALD,
-                                base_border: PAPER_BG,
-                                hover_border: PAPER_BG,
-                            },
-                            RlTitleContinueBtn,
-                        ))
-                        .with_child((
-                            Text::new("CONTINUE"),
-                            txt(&fonts.display, 16.5),
-                            TextColor(DARK_TEXT),
-                        ));
-                    }
+pub fn render_squad_draft(
+    p: &mut ChildBuilder,
+    s: &MatchResource,
+    f: &UiFonts,
+    a: &PixelArtAssets,
+    ui_mats: &mut Assets<PersonaUiMaterial>,
+) {
+    spawn_backdrop_layer(p, a.bg_clubhouse_lounge.clone(), 0.);
+    let role = s.deck_builder_slot;
+    let ps = &s.club.strikers[role.index()];
+    let arena_st = s.match_state.arena.striker(TeamSide::Player, role);
+    p.spawn(stage()).with_children(|c| {
+        for rect in [
+            area(0., 26., 536., 87.),
+            area(60., 141., 341., 46.),
+            area(950., 141., 592., 46.),
+            area(408., 602., 508., 284.),
+        ] {
+            c.spawn((rect, BackgroundColor(NAVY), BorderRadius::all(Val::Px(9.)), PickingBehavior::IGNORE));
+        }
+        c.spawn((area(0., 26., 16., 87.), BackgroundColor(PINK), PickingBehavior::IGNORE));
+        label(
+            c,
+            &f.display,
+            "PICK YOUR SQUAD",
+            49.,
+            Color::WHITE,
+            area(62., 34., 640., 78.),
+        );
+        action(
+            c,
+            f,
+            RlReturnTitleBtn,
+            "BACK",
+            21.,
+            area(979., 54., 113., 52.),
+            NAVY,
+        );
+        action(
+            c,
+            f,
+            RlToggleCoachGenderBtn,
+            &format!("COACH  /  {}", s.club.coach_gender.label().to_uppercase()),
+            18.,
+            area(1104., 54., 179., 52.),
+            PAPER_BG,
+        );
+        action(
+            c,
+            f,
+            RlEnterClubhouseBtn,
+            "START SEASON",
+            24.,
+            area(1295., 46., 249., 67.),
+            PINK,
+        );
 
-                    btns.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_CARD,
-                            ACCENT_CLUB,
-                            AHTEN_BORDER,
-                        ))),
-                        Node {
-                            width: Val::Percent(100.0),
-                            padding: UiRect::axes(Val::Px(22.0), Val::Px(11.0)),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: AHTEN_CARD,
-                            hover_fill: AHTEN_CARD_HOVER,
-                            base_border: AHTEN_BORDER,
-                            hover_border: ACCENT_CLUB,
-                        },
-                        RlTitleExhibitionBtn,
-                    ))
-                    .with_child((
-                        Text::new("EXHIBITION"),
-                        txt(&fonts.display, 15.5),
-                        TextColor(AHTEN_INK),
-                    ));
-
-                    btns.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_CARD,
-                            ACCENT_GOLD,
-                            AHTEN_BORDER,
-                        ))),
-                        Node {
-                            width: Val::Percent(100.0),
-                            padding: UiRect::axes(Val::Px(22.0), Val::Px(11.0)),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: AHTEN_CARD,
-                            hover_fill: AHTEN_CARD_HOVER,
-                            base_border: AHTEN_BORDER,
-                            hover_border: ACCENT_GOLD,
-                        },
-                        RlTitleMoveLabBtn,
-                    ))
-                    .with_child((
-                        Text::new("MOVE LAB"),
-                        txt(&fonts.display, 15.5),
-                        TextColor(AHTEN_INK),
-                    ));
-
-                    btns.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_SURFACE,
-                            ACCENT_RIVAL,
-                            AHTEN_BORDER,
-                        ))),
-                        Node {
-                            width: Val::Px(190.0),
-                            padding: UiRect::axes(Val::Px(18.0), Val::Px(9.0)),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: AHTEN_SURFACE,
-                            hover_fill: ACCENT_RIVAL,
-                            base_border: AHTEN_BORDER,
-                            hover_border: PAPER_BG,
-                        },
-                        RlTitleQuitBtn,
-                    ))
-                    .with_child((
-                        Text::new("QUIT"),
-                        txt(&fonts.display, 14.0),
-                        TextColor(AHTEN_INK_SOFT),
-                    ));
-                });
+        label(
+            c,
+            &f.bold,
+            "01    /    SELECT A ROLE",
+            22.,
+            ACCENT_GOLD,
+            area(79., 149., 310., 34.),
+        );
+        for (i, slot) in RoleSlot::ALL.into_iter().rev().enumerate() {
+            let id = s.club.strikers[slot.index()].id;
+            let current = slot == role;
+            let fill = if current { PINK } else { PAPER_BG };
+            let ink = if current { Color::WHITE } else { NAVY };
+            let card = card_def(s.week1_starter_card(slot), CardOwner::Striker(slot));
+            c.spawn((
+                Button,
+                RlDeckTabStrikerBtn(slot),
+                area(60., 198. + 152. * i as f32, 341., 137.),
+                state_color(fill),
+                BorderRadius::all(Val::Px(12.)),
+            ))
+            .with_children(|button| {
+                art_at(button, a.striker_bust_hd(id), 0., 4., 133.);
+                label(
+                    button,
+                    &f.bold,
+                    slot.display_role_name().to_uppercase(),
+                    18.,
+                    ink,
+                    area(144., 17., 193., 26.),
+                );
+                label(
+                    button,
+                    &f.display,
+                    os_core::striker_template(id).name.to_uppercase(),
+                    30.,
+                    ink,
+                    area(142., 38., 194., 52.),
+                );
+                label(
+                    button,
+                    &f.bold,
+                    card.name.to_string(),
+                    17.,
+                    ink,
+                    area(144., 87., 193., 38.),
+                );
             });
-
-            // Right Hero Trio Bust Showcase (Juliette, Estelle, Dubu)
-            row.spawn(Node {
-                flex_grow: 1.0,
-                flex_basis: Val::Px(0.0),
-                height: Val::Percent(100.0),
-                flex_direction: FlexDirection::Row,
-                justify_content: JustifyContent::FlexEnd,
-                align_items: AlignItems::FlexEnd,
-                overflow: Overflow::clip(),
-                ..default()
-            })
-            .with_children(|trio| {
-                for (id, sz, mb) in [
-                    (StrikerId::Dubu, 235.0, 26.0),
-                    (StrikerId::Estelle, 260.0, 52.0),
-                    (StrikerId::Juliette, 285.0, 12.0),
-                ] {
-                    trio.spawn((
+        }
+        label(
+            c,
+            &f.bold,
+            "02    /    CHOOSE A STRIKER",
+            22.,
+            ACCENT_GOLD,
+            area(429., 606., 450., 34.),
+        );
+        label(
+            c,
+            &f.regular,
+            "Picking a teammate swaps roles.",
+            20.,
+            PAPER_BG,
+            area(429., 853., 480., 33.),
+        );
+        art_at(c, a.striker_bust_hd(ps.id), 438., 95., 448.);
+        c.spawn((
+            area(408., 478., 508., 117.),
+            BackgroundColor(NAVY),
+            BorderRadius::all(Val::Px(9.)),
+        ))
+        .with_children(|banner| {
+            label(
+                banner,
+                &f.display,
+                os_core::striker_template(ps.id).name.to_uppercase(),
+                35.,
+                Color::WHITE,
+                area(21., 2., 461., 59.),
+            );
+            for (i, (stat, v)) in [
+                ("PWR", ps.stats.power),
+                ("SPD", ps.stats.speed),
+                ("RES", ps.stats.resilience),
+                ("END", ps.stats.endurance),
+                ("WIT", ps.stats.wit),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                label(
+                    banner,
+                    &f.bold,
+                    format!("{stat}  {v:.0}"),
+                    20.,
+                    ACCENT_GOLD,
+                    area(23. + i as f32 * 96., 65., 97., 33.),
+                );
+            }
+        });
+        let roster = os_core::all_strikers();
+        let count = roster.len();
+        for (i, id) in roster.into_iter().enumerate() {
+            let (x, y, size) = portrait_cell(i, count);
+            c.spawn((
+                Button,
+                RlSelectDraftStrikerBtn {
+                    slot: role,
+                    striker: id,
+                },
+                area(x, y, size, size),
+                state_color(if id == ps.id { PINK } else { PAPER_BG }),
+                BorderRadius::all(Val::Px(8.)),
+            ))
+            .with_children(|btn| {
+                art_at(btn, a.striker_bust_hd(id), 1., 1., size - 2.);
+            });
+        }
+        label(
+            c,
+            &f.bold,
+            "03    /    CHOOSE A SIGNATURE",
+            22.,
+            ACCENT_GOLD,
+            area(970., 149., 555., 34.),
+        );
+        let paths = os_core::striker_archetype_names(ps.id);
+        let starter = s.week1_starter_card(role);
+        for (choice_idx, cid) in crate::state::week1_starter_choices(ps.id)
+            .into_iter()
+            .enumerate()
+        {
+            let selected = cid == starter;
+            let path = (0..3)
+                .find(|&i| os_core::archetype_cards_for_path(ps.id, i).contains(&cid))
+                .unwrap_or(0);
+            let (x, top, width, height) = signature_cell(choice_idx);
+            let path_color = if selected { ACCENT_GOLD } else { PAPER_BG };
+            let spec = striker_move_ccg_spec(
+                a,
+                cid,
+                CardOwner::Striker(role),
+                Some(arena_st),
+                width,
+                height,
+                true,
+                false,
+                1,
+                Some((paths[path].to_uppercase(), path_color)),
+                false,
+            );
+            if selected {
+                c.spawn((
+                    area(x - 3., top - 3., width + 6., height + 37.),
+                    BackgroundColor(PINK),
+                    BorderRadius::all(Val::Px(14.)),
+                    PickingBehavior::IGNORE,
+                ))
+                .with_children(|frame| {
+                    frame.spawn((
                         Node {
-                            width: Val::Px(sz * 0.78),
-                            height: Val::Px(sz),
-                            margin: UiRect::new(
-                                Val::Px(-22.0),
-                                Val::Px(0.0),
-                                Val::Px(0.0),
-                                Val::Px(mb),
-                            ),
                             justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
+                            ..area(3., height + 3., width, 34.)
                         },
                         PickingBehavior::IGNORE,
                     ))
                     .with_child((
-                        ImageNode::new(pixel_assets.striker_bust_hd(id)),
-                        Node {
-                            width: Val::Px(sz),
-                            height: Val::Px(sz),
-                            ..default()
-                        },
+                        Text::new("SELECTED"),
+                        txt(&f.display, 18.),
+                        TextColor(Color::WHITE),
+                        PickingBehavior::IGNORE,
                     ));
-                }
+                });
+            }
+            c.spawn(area(x, top, width, height)).with_children(|slot| {
+                spawn_ccg_card(
+                    slot,
+                    f,
+                    a,
+                    ui_mats,
+                    spec,
+                    RlSelectStarterCardBtn {
+                        slot: role,
+                        choice_idx,
+                    },
+                );
             });
-        });
+        }
+    });
 }
 
-pub fn render_squad_draft(
-    parent: &mut ChildBuilder,
-    match_res: &MatchResource,
-    fonts: &UiFonts,
-    pixel_assets: &PixelArtAssets,
-    ui_mats: &mut Assets<PersonaUiMaterial>,
-) {
-    spawn_backdrop_layer(parent, pixel_assets.bg_clubhouse_lounge.clone(), 0.72);
+#[cfg(test)]
+mod tests {
+    use super::{portrait_cell, signature_cell};
 
-    let club = &match_res.club;
-
-    parent
-        .spawn(Node {
-            width: Val::Percent(100.0),
-            height: Val::Percent(100.0),
-            padding: UiRect::axes(Val::Px(22.0), Val::Px(14.0)),
-            flex_direction: FlexDirection::Column,
-            justify_content: JustifyContent::FlexStart,
-            row_gap: Val::Px(12.0),
-            overflow: Overflow::clip(),
-            ..default()
-        })
-        .with_children(|col| {
-            // 1. Top Broadcast Bar: Back + Title | Coach Bust & Selector | Start Season CTA
-            col.spawn((
-                MaterialNode(ui_mats.add(modal_shell_material(AHTEN_SHELL, ACCENT_CLUB, 0.0))),
-                Node {
-                    width: Val::Percent(100.0),
-                    height: Val::Px(68.0),
-                    flex_shrink: 0.0,
-                    padding: UiRect::axes(Val::Px(18.0), Val::Px(8.0)),
-                    flex_direction: FlexDirection::Row,
-                    align_items: AlignItems::Center,
-                    justify_content: JustifyContent::SpaceBetween,
-                    column_gap: Val::Px(16.0),
-                    overflow: Overflow::clip(),
-                    ..default()
-                },
-            ))
-            .with_children(|hdr| {
-                // Left: Back to Title + Screen Title
-                hdr.spawn(Node {
-                    flex_direction: FlexDirection::Row,
-                    align_items: AlignItems::Center,
-                    column_gap: Val::Px(14.0),
-                    ..default()
-                })
-                .with_children(|left| {
-                    left.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_CARD,
-                            ACCENT_CLUB,
-                            AHTEN_BORDER,
-                        ))),
-                        Node {
-                            padding: UiRect::axes(Val::Px(14.0), Val::Px(8.0)),
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: AHTEN_CARD,
-                            hover_fill: AHTEN_CARD_HOVER,
-                            base_border: AHTEN_BORDER,
-                            hover_border: ACCENT_CLUB,
-                        },
-                        RlReturnTitleBtn,
-                    ))
-                    .with_child((
-                        Text::new("<- TITLE"),
-                        txt(&fonts.display, 13.0),
-                        TextColor(AHTEN_INK),
-                    ));
-
-                    left.spawn((
-                        Text::new("SQUAD DRAFT"),
-                        txt(&fonts.display, 26.0),
-                        TextColor(AHTEN_INK),
-                    ));
-                });
-
-                // Center: Coach Portrait + Gender Toggle + Playbook Count
-                hdr.spawn(Node {
-                    flex_direction: FlexDirection::Row,
-                    align_items: AlignItems::Center,
-                    column_gap: Val::Px(12.0),
-                    ..default()
-                })
-                .with_children(|mid| {
-                    mid.spawn((
-                        ImageNode::new(
-                            pixel_assets.coach_bust_hd(TeamSide::Player, club.coach_gender),
-                        ),
-                        Node {
-                            width: Val::Px(52.0),
-                            height: Val::Px(52.0),
-                            flex_shrink: 0.0,
-                            ..default()
-                        },
-                    ));
-
-                    mid.spawn((
-                        Button,
-                        MaterialNode(ui_mats.add(strike_btn_material(
-                            AHTEN_CARD,
-                            ACCENT_CLUB,
-                            AHTEN_BORDER,
-                        ))),
-                        Node {
-                            padding: UiRect::axes(Val::Px(14.0), Val::Px(7.0)),
-                            ..default()
-                        },
-                        UiHoverMat {
-                            base_fill: AHTEN_CARD,
-                            hover_fill: ACCENT_CLUB,
-                            base_border: AHTEN_BORDER,
-                            hover_border: PAPER_BG,
-                        },
-                        RlToggleCoachGenderBtn,
-                    ))
-                    .with_child((
-                        Text::new(format!(
-                            "COACH: {}",
-                            club.coach_gender.label().to_uppercase()
-                        )),
-                        txt(&fonts.display, 13.0),
-                        TextColor(AHTEN_INK),
-                    ));
-
-                    mid.spawn((
-                        Node {
-                            padding: UiRect::axes(Val::Px(10.0), Val::Px(6.0)),
-                            ..default()
-                        },
-                        BackgroundColor(AHTEN_SURFACE),
-                    ))
-                    .with_child((
-                        Text::new(format!("{} COACH TACTICS", club.manager_deck.len())),
-                        txt(&fonts.display, 11.0),
-                        TextColor(ACCENT_GOLD),
-                    ));
-                });
-
-                // Right: Start Season CTA
-                hdr.spawn((
-                    Button,
-                    MaterialNode(ui_mats.add(strike_btn_material(
-                        CTA_BG,
-                        ACCENT_GOLD,
-                        PAPER_BG,
-                    ))),
-                    Node {
-                        padding: UiRect::axes(Val::Px(24.0), Val::Px(11.0)),
-                        justify_content: JustifyContent::Center,
-                        align_items: AlignItems::Center,
-                        ..default()
-                    },
-                    UiHoverMat {
-                        base_fill: CTA_BG,
-                        hover_fill: ACCENT_GOLD,
-                        base_border: PAPER_BG,
-                        hover_border: PAPER_BG,
-                    },
-                    RlEnterClubhouseBtn,
-                ))
-                .with_child((
-                    Text::new("START SEASON ->"),
-                    txt(&fonts.display, 17.0),
-                    TextColor(CTA_TEXT),
-                ));
-            });
-
-            // 2. 3 Balanced Role Draft Columns (Goalie, Midfield, Forward)
-            col.spawn(Node {
-                width: Val::Percent(100.0),
-                flex_grow: 1.0,
-                flex_basis: Val::Px(0.0),
-                min_height: Val::Px(0.0),
-                flex_direction: FlexDirection::Row,
-                column_gap: Val::Px(16.0),
-                ..default()
-            })
-            .with_children(|pods| {
-                for role in RoleSlot::ALL {
-                    let ps = &club.strikers[role.index()];
-                    let s_accent = striker_accent_color(ps.id);
-                    let sname = os_core::striker_template(ps.id).name.to_uppercase();
-                    let starter_cid = match_res.week1_starter_card(role);
-                    let arena_st = match_res.match_state.arena.striker(TeamSide::Player, role);
-                    let starter_choices = crate::state::week1_starter_choices(ps.id);
-
-                    pods.spawn((
-                        MaterialNode(ui_mats.add(sub_panel_material(
-                            AHTEN_SHELL,
-                            s_accent,
-                            AHTEN_BORDER,
-                            5.0,
-                        ))),
-                        Node {
-                            flex_grow: 1.0,
-                            flex_basis: Val::Px(0.0),
-                            min_width: Val::Px(0.0),
-                            height: Val::Percent(100.0),
-                            padding: UiRect::axes(Val::Px(15.0), Val::Px(12.0)),
-                            flex_direction: FlexDirection::Column,
-                            justify_content: JustifyContent::FlexStart,
-                            row_gap: Val::Px(10.0),
-                            overflow: Overflow::clip(),
-                            ..default()
-                        },
-                    ))
-                    .with_children(|pod| {
-                        // A. Role Header + Striker Name & < > Quick Cycle
-                        pod.spawn(Node {
-                            width: Val::Percent(100.0),
-                            height: Val::Px(34.0),
-                            flex_shrink: 0.0,
-                            flex_direction: FlexDirection::Row,
-                            justify_content: JustifyContent::SpaceBetween,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        })
-                        .with_children(|top| {
-                            top.spawn((
-                                Node {
-                                    padding: UiRect::axes(Val::Px(9.0), Val::Px(4.0)),
-                                    flex_direction: FlexDirection::Row,
-                                    align_items: AlignItems::Center,
-                                    column_gap: Val::Px(6.0),
-                                    ..default()
-                                },
-                                BackgroundColor(AHTEN_SURFACE),
-                            ))
-                            .with_children(|rp| {
-                                rp.spawn((
-                                    ImageNode::new(pixel_assets.role_icon(role)),
-                                    Node {
-                                        width: Val::Px(16.0),
-                                        height: Val::Px(16.0),
-                                        ..default()
-                                    },
-                                ));
-                                rp.spawn((
-                                    Text::new(role.display_role_name().to_uppercase()),
-                                    txt(&fonts.display, 15.0),
-                                    TextColor(s_accent),
-                                ));
-                            });
-
-                            top.spawn(Node {
-                                flex_direction: FlexDirection::Row,
-                                align_items: AlignItems::Center,
-                                column_gap: Val::Px(7.0),
-                                ..default()
-                            })
-                            .with_children(|cyc| {
-                                cyc.spawn((
-                                    Button,
-                                    Node {
-                                        padding: UiRect::axes(Val::Px(9.0), Val::Px(3.0)),
-                                        ..default()
-                                    },
-                                    BackgroundColor(AHTEN_CARD),
-                                    UiHoverMat {
-                                        base_fill: AHTEN_CARD,
-                                        hover_fill: ACCENT_CLUB,
-                                        base_border: AHTEN_BORDER,
-                                        hover_border: PAPER_BG,
-                                    },
-                                    RlCycleDraftStrikerBtn {
-                                        slot: role,
-                                        delta: -1,
-                                    },
-                                ))
-                                .with_child((
-                                    Text::new("<"),
-                                    txt(&fonts.display, 14.0),
-                                    TextColor(AHTEN_INK),
-                                ));
-
-                                cyc.spawn((
-                                    Text::new(sname),
-                                    txt(&fonts.display, 21.0),
-                                    TextColor(AHTEN_INK),
-                                ));
-
-                                cyc.spawn((
-                                    Button,
-                                    Node {
-                                        padding: UiRect::axes(Val::Px(9.0), Val::Px(3.0)),
-                                        ..default()
-                                    },
-                                    BackgroundColor(AHTEN_CARD),
-                                    UiHoverMat {
-                                        base_fill: AHTEN_CARD,
-                                        hover_fill: ACCENT_CLUB,
-                                        base_border: AHTEN_BORDER,
-                                        hover_border: PAPER_BG,
-                                    },
-                                    RlCycleDraftStrikerBtn {
-                                        slot: role,
-                                        delta: 1,
-                                    },
-                                ))
-                                .with_child((
-                                    Text::new(">"),
-                                    txt(&fonts.display, 14.0),
-                                    TextColor(AHTEN_INK),
-                                ));
-                            });
-                        });
-
-                        // B. 6-Striker Direct Roster Strip (click any Striker to assign or swap roles)
-                        pod.spawn(Node {
-                            width: Val::Percent(100.0),
-                            height: Val::Px(56.0),
-                            flex_shrink: 0.0,
-                            flex_direction: FlexDirection::Row,
-                            column_gap: Val::Px(6.0),
-                            ..default()
-                        })
-                        .with_children(|strip| {
-                            for cand_id in os_core::all_strikers() {
-                                let is_cur = cand_id == ps.id;
-                                let other_slot = RoleSlot::ALL
-                                    .into_iter()
-                                    .find(|&r| r != role && club.strikers[r.index()].id == cand_id);
-                                let tile_bg = if is_cur {
-                                    s_accent.with_alpha(0.28)
-                                } else {
-                                    AHTEN_SURFACE
-                                };
-                                let tile_border = if is_cur { PAPER_BG } else { AHTEN_BORDER };
-
-                                strip
-                                    .spawn((
-                                        Button,
-                                        Node {
-                                            flex_grow: 1.0,
-                                            flex_basis: Val::Px(0.0),
-                                            height: Val::Px(54.0),
-                                            border: UiRect::all(Val::Px(if is_cur { 2.0 } else { 1.0 })),
-                                            justify_content: JustifyContent::Center,
-                                            align_items: AlignItems::Center,
-                                            overflow: Overflow::clip(),
-                                            ..default()
-                                        },
-                                        BackgroundColor(tile_bg),
-                                        BorderColor(tile_border),
-                                        RlSelectDraftStrikerBtn {
-                                            slot: role,
-                                            striker: cand_id,
-                                        },
-                                    ))
-                                    .with_children(|tile| {
-                                        let mut portrait =
-                                            ImageNode::new(pixel_assets.striker_bust_hd(cand_id));
-                                        if !is_cur && other_slot.is_none() {
-                                            portrait.color = Color::srgba(0.85, 0.88, 0.96, 0.72);
-                                        }
-                                        tile.spawn((
-                                            portrait,
-                                            Node {
-                                                width: Val::Px(46.0),
-                                                height: Val::Px(46.0),
-                                                ..default()
-                                            },
-                                        ));
-
-                                        if let Some(oslot) = other_slot {
-                                            let badge = match oslot {
-                                                RoleSlot::Goalie => "G",
-                                                RoleSlot::Midfield => "M",
-                                                RoleSlot::Striker => "F",
-                                            };
-                                            tile.spawn((
-                                                Node {
-                                                    position_type: PositionType::Absolute,
-                                                    right: Val::Px(2.0),
-                                                    bottom: Val::Px(2.0),
-                                                    padding: UiRect::axes(Val::Px(4.0), Val::Px(1.0)),
-                                                    ..default()
-                                                },
-                                                BackgroundColor(Color::srgba(0.03, 0.04, 0.09, 0.92)),
-                                            ))
-                                            .with_child((
-                                                Text::new(badge),
-                                                txt(&fonts.display, 9.5),
-                                                TextColor(ACCENT_GOLD),
-                                            ));
-                                        }
-                                    });
-                            }
-                        });
-
-                        // C. Hero 162x162 Bust + 5 Segmented Stat Gauges
-                        pod.spawn((
-                            Node {
-                                width: Val::Percent(100.0),
-                                height: Val::Px(176.0),
-                                flex_shrink: 0.0,
-                                padding: UiRect::all(Val::Px(8.0)),
-                                border: UiRect::left(Val::Px(3.0)),
-                                flex_direction: FlexDirection::Row,
-                                align_items: AlignItems::Center,
-                                column_gap: Val::Px(12.0),
-                                overflow: Overflow::clip(),
-                                ..default()
-                            },
-                            BackgroundColor(Color::srgba(0.04, 0.065, 0.125, 0.85)),
-                            BorderColor(s_accent),
-                        ))
-                        .with_children(|hero| {
-                            hero.spawn((
-                                ImageNode::new(pixel_assets.striker_bust_hd(ps.id)),
-                                Node {
-                                    width: Val::Px(162.0),
-                                    height: Val::Px(162.0),
-                                    flex_shrink: 0.0,
-                                    ..default()
-                                },
-                            ));
-
-                            let stat_rows = [
-                                ("PWR", ps.stats.power, COL_PWR, pixel_assets.stat_pwr_icon.clone()),
-                                ("SPD", ps.stats.speed, COL_SPD, pixel_assets.stat_spd_icon.clone()),
-                                (
-                                    "RES",
-                                    ps.stats.resilience,
-                                    COL_RES,
-                                    pixel_assets.stat_res_icon.clone(),
-                                ),
-                                (
-                                    "END",
-                                    ps.stats.endurance,
-                                    COL_END,
-                                    pixel_assets.stat_end_icon.clone(),
-                                ),
-                                ("WIT", ps.stats.wit, COL_WIT, pixel_assets.stat_wit_icon.clone()),
-                            ];
-                            hero.spawn(Node {
-                                flex_grow: 1.0,
-                                flex_basis: Val::Px(0.0),
-                                flex_direction: FlexDirection::Column,
-                                row_gap: Val::Px(7.0),
-                                ..default()
-                            })
-                            .with_children(|bars| {
-                                for (lbl, val, col_bar, icon) in stat_rows {
-                                    let gr = stat_grade(val);
-                                    let ratio = (val / 110.0).clamp(0.08, 1.0);
-                                    bars.spawn(Node {
-                                        width: Val::Percent(100.0),
-                                        flex_direction: FlexDirection::Column,
-                                        row_gap: Val::Px(2.0),
-                                        ..default()
-                                    })
-                                    .with_children(|row| {
-                                        row.spawn(Node {
-                                            width: Val::Percent(100.0),
-                                            flex_direction: FlexDirection::Row,
-                                            justify_content: JustifyContent::SpaceBetween,
-                                            align_items: AlignItems::Center,
-                                            ..default()
-                                        })
-                                        .with_children(|top_row| {
-                                            top_row
-                                                .spawn(Node {
-                                                    flex_direction: FlexDirection::Row,
-                                                    align_items: AlignItems::Center,
-                                                    column_gap: Val::Px(5.0),
-                                                    ..default()
-                                                })
-                                                .with_children(|l| {
-                                                    l.spawn((
-                                                        ImageNode::new(icon),
-                                                        Node {
-                                                            width: Val::Px(13.0),
-                                                            height: Val::Px(13.0),
-                                                            ..default()
-                                                        },
-                                                    ));
-                                                    l.spawn((
-                                                        Text::new(lbl),
-                                                        txt(&fonts.bold, 11.0),
-                                                        TextColor(AHTEN_INK),
-                                                    ));
-                                                });
-
-                                            top_row
-                                                .spawn(Node {
-                                                    flex_direction: FlexDirection::Row,
-                                                    align_items: AlignItems::Center,
-                                                    column_gap: Val::Px(4.0),
-                                                    ..default()
-                                                })
-                                                .with_children(|r| {
-                                                    r.spawn((
-                                                        Text::new(format!("{:.0}", val)),
-                                                        txt(&fonts.bold, 11.0),
-                                                        TextColor(AHTEN_INK),
-                                                    ));
-                                                    r.spawn((
-                                                        Text::new(gr),
-                                                        txt(&fonts.display, 11.5),
-                                                        TextColor(grade_color(gr)),
-                                                    ));
-                                                });
-                                        });
-
-                                        row.spawn((
-                                            MaterialNode(
-                                                ui_mats.add(stat_gauge_material(col_bar, 1.0, ratio)),
-                                            ),
-                                            Node {
-                                                width: Val::Percent(100.0),
-                                                height: Val::Px(6.0),
-                                                ..default()
-                                            },
-                                        ));
-                                    });
-                                }
-                            });
-                        });
-
-                        // D. All 3 Tier-1 Starter Signatures Shown Directly for 1-Click Selection
-                        pod.spawn(Node {
-                            width: Val::Percent(100.0),
-                            flex_grow: 1.0,
-                            flex_basis: Val::Px(0.0),
-                            min_height: Val::Px(0.0),
-                            flex_direction: FlexDirection::Column,
-                            row_gap: Val::Px(7.0),
-                            overflow: Overflow::clip(),
-                            ..default()
-                        })
-                        .with_children(|sig| {
-                            sig.spawn(Node {
-                                width: Val::Percent(100.0),
-                                height: Val::Px(20.0),
-                                flex_shrink: 0.0,
-                                flex_direction: FlexDirection::Row,
-                                justify_content: JustifyContent::SpaceBetween,
-                                align_items: AlignItems::Center,
-                                ..default()
-                            })
-                            .with_children(|shdr| {
-                                shdr.spawn((
-                                    Text::new("STARTER SIGNATURE"),
-                                    txt(&fonts.display, 11.5),
-                                    TextColor(ACCENT_GOLD),
-                                ));
-                                shdr.spawn((
-                                    Text::new("x2 COPIES IN DECK"),
-                                    txt(&fonts.bold, 10.5),
-                                    TextColor(AHTEN_INK_SOFT),
-                                ));
-                            });
-
-                            for (c_idx, &cid) in starter_choices.iter().enumerate() {
-                                let is_selected = cid == starter_cid;
-                                let def = card_def(cid, CardOwner::Striker(role));
-                                let cat_acc = category_accent(def.category);
-                                let card_bg = if is_selected {
-                                    Color::srgb(0.11, 0.165, 0.285)
-                                } else {
-                                    AHTEN_CARD
-                                };
-                                let card_border = if is_selected { s_accent } else { AHTEN_BORDER };
-                                let summary = crate::hud::clean_card_summary(&def, Some(arena_st));
-                                let tags_txt = if def.tags.is_empty() {
-                                    def.category.label().to_uppercase()
-                                } else {
-                                    def.tags
-                                        .iter()
-                                        .take(2)
-                                        .map(|t| t.label().to_uppercase())
-                                        .collect::<Vec<_>>()
-                                        .join(" · ")
-                                };
-
-                                sig.spawn((
-                                    Button,
-                                    Node {
-                                        width: Val::Percent(100.0),
-                                        flex_grow: 1.0,
-                                        flex_basis: Val::Px(0.0),
-                                        min_height: Val::Px(0.0),
-                                        padding: UiRect::axes(Val::Px(11.0), Val::Px(8.0)),
-                                        border: UiRect::all(Val::Px(if is_selected { 2.0 } else { 1.0 })),
-                                        flex_direction: FlexDirection::Row,
-                                        align_items: AlignItems::Center,
-                                        column_gap: Val::Px(10.0),
-                                        overflow: Overflow::clip(),
-                                        ..default()
-                                    },
-                                    BackgroundColor(card_bg),
-                                    BorderColor(card_border),
-                                    RlSelectStarterCardBtn {
-                                        slot: role,
-                                        choice_idx: c_idx,
-                                    },
-                                ))
-                                .with_children(|mv| {
-                                    // Left Icon + Cost
-                                    mv.spawn(Node {
-                                        width: Val::Px(48.0),
-                                        flex_shrink: 0.0,
-                                        flex_direction: FlexDirection::Column,
-                                        align_items: AlignItems::Center,
-                                        justify_content: JustifyContent::Center,
-                                        row_gap: Val::Px(4.0),
-                                        ..default()
-                                    })
-                                    .with_children(|ic| {
-                                        let mut icon_node = ImageNode::new(
-                                            pixel_assets.card_category_icon(def.category, false),
-                                        );
-                                        icon_node.color = cat_acc;
-                                        ic.spawn((
-                                            icon_node,
-                                            Node {
-                                                width: Val::Px(34.0),
-                                                height: Val::Px(34.0),
-                                                ..default()
-                                            },
-                                        ));
-                                        ic.spawn((
-                                            Text::new(format!("{:.0} ST", def.stamina_cost)),
-                                            txt(&fonts.display, 10.5),
-                                            TextColor(ACCENT_EMERALD),
-                                        ));
-                                    });
-
-                                    // Center Title + Tag + Summary
-                                    mv.spawn(Node {
-                                        flex_grow: 1.0,
-                                        flex_basis: Val::Px(0.0),
-                                        flex_direction: FlexDirection::Column,
-                                        justify_content: JustifyContent::Center,
-                                        row_gap: Val::Px(3.0),
-                                        ..default()
-                                    })
-                                    .with_children(|tx| {
-                                        tx.spawn(Node {
-                                            flex_direction: FlexDirection::Row,
-                                            align_items: AlignItems::Center,
-                                            column_gap: Val::Px(6.0),
-                                            ..default()
-                                        })
-                                        .with_children(|head| {
-                                            head.spawn((
-                                                Text::new(def.name.to_uppercase()),
-                                                txt(&fonts.display, 14.0),
-                                                TextColor(if is_selected {
-                                                    PAPER_BG
-                                                } else {
-                                                    AHTEN_INK
-                                                }),
-                                            ));
-                                            head.spawn((
-                                                Node {
-                                                    padding: UiRect::axes(Val::Px(5.0), Val::Px(1.5)),
-                                                    ..default()
-                                                },
-                                                BackgroundColor(AHTEN_SURFACE),
-                                            ))
-                                            .with_child((
-                                                Text::new(tags_txt),
-                                                txt(&fonts.bold, 9.5),
-                                                TextColor(cat_acc),
-                                            ));
-                                        });
-
-                                        tx.spawn((
-                                            Text::new(summary),
-                                            txt(&fonts.regular, 11.0),
-                                            TextLayout::new_with_linebreak(LineBreak::WordBoundary),
-                                            TextColor(AHTEN_INK_SOFT),
-                                        ));
-                                    });
-
-                                    // Right Status Pill
-                                    mv.spawn((
-                                        Node {
-                                            flex_shrink: 0.0,
-                                            padding: UiRect::axes(Val::Px(9.0), Val::Px(4.0)),
-                                            ..default()
-                                        },
-                                        BackgroundColor(if is_selected {
-                                            s_accent
-                                        } else {
-                                            AHTEN_SURFACE
-                                        }),
-                                    ))
-                                    .with_child((
-                                        Text::new(if is_selected { "ACTIVE" } else { "PICK" }),
-                                        txt(&fonts.display, 10.0),
-                                        TextColor(if is_selected {
-                                            DARK_TEXT
-                                        } else {
-                                            AHTEN_INK_SOFT
-                                        }),
-                                    ));
-                                });
-                            }
-                        });
-                    });
+    #[test]
+    fn every_starter_and_its_selection_tab_fit_on_the_stage() {
+        for striker in os_core::all_strikers() {
+            let ids = crate::state::week1_starter_choices(striker);
+            for i in 0..ids.len() {
+                let (x, y, w, h) = signature_cell(i);
+                assert!(x >= 950. && x+w <= 1542. && y > 190. && y+h+34. < 900.,
+                        "{striker:?} signature {i}");
+                for j in 0..i {
+                    let (x0, y0, _, _) = signature_cell(j);
+                    assert!((x0-x).abs() >= w+6. || (y0-y).abs() >= h+37.);
                 }
-            });
-        });
+            }
+        }
+    }
+
+    #[test]
+    fn draft_buttons_clear_the_heading_hint_and_other_portraits() {
+        for count in [15, os_core::all_strikers().len(), 22] {
+            let mut cells: Vec<(f32, f32)> = Vec::new();
+            for i in 0..count {
+                let (x, y, size) = portrait_cell(i, count);
+                assert!(x >= 418. && x + size <= 906.);
+                assert!(y >= 640. && y + size <= 853.);
+                assert!(size * 0.8 >= 44., "small touch target at 720p");
+                for &(left, top) in &cells {
+                    assert!((x - left).abs() > size || (y - top).abs() > size);
+                }
+                cells.push((x, y));
+            }
+        }
+    }
 }

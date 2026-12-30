@@ -1,0 +1,49 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "figure_quill",
+  "sha256": "9014ffe013cf8e956e25569f2e61b8dac3cc81faab781a39bab1448cdb6e2f97",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The anatomical left elbow loses its overlap at the sleeve opening. Restore the near forearm turning across the upper arm around x570–625, y465–590 with a distinct change of plane that survives reduction.",
+    "The two folded digits flatten into parallel strips across the palm. At x805–850, y420–495, separate the bends where each turns back, then show the stagger of the two pads toward the wrist."
+  ],
+  "uncertainties": [
+    "I can place the casting elbow from the construction, but cannot reliably locate the fold in the painted arm alone at card scale.",
+    "The shared outer contour below the middle finger makes the little finger's path from its knuckle into its return ambiguous even at full size."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "In construction.png both heels and forefeet touch the grid. The nearer anatomical left foot sits lower and to screen right. The standing reach photograph and NFAA alignment drill show the head balanced over a planted base.",
+      "observed": "The wide pelvis lies between the feet, closer to the near ankle. The head sits just left of that pelvis and the reaching arm carries mass back toward screen right. The study keeps this relationship through both thigh exits at 224 and 88 px. Foot contacts are visible only in the wide construction."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept and ensemble carry the rib cage over a narrow waist with an offset near hip. The running profile shows the neck continuing beneath the jaw. In window.png the sternum is left of the neck and pelvis centers.",
+      "observed": "The chin above the collar, chest diamond left of the waist center and fuller screen-right flank give a continuous shallow turn. The shoulder moves forward without crowding the ear. At matched face scale the eyes aim right over the raised arm. The waist and near hip still separate at both reductions."
+    },
+    "arms": {
+      "score": 7,
+      "reference": "Window and model show the forward forearm overlapping the short projected upper arm in a clear arc just beyond the sleeve trim. The goal painting uses a change of contour and plane to carry the elbow into the forearm.",
+      "observed": "Her right arm descends behind the bust, bends outward near (130,825) and exits along the forearm. On her left the sleeve trim survives, but the arm from that trim to the wrist reads as one swelling taper. The faint dark turn beside the trim runs into the sleeve shadow. At 224 and 88 px the glove appears to project directly from the rose opening. The needed low elbow between the shoulder and rising wrist is difficult to find."
+    },
+    "hands": {
+      "score": 7,
+      "reference": "Clunie slide 29 places the thumb on the left of an upright left palm. Rotated with the release, it falls above and left of the pair. The model distinguishes the two flexed digits at the ulnar edge and along each return. The goal glove gives separate bends to the tucked fingers.",
+      "observed": "The left thumb has the correct side, broad root and separate tip. The wrist leads up-right into offset index and middle fingers that remain distinct at 224 and 88 px. At matched glove scale the two lower bright pads run almost parallel across the palm. A continuous rounded outer edge joins them and the little finger loses its separate knuckle turn. Five ends are countable but their attachments are less clear. In the wide drawing the free right wrist runs into an open palm with thumb outward and four relaxed fingers beyond the crop."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The concept has long tapering thighs. The wide stance places the near left knee lower and to the right of the far knee, with the far foot turned farther out. Window.png cuts the thighs above the kneecaps.",
+      "observed": "The near thigh overlaps the far one at the pelvis and descends more steeply. The far thigh angles outward to screen left. The inner edges split near (305,1380) and remain separate at both reduced sizes. Extending these axes into the wide drawing leads to the shallow knee bends, the near shin angling back toward its heel and the far shin nearly upright."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Window.png and model.png preserve the three-quarter view from the casting side. The projected upper arm and forearm each span roughly half a head or less. The goal uses a more lateral reach and a different hand view.",
+      "observed": "The eye line near y260, forward shoulder beneath the larger rose, wrist near (740,465) and tips near (870,325) and (893,365) retain the intended projection. The exits of the right forearm and both thighs match the window. At both reductions the hand clears the head and has open space ahead. The shortened reach is geometrically credible given the forward view. The lost elbow overlap is local to the paint."
+    }
+  }
+}

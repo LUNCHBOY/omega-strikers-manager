@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "warp_paint_lark",
+  "sha256": "c5790314a60374d3f10d9932a22bd24fed5f7d92489b1da100b0ed10bb648be2",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Both shoulder roses read as glossy circular badges. Break up the white spirals, especially the screen-right white hook and concentric lower crescent. Carry broad irregular petal planes out into the cape fold, lose alternate edges in the pale ground and lighten the outer line where the cloth catches light.",
+    "Across the crown and the long sweep to screen left, replace the parallel shine strips and blurred dark troughs with interlocking planes of neighboring blues. Let a few cyan accents cross the direction of the locks where the mass turns. Lose the internal hair outlines between those turns.",
+    "At the face, tighten the soft white glow into the goal's small cut plane on the nose, reduce the shaded brown angle alongside it and the diffuse shadow under the near eye. Keep the lash weight, pearl, mole and collar separation.",
+    "On the casting glove, the thumb has its own halo and white streak, while the two long fingertips end in even cyan fill. Carry the blue of the wrist through the knuckles in broken, directional planes. Lose the bright thumb rim and vary the blue-to-cyan boundary with each joint. Use the same treatment on the lowered glove.",
+    "From the hip trim through both shins, break up the centered gradient on each limb. Paint the short cast shadows under the hip and knee fittings, then carry selective reflected color down the turning planes of the suit. Soften the repeated bright wedges on the knee frames and let the upper-arm and waist trim recede where it turns into shadow."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "The goal groups the dark arm and bodice into one sweep against broad blue hair and a pale folded cape. The face and charged fingers carry the sharpest small changes. Even the tiny ensemble figure keeps the face clear against a continuous dark torso.",
+      "observed": "The color blocks and horizontal release read immediately. The finish looks like a different illustrator's work. Both shoulders catch the eye as separate polished discs, the hair is striped with soft shine and the lower suit breaks into very clean geometric panels. At 136 by 204 and 88 by 132 the two pale discs and thigh panels hold more attention than the face. The hand still reads at the end of the arm."
+    },
+    "edges": {
+      "score": 7,
+      "reference": "At roughly 101 pixels between iris centers the goal has heavy upper lashes, a fine jaw, a distinct pearl and mole, and a crisp small nose light. In the running image the lash stays decisive against a simply painted cheek. The goal's rose loses edges into the cape and the sleeve lattice fades into shadow.",
+      "observed": "At matched eyes the lash hierarchy and cheek details survive. A blurred nose light, angular brown nose edge and soft dark stripe under the near eye add emphasis to secondary features. At equal shoulder widths a continuous contour bounds the pale fabric and almost every bar of the sleeve lattice stays outlined and legible."
+    },
+    "values": {
+      "score": 6,
+      "reference": "The goal's rose sits in a narrow pale range with a few angular white folds. The concept subordinates the white thighs to the upper light through shadows immediately below the suit. Short highlights under the knees turn into long dim reflections along the shins.",
+      "observed": "Deep lavender centers against nested white arcs give both roses strong local contrast. Two large, nearly uniform bright thigh centers sit directly under the dark hip panels. Below them the alternating black and silver knee wedges stand out against shins with nearly identical vertical light strips. The dark sleeve still directs the eye to the cyan hand."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal uses warm peach against periwinkle and saturated blue-violet hair, cool white cloth, a deep magenta lining and cyan fingers. Small violet and warm red reflected accents enter the dark sleeves, hip and thigh seams. The ensemble keeps bright icy blues in the hair at reduced scale.",
+      "observed": "The main hues are close, especially the skin against the forelock, violet to cyan eyes and blue glove tips. The long rear hair loses the brighter cyan turns. Over much of the waist, hip and legs the same cool navy and gray-purple repeat with little of the warm reflected color in the goal. The cape lining is muted plum over most of its length."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At equal widths the goal uses broad overlapping angular strokes through the rose, short broken blue planes across the finger bases and thin interrupted highlights on metal. Hair changes from wide blocky reflections to fine tapered turns. The concept shows small directional strokes at the top of the thighs and beside the knees.",
+      "observed": "The rose has a smooth circular blur under a white drawn coil. At matched hand width the thumb and fingers carry fine curved glints over smooth gradients, with an abrupt flat cyan end. Long airbrushed valleys and narrow parallel highlights recur in the crown, trailing hair, forearms and calves. The metal changes to sharply cut polygons with little variation inside them. This misses the range of marks within each material."
+    }
+  }
+}

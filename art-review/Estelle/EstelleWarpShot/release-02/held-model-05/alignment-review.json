@@ -1,0 +1,54 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "release_anatomy",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "8d4a32d6c1067ae80fcfd8892406191bb3a5df10f8f4fcd9c7e712411034b43a",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Rebuild the face on the approved head axis. The nose has moved about 47 pixels right and the chin 33 pixels right relative to the same neck. Restore the approved turn and give both pupils room to track the shot.",
+    "Restore the screen-right rib and waist volume beneath the fitted suit. Follow the approved flank through x545 at y700 and x529 at y830 before returning to the near hip. Keep the trailing fabric behind the body."
+  ],
+  "uncertainties": [],
+  "scope": "Dressed portrait anatomical fit against window.png and the wider construction.png. Measurements use the 1024 by 1536 portrait coordinates.",
+  "sources": {
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA sheets 9 and 12, standing reach and the complete floor contacts in construction.png.",
+      "observed": "The pelvis stays between the two planted feet, slightly toward the near left leg. The portrait keeps the same hip division and thigh directions. The wide drawing shows both heel and forefoot contacts outside this crop."
+    },
+    "torso": {
+      "score": 7,
+      "reference": "TACO I pp. 63 and 74 and the projected near flank in window.png.",
+      "observed": "The shoulder advance and hip turn read clearly. The fitted right edge of the image-side waist is around x481 at y830 versus x529 in the bare figure. Even the trailing outside contour ends near x516. The resulting pinch removes substantial volume from the near side before the hip realigns."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Standing reach, TACO I p. 131 and both bare arm paths.",
+      "observed": "The near sleeve turns into the foreshortened forearm at x567 versus x570 around y530. The elbow drops below the wrist and shoulder. The opposite relaxed elbow bends away from the flank and its forearm exits between joints."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184, projected digit chains in window.png and the far hand beside the right hip in construction.png.",
+      "observed": "Oblique open palm, broad radial thumb root, two staggered extended fingers and two separately folded returns. The wrist continues the forearm. The free hand stays outside the frame with the arm on the approved path."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "TACO II pp. 166 and 170, full shallow knee flexion and the cropped thighs.",
+      "observed": "Hip division near (336,1182) matches (338,1184). At y1530 both thigh contours match the four approved intersections within two pixels. They continue into the wider drawing's softer near knee and outward turned rear foot."
+    },
+    "camera": {
+      "score": 8,
+      "reference": "TACO II pp. 82 and 216, approved head axis and shot lane in window.png.",
+      "observed": "The framing, cast and lower body hold. The nose tip is near (416,309) versus (369,299), chin near (395,382) versus (362,385), and screen-left pupil near (358,269) versus (314,258). The face turns farther toward the casting shoulder while the neck stays in place. Both eyes track the departing crystal and the smile is restrained, but the far iris crowds the outer lid."
+    }
+  }
+}

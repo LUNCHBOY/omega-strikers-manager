@@ -1070,19 +1070,7 @@ fn every_striker_has_three_archetypes_of_authentic_moves_and_core_resets_on_goal
         let mut expected_total = 0usize;
         let mut seen = HashSet::new();
         for path in 0..3 {
-            let expected_per_path = if matches!(
-                id,
-                StrikerId::Juliette
-                    | StrikerId::Kai
-                    | StrikerId::Estelle
-                    | StrikerId::Dubu
-                    | StrikerId::Era
-                    | StrikerId::X
-            ) {
-                4
-            } else {
-                5
-            };
+            let expected_per_path = 4;
             expected_total += expected_per_path;
             let path_cards = archetype_cards_for_path(id, path);
             assert_eq!(path_cards.len(), expected_per_path);

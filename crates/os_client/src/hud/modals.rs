@@ -1,5 +1,10 @@
 #[allow(unused_imports)]
 use super::*;
+use crate::roguelite_ui::ccg_card::{coach_card_ccg_spec, spawn_ccg_card, striker_move_ccg_spec};
+
+// Three cards and two 16px gaps fit the modal's 838px inner row.
+const DRAFT_WIDTH: f32 = 266.;
+const DRAFT_HEIGHT: f32 = 414.;
 
 pub fn sync_draft_modal(
     mut commands: Commands,
@@ -235,92 +240,24 @@ pub fn sync_draft_modal(
                     }
                     DraftPrompt::CoachCard => {
                         for (idx, &cid) in match_res.coach_card_choices.iter().enumerate() {
-                            let def = card_def(cid, CardOwner::Manager);
-                            row.spawn((
-                                Button,
-                                ImageNode::new(pixel_assets.card_violet_plate.clone()),
-                                Node {
-                                    width: Val::Px(242.0),
-                                    height: Val::Px(326.0),
-                                    padding: UiRect::new(
-                                        Val::Px(22.0),
-                                        Val::Px(22.0),
-                                        Val::Px(6.0),
-                                        Val::Px(16.0),
-                                    ),
-                                    flex_direction: FlexDirection::Column,
-                                    justify_content: JustifyContent::SpaceBetween,
-                                    ..default()
-                                },
-                                UiHoverTint {
-                                    base: Color::WHITE,
-                                    hover: Color::srgb(1.12, 1.10, 1.04),
-                                },
+                            let spec = coach_card_ccg_spec(
+                                &pixel_assets,
+                                cid,
+                                DRAFT_WIDTH,
+                                DRAFT_HEIGHT,
+                                true,
+                                1,
+                                Some(("ADD TO PLAYBOOK".to_string(), ACCENT_GOLD)),
+                                false,
+                            );
+                            spawn_ccg_card(
+                                row,
+                                &fonts,
+                                &pixel_assets,
+                                &mut ui_mats,
+                                spec,
                                 DraftChoiceBtn(idx),
-                            ))
-                            .with_children(|c| {
-                                c.spawn(Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(22.0),
-                                    align_items: AlignItems::Center,
-                                    ..default()
-                                })
-                                .with_child((
-                                    Text::new("COACH TACTIC"),
-                                    txt(&fonts.display, 10.0),
-                                    TextColor(PAPER_BG),
-                                ));
-
-                                c.spawn(Node {
-                                    width: Val::Percent(100.0),
-                                    flex_grow: 1.0,
-                                    padding: UiRect::vertical(Val::Px(14.0)),
-                                    flex_direction: FlexDirection::Column,
-                                    align_items: AlignItems::Center,
-                                    justify_content: JustifyContent::SpaceEvenly,
-                                    ..default()
-                                })
-                                .with_children(|body| {
-                                    body.spawn((
-                                        ImageNode::new(pixel_assets.cat_coach_icon.clone()),
-                                        Node {
-                                            width: Val::Px(56.0),
-                                            height: Val::Px(56.0),
-                                            ..default()
-                                        },
-                                    ));
-                                    body.spawn(Node {
-                                        width: Val::Percent(100.0),
-                                        flex_direction: FlexDirection::Column,
-                                        row_gap: Val::Px(6.0),
-                                        ..default()
-                                    })
-                                    .with_children(|mid| {
-                                        mid.spawn((
-                                            Text::new(def.name.to_uppercase()),
-                                            txt(&fonts.display, 18.5),
-                                            TextColor(AHTEN_INK),
-                                        ));
-                                        mid.spawn((
-                                            Text::new(clean_card_summary(&def, None)),
-                                            txt(&fonts.regular, 11.5),
-                                            TextColor(AHTEN_INK_SOFT),
-                                        ));
-                                    });
-                                });
-
-                                c.spawn(Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(28.0),
-                                    align_items: AlignItems::Center,
-                                    ..default()
-                                })
-                                .with_child((
-                                    Text::new("PLAYBOOK"),
-                                    txt(&fonts.display, 10.5),
-                                    TextColor(ACCENT_GOLD),
-                                ));
-                            });
+                            );
                         }
                     }
                     DraftPrompt::Card { slot } => {
@@ -347,149 +284,34 @@ pub fn sync_draft_modal(
                                 .unwrap_or(1);
                             let has_synergy = match_res.season_run.is_some()
                                 && def.tags.iter().any(|t| deck_tags.contains(t));
-                            let tags: Vec<&str> = def.tags.iter().take(2).map(|t| t.label()).collect();
-
-                            row.spawn((
-                                Button,
-                                ImageNode::new(pixel_assets.card_cyan_plate.clone()),
-                                Node {
-                                    width: Val::Px(242.0),
-                                    height: Val::Px(326.0),
-                                    padding: UiRect::new(
-                                        Val::Px(22.0),
-                                        Val::Px(22.0),
-                                        Val::Px(6.0),
-                                        Val::Px(16.0),
-                                    ),
-                                    flex_direction: FlexDirection::Column,
-                                    justify_content: JustifyContent::SpaceBetween,
-                                    ..default()
-                                },
-                                UiHoverTint {
-                                    base: Color::WHITE,
-                                    hover: Color::srgb(1.12, 1.10, 1.04),
-                                },
+                            let footer = if def.draw_on_play > 0 {
+                                (format!("TIER {tier}  /  +{} DRAW", def.draw_on_play), ACCENT_CLUB)
+                            } else if has_synergy {
+                                (format!("TIER {tier}  /  HYBRID SYNERGY"), ACCENT_GOLD)
+                            } else {
+                                (format!("TIER {tier}"), ACCENT_GOLD)
+                            };
+                            let spec = striker_move_ccg_spec(
+                                &pixel_assets,
+                                cid,
+                                CardOwner::Striker(slot),
+                                Some(arena_st),
+                                DRAFT_WIDTH,
+                                DRAFT_HEIGHT,
+                                true,
+                                false,
+                                1,
+                                Some(footer),
+                                false,
+                            );
+                            spawn_ccg_card(
+                                row,
+                                &fonts,
+                                &pixel_assets,
+                                &mut ui_mats,
+                                spec,
                                 DraftChoiceBtn(idx),
-                            ))
-                            .with_children(|c| {
-                                c.spawn(Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(22.0),
-                                    flex_direction: FlexDirection::Row,
-                                    align_items: AlignItems::Center,
-                                    justify_content: JustifyContent::SpaceBetween,
-                                    ..default()
-                                })
-                                .with_children(|hdr| {
-                                    hdr.spawn((
-                                        Text::new(tags.join(" · ").to_uppercase()),
-                                        txt(&fonts.display, 9.5),
-                                        TextColor(DARK_TEXT),
-                                    ));
-                                    hdr.spawn(Node {
-                                        flex_direction: FlexDirection::Row,
-                                        column_gap: Val::Px(3.0),
-                                        ..default()
-                                    })
-                                    .with_children(|stars| {
-                                        for _ in 0..tier.min(3) {
-                                            stars.spawn((
-                                                Node {
-                                                    width: Val::Px(7.0),
-                                                    height: Val::Px(7.0),
-                                                    ..default()
-                                                },
-                                                BackgroundColor(ACCENT_GOLD),
-                                            ));
-                                        }
-                                    });
-                                });
-
-                                c.spawn(Node {
-                                    width: Val::Percent(100.0),
-                                    flex_grow: 1.0,
-                                    padding: UiRect::vertical(Val::Px(14.0)),
-                                    flex_direction: FlexDirection::Column,
-                                    align_items: AlignItems::Center,
-                                    justify_content: JustifyContent::SpaceEvenly,
-                                    ..default()
-                                })
-                                .with_children(|body| {
-                                    body.spawn((
-                                        ImageNode::new(
-                                            pixel_assets.card_category_icon(def.category, false),
-                                        ),
-                                        Node {
-                                            width: Val::Px(56.0),
-                                            height: Val::Px(56.0),
-                                            ..default()
-                                        },
-                                    ));
-                                    body.spawn(Node {
-                                        width: Val::Percent(100.0),
-                                        flex_direction: FlexDirection::Column,
-                                        row_gap: Val::Px(6.0),
-                                        ..default()
-                                    })
-                                    .with_children(|mid| {
-                                        mid.spawn((
-                                            Text::new(def.name.to_uppercase()),
-                                            txt(&fonts.display, 18.5),
-                                            TextColor(AHTEN_INK),
-                                        ));
-                                        mid.spawn((
-                                            Text::new(clean_card_summary(&def, Some(arena_st))),
-                                            txt(&fonts.regular, 11.5),
-                                            TextColor(AHTEN_INK_SOFT),
-                                        ));
-                                    });
-                                });
-
-                                c.spawn(Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(28.0),
-                                    flex_direction: FlexDirection::Row,
-                                    align_items: AlignItems::Center,
-                                    justify_content: JustifyContent::SpaceBetween,
-                                    ..default()
-                                })
-                                .with_children(|bot| {
-                                    bot.spawn(Node {
-                                        flex_direction: FlexDirection::Row,
-                                        align_items: AlignItems::Center,
-                                        column_gap: Val::Px(4.0),
-                                        ..default()
-                                    })
-                                    .with_children(|cost| {
-                                        cost.spawn((
-                                            ImageNode::new(pixel_assets.stamina_bolt_icon.clone()),
-                                            Node {
-                                                width: Val::Px(14.0),
-                                                height: Val::Px(14.0),
-                                                ..default()
-                                            },
-                                        ));
-                                        cost.spawn((
-                                            Text::new(format!("{:.0}", def.stamina_cost)),
-                                            txt(&fonts.display, 12.0),
-                                            TextColor(ACCENT_EMERALD),
-                                        ));
-                                    });
-                                    if def.draw_on_play > 0 {
-                                        bot.spawn((
-                                            Text::new(format!("+{} DRAW", def.draw_on_play)),
-                                            txt(&fonts.display, 11.0),
-                                            TextColor(ACCENT_CLUB),
-                                        ));
-                                    } else if has_synergy {
-                                        bot.spawn((
-                                            Text::new("HYBRID SYNERGY"),
-                                            txt(&fonts.display, 10.5),
-                                            TextColor(ACCENT_GOLD),
-                                        ));
-                                    }
-                                });
-                            });
+                            );
                         }
                     }
                 });

@@ -313,6 +313,7 @@ pub fn setup_hud(
                     ))
                     .with_children(|club_btn| {
                         club_btn.spawn((
+                            crate::career::ClubCaption,
                             Text::new("CLUB"),
                             txt(&fonts.display, 10.5),
                             TextColor(DARK_TEXT),

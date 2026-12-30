@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "figure_dusk",
+  "sha256": "a69553eda557578f521e79a7379265425193fddcf345177818a9ee440061e667",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The standing concept sets a broad two-foot base. In construction.png the nearer left heel and ball contact the foreground grid, with the right pair farther back and turned out. The pose calls for the release after landing.",
+      "observed": "The pelvis sits between the planted feet, biased toward the near hip. The trunk settles slightly screen left of that hip while the casting arm reaches right. The opposite arm drops away to balance it. The study retains these offsets through the waist and upper legs. The wide drawing supplies both contacts outside the portrait."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept and ensemble show the neck rising between the shoulders and the rib cage tapering into a distinctly smaller waist. The running view shows the head turning clear of the collar. The window places the left shoulder nearer than the right.",
+      "observed": "The chin sits above the throat opening with room for the head turn. The clavicle line rises toward the projecting shoulder. The breastbone, lower chest diamond and two central waist points trace a small screen-right shift toward the pelvis. More of the near flank shows between the ribs and hip. The head remains upright and the eyes lead the cast."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The goal painting separates sleeve and forearm by overlap. Here window.png projects the left upper arm almost end-on with a shallow dip into the elbow, then a rising forearm. The free right arm bends outward below the ribs.",
+      "observed": "The near shoulder projects over the upper chest. A short dark sleeve runs from the rose opening to the inner elbow hollow. The rounded blue forearm overlaps it and turns over a lower violet edge before narrowing into the wrist. Both segments are compressed toward the viewer. At screen left the far upper arm emerges behind the chest, changes direction at the outside elbow and inner crease, then exits across the forearm above the wrist."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "The labeled left palm on Clunie slide 29 has the thumb on the viewer's left with fingers upright. The goal shows a paired release from a different side. The model separates the two flexed returns across the palm.",
+      "observed": "Rotating the left palm toward upper right places the broad thumb root at upper left as drawn. The thumb folds over its own pad clear of the two returns. The index ends above and short of the middle. The ring bends back from the outer knuckle across the palm, its tip farther left than the shorter little finger below it. Separate shadows preserve the stagger at matched glove size and 224 pixels. The two aiming tips and thumb remain distinct at 88. The wide drawing shows the free right wrist continuing down-left into a relaxed palm with a separate thumb and four descending fingers. This hand is wholly outside the study."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The concept gives the hip-to-knee taper. The wide drawing places the nearer knee lower, the near shin receding toward the screen-right ankle and the far shin almost vertical. The nested window cuts both thighs above the knee centers.",
+      "observed": "The near thigh rounds out from the screen-right hip and overlaps the far inner thigh below the suit point. The far thigh diverges down-left. Both taper through the frame edge along the window contours. In the wide view the nearer kneecap follows the forward toe line, with the calf curving back to the heel. The far knee faces the turned-out forefoot above a straighter shin. The painted bands follow the separate thigh volumes."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The pose and nested window put the camera on the casting side. Unlike the cross-body goal gesture, the hand advances into the right foreground. The model keeps the full release in view and clips the opposite forearm.",
+      "observed": "The larger near shoulder, exposed near flank and wider near thigh agree in depth. The casting elbow overlaps the short sleeve and the glove broadens beyond the tapered wrist. Face, elbow, wrist and both tips register with the window. The 224 and 88 pixel views retain a clear gap between the face and cast, open space beyond the fingers and the same three limb exits."
+    }
+  }
+}

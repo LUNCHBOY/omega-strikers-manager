@@ -23,6 +23,11 @@ pub struct PersistentStriker {
     pub awakenings: Vec<AwakeningId>,
     pub permanent_modifiers: Vec<StatModifier>,
     pub deck: Vec<CardId>,
+    /// Drafted copies outside the active deck, with their individual upgrade flag.
+    #[serde(default)]
+    pub reserve: Vec<(CardId, bool)>,
+    #[serde(default)]
+    pub path: usize,
     pub unlocked_cards: Vec<CardId>,
     #[serde(default)]
     pub upgraded_copies: Vec<(CardId, usize)>,
@@ -47,6 +52,8 @@ impl PersistentStriker {
             awakenings: Vec::new(),
             permanent_modifiers: Vec::new(),
             deck: default_pre_draft_deck(),
+            reserve: Vec::new(),
+            path: 0,
             unlocked_cards,
             upgraded_copies: Vec::new(),
         }
@@ -117,21 +124,25 @@ impl PersistentStriker {
             .collect()
     }
 
+    fn below_copy_limit(&self, id: CardId) -> bool {
+        self.deck.iter().filter(|&&card| card == id).count() < 4
+    }
+
+    /// Reserve copies can be swapped in later. Only active copies limit a new offer.
+    pub(crate) fn eligible_signature_picks(&self) -> Vec<CardId> {
+        self.draftable_archetype_cards()
+            .into_iter()
+            .filter(|&id| self.below_copy_limit(id))
+            .collect()
+    }
+
     /// Advances character to at least Level 3 so all archetype tiers are unlocked for testing.
     pub fn unlock_all_tiers(&mut self) {
         self.level = self.level.max(3);
         self.sync_level_unlocks();
     }
 
-    /// Drafts `picked` into this Striker's personal deck, gradually replacing pre-draft default cards.
-    /// Respects the 4-copy limit and returns whichever card was replaced (`None` if simply appended).
-    pub fn draft_card(&mut self, picked: CardId) -> Option<CardId> {
-        if !self.unlocked_cards.contains(&picked) {
-            self.unlocked_cards.push(picked);
-        }
-        if self.deck.iter().filter(|&&c| c == picked).count() >= 4 {
-            return None;
-        }
+    fn basic_to_replace(&self, picked: CardId) -> Option<usize> {
         let def = card_def(picked, CardOwner::Striker(self.role));
         let preferred_default = if matches!(def.category, CardCategory::DefensePlay)
             || def.tags.iter().any(|t| matches!(t, MoveTag::Defense | MoveTag::Support))
@@ -144,27 +155,113 @@ impl PersistentStriker {
         } else {
             CardId::BasicSmack
         };
-        let replace_idx = self
+        self
             .deck
             .iter()
             .position(|&c| c == preferred_default)
-            .or_else(|| self.deck.iter().position(|c| c.is_starter_default()));
+            .or_else(|| self.deck.iter().position(|c| c.is_starter_default()))
+    }
+
+    /// Predict the same destination as draft_card, including saved offers at the copy cap.
+    pub fn draft_destination(&self, picked: CardId) -> Result<Option<CardId>, &'static str> {
+        if !self.below_copy_limit(picked) {
+            return Err("FOUR COPIES");
+        }
+        if let Some(i) = self.basic_to_replace(picked) {
+            return Ok(Some(self.deck[i]));
+        }
+        if self.deck.len() >= 14 { return Err("DECK FULL"); }
+        Ok(None)
+    }
+
+    /// Drafts `picked` into this Striker's personal deck, gradually replacing pre-draft default cards.
+    /// Returns the replaced basic, or `None` when appending or storing a reserve copy.
+    pub fn draft_card(&mut self, picked: CardId) -> Option<CardId> {
+        if !self.unlocked_cards.contains(&picked) {
+            self.unlocked_cards.push(picked);
+        }
+        if !self.below_copy_limit(picked) {
+            // A saved pick may have been dealt before the fourth copy was fielded.
+            self.reserve.push((picked, false));
+            return None;
+        }
+        let replace_idx = self.basic_to_replace(picked);
         if let Some(idx) = replace_idx {
             let old = self.deck[idx];
             self.deck[idx] = picked;
             self.clamp_upgraded_copies();
             return Some(old);
         }
-        if self.deck.len() < 10 {
-            self.deck.push(picked);
-            None
-        } else {
-            let last_idx = self.deck.len() - 1;
-            let old = self.deck[last_idx];
-            self.deck[last_idx] = picked;
-            self.clamp_upgraded_copies();
-            Some(old)
+        self.receive_copy(picked, false);
+        None
+    }
+
+    pub fn receive_copy(&mut self, id: CardId, upgraded: bool) {
+        if !self.unlocked_cards.contains(&id) {
+            self.unlocked_cards.push(id);
         }
+        if self.deck.len() >= 14 || !self.below_copy_limit(id) {
+            self.reserve.push((id, upgraded));
+        } else {
+            self.deck.push(id);
+            if upgraded {
+                self.upgrade_card(id);
+            }
+        }
+    }
+
+    pub fn bench(&mut self, id: CardId, upgraded: bool) -> bool {
+        if self.deck.len() <= 5 || id.is_starter_default() {
+            return false;
+        }
+        // Upgrades are assigned to the first N occurrences, including when the
+        // copies are separated by other moves in the shuffled deck's source.
+        let count = self.upgraded_count(id);
+        let copy = if upgraded { 0 } else { count };
+        let Some((pos, _)) = self.deck.iter().enumerate().filter(|&(_, &c)| c == id).nth(copy)
+        else {
+            return false;
+        };
+        if upgraded {
+            let Some((_, n)) = self.upgraded_copies.iter_mut().find(|(cid, n)| *cid == id && *n > 0)
+            else {
+                return false;
+            };
+            *n -= 1;
+        }
+        self.deck.remove(pos);
+        self.clamp_upgraded_copies();
+        self.reserve.push((id, upgraded));
+        true
+    }
+
+    pub fn field_copy(&mut self, index: usize) -> bool {
+        let Some(&(id, upgraded)) = self.reserve.get(index) else {
+            return false;
+        };
+        if self.deck.len() >= 14 || !self.below_copy_limit(id) {
+            return false;
+        }
+        self.reserve.remove(index);
+        self.receive_copy(id, upgraded);
+        true
+    }
+
+    pub fn choose_starter_path(&mut self, card: CardId) {
+        self.path=(0..3).find(|&i|crate::archetype_cards_for_path(self.id,i).contains(&card)).unwrap_or(0);
+    }
+
+    /// Prefer the selected path in the first slot if it still has an eligible move.
+    pub fn guide_draft(&self, mut picks: [CardId; 3], salt: u64) -> [CardId; 3] {
+        let path = crate::archetype_cards_for_path(self.id, self.path);
+        let mut allowed = self.eligible_signature_picks();
+        allowed.retain(|id| path.contains(id));
+        if let Some(i) = picks.iter().position(|id| allowed.contains(id)) {
+            picks.swap(0, i);
+        } else if !allowed.is_empty() {
+            picks[0] = allowed[salt as usize % allowed.len()];
+        }
+        picks
     }
 
     /// Returns every unlocked move this Striker can include in their personal deck (archetype + defaults).
@@ -181,6 +278,50 @@ impl PersistentStriker {
             }
         }
         pool
+    }
+}
+
+#[cfg(test)]
+mod reserve_tests {
+    use super::*;
+
+    #[test]
+    fn mixed_copies_keep_their_upgrade_and_order_across_benching() {
+        use CardId::*;
+        let mut ps = PersistentStriker::from_starter(StrikerId::Juliette, RoleSlot::Striker);
+        ps.deck = vec![
+            JulietteFirePunch, BasicSmack, JulietteFirePunch, BasicDash, BasicDash, BasicBlock,
+        ];
+        assert!(ps.upgrade_card(JulietteFirePunch));
+        assert!(ps.bench(JulietteFirePunch, false));
+        assert_eq!(ps.deck[0], JulietteFirePunch);
+        assert_eq!(ps.upgraded_count(JulietteFirePunch), 1);
+        assert!(!ps.bench(JulietteFirePunch, true));
+        assert!(ps.field_copy(0));
+        assert!(ps.bench(JulietteFirePunch, true));
+        assert_eq!(ps.upgraded_count(JulietteFirePunch), 0);
+        assert_eq!(ps.reserve, vec![(JulietteFirePunch, true)]);
+        assert!(ps.field_copy(0));
+        assert_eq!(ps.upgraded_count(JulietteFirePunch), 1);
+        assert!(ps.reserve.is_empty());
+    }
+
+    #[test]
+    fn capped_reward_is_preserved_until_a_slot_opens() {
+        let mut ps = PersistentStriker::from_starter(StrikerId::Juliette, RoleSlot::Striker);
+        let id = CardId::JulietteFirePunch;
+        for _ in 0..4 {
+            assert!(ps.draft_card(id).is_some());
+        }
+        let original = ps.deck.clone();
+        assert_eq!(ps.draft_card(id), None);
+        assert!(!ps.field_copy(0));
+        assert_eq!(ps.deck, original);
+        assert_eq!(ps.reserve, vec![(id, false)]);
+        assert!(ps.bench(id, false));
+        assert!(ps.field_copy(0));
+        assert_eq!(ps.deck.iter().filter(|&&c| c == id).count(), 4);
+        assert_eq!(ps.reserve.len(), 1);
     }
 }
 

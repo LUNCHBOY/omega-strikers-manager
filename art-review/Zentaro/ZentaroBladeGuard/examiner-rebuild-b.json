@@ -1,0 +1,163 @@
+{
+  "reviewer": "independent_visual_examiner",
+  "subject": "ZentaroBladeGuard",
+  "artwork": "target/portrait-art/zentaro/guard-rebuild-b.png",
+  "sha256": "B9FCD0D646491004E9DAC0BA027533431237A4D9EDB14E8011C7CB8E9D20F3C3",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "frame": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "client_evidence_reviewed": true,
+  "scores": {
+    "anatomy": 9,
+    "movement": 9,
+    "perspective": 8,
+    "identity": 9,
+    "style": 8,
+    "acting": 9,
+    "readability": 9,
+    "execution": 8
+  },
+  "thresholds": {
+    "minimum_each": 9,
+    "final_tens": [
+      "anatomy",
+      "identity",
+      "style",
+      "execution"
+    ],
+    "averaging": false,
+    "anatomical_defect_or_material_anatomical_ambiguity_veto": true
+  },
+  "decision": "HOLD_FOR_REVISION",
+  "proceed": false,
+  "final_approved": false,
+  "anatomy_veto": false,
+  "blocking": [
+    "Perspective 8. The shaft below the fist lies along the projected wrapped forearm. Its pommel ends against the inner elbow pinch. The weapon is continuous but its clearance from the arm has insufficient depth cues.",
+    "Style 8. Broad dark garment facets, even line weight and repeated hair shading lose the blade, cloth, armor and light differences in the supplied paintings.",
+    "Execution 8. A conspicuous contour tangent at the pommel, limited reflected light at the guard and mask and the abrupt foot-shadow treatment keep the image below final illustrative finish."
+  ],
+  "first_read": "A compact young masked fighter has raised a red-edged sword while holding the open sheath back in his other hand. His stance and head turn communicate watchful defense. Thin light rays converge on the edge. Their direction of travel cannot be determined from the picture alone.",
+  "move_check": "The rule visible in all four client layouts is a held guard lasting 2.2 seconds. The low stance, upright weapon and bent elbow explain a maintained defense. Neither a struck enemy nor a violent recoil is essential to that action. The exact duration comes from the UI.",
+  "findings": {
+    "anatomy": "Two arm chains are coherent. The sword hand has four visibly differentiated curled fingers, a partial thumb, a wrapped base and wrist. The sheath hand shows the back, four gripping fingers and plausible hidden thumb. Both elbow turns can be located. The hips and knees allow two grounded feet. There is a credible three-dimensional pose in which the sword is in front of the bent forearm. The projected overlap weakens the presentation without making the anatomy itself indeterminate. No anatomical veto.",
+    "movement": "The lowered pelvis, outward thigh directions and planted wider-than-shoulder stance support the defended side. The front elbow flexes and the other elbow draws back. The mask leads the chest toward screen left. The right foot on screen reads as a brace and the slightly nearer left foot takes the lead. This is a held stance. Quiet tassels are compatible with it. The exact division of load is not recoverable from a still.",
+    "perspective": "The feet sit at staggered depths and the scabbard mouth and cap show a credible long cylinder. The upright sword is distinct against the sky. Below the fist, however, the diamonds nearly follow the wrapped forearm. The pommel overlaps it until the bottom corner meets the elbow crease. Only the hard border tells us which is nearer. A modest change of the hand and elbow relationship and an explicit underside to the pommel would give the grip convincing clearance.",
+    "identity": "The swept pale spikes, tied tuft, horn pair, eye slit, edged fangs, angular ear, red tassels, split silver breastplate, black-laced round fasteners, asymmetric sleeve crest, fingerless wrap and winged ankle cuffs are highly specific to the supplied design. Compact limbs and a relatively large head retain a youthful read. The pronounced exposed neck muscles and long lean shoe fronts make him slightly more mature and less compact than the concept. Preserve the mask. Age cannot be numerically assigned from this view.",
+    "style": "Sharp black and crimson silhouette breaks and the silver torso establish the correct graphic language. The goal portrait distinguishes blade emission, jagged torn cloth, rich reflected reds and broken cool planes on metal. In this picture the broad black sleeve, trousers and successive spikes share an even outlined finish, and hard fill shapes repeat across materials. The concept includes a matte sword state, so a full emissive blade is optional. A controlled change of reflected light near the existing star would help integrate it.",
+    "acting": "The mask points left past the upright blade, the neck projects out of the collar, and the rear elbow is held high with the scabbard drawn in. This gives a credible restrained and alert response. The white slit cannot disclose an exact gaze target. The star sits higher than the apparent eye line, so a specific parry is less evident than a maintained guard. I assessed the guard requested by the visible text.",
+    "readability": "All eight views retain the raised red edge, glint, horn silhouette, pale hair, clenched lead hand, drawn-back sleeve and open stance. The tip clears the cost marker most successfully in Reward and Deck. Forge and Starter overlap the point, but the contact and enough upright blade survive. The broad sky is quiet enough to separate blade and head. At small size the trailing end of the grip blends into the wrapped arm. The guard remains identifiable without the sentence underneath.",
+    "execution": "The alternating handle diamonds, open sheath collar, braided cord and four visible fingers on each grip show deliberate detailing. The pommel touches an unrelated fold precisely at the point one needs separation. The spark is a graphic white star with long, evenly thin rays and almost no response on adjacent metal. The boot shadows fan into broad angular masses with minimal local contact treatment. Clean edges alone do not establish the material or lighting hierarchy of the reference art."
+  },
+  "joint_audit": [
+    "Image left is his anatomical right. The jaw assembly sits over a visible angled neck entering the scarf. The shoulder strap crosses the rib cage and the paired fasteners turn toward the split waist. The head, torso and pelvic masses join credibly.",
+    "Right shoulder under short black cloth, red upper arm descending left, flexed elbow around (219,749), forearm rising toward wrist around (199,605). The outside elbow and turn of the wrap locate the hinge. The inside crease coincides with the silver pommel near (254,697). The arm outline is physically tenable. Depth between cloth and weapon is the problem.",
+    "Four finger ends curl across the grip. The small nail-bearing thumb appears behind the index edge below the guard. Its base is partly occluded by a tight fist, with red wrap carrying into the wrist on screen left. No clear additional digit. A slightly larger thumb pad crossing the index and a more oblique knuckle arc would reveal the grip pressure more naturally.",
+    "Left shoulder carries the crest. The upper sleeve runs outward into an elbow near (900,555). A long inner pinch and diagonal folds return the forearm toward the light cuff and hand by the sheath. The elbow is strongly flexed but the wrist and shoulder directions remain compatible. The back of the bare hand meets the cuff. Four fingers close around the sheath immediately below the braided lip. The thumb is plausibly concealed.",
+    "The two thigh masses fan out from separate hip openings. The nearer knee turns left under the trouser fold with a slightly inward lower leg. The other knee and shin lead toward the farther right shoe. Each shin enters a distinct cuff, heel and forefoot. Foot splay is consistent with the wide bent stance. No impossible joint turn is evident."
+  ],
+  "weapon_check": {
+    "continuity": "The cap, wrapped handle, fist, guard and red-black blade share one axis with a gentle upper curve. The opening, binding, separate scabbard grip, patterned tube and end cap describe an empty sheath. No false second blade, severed handle or extra hand is present.",
+    "scale": "Approximate visual picks on the 1024 by 1536 source. Guard (242,503) to tip (364,17) spans roughly 501 projected pixels. Guard to pommel center around (232,682) spans about 179. The grip is partly hidden under the guard so these endpoints are approximate. The sheath from about (655,645) to (980,1130) spans about 584 pixels. The source gives roughly 2.8 blade spans per handle length against about 2.3 in the concept's separate red blade study, estimated from y=158, 814 and 1101. A foreshortened handle or different perspective can affect those values. They are projected comparisons only.",
+    "assessment": "The blade and sheath can plausibly belong together. The handle appears compact for the model's long grip. Its available room beyond the fist and the apparent near-contact with the elbow deserve a single perspective check of the whole assembly. Blind lengthening would worsen the existing tangent."
+  },
+  "captures": [
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_deck_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "1174CE50DC1E6BC5AC6A79238F80CFCE1262C0FA022336217C410CEAE76BAFE1",
+      "layout": "deck",
+      "observation": "On the first active card both red horns clear the weapon and the upper tip passes just beside the cost tab. The star against blue, exposed fingertips and broad stance read clearly. The pommel visually joins the bent elbow and the lower scabbard runs close to the border. The name crosses the trouser legs, leaving the arms readable."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_deck_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "82CAD63E9FB3DA727567082F6969ECE6A0CC7AF7886CB5B6551AC00C214AD4D6",
+      "layout": "deck",
+      "observation": "The small interval of sky between the blade and horns remains. There is more detail at the scabbard hand and the lit edge. The dark sleeve bend separates clearly from the background. The narrow card places the bottom of the scabbard and far boot near the right border. The heading and text sit low enough to preserve the action."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_forge_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "A9629A30FF9D9201CCA5353425F70A137A893205E42678F00A4138144AB33E95",
+      "layout": "forge",
+      "observation": "The cost corner hides the blade point. Its red edge reappears immediately below and the little star is still visible above the grip. The cut from the sleeve to the bent elbow reads in silhouette, although the weapon grip and forearm merge into one narrow column. The caption runs over the waist and upper legs. The wide planted feet reach the upgrade row."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_forge_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "2F2544CE8A46F0FAA6626524850B6D50ACEBA9932EE512757413C206343B5814",
+      "layout": "forge",
+      "observation": "The top sword segment runs into the cost strip. The glint remains clear. The pale hair, mask and both hands are easier to distinguish than the fingers inside the grip. The stance continues behind the copy with visible boots on either side of the footer. It reads as a raised defense."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_reward_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "8988949688FBB3B423C9CB98903152A52E35FE9FF53DCC24E4BAA163F1A083E1",
+      "layout": "reward",
+      "observation": "The point clears the badge. Two streaks meet a bright spot on the exposed edge. The head is visibly turned toward that side, with a distinct opening between guard and mask. The title lies over the thighs. Both boots remain separated under the blue tint and the scabbard cap is visible to the right of the copy."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_reward_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "B248309ADCCF634CDC74160119321804BEA25515302BBA4C918B608C8ABA3311",
+      "layout": "reward",
+      "observation": "The large choice gives the clearest view of the thumb, guard, wrapped grip, sleeve emblem and open scabbard. The finger shapes and knee spacing survive. It also shows the alignment of pommel and inside elbow most clearly. The star reads more like a glint than a definite incoming object. The raised blade and brace are sufficient to signal guard."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_starter_ZentaroBladeGuard-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2F1B4662087AB87823907DEC0516E0F2C6BC7DAF9E725658589B54045287B463",
+      "layout": "starter",
+      "observation": "In the lower-left selected card, the cost graphic masks the tip. The white star and red upright line still stand clear of the horns. Against the neighboring slash and movement icons the wide held position reads distinctly. The lower legs remain visible under the text. The large roster portrait was not counted toward card recognition."
+    },
+    {
+      "path": "target/proofs/7092510F5353-1A64E580BBF2/proof_starter_ZentaroBladeGuard-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "29D692AD6CB7AFB27DEEAF3873B785CC3A56AAB00E7F433B1C088164A911E1B7",
+      "layout": "starter",
+      "observation": "The upper tip still touches or passes under the corner badge. The white eye aperture and hair, two hands, red wrap, shoulder crest and separate sheath are recognizable. The name crosses the waist and the description crosses the upper legs. Both feet remain separately grounded above the selected strip."
+    }
+  ],
+  "fixes": [
+    "Preserve the held guard, flexed arms and broad stance. Separate the grip end from the elbow turn by moving the elbow slightly inward toward the torso or by adjusting the angle of the sword hand. Check the whole weapon axis and the edge contact together. Do not bend the handle separately.",
+    "Give the pommel an explicit underside and a narrow shadow over the wrapped forearm if overlap is retained. Show the thumb pad bearing on the index and let the knuckles turn slightly around the grip.",
+    "Reduce the heavy neck definition if refining the young silhouette. Restore the broader angular outsole and harsher broken edges of the sleeve lining. Keep the shoulder crest and fingerless wrap.",
+    "Break up the cloth and metal values. Use limited cool light on the scarf and armor and a focused reflection adjacent to the existing bright contact. Ground the soles with a tighter dark edge before the larger cast shadow. No added graphic streaks are needed.",
+    "Retest the two small layouts to ensure the contact, guard and new pommel clearance survive. If the point is repositioned, make it clear the cost corner or pass deliberately behind it without disturbing the face."
+  ],
+  "references": [
+    {
+      "path": "assets/ui/plays/zentaro_concept.jpg",
+      "width": 1920,
+      "height": 1424,
+      "sha256": "CD55D542E4199E97CAFA3532E13F6B64E27D86F8B4E931F70949BDCC4150E9A2"
+    },
+    {
+      "path": "assets/ui/plays/zentaro_goal.jpg",
+      "width": 1920,
+      "height": 1920,
+      "sha256": "E15D49D9A551C4EF041736379649F9B6C77675BF42F1E39095A62428FF44540E"
+    }
+  ],
+  "limitations": [
+    "The candidate was judged from its own source, the supplied concept and goal originals and these eight exact captures. The frame is recorded as provided. The evidence for overlap comes from the actual client PNGs.",
+    "The reviewer knew the move name. The source gave the first visual reading and visible client rules established the intended sustained guard. No prior grades were input to this decision.",
+    "The measurements are approximate projected lengths, not physical specifications. Visible light paths do not establish the approach vector of a real projectile. This assessment makes no game or release approval."
+  ]
+}

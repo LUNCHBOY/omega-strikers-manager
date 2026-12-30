@@ -1,0 +1,36 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "estelle_design",
+  "sha256": "9184f5279048018357440d7de3bd6cedb545fdede11c4fd9fcfeafb557cbb912",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The bodice piping runs down both sides of the waist to the hips, crossing the lower chest trim and joining the two rows of fasteners. Remove the narrow vertical strips between y455 and y556 near x281 and x383. Keep the existing lower trim, diamond, short angled ends of each fastener row and hip edging separate.",
+    "Restore the model's chest panel layout. The two arcs end on the lower trim close to the diamond. The screen-left arc runs from beneath the hair through (268,404) to (290,446). The screen-right arc sweeps inward from (389,356) through (350,399) to (342,440). The study instead sends the latter outward to about (410,398) and down to (385,450). Recover the shallow central division from (332,357) to (319,422) between the two panels."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "At this height the concept's crown-to-chin measurement scales to about 183 pixels. The approved drawing locates the chin near y271, the crotch at y659 and the knee centers near y905. The goal shows a narrow adult jaw and asymmetric hooked forelock.",
+      "observed": "The study has a roughly 184-pixel head and matches the drawing's hip, knee and boot levels. The face retains the adult shape, hooked front lock and high crest with long hair trailing behind the free shoulder."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept, goal and model show two separate curved chest panels with narrow piping ending at the trim on either side of the diamond. The pointed chevrons with four round fasteners sit independently below. The high neck reaches the jaw. The mole sits under Estelle's anatomical left eye. Only her right thigh has a dark wedge and pale diagonal band.",
+      "observed": "The closed collar, pearl, single far-eye mole, studs, paired shoulder fabric with magenta lining and right thigh detail agree. The central chest division has disappeared. The two piping strips form a continuous frame down to the hip panels, changing the torso construction and connecting the waist fittings to this frame."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "The original design has two rose shoulders, angled sleeve details, luminous full gloves, separate joint caps and peaked knee frames, blue boot rails, instep tabs and inset toes.",
+      "observed": "Both roses retain the folded petals. The fitted gloves continue into the fingers, with the left index and middle fingers extended. Both knee caps are distinct from their surrounds and the turned knee shows the side joint. The two boot views preserve the rails, tabs and framed toe inserts."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and ACTING.md establish a composed champion who sees the opening early and permits herself a slight smile at release. The model directs her gaze past the extended left fingers.",
+      "observed": "The eyes look screen right toward the opening, the chin stays level and the free arm remains loose. The small smile fits the moment she releases the shot from her new position."
+    }
+  }
+}

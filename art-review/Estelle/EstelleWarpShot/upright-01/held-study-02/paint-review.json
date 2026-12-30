@@ -1,0 +1,37 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "estelle_paint",
+  "sha256": "0cf3938ca40e10c36bfafe078a3aa53e2fa94f501e8320e462991660eeac480d",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "On the casting hand, let the line separating the extended fingers taper into cobalt as it reaches the knuckles. Keep the dark contact below the thumb. Group the cyan on the lit side across the fingers and carry a few blue strokes back over the hand.",
+    "Reduce the bright continuous bevels on the sleeve chevron, underbust diamond, waist piping and both knee surrounds. Let the shadow-facing metal merge into navy, with a short glint at the change of plane.",
+    "Replace the paired round spots on the chest and the soft central shine down each calf with directional reflections. Give the rose a few distinct thin light edges that end in the cloth. Preserve the broad cool shoulder mass."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "edges": {
+      "score": 8,
+      "reference": "With about 50 pixels between the irises, estelle_goal.jpg gives the upper lashes the strongest weight. The outer hair contour is fine and most interior blue planes meet without ink. At roughly 125 pixels from wrist to fingertips, the goal's finger divisions change from fine cool lines into wider blue strokes and then disappear into the hand. estelle_concept.jpg also loses edges where light crosses the digits.",
+      "observed": "The study varies the weight well across the lashes, jaw, pearl and forelock. The thumb base fades into blue, but a dark groove runs between the extended fingers all the way back to their junction. The narrow dark divisions around the curled fingers and down the lowered glove remain equally distinct on the lit side. This isolates each digit even at small size."
+    },
+    "values": {
+      "score": 8,
+      "reference": "At about 155 pixels across, the goal shoulder is a single pale mass with a few high-value petal turns. The running profile in running.png also restricts the light to selected ridges. In the goal and concept, large sections of the metal trim fall into the dark suit. A sharp accent crosses one face of the knee plate.",
+      "observed": "The rose and cape hold together as a light group against the dark sleeve. The trim around the chest, waist and both knees stays bright across most changes of plane. In a 264-pixel-high proof the two silver knee diamonds and the repeated waist lines still draw the eye while the light accents on the nose and rose disappear."
+    },
+    "palette": {
+      "score": 9,
+      "reference": "The goal uses cool blue-gray shoulder shadows, indigo sleeves, cyan fingers and peach skin against deep plum lining. The concept and ensemble.png confirm the distinction between pale cyan hair lights and the dark navy suit. A sample from the goal shoulder at (1272,606) is #C1C6E4.",
+      "observed": "The shoulder at (466,345) is #B6BBE2, close in hue to the goal. Sleeve blue stays separate from the lining, the pale curls retain a blue underside and the warm face separates cleanly from both. The fingertips lean slightly more toward sky blue than the goal's turquoise."
+    },
+    "brushwork": {
+      "score": 7,
+      "reference": "In the goal, the rose has narrow broken white strokes that widen into angular folds. The gloved hand shows lengthwise strokes crossing the knuckles. Suit reflections have both a defined edge and a soft falloff. The concept shows the same variation down the lower leg.",
+      "observed": "The long hair strokes follow the curl and the shoulder spiral is legible. The petal edges are uniformly soft. Each finger has a rounded central light, both chest reflections are diffuse spots, and the calves repeat a long evenly blended highlight. This shared finish makes the glove, fitted suit and soft cloth look too similar. The difference is visible with the goal reduced to the study's scale as well as in the enlarged comparison."
+    }
+  }
+}

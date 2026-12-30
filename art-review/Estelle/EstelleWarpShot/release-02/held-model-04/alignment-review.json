@@ -1,0 +1,51 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "release_anatomy",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "607efa6f7968b55e716e2c8f99c7c07d3237fca379452f3f9dccc4041677de5a",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomical fit of model.png compared with window.png and construction.png. The portrait excludes the free hand, knee centers and shoes. Those parts are assessed from the full construction.",
+  "sources": {
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Full floor grid and pose. NFAA stance. Functional Reach starting photograph.",
+      "observed": "The full view places both heel and ball contacts on the floor and the low near hip over the flexed receiving leg. The portrait retains this load path. The suit point meets the thigh division near (338,1184), with the outline leading into the same stance."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74 and II p. 82. Estelle concept and approved window.",
+      "observed": "The collar brackets the neck beneath a turned jaw. The chest trim follows the rib turn, and the near rose leaves the jaw clear. At y=700 the chest edges match x=181 and 545. The waist spans x=279 to 528 at y=860 against 279 to 527 in the approved portrait. Both flank curves lead into the established hips."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Estelle goal and full projected chains.",
+      "observed": "A patterned section of upper arm links the raised shoulder cap to the elbow. The forward overlap is at x=571 on row 530 against x=570 in the bare drawing. The shallow low arc remains visible beside the hanging cape and joins the rising forearm. The far sleeve emerges beneath the opposite shoulder and bends beside the waist. Preserve the elbow overlap when coloring."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184. Estelle goal and both approved hand studies.",
+      "observed": "The thumb bends over its pad on the high radial side. The index and middle fingers separate at the tips. The ring finger returns over the palm, while the little finger returns beneath it and forms the low outside edge. The aiming pair at y=350 and folded digits at y=500 track the approved contours within two pixels. The far hand is visible in the full study only."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Full knee and foot directions, approved nested crop. TACO II pp. 170 and 216.",
+      "observed": "The upper leg panels turn around separate thigh masses and the near leg overlaps the far one. At y=1180 the outside contours on both images lie at x=139 and 621. At y=1530 the four dressed edges lie at 29, 189, 296 and 535, within one pixel of the approved exits toward the two knees."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved full view and 1024 by 1536 window.",
+      "observed": "The portrait keeps the head, near wrist and enlarged glove in the approved view. The free arm meets the edge on the forearm between its joints. The hair and trailing cape extend left and the release interval to the right of the fingertips remains clear."
+    }
+  }
+}

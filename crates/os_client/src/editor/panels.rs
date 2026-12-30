@@ -162,7 +162,9 @@ pub fn editor_ui_system(
                     &mut duplicate_move,
                 ),
                 EditorTab::Characters => {
-                    draw_characters_browser(ui, &mut editor, &mut match_res, &mut next_striker)
+                    egui::ScrollArea::vertical().id_salt("character_browser").show(ui, |ui| {
+                        draw_characters_browser(ui, &mut match_res, &mut next_striker)
+                    });
                 }
                 EditorTab::Physics => draw_physics_editor(ui, &mut editor, &mut want_save),
             }
@@ -310,7 +312,6 @@ fn draw_moves_browser(
 
 fn draw_characters_browser(
     ui: &mut egui::Ui,
-    editor: &mut EditorState,
     match_res: &mut MatchResource,
     next_striker: &mut StrikerId,
 ) {
@@ -327,6 +328,10 @@ fn draw_characters_browser(
     }
 
     ui.separator();
+    if match_res.is_season_mode() {
+        ui.label("The season lineup is locked. Switch to Exhibition to swap players.");
+        return;
+    }
     ui.strong("Live Pitch Lineup Swap");
     for team in [TeamSide::Player, TeamSide::Opponent] {
         let t_lbl = if team == TeamSide::Player {
@@ -405,7 +410,7 @@ fn draw_physics_editor(ui: &mut egui::Ui, editor: &mut EditorState, want_save: &
         ui.add(egui::DragValue::new(&mut phys.wildfire_splash_radius).prefix("Wildfire Radius: ").speed(2.0));
 
         ui.separator();
-        if ui.button("Run Quick 18-Match Balance Check").clicked() {
+        if ui.button("Run Roster Balance Check").clicked() {
             editor.balance_summary = run_quick_balance_check();
         }
         if !editor.balance_summary.is_empty() {
@@ -421,20 +426,23 @@ fn draw_physics_editor(ui: &mut egui::Ui, editor: &mut EditorState, want_save: &
 }
 
 fn run_quick_balance_check() -> String {
-    let mut wins = [0_usize; 6];
-    let mut games = [0_usize; 6];
+    let all = all_strikers();
+    let mut wins = all.map(|_| 0_usize);
+    let mut games = all.map(|_| 0_usize);
     let mut saves = 0_usize;
     let pairs = [
         ([StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette], [StrikerId::Era, StrikerId::Kai, StrikerId::X]),
         ([StrikerId::Era, StrikerId::Kai, StrikerId::X], [StrikerId::Dubu, StrikerId::Estelle, StrikerId::Juliette]),
-        ([StrikerId::Dubu, StrikerId::Kai, StrikerId::X], [StrikerId::Era, StrikerId::Estelle, StrikerId::Juliette]),
-        ([StrikerId::Era, StrikerId::Estelle, StrikerId::Juliette], [StrikerId::Dubu, StrikerId::Kai, StrikerId::X]),
-        ([StrikerId::Dubu, StrikerId::Kai, StrikerId::Juliette], [StrikerId::Era, StrikerId::Estelle, StrikerId::X]),
-        ([StrikerId::Era, StrikerId::Estelle, StrikerId::X], [StrikerId::Dubu, StrikerId::Kai, StrikerId::Juliette]),
+        ([StrikerId::Atlas, StrikerId::Juno, StrikerId::Zentaro], [StrikerId::Asher, StrikerId::Luna, StrikerId::Drekar]),
+        ([StrikerId::Asher, StrikerId::Luna, StrikerId::Drekar], [StrikerId::Atlas, StrikerId::Juno, StrikerId::Zentaro]),
+        ([StrikerId::Rune, StrikerId::AiMi, StrikerId::Rasmus], [StrikerId::Dubu, StrikerId::Kai, StrikerId::X]),
+        ([StrikerId::Dubu, StrikerId::Kai, StrikerId::X], [StrikerId::Rune, StrikerId::AiMi, StrikerId::Rasmus]),
+        ([StrikerId::Mako, StrikerId::Finii, StrikerId::Vyce], [StrikerId::Nao, StrikerId::Octavia, StrikerId::Kazan]),
+        ([StrikerId::Nao, StrikerId::Octavia, StrikerId::Kazan], [StrikerId::Mako, StrikerId::Finii, StrikerId::Vyce]),
     ];
-    let all = all_strikers();
+    const REPEATS: usize = 3;
     for (p_idx, &(p_ids, o_ids)) in pairs.iter().enumerate() {
-        for rep in 0..3 {
+        for rep in 0..REPEATS {
             let mut m = MatchState::new_seeded(p_ids, o_ids, 9000 + p_idx as u64 * 31 + rep as u64, MatchConfig::default());
             m.auto_player_coach = true;
             for _ in 0..12 {
@@ -471,7 +479,8 @@ fn run_quick_balance_check() -> String {
             }
         }
     }
-    let mut out = format!("18-Match Check (Saves/M: {:.1})\n", saves as f32 / 18.0);
+    let matches = pairs.len() * REPEATS;
+    let mut out = format!("{matches}-Match Check (Saves/M: {:.1})\n", saves as f32 / matches as f32);
     for (i, sid) in all.iter().enumerate() {
         let pct = (wins[i] as f32 / games[i].max(1) as f32) * 100.0;
         out.push_str(&format!("{:<9}: {:5.1}% ({}/{})\n", striker_label(*sid), pct, wins[i], games[i]));

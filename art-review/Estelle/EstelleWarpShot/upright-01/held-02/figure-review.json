@@ -1,0 +1,46 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "estelle_anatomy",
+  "sha256": "f31d642047320982d37770f4972e72ba6d81cc7cba50f05931c1b3f0d37e15a6",
+  "previous": "d55f4533e13cd4970d78a393839017ad10f979d2ad03b90bcae2f9b1f1a0c1b8",
+  "approved": false,
+  "veto": true,
+  "scope": "Hold at unrendered construction. No drawing or rendering authorized.",
+  "blocking": [
+    "The left middle finger is physically disconnected from the palm. Extend or round the distal palm across the central knuckles on both hands to incorporate the middle MCP centers, leaving the knuckle arc and digit lengths intact. A central extent of 87 to 88 instead of 84 would cover both roots."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA standing base, PDF p. 12 (https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf#page=12), upright start of the functional reach (https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf), EstelleWarpShot data.",
+      "observed": "Both polygonal soles contact the floor under the heel and forefoot, with a small arch between. The nearer left ankle is 116 units in front of the right. Integrating each loft separately with uniform density gives an approximate floor projection (20,19), about 51 units inside the support boundary, slightly toward the casting side. The volumes overlap, so this estimates the stance without claiming an exact load or velocity."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 1 pp. 63 and 74 and vol. 2 p. 210 (https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg), estelle_concept.jpg, estelle_goal.jpg, docs/references/running.png and docs/ACTING.md.",
+      "observed": "The pelvic and chest axes turn 12 and 25 degrees, with the sternum supported above the pelvis. The level head turns 60 degrees relative to the chest, and the eyes continue 26 degrees toward the lane. Horizontal head sections at their explicit centers place both eyes, ears, chin and nape on the outline. At the nose height the face reaches 93 units forward and the attached bridge reaches 108, matching the nose. Neck and lower skull overlap. The figure measures 7.01 crown-to-chin heights against about 6.93 in the concept."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 1 p. 131, https://www.proko.com/course-lesson/anatomy-of-the-shoulder-bones and https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/.",
+      "observed": "The shoulder girdles overlap the neck, trunk and deltoids. Both acromia are inside the shoulder caps. About 90 and 93 percent of the left and right proximal arm rims lie inside their respective caps. The 266-unit upper arms and 239-unit forearms bend 18.85 degrees on the casting side and 31.22 on the free side. The left fold is higher and nearer than its elbow tip, the right forearm descends forward, and the wrists turn about 2 and 10 degrees from their respective forearms."
+    },
+    "hands": {
+      "score": 8,
+      "reference": "Estelle goal paired release, TACO Lezhin vol. 1 p. 184, https://www.proko.com/course-lesson/how-to-draw-hand-bones-anatomy-for-artists/ and https://open.oregonstate.education/anatomy/chapter/1-4-anatomical-terminology/.",
+      "observed": "Palm normal crossed with the finger axis gives the left radial direction and the negative right radial direction. The paired cast, folded ring and little fingers, and free-hand cascade have correct bend order. Both thumbs measure 41, 31 and 22, and the four other chains match bilaterally. The knuckles stand 83, 85, 81 and 73 units along each hand, but both palms end at 84. The left middle finger base is entirely beyond the palm end plane. Its closest rim clears that plane by 0.161 units and the center by 1. The full left middle chain is separate from the body despite overlap in perspective. The right middle base overlaps by only 0.529 at its nearest edge. All other finger roots enter their respective palms."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, TACO Lezhin vol. 2 p. 170, TACO Japanese guide pp. 334–335 (https://pie.co.jp/wp/wp-content/uploads/2023/10/9784756256881.IN09-1-1000x666.jpg), Oregon State §9.6 knee and ankle.",
+      "observed": "Thighs measure 427 and shins 477. The knees flex about 17.93 degrees left and 17.14 right. Both knee fronts align with the corresponding foot within a quarter degree in plan, with the crease behind each joint. The lateral ankles are lower. I verified overlap from each hip through thigh, shin, ankle, boot and sole. The lower legs preserve the concept's length without crossing, and each pointed toe clears the floor."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 2 p. 216, approved pose, PlayArt::face_uv, 224 by 360 deck and 300 by 410 reward crops.",
+      "observed": "All 107 independently projected points agree within 0.001 source pixel. Crown to lowest sole runs from 6.17 to 87.85 percent of portrait height inside the reward cut at 91.11 percent. The hands span 13.45 to 86.45 percent of width inside the deck window of 3.33 to 96.67 percent. The crystal center falls at 90.7 percent across and 20.5 percent down. The eyes sit below the cost area. The right hand clears the thigh by about 14 source pixels. The active index and middle tips separate, with the thumb crossing the palm. A later visual inspection must check whether those overlaps remain clear at small size."
+    }
+  }
+}

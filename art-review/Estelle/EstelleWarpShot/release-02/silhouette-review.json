@@ -1,0 +1,30 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "release_palm",
+  "previous": "90534bd36153e155d786478dfcfa577bd27ddf4047a85e86e36985b1237f1a96",
+  "sha256": "5b29f48122f001f815c0399690ebdd4457d4ef44e3f5ebc2b79d40b867039b35",
+  "window_sha256": "aba418483137c6c87a16fcef4b922fe95f01209ca1b6ca0fd7e463b6bd9a3aa4",
+  "window": [480, 180, 1024, 1536],
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "hands": {
+      "score": 9,
+      "reference": "Clunie, SIIM 2017, page 29, NYU/Mayo Hands Palmar View, left and right ventral surfaces. https://www.dclunie.com/papers/SIIM2017_Clunie_DICOMMultipleClinicalSpecialties.pdf#page=29",
+      "observed": "The screen-right shoulder leads to her left palm. With the extended pair oriented upright the thumb mound sits on the viewer's left, matching the labeled left palm. Index borders the thumb, middle reaches farther, and the ring and little fingers return across the palm in separate rows. The little finger is close to the wrist outline but its tip separates clearly in both views. On the lowered right hand the thumb reverses sides when oriented upright and four loose fingers fan below the wrist."
+    },
+    "silhouette": {
+      "score": 9,
+      "reference": "Standing paired-finger release into the upper-right foreground, checked in the complete drawing and the 1024 by 1536 card window.",
+      "observed": "The leading shoulder overlaps the chest and the near forearm overlaps the shortened upper arm at the elbow, then narrows into the wrist. Both raised tips clear the face and frame against open space. The opposite arm follows a soft bend away from the waist. The window cuts that forearm between joints and the lower edge crosses the thighs close to the farther knee. The aiming arm and the gap between the fingers survive intact."
+    },
+    "balance": {
+      "score": 9,
+      "reference": "Both feet planted just after landing. Check the full floor contacts against the hip and shoulder positions retained in the crop.",
+      "observed": "The nearer left foot is forward with heel and forefoot down. Its shin rises back toward the bent knee and the thigh returns under the near hip. The farther right knee turns with its outward foot over a more vertical shin. Both soles have distinct heel and forefoot contacts. The pelvis sits between the supports, closer to the leading side, with the head slightly back toward center. The raised leading shoulder and lower near hip retain this opposition in the crop."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "estelle_design",
+  "sha256": "c2e33dae59b6846647b1b890ad86136a831c4d93db2802c079bb2e63eac4a400",
+  "previous": "cfb714190aba0808e1a853a8730b14f7bff2f0f4ebd0b2d701052b0583985220",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The mole at approximately (354, 221) is on Estelle's anatomical right cheek. Remove it there. The concept, goal and running references place it under the outer corner of her left eye. In this turn that is the far eye at screen right. Show it only if the far cheek surface is visible.",
+    "The collar stops beneath the jaw. Bring its curved side flange up the cheek in front of the ear, with distinct space for the pearl and forelock. Keep the existing head turn.",
+    "Restore the short tapered insert at the outer end of the diagonal seam on her right thigh, screen left. Leave the other thigh plain. Replace the parallel sleeve stripes with the interlocking angled seams below the rose caps. Carry the pointed ends of the four circular waist fittings into the two chevrons.",
+    "Construct the shoulder roses from overlapping folded petals around a tight center. Both currently read as concentric spirals. Give each knee a separate faceted central plate inside the upper arch and lower fork, including the recessed side joint. The present nested lozenges lose that separation.",
+    "Finish the turned right boot at screen left. Preserve the turn and contact while carrying the outer ankle rail into the separate instep tabs and angular toe rim around the inset. Its broad rounded sole currently omits the tab construction visible on the other foot."
+  ],
+  "uncertainties": [
+    "The lower cloth point between the legs cannot be traced with confidence to the narrow strip behind the extended arm. Clarify the visible folded return at the shoulder and the panel edge where it passes behind the hip. Keep both long tips."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The standing concept is about seven crown-to-chin lengths tall. The crotch lies just under halfway down from the crown, with a high waist, long lower legs and a compact adult face. The swept hair has a high asymmetric crest and a hooked lock over her right eye.",
+      "observed": "The study spans about 1258 pixels over a 184-pixel head, close to 6.8 heads. The crotch lies about 45 percent down and the knees about 65 percent down, close to the concept. The slim jaw, long legs, crown and right-side lock read as adult Estelle. The trailing hair has enough volume to clear the shoulder and break into several distinct tips."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept and goal separate the left cheek mole, cheek-high collar and pearl. The fitted suit has a double neckline, a diamond beneath the bust, linked waist fittings, angular upper-sleeve seams and a short wedge on the outer right thigh seam. Two cloth panels fall from the shoulders. The gloves continue smoothly from sleeves through fingertips.",
+      "observed": "The pearl, neckline, central diamond, four round fittings and two long cloth points are present. Both hands taper from the sleeves into full fingers with no added cuffs. The mole changes sides, the collar loses its cheek extension, the sleeve seams become stripes, the waist fittings lose their small points and the correctly sided thigh seam lacks its wedge. The far cloth panel is difficult to follow behind the hip."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The model has rounded rose shoulders, separate knee arches, inset joint plates and pointed lower frames. The goal shows the layered knee and folded petals in close view. Outer ankle rails, paired instep tabs and a pointed toe surround break up the boots. Estelle casts directly with her gloved fingers.",
+      "observed": "The two-finger release, relaxed free hand and absence of a held weapon fit. Shoulder positions and the peaks above the knees are close. Both roses read as coils and the knees read as continuous outlined diamonds. The front-facing left boot retains the toe chevron and tabs. The turned right boot loses the tabs and the angular outer rim."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The returning champion in https://omegastrikers.wiki.gg/wiki/Estelle keeps her composure as her competitive drive returns. ACTING.md calls for an early sight of the opening, relaxed shoulders, a level chin and a restrained smile. Warp Shot changes her firing angle and releases a Charged Shot on arrival.",
+      "observed": "The narrow eyes follow the opening at screen right past her extended left fingers. Her level chin, low free shoulder and slight smile suit the instant she has taken the shot. Her hair and cloth trail away from the shot. The gesture conveys a composed release. Distinguishing the warp itself from a standing cast remains a scene check outside this costume review."
+    }
+  }
+}

@@ -31,6 +31,9 @@ pub struct PersonaUiUniforms {
 pub struct PersonaUiMaterial {
     #[uniform(0)]
     pub uniforms: PersonaUiUniforms,
+    #[texture(1)]
+    #[sampler(2)]
+    pub artwork: Option<Handle<Image>>,
 }
 
 impl UiMaterial for PersonaUiMaterial {
@@ -51,6 +54,7 @@ pub fn card_material(
     halftone_alpha: f32,
 ) -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(fill),
             accent_color: col_vec4(accent),
@@ -63,6 +67,7 @@ pub fn card_material(
 
 pub fn roster_material(is_left: bool, team_accent: Color) -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(AHTEN_SURFACE),
             accent_color: col_vec4(team_accent),
@@ -84,6 +89,7 @@ pub fn roster_material(is_left: bool, team_accent: Color) -> PersonaUiMaterial {
 
 pub fn score_versus_material() -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(AHTEN_SHELL),
             accent_color: col_vec4(ACCENT_GOLD),
@@ -96,6 +102,7 @@ pub fn score_versus_material() -> PersonaUiMaterial {
 
 pub fn strike_btn_material(fill: Color, accent: Color, border: Color) -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(fill),
             accent_color: col_vec4(accent),
@@ -108,6 +115,7 @@ pub fn strike_btn_material(fill: Color, accent: Color, border: Color) -> Persona
 
 pub fn modal_shell_material(fill: Color, accent: Color, header_px: f32) -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(fill),
             accent_color: col_vec4(accent),
@@ -130,6 +138,7 @@ pub fn sub_panel_material(
     left_bar_px: f32,
 ) -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(fill),
             accent_color: col_vec4(accent),
@@ -142,6 +151,7 @@ pub fn sub_panel_material(
 
 pub fn stat_gauge_material(fill_col: Color, segments: f32, ratio: f32) -> PersonaUiMaterial {
     PersonaUiMaterial {
+        artwork: None,
         uniforms: PersonaUiUniforms {
             fill_color: col_vec4(fill_col),
             accent_color: col_vec4(AHTEN_SHELL),

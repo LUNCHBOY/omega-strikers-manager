@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "estelle_anatomy",
+  "sha256": "0cf3938ca40e10c36bfafe078a3aa53e2fa94f501e8320e462991660eeac480d",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Anatomy and contour alignment in this full-size 1024 by 1536 color study only. This decision excludes style, later effects, card crops and release.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The floor guides in construction.png and the turned and frontal soles in model.png.",
+      "observed": "The heel and forefoot on screen left remain distinct and the near shoe presents its front sole below the ankle. Their lowest edges are at about y=1347 and 1353, within two pixels of the respective model soles. The pelvis stays between the two planted feet under a nearly upright chest. The lateral reach does not pull the torso beyond the stance."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The chest and pelvic centerlines in construction.png, then the jaw, collar and bodice in model.png.",
+      "observed": "The face turns toward the hand and the high collar leaves the jaw distinct. The visible neck joins the shoulders without a break. The chest seam lies to the left of the pelvic center, and the two pairs of fasteners follow the narrowing waist. The lower bodice ends between the two thigh origins near (350,660), preserving the small torso twist."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "Construction elbow positions and the two sleeve silhouettes of the approved line model.",
+      "observed": "The free elbow is readable against the purple cape. At y=522 the sleeve spans about x=158 to 211. Its outside edge turns at the elbow before the lit forearm widens and tapers to the wrist. On the casting side the lifted shoulder flows into an arm with a shallow dip. At x=633 the sleeve occupies y=322 to 376 in both study and line model. The wrist narrows and rises slightly from the elbow toward the casting fingers."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "The near thumb and paired release in construction.png and the two hand outlines in model.png.",
+      "observed": "I can trace five digits on each hand. The left index lies above the longer middle finger. The near thumb crosses the palm with a darker return separating it from the folded pair. The ring and little fingers have individual cyan tips, one in front of the other. The free thumb stops above four staggered fingertips. At y=766 the free hand ends at x=183 and the thigh starts at x=207. Its longest finger reaches y=794, three pixels lower than in the model. Both wrist directions and the digit order hold."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "The knee fronts, calf taper and ankle directions in construction.png and the knee plate placement in model.png.",
+      "observed": "The screen-left knee face remains on the outside of the joint toward the turned toe. The other face sits centrally above the frontal boot. At y=912 the study outlines span x=184 to 265 and 404 to 480, close to the model's 185 to 265 and 406 to 476. The highlights broaden on the upper calves and taper into narrow ankles. The armor preserves the direction of each leg."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "Full portrait boundaries, relative boot views and hand projection in the approved construction and model.",
+      "observed": "The head, both hands, hanging hair and both soles remain within the same portrait. The casting hand reaches x=888, one pixel beyond the line model, and its top and bottom stay within one pixel of the model. The near shoulder remains clear of the jaw. The two boots retain the different apparent lengths expected from the stance. The study preserves the camera and depth order."
+    }
+  }
+}

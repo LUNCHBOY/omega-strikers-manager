@@ -1,0 +1,37 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "estelle_paint",
+  "sha256": "795f8ed6d016854d7e8f2647ee8741054c101f1ce46a61f742df65a0e8f8c5ea",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Taper the violet separations inside the casting glove into local blue at the knuckles. Keep the deepest line at the occlusion under the thumb and let the finger planes merge into the hand.",
+    "Regroup both shoulder roses into a single cool light mass per shoulder. Remove the continuous violet trough under each petal and pick out a few turning edges with narrow, broken near-white strokes.",
+    "Cool the purple cast in the sleeves, shoulder shadows and suit reflections. Carry cyan farther through the extended fingers into the hand with directional strokes and soften the repeated angular highlights on the suit."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "edges": {
+      "score": 8,
+      "reference": "At about 52 pixels between the irises, estelle_goal.jpg gives the upper lashes much greater weight than the jaw, pearl or outer hair. On the near glove, fine indigo separations fade into blue before the knuckles. The concept painting also loses internal finger edges in the light.",
+      "observed": "The study gives the lashes priority and drops interior outlines through the forehead curl. The pearl and collar remain distinct. At about 125 pixels from wrist to fingertip, the dark line between the two extended fingers continues into the hand. The curled fingers and thumb carry similarly strong borders even across the lit side. The lower glove repeats this treatment."
+    },
+    "values": {
+      "score": 7,
+      "reference": "At approximately 155 pixels across the shoulder, the goal groups the rose as a pale blue-gray dome. Thin light strokes describe the spiral and trail off into the cloth. The concept and running.png preserve this relationship even under different lighting.",
+      "observed": "The study keeps a clear dark suit against pale shoulders. Both roses have a dark trough below almost every bright petal, giving the spiral more contrast than the broad turn of the shoulder. The concentric bands remain conspicuous at compact size. The finger light shrinks to two small tips at that size."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal pairs peach skin and cyan-blue hair with blue-black sleeves and cool blue-gray cloth. A shoulder midtone at (1272,606) is #C1C6E4. The concept and ensemble.png also separate blue costume reflections from the warmer cape lining.",
+      "observed": "The warm skin, pale nose accent, violet eyes and cyan forelocks are close. The shoulder midtone at (466,345) is #C9C1E6, with a more violet shadow at (477,359) of #ACA5DA. The same redward shift occurs across the outstretched sleeve and chest reflections. It reduces the separation of navy fabric from the purple cape."
+    },
+    "brushwork": {
+      "score": 7,
+      "reference": "In the goal, overlapping strokes bend along the locks, skim the rose ridges and follow the fingers back through the hand. Reflections on the dark suit have a soft, broad falloff. The sharpest small facets occur on hardware.",
+      "observed": "The large hair sweeps follow the flow of the locks. The study repeats tapered, angular light patches across the chest, upper arm, thighs and knees. These give cloth and hardware a similar surface. On the hand the blue stops in distinct wedges at the thumb and wrist, losing the long strokes that connect the goal's fingertips to the forearm."
+    }
+  }
+}

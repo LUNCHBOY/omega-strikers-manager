@@ -1,10 +1,62 @@
+pub(crate) mod illustrations;
 use bevy::image::{ImageLoaderSettings, ImageSampler};
 use bevy::prelude::*;
 use os_core::{CardCategory, CoachGender, StrikerId, TeamSide};
 
+#[derive(Clone)]
+struct StrikerArt {
+    use_portrait: bool,
+    sheet: Handle<Image>,
+    portrait: Handle<Image>,
+    bust: Handle<Image>,
+}
+
+fn load_additional_strikers(
+    portraits: &illustrations::Portraits,
+    server: &AssetServer,
+    data_dir: &std::path::Path,
+) -> std::collections::HashMap<StrikerId, StrikerArt> {
+    os_core::all_strikers()
+        .into_iter()
+        .filter_map(|id| {
+            // The original roster keeps its named handles and dedicated pixel portraits.
+            if matches!(
+                id,
+                StrikerId::Juliette
+                    | StrikerId::Dubu
+                    | StrikerId::Kai
+                    | StrikerId::Estelle
+                    | StrikerId::Era
+                    | StrikerId::X
+            ) {
+                return None;
+            }
+            let slug = os_core::strikers::striker_slug(id);
+            let path = format!("sprites/{slug}_sheet.png");
+            let use_portrait = !data_dir.parent().is_some_and(|root| root.join(&path).is_file());
+            let portrait = portraits.get(slug).map(|art| art.0.clone()).unwrap_or_default();
+            let art = StrikerArt {
+                use_portrait,
+                sheet: if use_portrait {
+                    portrait.clone()
+                } else { server.load(path) },
+                portrait: portrait.clone(),
+                bust: portrait.clone(),
+            };
+            Some((id, art))
+        })
+        .collect()
+}
+
 #[derive(Resource, Clone)]
 #[allow(dead_code)]
 pub struct PixelArtAssets {
+    additional_strikers: std::collections::HashMap<StrikerId, StrikerArt>,
+    pub skylines: [Handle<Image>;3],
+    pub perks: std::collections::HashMap<os_core::AwakeningId,Handle<Image>>,
+    pub cards: std::collections::HashMap<os_core::CardId,Handle<Image>>,
+    pub plays: std::collections::HashMap<os_core::CardId, crate::roguelite_ui::plays::PlayArt>,
+    pub relics: std::collections::HashMap<os_core::CoachRelicId,Handle<Image>>,
     pub ahten_pitch: Handle<Image>,
     pub ahten_outer_deck: Handle<Image>,
     pub arena_markers_sheet: Handle<Image>,
@@ -61,6 +113,8 @@ pub struct PixelArtAssets {
     pub coach_male_bust_hd: Handle<Image>,
     pub coach_female_bust_hd: Handle<Image>,
     pub coach_enemy_bust_hd: Handle<Image>,
+    pub bg_ensemble: Handle<Image>,
+    pub season_logo: Handle<Image>,
     pub bg_title_stadium: Handle<Image>,
     pub bg_clubhouse_lounge: Handle<Image>,
     pub bg_pro_shop: Handle<Image>,
@@ -110,6 +164,10 @@ impl PixelArtAssets {
         self.prop_sprites.get(slug).cloned()
     }
 
+    pub fn uses_portrait_marker(&self, id: StrikerId) -> bool {
+        self.additional_strikers.get(&id).is_some_and(|a| a.use_portrait)
+    }
+
     pub fn striker_sheet(&self, id: StrikerId) -> Handle<Image> {
         match id {
             StrikerId::Juliette => self.juliette_sheet.clone(),
@@ -118,6 +176,7 @@ impl PixelArtAssets {
             StrikerId::Estelle => self.estelle_sheet.clone(),
             StrikerId::Era => self.era_sheet.clone(),
             StrikerId::X => self.x_sheet.clone(),
+            id => self.additional_strikers[&id].sheet.clone(),
         }
     }
 
@@ -129,6 +188,7 @@ impl PixelArtAssets {
             StrikerId::Estelle => self.estelle_portrait.clone(),
             StrikerId::Era => self.era_portrait.clone(),
             StrikerId::X => self.x_portrait.clone(),
+            id => self.additional_strikers[&id].portrait.clone(),
         }
     }
 
@@ -140,6 +200,7 @@ impl PixelArtAssets {
             StrikerId::Estelle => self.estelle_portrait_hd.clone(),
             StrikerId::Era => self.era_portrait_hd.clone(),
             StrikerId::X => self.x_portrait_hd.clone(),
+            id => self.additional_strikers[&id].portrait.clone(),
         }
     }
 
@@ -151,6 +212,7 @@ impl PixelArtAssets {
             StrikerId::Estelle => self.estelle_bust_hd.clone(),
             StrikerId::Era => self.era_bust_hd.clone(),
             StrikerId::X => self.x_bust_hd.clone(),
+            id => self.additional_strikers[&id].bust.clone(),
         }
     }
 
@@ -208,6 +270,7 @@ fn load_linear(asset_server: &AssetServer, path: &str) -> Handle<Image> {
 }
 
 pub fn load_pixel_art_assets(
+    mut images: ResMut<Assets<Image>>,
     mut commands: Commands,
     asset_server: Res<AssetServer>,
     mut layouts: ResMut<Assets<TextureAtlasLayout>>,
@@ -291,7 +354,21 @@ pub fn load_pixel_art_assets(
         None,
     ));
 
+    let context = crate::roguelite_ui::art::ArtCtx::new(&asset_server, &data_dir.0);
+    let portraits = illustrations::portraits(&context.assets_root, &mut images);
+    let portrait = |slug: &str| portraits.get(slug).map(|art| art.0.clone()).unwrap_or_default();
     let assets = PixelArtAssets {
+        additional_strikers: load_additional_strikers(&portraits, &asset_server, &data_dir.0),
+        plays: context.plays(&mut images),
+        skylines: ["lagoon","alpine","midnight"].map(|name|asset_server.load(format!("arena/{name}.png"))),
+        perks: os_core::all_strikers().into_iter().flat_map(os_core::awakening_pool_for_striker).copied().map(|id|{
+            let slug=crate::roguelite_ui::art::snake_case(&format!("{id:?}"));
+            (id,asset_server.load(format!("ui/art/awakenings/{slug}.png")))
+        }).collect(),
+        cards: os_core::CardId::ALL_BUILTINS.iter().filter_map(|&id|
+            crate::roguelite_ui::art::ArtCtx::new(&asset_server,&data_dir.0).card(id).map(|img|(id,img))).collect(),
+        relics: os_core::CoachRelicId::ALL.into_iter().filter_map(|id|
+            crate::roguelite_ui::art::ArtCtx::new(&asset_server,&data_dir.0).relic(id).map(|img|(id,img))).collect(),
         ahten_pitch: asset_server.load("arena/ahten_pitch.png"),
         ahten_outer_deck: asset_server.load("arena/ahten_outer_deck.png"),
         arena_markers_sheet: asset_server.load("sprites/arena_markers_sheet.png"),
@@ -333,25 +410,27 @@ pub fn load_pixel_art_assets(
         estelle_portrait: asset_server.load("portraits/estelle.png"),
         era_portrait: asset_server.load("portraits/era.png"),
         x_portrait: asset_server.load("portraits/x.png"),
-        juliette_portrait_hd: load_linear(&asset_server, "ui/portraits_hd/juliette.png"),
-        dubu_portrait_hd: load_linear(&asset_server, "ui/portraits_hd/dubu.png"),
-        kai_portrait_hd: load_linear(&asset_server, "ui/portraits_hd/kai.png"),
-        estelle_portrait_hd: load_linear(&asset_server, "ui/portraits_hd/estelle.png"),
-        era_portrait_hd: load_linear(&asset_server, "ui/portraits_hd/era.png"),
-        x_portrait_hd: load_linear(&asset_server, "ui/portraits_hd/x.png"),
-        juliette_bust_hd: load_linear(&asset_server, "ui/busts_hd/juliette.png"),
-        dubu_bust_hd: load_linear(&asset_server, "ui/busts_hd/dubu.png"),
-        kai_bust_hd: load_linear(&asset_server, "ui/busts_hd/kai.png"),
-        estelle_bust_hd: load_linear(&asset_server, "ui/busts_hd/estelle.png"),
-        era_bust_hd: load_linear(&asset_server, "ui/busts_hd/era.png"),
-        x_bust_hd: load_linear(&asset_server, "ui/busts_hd/x.png"),
+        juliette_portrait_hd: portrait("juliette"),
+        dubu_portrait_hd: portrait("dubu"),
+        kai_portrait_hd: portrait("kai"),
+        estelle_portrait_hd: portrait("estelle"),
+        era_portrait_hd: portrait("era"),
+        x_portrait_hd: portrait("x"),
+        juliette_bust_hd: portrait("juliette"),
+        dubu_bust_hd: portrait("dubu"),
+        kai_bust_hd: portrait("kai"),
+        estelle_bust_hd: portrait("estelle"),
+        era_bust_hd: portrait("era"),
+        x_bust_hd: portrait("x"),
         coach_male_bust_hd: load_linear(&asset_server, "ui/busts_hd/coach_male.png"),
         coach_female_bust_hd: load_linear(&asset_server, "ui/busts_hd/coach_female.png"),
         coach_enemy_bust_hd: load_linear(&asset_server, "ui/busts_hd/coach_enemy.png"),
-        bg_title_stadium: load_linear_ui_image(&asset_server, "ui/backdrops/title_stadium.png"),
-        bg_clubhouse_lounge: load_linear_ui_image(&asset_server, "ui/backdrops/clubhouse_lounge.png"),
-        bg_pro_shop: load_linear_ui_image(&asset_server, "ui/backdrops/pro_shop_interior.png"),
-        bg_vs_stage: load_linear_ui_image(&asset_server, "ui/backdrops/vs_broadcast_stage.png"),
+        season_logo: load_linear_ui_image(&asset_server, "ui/season/logo.png"),
+        bg_ensemble: load_linear_ui_image(&asset_server, "ui/season/ensemble.png"),
+        bg_title_stadium: load_linear_ui_image(&asset_server, "ui/season/terrace.png"),
+        bg_clubhouse_lounge: load_linear_ui_image(&asset_server, "ui/season/lounge.png"),
+        bg_pro_shop: load_linear_ui_image(&asset_server, "ui/season/shop.png"),
+        bg_vs_stage: load_linear_ui_image(&asset_server, "ui/season/pitch.png"),
         scorebug_plate: load_linear(&asset_server, "ui/plates/scorebug_os.png"),
         wing_left_plate: load_linear(&asset_server, "ui/plates/wing_left_cyan.png"),
         wing_right_plate: load_linear(&asset_server, "ui/plates/wing_right_crimson.png"),

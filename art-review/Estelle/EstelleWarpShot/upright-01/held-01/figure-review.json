@@ -1,0 +1,50 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "estelle_anatomy",
+  "sha256": "10f7fc652ce230608020cde68277df5d45971471042f9bdc6ff4911cd431e410",
+  "previous": "d55f4533e13cd4970d78a393839017ad10f979d2ad03b90bcae2f9b1f1a0c1b8",
+  "approved": false,
+  "veto": true,
+  "scope": "Hold in unrendered construction. No drawing or rendering authorized.",
+  "blocking": [
+    "The facial landmarks and the head envelope describe conflicting profiles. In face coordinates the nose sits 9.4 units behind the front surface. Each eye sits about 29.3 behind its local surface. Resolve the jaw, eye plane, nose projection and back of skull in one coherent volume before drawing.",
+    "Both upper arms lack the shoulder caps connecting them to the trunk. In the raised shoulder the upper contour breaks well before the acromion. Bridge the clavicles into the deltoids and neck on both sides while preserving the existing limb lengths and low shoulder line.",
+    "The left thumb proximal phalanx measures 32.50 and the right 29.95 in world space. Account for the difference or use the same three unprojected thumb lengths on both hands, then recheck the two poses."
+  ],
+  "uncertainties": [
+    "The heel and ball width points at ground level fall outside the elliptical sole sections. Treat those points as width guides or give the sole a flat load-bearing surface. Balance also works with just the four center contacts."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA standing base p. 12 (https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf#page=12), standing reach start (https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf), EstelleWarpShot landing in assets/data/strikers/estelle.json.",
+      "observed": "Both heels and balls meet y=0. The left ankle is 116 units closer. The pelvis advances slightly toward the left foot, with the head and rib cage over the base. Integrating the variable ellipses at uniform density gives an approximate floor projection (21,22), about 46 units inside the nearest edge of the four-center support polygon. Overlap and missing shoulder tissue make this a balance check only. The narrower actual sole contacts still support the pose."
+    },
+    "torso": {
+      "score": 7,
+      "reference": "TACO Lezhin vol. 1 pp. 63 and 74 and vol. 2 p. 210 (https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg), estelle_concept.jpg, estelle_goal.jpg, docs/references/running.png and docs/ACTING.md.",
+      "observed": "The pelvis turns 12 degrees and chest 25, with a small lateral shift between them. The head turns 60 degrees relative to the chest and the level gaze continues toward the release. Crown-to-chin gives about 7.01 head heights against roughly 6.93 in the concept. However, a horizontal profile along the supplied face normal at y=1554 reaches +117.4 from the skull center while the nose reaches only +108. At y=1582 and the two eye offsets the front surface reaches about +117.3 versus +88 for the eye centers. The nape is outside the posterior contour. The forward mass obscures the required profile and leaves too little volume behind the head."
+    },
+    "arms": {
+      "score": 7,
+      "reference": "TACO Lezhin vol. 1 p. 131, https://www.proko.com/course-lesson/anatomy-of-the-shoulder-bones and Oregon State §9.6 (https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/).",
+      "observed": "Both humeri measure 266 and forearms 239. The left elbow bends 18.85 degrees, with the fold above and nearer than the olecranon. The right bends 31.22 degrees, carrying the relaxed forearm forward past the waist. The left wrist deviates about 2 degrees from the forearm and the right about 10. The attached volumes stop at the shoulder centers. At y=1430 the trunk reaches +96.5 on the chest-left axis and the nearest raised upper arm starts around +168.9. Neither upper-arm section encloses its acromion. A real shoulder contour is missing above the socket on both sides. The white rose fabric cannot substitute for that connection."
+    },
+    "hands": {
+      "score": 8,
+      "reference": "Estelle goal paired cast, TACO Lezhin vol. 1 p. 184, https://www.proko.com/course-lesson/how-to-draw-hand-bones-anatomy-for-artists/ and Oregon State §1.4 (https://open.oregonstate.education/anatomy/chapter/1-4-anatomical-terminology/).",
+      "observed": "The left palm normal crossed with the finger direction agrees with the radial axis, and the right gives the opposite sign. Both thumbs root on the correct side. From index to little, the knuckle distances along the hand are 83, 85, 81 and 73. Each finger has three ordered phalanges of matching length on both sides. The left index and middle run out along the shot, the ring and little bend inward, and the right fingers relax in sequence. The right hand leaves about 14 source pixels to the thigh in projection. The thumb chain lengths differ in world space, left 41.61, 32.50, 22.49 and right 41.28, 29.95, 21.68. The proximal mismatch exceeds eight percent and cannot come from projection."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, TACO Lezhin vol. 2 p. 170, TACO Japanese guide pp. 334–335 (https://pie.co.jp/wp/wp-content/uploads/2023/10/9784756256881.IN09-1-1000x666.jpg), Oregon State §9.6 knee and ankle.",
+      "observed": "Both femur segments measure 427 and both lower legs 477. Flexion is 17.93 degrees on the left and 17.14 on the right. Both kneecaps point forward along their own foot axes within a quarter degree in plan. Both creases lie behind the knee, and the lateral ankles are lower than the medial landmarks. The left shin projects toward the right and the right shin toward the left with separate knee, ankle and heel positions. The long lower legs and pointed boots retain the concept proportions."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 2 p. 216, the approved pose, PlayArt::face_uv in plays.rs, 224 by 360 deck and 300 by 410 reward layouts.",
+      "observed": "I independently projected all 107 landmarks from the supplied camera. Maximum discrepancy is under 0.001 source pixel. Crown and sole span 6.17 to 87.85 percent of height and both boots fit the reward crop ending at 91.11 percent. Both hands fit the 3.33 to 96.67 percent horizontal deck window. Release is at 90.78 percent across and 20.30 percent down. The two eye positions sit below the cost region. The left projected upper arm and forearm measure about 182 and 147 source pixels. The paired fingers overlap in projection and the thumb crosses the hand. A later drawing would need separate visible edges to establish these overlaps at small sizes."
+    }
+  }
+}

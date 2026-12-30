@@ -1,0 +1,19 @@
+{
+  "subject": "EstelleWarpShot",
+  "folder": "Estelle/EstelleWarpShot/upright-01",
+  "author": "Club Manager director",
+  "anatomy": "estelle_anatomy",
+  "silhouette": "estelle_silhouette",
+  "model_artist": "estelle_model",
+  "layer_artists": [
+    "warp_portrait",
+    "warp_garment",
+    "warp_extremities",
+    "Club Manager director"
+  ],
+  "identity": "estelle_design",
+  "style": "warp_paint_ray",
+  "study-anatomy": "warp_figure_ray",
+  "study-identity": "warp_identity_ray",
+  "lead": "warp_card_director"
+}

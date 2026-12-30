@@ -1,0 +1,29 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "estelle_silhouette",
+  "sha256": "9ea9481f2c1377b3eb20a49258242a913a951576a59462507c36df74ef462de4",
+  "previous": "b5cf9f172b304ecb270b7907ea9e37ab4273815181dce2b93987fb1552c43fa5",
+  "scope": "Character construction only",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "hands": {
+      "score": 9,
+      "reference": "assets/ui/plays/estelle_goal.jpg shows two extended fingers and a folded pair. assets/ui/plays/estelle_concept.jpg shows the loose downward hand.",
+      "observed": "The forward thumb crosses the palm with its own visible tip. The ring finger overlaps the little finger with staggered rounded ends. Two straight fingers stay distinct above the curl. The lowered hand has a shorter thumb and four descending fingers clear of the thigh. Both gestures read at 512 by 768 and 256 by 384."
+    },
+    "silhouette": {
+      "score": 9,
+      "reference": "assets/ui/plays/estelle_concept.jpg gives the full upright proportions from chin through waist, hips and soles. assets/ui/plays/estelle_goal.jpg gives the direction of the cast.",
+      "observed": "The chin and extended hand face screen right. The contour flows from the screen-left waist into the thigh. The crotch is about 35 percent of the distance from chin to soles, consistent with the concept. Head, fingertips, heels and toes are inside the 1024 by 1536 frame. The lowered arm stays separate from the hip at quarter size."
+    },
+    "balance": {
+      "score": 9,
+      "reference": "assets/ui/plays/estelle_concept.jpg shows an upright stance with the trunk between the planted feet.",
+      "observed": "The head and pelvis stack between the feet despite the lateral reach. The screen-left kneecap turns with the outward foot, whose heel and forefoot meet the ground guide. The other knee tracks over the forward foot. Both supports remain legible at quarter size."
+    }
+  }
+}

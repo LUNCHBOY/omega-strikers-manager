@@ -1,0 +1,53 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "release_anatomy",
+  "previous": "76a6463bbeab2b9787866295c0b7f4046c92735749ba9e930fe152318fef4c56",
+  "sha256": "e6acf109aaaabe1ae3b17d6f7475c6885a5f3e8d2bbc94e3219c04d7572bef81",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Numerical anatomy for construction drawing only. Both visible contours and the actual card window require inspection after drawing.",
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Approved planted stance. NFAA PDF sheets 9 and 12. Functional Reach first photograph.",
+      "observed": "Heel and ball contacts meet the floor at their centers and edges. The rear support boundary at x=75 has z=-56.84, leaving 27.84 units behind the pelvis at z=-29. A segment mass estimate places the body over (53,17.5) inside the stance, favoring the near side. This estimates balance without assigning actual forces."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept and goal.",
+      "observed": "The rib center sits 37 units forward of the pelvis. A low left hip and raised left shoulder give opposed slopes while the chest turns about three degrees in plan. The neck clears the advancing socket. The head turns 68 degrees relative to the chest and the gaze follows the release lane."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Oregon State section 9.6 figure 9.6.4.",
+      "observed": "Both 266-unit upper arms join 239-unit forearms. Left and right elbows flex 16.9 and 17.9 degrees. Both roll toward correctly sided wrist landmarks. The near forearm hides the elbow fold and covers the bony tip from this camera. Use the foreground overlap and low outline around y=614 to establish the hinge. The far elbow clears the trunk and the hand drops outside the hip."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal and TACO I p. 184. Palm sections and finger anchors.",
+      "observed": "Each finger segment connects to both named endpoints. All ten roots lie inside the palms with a maximum relative radius of 0.923. The near thumb flexes across its own base in projection. Retain its broad radial origin and indicate the returning tip over it. The ring and little fingers turn toward the palm, with about three pixels between their projected distal volumes. Preserve separate tips and a clear overlap. The release follows the middle fingertip along the hand axis."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle standing concept. TACO II pp. 166 and 170.",
+      "observed": "Both legs have 427 and 477 unit segments. The receiving knee bends 42.7 degrees and the other 13.7. The left shin advances over its planted foot at 70.8 degrees to the sole while the rear shin stays near upright in the shoe plane. Both patellae face along the respective toe axes in plan. Carry the rounded kneecap across the angled thigh and shin sections, keeping the fold on the back."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved portrait in a wider view.",
+      "observed": "All 107 points agree with independent reprojection within 0.001 pixel. The full view includes the floor through y=2697.4. The portrait retains crown y=35.4, near shoulder (462,514), elbow (642,550), wrist (765,491) and release (941,397). The left frame cuts the free forearm between its joints."
+    }
+  }
+}

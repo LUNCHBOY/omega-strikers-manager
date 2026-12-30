@@ -1,0 +1,38 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "pose",
+  "reviewer": "estelle_anatomy",
+  "sha256": "55DD28AE81A216DE0738A6E9EA9BE13679484E189ECD1DB9FD36CBFC42CDEF24",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "The proposed action may proceed to unrendered 3D construction only. This decision does not approve a figure, rendering, crop or release.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Estelle concept, assets/data/strikers/estelle.json WarpChargedShot, TACO Lezhin vol. 2 p. 170 (https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg), NFAA alignment and stance pp. 9 and 12 of https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf and the start of the standing reach at https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+      "observed": "Two contacts per foot and slight flexion on both sides give the landing shot a defensible base. A modest transfer toward her left fits the lateral reach without forcing the back knee straight. The concept places the knee plates around 35 percent of the visible height above the toe tips. Preserve the long lower legs. Test heel and ball contact independently of each pointed toe, as the sample separates the foot into different planes."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 1 pp. 63 and 74, vol. 2 p. 210, Estelle concept, docs/references/running.png and docs/ACTING.md",
+      "observed": "The lesser pelvic turn and advancing left shoulder can connect through an upright rib cage with a small twist and no additional back bend. With the left shoulder 25 degrees nearer, her chest faces about 25 degrees toward screen left. Turning her head 60 degrees left from that chest puts her face about 35 degrees toward screen right from the camera. The remaining turn of her eyes must meet the shot. Low shoulders and a level chin leave room for her high collar and the restrained smile at release."
+    },
+    "reach": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 1 p. 131, NFAA no-bow T drill PDF p. 9, https://www.proko.com/course-lesson/anatomy-of-the-shoulder-bones and https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+      "observed": "A lateral arm near shoulder level with a slight elbow bend gives a credible reach. Let the shoulder blade turn with the arm. The elbow crease should have an upward component so that the wrist can rise from the low elbow. A separate forearm roll can then turn the palm down. The visible relaxed right elbow and forward descent of the free forearm leave space for a low hand clear of the thigh. Compare true segment lengths bilaterally in construction."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal, TACO Lezhin vol. 1 p. 184, https://www.proko.com/course-lesson/how-to-draw-hand-bones-anatomy-for-artists/ and Oregon State Anatomy & Physiology §1.4 on anatomical position and the lateral thumb (https://open.oregonstate.education/anatomy/chapter/1-4-anatomical-terminology/).",
+      "observed": "The left index and middle pair, staggered ring and little finger curl and independently rooted thumb preserve the goal gesture through a change of viewpoint. Correction to my earlier assessment: I reversed the cross product. With x right, y up and z toward the viewer, a front-facing person's anatomical left palm points +z, fingers point -y and thumb lies laterally at +x. The left radial direction is palm normal cross finger direction, since (+z) × (-y) = +x. In the side reach, (-y) × (+x) = +z. Tipping the palm toward us adds an upward component to the radial direction because (+z) × (+x) = +y. The thumb base is therefore nearer and higher than the little-finger edge, also for a modest reach toward the camera. The tip can move independently. The free right palm faces the thigh with the thumb toward the front of her body. Keep the knuckle arc and check both hands in depth before any drawing. This correction leaves the proposed pose feasible."
+    },
+    "projection": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 2 p. 216, TACO Japanese guide pp. 334–335 (https://pie.co.jp/wp/wp-content/uploads/2023/10/9784756256881.IN09-1-1000x666.jpg), Estelle concept, PlayArt::face_uv in crates/os_client/src/roguelite_ui/plays.rs, decks_and_shop.rs and clubhouse.rs",
+      "observed": "A long lens avoids strong depth exaggeration. A reach parallel to the proposed shoulder line retains about 91 percent of its length in weak perspective. The 224 by 360 deck crop retains the middle 93.33 percent of the portrait width. The 300 by 410 reward crop retains the upper 91.11 percent of the height. The approximate 84 percent figure height can work with a small upward offset or a slightly smaller figure. Exact centering at that scale clips the toes. Keep both hands inside the deck crop, allow for the upper-left cost, and test the actual figure and release point against both bounds."
+    }
+  }
+}

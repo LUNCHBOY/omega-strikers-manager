@@ -14,6 +14,8 @@ pub mod roguelite;
 pub mod roster;
 pub mod stats;
 pub mod strikers;
+pub mod venue;
+pub use venue::Venue;
 
 pub use ai::{card_windup_tier_and_secs, execute_striker_card_in_lab, is_signature_special};
 pub use arena::{

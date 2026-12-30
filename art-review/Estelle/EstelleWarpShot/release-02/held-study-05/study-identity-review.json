@@ -1,0 +1,39 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_air",
+  "sha256": "8ac52a592eaba74ad43ebacc52d083406d5675c4e9f6fdc12350a36c75e8fefb",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The raised crown and reduced white shoulder masses make the head dominate the upper body. The far blue lock also covers the ear and cuts into the rose silhouette.",
+    "Both shoulder roses lose the overlapping petals that identify Estelle's drapes. The near one reads as a spiral over stacked stripes and the far one as a small hooked mark.",
+    "The sleeve fittings lose their layered construction. On the free upper arm an extra little zigzag hangs from a thin line. At the casting arm opening the bands collapse into a fork."
+  ],
+  "uncertainties": [
+    "The anatomical right pearl and ear drawn in model.png sit behind the painted hair on screen left. Their placement in the study cannot be verified."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 8,
+      "reference": "In estelle_concept.jpg the visible near white shoulder cap spans roughly 190 pixels against 260 from hair crown to chin. The goal also gives that shoulder substantial width against the face. In model.png the crown starts near y=37 and the chin sits at y=384.",
+      "observed": "The window and wide construction account for the advanced left shoulder, closer thigh and far arm exit. The chin-to-hip length and eye spacing hold up. The painted crown rises to y=10 with the chin unchanged. Even the near white cap spans only about 210 pixels against 374 from crown to chin. With the far shoulder pinched under the blue lock, the 224 and 88 pixel views both emphasize the head at the expense of the strong shoulder silhouette."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "The concept and matched goal shoulder show nested, turning petals that fold out from a tight center into the long white drape. Running.png still separates the petal planes under the hair. The ensemble keeps white shoulder shapes distinct against the hair and dark suit.",
+      "observed": "The navy suit, white and plum cape returns, silver hip edges, dark thigh chevrons and single diagonal inset on her right thigh read correctly. At the near shoulder the white center winds into a flat coil above parallel pale arcs. Across the neck the far flower ends in a squared hook with a straight bar beneath it. Both lose the interlocking petal shapes visible in the model. At 224 pixels they read as pale swirls and at 88 only the caps remain."
+    },
+    "equipment": {
+      "score": 8,
+      "reference": "The concept shows stacked fitted bands around the upper arms with a pointed overlap. The matched goal crop separates a broad dark panel and successive silver-edged sections at the sleeve opening. The chest has twin studs, a diamond and four cyan waist fittings. The labeled left palm on slide 29 places the thumb on the index side, screen left when fingers point up.",
+      "observed": "The left thumb sits above the rightward pair, the two flexed fingers return below it and the glove turns cyan at the tips. No prop intrudes. The near pearl, high cheek guard, two studs, diamond and two pairs of blue fittings are present. Below the screen-left shoulder the small angular loop interrupts the middle seam at the biceps. Inside the opposite sleeve the trim radiates from one thick junction. Neither reads as overlapping fitted bands at the matched size."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal and running profile pair a small lifted mouth corner with focused eyes. The acting brief calls for the champion to find the right lane early and release with composure.",
+      "observed": "The irises shift toward the rightward cast under angled blue brows. The smile stays narrow with a slightly raised screen-right corner and the chin stays level. The mole beneath her left eye reads separately from the cheek guard and pearl. At 224 pixels the face and paired fingers agree on direction. At 88 the cyan pair and steady head carry the action while the smile becomes too small to read separately."
+    }
+  }
+}

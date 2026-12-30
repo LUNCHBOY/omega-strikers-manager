@@ -1,0 +1,60 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "drawing",
+  "reviewer": "release_anatomy",
+  "previous": "8ac4186b60b878820d3e7b26823894d6e60c97554871d2c99adbf0daed12d53e",
+  "sha256": "92ebbd752728911abc91a30bd5c87b9cf510d429b8152e6894fcd5f404244892",
+  "window_sha256": "01be86a98d89f9dfd35e2e213ec0ff14cae79be1e44cf1895a91ae805497e1bb",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "scope": "Contour anatomy of the unpainted full figure and card window only. The dressed figure needs a separate alignment review.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA stance and Functional Reach upright photograph. Full image, approved support geometry.",
+      "observed": "The feet spread across a single floor, with the farther sole higher on the page and both heels behind the forefeet. The hips sit between the two heel blocks. The deeper near knee and outward stance of the far leg account for the settled load."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Estelle concept. Both views.",
+      "observed": "The upper chest turns away from the raised arm, while its shoulder projects forward. The belt slope descends toward the receiving hip. The rib center and navel lead into the same waist, with the head upright and the jaw clear of the shoulder. The near side of the pelvis turns convincingly into the advancing thigh."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Oregon State section 9.6. Estelle goal and approved projected chains.",
+      "observed": "The near shoulder starts outside the neck and has a distinct lower deltoid edge. A curved overlap around card x=580 places the forearm ahead of the upper arm. The low elbow turns upward to a narrower wrist. The far upper arm comes from behind the ribs and bends beside the waist. In the full view it reaches the relaxed hand clear of the hip."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal and TACO I p. 184. Both views against the approved palm projection.",
+      "observed": "The near thumb rises from the radial side, bends in front of its base and ends against the palm. The two aiming fingers remain distinct. The ring knuckle turns toward us and the finger returns across the palm above the little finger. Both ends are visible, with little spare space for heavy glove lines. In the full image the free thumb overlaps the side of the index and the four relaxed fingertips separate."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, TACO II pp. 166 and 170. Full figure.",
+      "observed": "Following either hip down, the knee fronts face toward the toes and the back folds sit opposite. The receiving shin slopes back toward its heel, while the far shin remains straighter. Both taper through distinct ankle turns into rounded forefeet and separate sole planes. Treat the inner toe cross sections as construction guides."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved full camera and nested portrait.",
+      "observed": "The 1024 by 1536 window at (480,180) preserves the full casting chain, face and release interval. It crosses the free forearm between its joints. Perspective takes the bottom edge close to the far knee while cutting across the nearer thigh. The wide view confirms both knee directions. Minor edge sampling differences do not move the pose."
+    }
+  }
+}

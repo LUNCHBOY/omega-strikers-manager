@@ -1,0 +1,93 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flash Cut • camera and proportion study</title>
+<style>
+body{margin:0;background:#fff;color:#192435;font:16px system-ui}
+canvas{display:block;width:100%;aspect-ratio:2}
+section{margin:18px auto;width:90%;max-width:1050px}
+input{width:45%;vertical-align:middle}pre{line-height:1.65}
+button{padding:.5em;margin:.2em}
+</style>
+<canvas width="1800" height="900"></canvas>
+<section>
+<label>Turn camera <input type="range" min="-180" max="180" value="0"></label>
+<button onclick="turn(0)">Card</button>
+<button onclick="turn(90)">Side</button>
+<button onclick="turn(180)">Back</button>
+<p>This is a construction study. The standing model is roughly 1174 pixels from hair to sole. Its sword spans 944 pixels, about 80% of that height. Joint positions are estimates for this lunge. The sword and sheath have fixed lengths in every view. The dashed line is the floor.</p>
+<pre></pre></section>
+<script>
+// Positive Y points down, positive Z toward the viewer. Points are in model-sheet pixels.
+const add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,k)=>a.map(v=>v*k), sub=(a,b)=>add(a,mul(b,-1));
+const len=a=>Math.hypot(...a), unit=a=>mul(a,1/len(a)), dist=(a,b)=>len(sub(a,b));
+const at=(a,b,f)=>add(a,mul(sub(b,a),f));
+const right={hip:[-55,537,-27],knee:[-233,540,58],ankle:[-253,738,63],
+ shoulder:[-214,342,-7],elbow:[-335,340,97],wrist:[-431,383,184],grip:[-464,397,214]};
+const left={hip:[55,544,23],knee:[225,600,-62],ankle:[365,695,-169],
+ shoulder:[-76,263,67],elbow:[67,337,95],wrist:[74,472,120],grip:[62,512,116]};
+const pelvis=at(right.hip,left.hip,.5),chest=at(left.shoulder,right.shoulder,.5);
+const head=[-214,172,71],neck=[-174,260,45];
+const sword=unit([-.955,-.289,.03]), scabbard=unit([.88,.16,-.45]);
+const guard=add(right.grip,mul(sword,54)),tip=add(guard,mul(sword,660)),pommel=add(guard,mul(sword,-284));
+const mouth=add(left.grip,mul(scabbard,-48)),end=add(mouth,mul(scabbard,670));
+const slider=document.querySelector('input'), c=document.querySelector('canvas').getContext('2d');
+const part=(a,b)=>Math.round(dist(a,b));
+const lengths=['upper arm','forearm','thigh','shin'].map((s,i)=>s.padEnd(12)+[right,left].map(p=>{
+ let [a,b]=[['shoulder','elbow'],['elbow','wrist'],['hip','knee'],['knee','ankle']][i];
+ return String(part(p[a],p[b])).padStart(8)
+}).join('')).join('\n');
+function turn(deg){
+ slider.value=deg;
+ const theta=deg*Math.PI/180,co=Math.cos(theta),si=Math.sin(theta);
+ function project([x,y,z]){
+   const d=z*co-x*si, scale=3600/(3900-d);
+   return [900+(deg==0?277:0)+(x*co+z*si)*scale,462+(y-386)*scale,d,scale];
+ }
+ c.fillStyle='white';c.fillRect(0,0,1800,900);
+ const bodies=[];
+ function rod(a,b,w,v,col){
+   const A=project(a),B=project(b),angle=Math.atan2(B[1]-A[1],B[0]-A[0]);
+   const ring=(p,r,start)=>c.arc(p[0],p[1],r*p[3],angle+start,angle+start+Math.PI);
+   bodies.push([(A[2]+B[2])/2,()=>{
+    c.beginPath();ring(A,w,Math.PI/2);ring(B,v,-Math.PI/2);c.closePath();
+    c.fillStyle=col;c.fill();c.strokeStyle='#2d3350aa';c.lineWidth=1.5;c.stroke();
+   }]);
+ }
+ const red='#c02a4c',dark='#3c4053',skin='#f0caba',suit='#9da3b2',gray='#bac0ca';
+ c.setLineDash([8,12]); c.strokeStyle='#afb6c8'; c.beginPath();
+ const floorA=project([-253,787,63]),floorB=project([322,787,-164]);
+ const slope=(floorB[1]-floorA[1])/(floorB[0]-floorA[0]);
+ c.moveTo(0,floorA[1]-floorA[0]*slope);c.lineTo(1800,floorA[1]+(1800-floorA[0])*slope);c.stroke();c.setLineDash([]);
+ rod(at(pelvis,chest,.17),at(pelvis,chest,.83),72,80,suit);
+ rod(left.hip,right.hip,48,48,dark);
+ rod(left.shoulder,right.shoulder,37,37,suit);
+ rod(chest,neck,33,30,skin);
+ rod(head,add(head,[-28,59,32]),89,58,skin);
+ rod(add(head,[-63,7,54]),add(head,[-91,19,73]),13,4,dark);
+ rod(add(head,[44,-25,-45]),add(head,[141,-49,-78]),50,19,gray);
+ rod(add(head,[-8,-51,-8]),add(head,[39,-83,-12]),73,49,gray);
+ for(const p of [right,left]){
+   const sleeve=p===right?red:dark;
+   rod(p.hip,p.knee,57,43,dark);
+   rod(p.knee,p.ankle,34,21,gray);
+   rod(p.shoulder,p.elbow,32,22,sleeve);
+   rod(p.elbow,p.wrist,25,15,sleeve);
+   rod(p.wrist,p.grip,16,29,skin);
+ }
+ rod([-225,763,59],[-333,768,82],24,19,red);
+ rod(right.ankle,[-244,765,66],26,19,dark);
+ rod([396,699,-170],[338,764,-164],27,23,red);
+ rod([338,764,-164],[309,766,-163],23,21,red);
+ rod(left.ankle,[385,714,-170],23,20,dark);
+ for(let i=0;i<16;i++) rod(at(mouth,end,i/16),at(mouth,end,(i+1)/16),18,18,dark);
+ rod(guard,pommel,17,17,dark);
+ rod(guard,tip,19,13,'#ed2359');
+ rod(add(guard,[17,-41,0]),add(guard,[-17,41,0]),14,14,dark);
+ for(const p of [right,left]) rod(add(p.grip,[0,0,19]),add(p.grip,[3,1,25]),32,29,skin);
+ bodies.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());
+ const projected=(a,b)=>Math.round(dist(project(a).slice(0,2),project(b).slice(0,2)));
+ document.querySelector('pre').textContent='               right    left\n'+lengths+
+ '\n\n                     3D      Projected\n'+[['Blade',tip,guard],['Hilt',guard,pommel],['Scabbard',mouth,end]].map(([s,a,b])=>s.padEnd(17)+String(part(a,b)).padStart(6)+String(projected(a,b)).padStart(12)).join('\n');
+}
+slider.oninput=()=>turn(+slider.value);turn(Number(location.hash.slice(1))||0);
+</script>

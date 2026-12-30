@@ -1,0 +1,455 @@
+{
+  "subject": "Estelle",
+  "report": "docs/INDEPENDENT-VISUAL-EXAMINATION.md",
+  "scope": "Independent visual assessment of supplied still images only",
+  "release_approval": false,
+  "game_approval": false,
+  "decision": "HOLD_FOR_STRUCTURAL_REDRAW",
+  "progression": false,
+  "rule": {
+    "scale_maximum": 10,
+    "required_in_each_dimension": 9,
+    "averaging": false,
+    "veto_if": [
+      "anatomical defect",
+      "material ambiguity"
+    ]
+  },
+  "criteria": {
+    "anatomy": "Anatomy requires two physically intelligible chains from each girdle through the extremities, including hidden attachments.",
+    "movement_balance": "Movement and balance requires a legible instant, weight transfer or flight trajectory, and an upper body contributing to it.",
+    "perspective": "Perspective requires consistent spatial evidence for near and far masses and every major overlap.",
+    "identity": "Identity requires the actual face, silhouette, proportions and defining costume relationships of the supplied model.",
+    "style": "Style requires the shape, line, value and material decisions evident in the original illustration work.",
+    "acting": "Acting requires a specific attitude and an intelligible object or direction of attention.",
+    "readability": "Readability requires a coherent first silhouette, reduction and full-bleed hierarchy.",
+    "execution": "Execution requires clean contour joins, controlled detail and convincing completion at the submitted stage. Judge the line drawing as a drawing. Judge the color submission on the visible color work as well."
+  },
+  "references": [
+    {
+      "path": "assets/ui/plays/estelle_concept.jpg",
+      "width": 1500,
+      "height": 2000,
+      "sha256": "6D01CD4C6FABCCD945C175C0E5DCFCCD5034E12B0885175A4415BA3ED05D97DC"
+    },
+    {
+      "path": "assets/ui/plays/estelle_goal.jpg",
+      "width": 1920,
+      "height": 1825,
+      "sha256": "A8310DE6793A3F46FD0DB8F12D8FB20F39C17C41E489DBA178BB97C64A01E03C"
+    },
+    {
+      "path": "docs/references/running.png",
+      "width": 1920,
+      "height": 1068,
+      "sha256": "D82C20076D7E0F4DB215A441989AF541F4E200AB36A2D6D4AF06DA81A4D8384E"
+    }
+  ],
+  "inspection": {
+    "display_sizes": [
+      [
+        128,
+        192
+      ],
+      [
+        1024,
+        1536
+      ],
+      [
+        256,
+        384
+      ]
+    ],
+    "description": "Reduced first read followed by direct full-size visual examination and a second reduced check. No silhouette mask or game overlay.",
+    "lezhin": {
+      "author": "Taco",
+      "publisher": "Lezhin Entertainment",
+      "title": "Point Character Drawing",
+      "isbn13": "9791163988199",
+      "preview": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+      "inspected_numbered_samples": {
+        "volume_1": [
+          63,
+          74,
+          131,
+          184
+        ],
+        "volume_2": [
+          82,
+          103,
+          166,
+          170,
+          210,
+          216
+        ]
+      },
+      "limits": "Samples only. The chapters listed at 132, 140 and 145 of book two were not deduced from their titles. PIE's Japanese 2023 guide pages 334–335 were evaluated separately."
+    },
+    "bandai_op09_variants": [
+      {
+        "id": "OP09-002_p1",
+        "artist": "otton",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-002_p1.png?261124="
+      },
+      {
+        "id": "OP09-004_p1",
+        "artist": "mushimaro",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-004_p1.png?261124="
+      },
+      {
+        "id": "OP09-048_p1",
+        "artist": "Katsuo Tadano",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-048_p1.png?261124="
+      },
+      {
+        "id": "OP09-065_p1",
+        "artist": "lack",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-065_p1.png?261124="
+      },
+      {
+        "id": "OP09-069_p1",
+        "artist": "mushimaro",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-069_p1.png?261124="
+      },
+      {
+        "id": "OP09-103_p1",
+        "artist": "DAI-XT.",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-103_p1.png?261124="
+      },
+      {
+        "id": "OP09-119_p1",
+        "artist": "K Akagishi",
+        "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-119_p1.png?261124="
+      }
+    ],
+    "line_drawing_projection": {
+      "units": "Approximate 2D pixel positions from top left. These are visual estimates of covered joints. No anatomical lengths or 3D angles are inferred.",
+      "leading_leg": [
+        [
+          435,
+          766
+        ],
+        [
+          235,
+          1028
+        ],
+        [
+          130,
+          1305
+        ]
+      ],
+      "trailing_leg_to_boot_tip": [
+        [
+          551,
+          795
+        ],
+        [
+          612,
+          1056
+        ],
+        [
+          757,
+          1129
+        ],
+        [
+          819,
+          1265
+        ]
+      ],
+      "raised_arm": [
+        [
+          389,
+          490
+        ],
+        [
+          246,
+          580
+        ],
+        [
+          156,
+          441
+        ]
+      ],
+      "open_arm": [
+        [
+          692,
+          516
+        ],
+        [
+          714,
+          661
+        ],
+        [
+          838,
+          779
+        ]
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "path": "target/portrait-art/estelle/step-c.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "D7FA1E55AE3678E298E719E069F96253E77CD15A09E470B9AEF770177172DC8D",
+      "decision": "HOLD_FOR_STRUCTURAL_REDRAW",
+      "progression": false,
+      "vetoes": [
+        "The trailing knee band, inset and rising calf fail to describe one clear hinge direction.",
+        "The trailing ankle hook, heel and sole do not establish the boot's orientation in depth."
+      ],
+      "first_read": "A two-finger gesture and a lifted back foot in a tall oval. A presentation pose reads before a stride.",
+      "scores": {
+        "anatomy": 5,
+        "movement_balance": 5,
+        "perspective": 6,
+        "identity": 8,
+        "style": 7,
+        "acting": 7,
+        "readability": 6,
+        "execution": 7
+      },
+      "evidence": {
+        "anatomy": "The two hands and elbows are traceable. At the far knee the band hides the hinge, and the little hook on the far boot fails to separate heel from trim. The unresolved chain vetoes the drawing.",
+        "movement_balance": "The planted foot and airborne one establish asymmetry. The extended support, high torso and wide arms do not identify a single phase of travel.",
+        "perspective": "Wrapped thigh arcs and a smaller far leg suggest depth. The rear shin compresses strongly without an equally informative knee overlap or turned sole. Floor lines locate a surface but do not explain that turn.",
+        "identity": "Asymmetric forelock, long eye wings, smirk, earring, rose shells, four round fasteners and white-panel outlines identify her. Rounded boot front, hoop-like thigh bands and abbreviated far plate depart from the concept's repeated sharp geometry.",
+        "style": "Controlled major curves and decisive eyelid accents suit the character. Near-uniform outlining, repetitive curl loops and smooth rounded panel divisions give too little difference between cloth, hard armor and face even in the finished dark strokes.",
+        "acting": "The crooked smile and narrowed lids convincingly suggest confidence. The eyes look roughly across the frame while the elevated paired fingers are separated from the shard. The free palm reads as display more than a deliberate countergesture.",
+        "readability": "The two-arm spread and leftward leg diagonal survive reduction. At 128 wide the hair and roses collect into fine loops, the shard loses weight and the large double outline competes with the figure. The outer white field gives little evidence of a finished edge composition.",
+        "execution": "Confident long contours and finger separations coexist with almost tangent borders at the hair, rim, heel and cape tip. Pale joint and floor guides are understandable at a study stage. The principal deficiency is the failure of the dark contours themselves to resolve the far boot."
+      }
+    },
+    {
+      "path": "target/portrait-art/estelle/step-c-color-held.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "5D1DEF856D691E5999009F4FF80F7D749FB0E70466566033403A6C167EA5B4B4",
+      "decision": "HOLD_FOR_STRUCTURAL_REDRAW",
+      "progression": false,
+      "vetoes": [
+        "The trailing knee band, inset and rising calf fail to describe one clear hinge direction.",
+        "The trailing ankle hook, heel and sole do not establish the boot's orientation in depth."
+      ],
+      "first_read": "A poised step before a bright opening. The rim and hair precede the eyes and the rear ankle recedes into violet.",
+      "scores": {
+        "anatomy": 5,
+        "movement_balance": 5,
+        "perspective": 6,
+        "identity": 8,
+        "style": 7,
+        "acting": 7,
+        "readability": 7,
+        "execution": 7
+      },
+      "evidence": {
+        "anatomy": "The highlights describe an upper calf but the dark knee insert and compressed heel make the direction into the boot harder to recover. The same anatomical veto remains.",
+        "movement_balance": "The contact shadow makes flat support clearer. The pelvis stays well behind it and the raised hand and relaxed torso read as a held gesture. Added streaks cannot establish the catch.",
+        "perspective": "The stadium and floor provide depth. Hair, hand and leg consistently cover the rim, leaving traversal uncertain. The far calf and boot share too little plane change to resolve their recession.",
+        "identity": "The icy waves, plum lining, pale shoulder roses and near-black suit give immediate recognition. The model's violet-cyan eye contrast, layered upper-leg chevrons, sharply faceted blue toe and pointed knee construction lose specificity.",
+        "style": "The pale hair groups and dark suit belong together. Gradual tube-like highlights, evenly spaced locks, soft breastplate transitions and spiraling shoulder petals lose the original's mixture of hard facets, broken reflected light and sharply cut iris accents.",
+        "acting": "The blue eyes and asymmetric smile preserve composure. The shard trail passes above the fingers, and the relaxed open hand draws attention toward a different bright shape. A deliberate target remains uncertain.",
+        "readability": "Sky and stadium continue to the edges and the figure separates better. The luminous rim remains the longest, most continuous high-contrast mark. It nearly touches the top, hair crowds the right, and the trailing boot falls into a similar dark value. The eyes and action lose priority.",
+        "execution": "Color boundaries and hair layers are generally clean. The crisp rim contributes little matching light to the immediately adjacent hand, hair and rear boot. The broad flat ground shadow and understated heel transition provide weaker spatial contact than the face and shoulder finish suggest."
+      }
+    }
+  ],
+  "corrections": [
+    "Select a specific contact phase and align the support knee, hip, torso and ground shadow with it.",
+    "Clarify the far knee, heel and toe with overlap and explicit planes before fitting armor.",
+    "Coordinate gaze, finger planes, shard trajectory and the balancing shoulder.",
+    "Restore angular costume details, iris accents and differentiated material edges.",
+    "Separate the face, casting hand and trailing foot from the rim and backdrop.",
+    "Retest both reduced views and all joint chains before scoring again."
+  ],
+  "sources": [
+    {
+      "title": "The artist's surface landmarks",
+      "url": "https://www.proko.com/course-lesson/landmarks-of-the-human-body/"
+    },
+    {
+      "title": "Prokopenko on arm bones",
+      "url": "https://www.proko.com/course-lesson/how-to-draw-arm-bones-anatomy-for-artists/"
+    },
+    {
+      "title": "§9.6, fig. 9.6.8",
+      "url": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/"
+    },
+    {
+      "title": "Hand bone construction",
+      "url": "https://www.proko.com/course-lesson/how-to-draw-hand-bones-anatomy-for-artists/"
+    },
+    {
+      "title": "Leg bones",
+      "url": "https://www.proko.com/course-lesson/how-to-draw-legs-bone-anatomy-for-artists"
+    },
+    {
+      "title": "Lower-leg construction",
+      "url": "https://www.proko.com/course-lesson/how-to-draw-the-lower-leg-anatomy-for-artists"
+    },
+    {
+      "title": "Tom Novacheck, *The biomechanics of running*, pp. 79–83, figs. 2–6",
+      "url": "https://www.niccostiff.co.uk/wp-content/uploads/2020/02/Biomechanics-of-running-gait.pdf#page=3"
+    },
+    {
+      "title": "Arellano and Kram, *Journal of Experimental Biology*, fig. 3 and discussion",
+      "url": "https://grants.hhp.uh.edu/arellano/docs/J%20Exp%20Biol%202014%20Arellano.pdf"
+    },
+    {
+      "title": "Yes24's Korean print record and contents",
+      "url": "https://www.yes24.com/product/goods/103972774"
+    },
+    {
+      "title": "RIDI lists the two volumes separately",
+      "url": "https://ridibooks.com/series/4419004125"
+    },
+    {
+      "title": "later, separately titled sequel",
+      "url": "https://m.yes24.com/goods/detail/161996427"
+    },
+    {
+      "title": "sample",
+      "url": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg"
+    },
+    {
+      "title": "pp. 334–335 of a Japanese Taco guide",
+      "url": "https://pie.co.jp/wp/wp-content/uploads/2023/10/9784756256881.IN09-1-1000x666.jpg"
+    },
+    {
+      "title": "PIE International's record",
+      "url": "https://pie.co.jp/book/i/5688/"
+    },
+    {
+      "title": "Art Rocket's action lesson",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/156164"
+    },
+    {
+      "title": "running example",
+      "url": "https://www.clipstudio.net/wp-content/uploads/2019/10/0043_021_2.jpg"
+    },
+    {
+      "title": "batter example",
+      "url": "https://www.clipstudio.net/wp-content/uploads/2019/10/0043_014-e1570588005951.jpg"
+    },
+    {
+      "title": "Shogakukan's manga course on effects",
+      "url": "https://www.clipstudio.net/oekaki/archives/151280"
+    },
+    {
+      "title": "The Etherington Brothers on fight staging",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/161982"
+    },
+    {
+      "title": "cover lesson",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/162410"
+    },
+    {
+      "title": "the illustrated eye lesson",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/162395"
+    },
+    {
+      "title": "Anime line art",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/165695"
+    },
+    {
+      "title": "Hair construction",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/161517"
+    },
+    {
+      "title": "Nanniimo's shading demonstration",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/161037"
+    },
+    {
+      "title": "liyart's production portfolio",
+      "url": "https://liyart.artstation.com/projects/4X44PW"
+    },
+    {
+      "title": "Early designs",
+      "url": "https://cdna.artstation.com/p/assets/images/images/054/176/472/medium/liyart-estelle1.jpg?1663922048"
+    },
+    {
+      "title": "Later options",
+      "url": "https://cdna.artstation.com/p/assets/images/images/054/176/478/medium/liyart-estelle2.jpg?1663922054"
+    },
+    {
+      "title": "ability study",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/054/176/481/medium/liyart-estelle3.jpg?1663922060"
+    },
+    {
+      "title": "Estelle's goal art",
+      "url": "https://cdna.artstation.com/p/assets/images/images/054/168/676/medium/liyart-estelle-z.jpg?1663900418"
+    },
+    {
+      "title": "Juliette's goal art",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/054/168/599/medium/liyart-juliette-1.jpg?1663900093"
+    },
+    {
+      "title": "Tin Brian Nguyen's event concept page",
+      "url": "https://bearthemighty.artstation.com/projects/elW4JP"
+    },
+    {
+      "title": "three Estelle iterations",
+      "url": "https://cdna.artstation.com/p/assets/images/images/069/587/980/4k/tin-brian-nguyen-swwimsuit-estelle-focus-explorations.jpg?1700509241"
+    },
+    {
+      "title": "Bandai's OP09 list",
+      "url": "https://en.onepiece-cardgame.com/cardlist/?series=569109"
+    },
+    {
+      "title": "Uta 002",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-002_p1.png?261124="
+    },
+    {
+      "title": "otton",
+      "url": "https://optcg.app/cards/op09-002-uta-p1/"
+    },
+    {
+      "title": "Shanks 004",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-004_p1.png?261124="
+    },
+    {
+      "title": "mushimaro",
+      "url": "https://optcg.app/cards/op09-004-shanks-p1/"
+    },
+    {
+      "title": "Mihawk 048",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-048_p1.png?261124="
+    },
+    {
+      "title": "Katsuo Tadano",
+      "url": "https://optcg.app/cards/op09-048-dracule-mihawk-p1/"
+    },
+    {
+      "title": "Sanji",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-065_p1.png?261124="
+    },
+    {
+      "title": "lack",
+      "url": "https://optcg.app/cards/op09-065-sanji-p1/"
+    },
+    {
+      "title": "Law 069",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-069_p1.png?261124="
+    },
+    {
+      "title": "mushimaro",
+      "url": "https://optcg.app/cards/op09-069-trafalgar-law-p1/"
+    },
+    {
+      "title": "Koala",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-103_p1.png?261124="
+    },
+    {
+      "title": "DAI-XT.",
+      "url": "https://optcg.app/cards/op09-103-koala-p1/"
+    },
+    {
+      "title": "Luffy 119",
+      "url": "https://en.onepiece-cardgame.com/images/cardlist/card/OP09-119_p1.png?261124="
+    },
+    {
+      "title": "K Akagishi",
+      "url": "https://optcg.app/cards/op09-119-monkey-d-luffy-p1/"
+    }
+  ]
+}

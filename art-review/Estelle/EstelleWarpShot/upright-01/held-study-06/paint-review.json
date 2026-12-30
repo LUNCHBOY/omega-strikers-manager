@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "warp_paint_iris",
+  "sha256": "2ed29e7f1b46a64858acc10b22adc5ed39a533791bc4951bf1d7528cfb9c5a5a",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Repaint each shoulder as a rounded shell with an off-axis rose. Vary the thickness of the luminous petal edges and let some dissolve into the shell. Both centers currently read as square spirals.",
+    "Break up the long cyan ribbons in the hair with tapered directional strokes and softer transitions. Reserve the strongest accents for the forelock and sharpen the violet iris, lower lash and lip glint.",
+    "Carry blue light across the extended knuckles and into the wrist with soft falloff. Replace the angular purple patches and rounded cyan finger caps with joint-specific highlights and narrow shadow seams.",
+    "Model the thigh panels and calves with broad turning reflections. Deepen occlusion under overlapping plates and use short silver glints on the trim. The same purple facets currently describe cloth, metal and hair."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "estelle_goal.jpg and estelle_concept.jpg distinguish luminous hands, pearly shoulders and reflective dark armor even at full-figure scale.",
+      "observed": "The color groups identify Estelle, but repeated polygonal shading and uniform piping make the figure read as a simplified costume illustration."
+    },
+    "edges": {
+      "score": 5,
+      "reference": "At matched rose widths, estelle_goal.jpg and estelle_concept.jpg alternate fine white ridges with petals fading into lavender. running.png keeps a few sharp accents on the rose and hair.",
+      "observed": "Thick concentric ribbons cut across both shoulders. Hard internal boundaries continue through the locks, cape and legs while lash tips and lip accents are soft at matched eye spacing."
+    },
+    "values": {
+      "score": 6,
+      "reference": "estelle_concept.jpg uses near-black overlap shadows and long graded reflections on the legs. estelle_goal.jpg picks out metal rims with brief bright flashes.",
+      "observed": "The chest trim stays mid-value along most of its length. The thigh and calf highlights end abruptly in triangular planes, flattening both materials."
+    },
+    "palette": {
+      "score": 7,
+      "reference": "estelle_goal.jpg and ensemble.png place pale ice-blue highlights against blue-violet roots and use vivid violet in the eyes. estelle_concept.jpg separates near-neutral whites from dark graphite.",
+      "observed": "The blue hair and cyan tips are close. A common purple cast connects the white panels, silver trim and dark suit. The pale blue eyes lose the concentrated violet accent."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At matched glove widths, estelle_goal.jpg layers short blue strokes around the knuckles into a soft wrist transition. running.png shows tapered brush marks following the hair.",
+      "observed": "A violet wedge crosses the wrist, and the fingers end in smooth, similarly rounded cyan patches. Repeated angular highlight bands run through the hair with little change of stroke scale."
+    }
+  }
+}

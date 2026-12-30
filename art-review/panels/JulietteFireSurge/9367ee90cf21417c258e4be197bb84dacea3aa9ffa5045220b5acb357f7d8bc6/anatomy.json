@@ -1,0 +1,46 @@
+{
+  "subject": "JulietteFireSurge",
+  "revision": "9367ee90cf21417c258e4be197bb84dacea3aa9ffa5045220b5acb357f7d8bc6",
+  "sha256": "b45047314b6dce593457cd9eee5a49e5b34e620bbab425d224a861c3effee130",
+  "frame": [0, 0, 1024, 1536],
+  "role": "anatomy",
+  "reviewer": "motion_calibration",
+  "approved": false,
+  "veto": true,
+  "uncertainties": [
+    "The right sleeve disappears behind the upright housing well above its base. I cannot locate the inner elbow fold or trace the wrist into the grip from this angle.",
+    "The far left sleeve turns sharply at the shoulder's height. The wrist and fist sit almost directly below that turn. I cannot tell how far the elbow travels behind the ribs before the forearm returns."
+  ],
+  "blocking": [
+    "Establish the right elbow where the short visible sleeve meets the lower rail. Show the fold or a convincing overlap there and verify the concealed wrist and handle in a second view of the same pose.",
+    "Clarify the depth of the left upper arm and forearm with an overlap at the bend. Keep the outside of that elbow inside the deck crop.",
+    "Keep the right toe and its contact shadow together above the bottom edge of both reward views."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The standing concept separates the ankle, elevated rear of the shoe and flat forefoot. TACO's leg studies distinguish foot pitch from knee height.",
+      "observed": "At 1024 by 1536 the right forefoot meets the dark shadow at bottom left. The heel is high and the extended shin and thigh point into the pelvis. The trunk has already moved beyond that toe, consistent with push-off. Both reward crops cut through the bottom of the shoe, losing the sole and shadow junction."
+    },
+    "joint_chains": {
+      "score": 7,
+      "reference": "In juliette_goal.jpg the right sleeve turns visibly behind the housing. In running.png the lifted thigh leads to a distinct knee with a calf returning underneath. TACO's torso diagrams separate the shoulder axis from the pelvic axis.",
+      "observed": "The neck sits between the shoulder masses. The trunk leans over the lifted left thigh. Its underside meets a folded calf behind the knee, while the right leg extends back. Her right upper arm disappears behind the rail before showing a hinge. At the left elbow a sleeve corner and a dark inner crease mark a bend, but the outer contour runs into the deck edge at both resolutions."
+    },
+    "hands_and_feet": {
+      "score": 8,
+      "reference": "The inside view in running.png exposes the right fingers closing around the transverse grip and the sleeve aligned with the wrist. The left glove in juliette_goal.jpg separates the thumb from the curled fingers.",
+      "observed": "The left cuff leads into a closed glove with a separate thumb shape on the inner edge and three clearly divided finger backs. The last finger is obscured. The right shell conceals the hand and wrist completely. The left heel draws up under the raised thigh with the toe hanging below it, clear of the floor. The right foot bears on the forefoot."
+    },
+    "perspective": {
+      "score": 8,
+      "reference": "TACO's arm reach diagrams use the shoulder as the center of the arc. In juliette_concept.jpg the small glove sits beyond a long forearm and the elbow is separated from the shoulder by about a head length.",
+      "observed": "The larger near knee overlaps the shin and the returning boot narrows, supporting the depth of the folded leg. On the far arm the shoulder to elbow spans about half a head and the elbow to cuff only a little more. The small fist supports recession, but there is little overlap between sleeve segments to show which way the forearm travels in depth. The bracer alone gives no independent check on the length of the hidden near upper arm."
+    },
+    "movement": {
+      "score": 10,
+      "reference": "The running ensemble shows a high advancing thigh with the heel drawn back beneath it. The chest leads the hips while the arms move independently of the legs.",
+      "observed": "I read a diagonal acceleration toward screen right. The extended right leg drives the pelvis forward, the left knee rises and the right gauntlet swings up opposite it. The left fist draws back clear of the thigh. In reward, forge, starter and deck at 1280 by 720 and 1600 by 900 the raised knee and opposing arms carry that action even where the title and rules interrupt the lower legs."
+    }
+  }
+}

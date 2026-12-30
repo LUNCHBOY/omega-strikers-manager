@@ -1,0 +1,37 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "warp_identity_jade",
+  "sha256": "f1c78aa607f597eaf7d2445df61f12821bfd0e604a050c510eb3e2db7503bab2",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Below the screen-left rose, the short cape panel narrows to a white sliver at the left margin near y1470. The second tip ends at y1658. The concept has two long, separately legible panels with broad plum linings that continue below the knees. Preserve the leftward sweep but carry more of the short panel behind the free arm and down into the clear space to its left. Show enough lining and separate the ends so both tails survive reduction.",
+    "Both knees, y1645–1980. Restore the upper metal band that sweeps from the high point over the kneecap out around the leg, its turned-up lateral end and the separate stepped lower frame. Give the inset shield its light upper face, dark lower point and small recessed side cuts. The current nested diamonds change the construction of the guards.",
+    "Both eyes, especially the near eye at screen left. Restore the thin bright slash across the violet and cyan iris and the pronounced pointed lower corner of the liner seen in the goal. Keep the gaze, small smile and single mark on her anatomical left."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9.5,
+      "reference": "estelle_concept.jpg measures about 1790 px from crown to sole and 260 px from crown to chin. The leg from the lower bodice point to the floor spans about 985 px. The knee centers are near 65% of standing height.",
+      "observed": "The study measures about 2530 px tall with a 367 px head, or 6.9 heads as in the concept. The lower bodice point sits about 1390 px above the floor, and the knees sit about 65% down the figure. The long taper through the calves, compact waist and adult facial proportions hold. The planted stance and near shoulder reach agree with the supplied construction."
+    },
+    "costume": {
+      "score": 7.5,
+      "reference": "estelle_concept.jpg shows two long plum-backed tails from the white rose shoulders, one tip near y1480 and one near y1520, both below the knee fittings. estelle_goal.jpg shows the white return edge and broad uninterrupted plum inside. The concept places a single black wedge and diagonal seam on her right thigh. ensemble.png retains the point of the white shoulder drape at small size.",
+      "observed": "The thigh slash is on her right, screen left. The white thigh insets, stacked fine chevrons, dark sleeves with angular bands, bust piping, high neck and two pale rose caps read correctly. Hair and cape move left. The screen-left shoulder drape turns into a narrow white-edged strip much sooner than in the originals. Its point ends high against the margin, blending into the longer panel at 192 × 288. The two long tails read as one short pennant."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The concept shows a flared, hooked lateral knee band above a stepped lower housing with a small purple recess. The raised knee in estelle_goal.jpg resolves the shield's upper facet and side cuts. The concept also shows two collar studs, four cyan-rimmed fasteners on paired V seams, outer blue ankle pieces and a pointed blue toe surround.",
+      "observed": "The collar studs, underbust diamond, four waist fasteners, outer blue boot rails, instep tabs and toe trim are accounted for. The glowing fingertips belong to an unarmed left-hand release with the right hand lowered. Both knee fittings instead read as closed diamond frames with tall, uninterrupted dark gems, particularly the front-facing guard at screen right. The lateral wrap and distinct upper and lower sections are lost even at card size."
+    },
+    "expression": {
+      "score": 8.5,
+      "reference": "estelle_goal.jpg pairs a narrow violet upper iris and bright cyan lower arc with a white lateral glint, strong winged liner above and a pointed return beneath. running.png shows her eyes fixed down the lane, lifted mouth corner, pearl stud and mark beneath the outer part of her left eye.",
+      "observed": "The blue forelock crosses her right eye. The single mole is correctly under her left eye at screen right, and a pearl sits on the visible ear. Both irises shift toward the extended fingers. The restrained smile and adult, confident look hold. At matched eye spacing the iris glints shrink to small pale edges and the lower liner tapers away, especially beneath the near eye. The distinctive bright, sharp eye detail is weaker than in the goal."
+    }
+  }
+}

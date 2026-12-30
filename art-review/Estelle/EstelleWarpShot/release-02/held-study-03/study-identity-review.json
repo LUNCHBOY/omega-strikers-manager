@@ -1,0 +1,38 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_halo",
+  "sha256": "65959273561a67b6e2d81965a36c99318a0572279c6c4a1a51657e459905de10",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At the throat (x275–380, y445–560), restore the small inset chevron, narrow fork and two steel studs. The study adds cyan lights and stacked, broad silver bands. The lower pair of chevrons across the abdomen likewise reads as heavy armor trim.",
+    "Restore the interlocking sleeve bands. The casting side (x510–590, y465–595) has a single fork beside the elbow, and the free side (x115–225, y685–765) has stripes with no staggered joins.",
+    "The rose centers sit high on rounded scrolls that narrow immediately into the cape, especially above the casting arm (x370–590, y380–610). Restore the faceted shoulder shells and the pointed lower petal above a distinct folded edge.",
+    "The casting glove (x720–895, y315–515) has five separate round cyan caps. Carry the blue and cyan through the finger planes into the hand and recover the angular glove tips and folds of the goal art."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept places the narrow waist about 1.4 head heights below the chin and the bottom of the suit just over two below it. The goal face has approximately one eye-center spacing from eye line to chin.",
+      "observed": "Crown to chin is about 348 px. Chin to the narrow waist is about 495 px and chin to the bottom of the suit about 805 px. These compare to about 260, 360 and 550 px in the concept. The eye spacing and eye-to-chin distance are both about 120 px. The turned shoulders, near thigh and projecting hand track the window and full construction."
+    },
+    "costume": {
+      "score": 6,
+      "reference": "The concept and running image show a compact fork at the throat and staggered bands wrapping the sleeves. The concept has fine abdominal seams ending in pointed central tabs, a slash only on her right white thigh and thin inlaid leg stripes.",
+      "observed": "The high cheek guards, dark suit, central diamond, right thigh slash, white thigh panels and plum cape returns are present. The chest has extra nested Vs, both sleeves lose the overlapping pattern and the abdominal seams widen into silver straps. At 194 px wide these compete with the four waist fittings."
+    },
+    "equipment": {
+      "score": 6,
+      "reference": "The concept shows two small gray collar studs and four cyan-rimmed abdominal fittings. In the goal painting each white rose sits on a deep shoulder cap. Cyan continues across the extended fingers and breaks into blue facets over the knuckles.",
+      "observed": "Both pearls and the four pointed waist rings are placed correctly. The collar studs have become bright cyan. Both roses flatten into spirals on curling white strips. The left thumb is on the correct side of the paired cast, with no prop. Smooth, discrete cyan ovals on the curled fingers and thumb make the glove read as padded tips even in the reduced view."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "The goal painting and running image pair a directional gaze with a slightly raised mouth corner. The mole sits below the anatomical left eye, separate from the pearl and collar. The pose calls for a quiet, confident release to screen right.",
+      "observed": "The level chin, rightward irises, slanted brows and slight lift at the screen-right corner of the closed mouth communicate the intended moment. Her forelock crosses the opposite cheek from the mole. The gaze and finger pair agree at 194 px wide. At 113 px the eye angle and paired cast carry the expression as the smile becomes faint."
+    }
+  }
+}

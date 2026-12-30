@@ -59,6 +59,32 @@ pub fn striker_visual_identity(id: StrikerId) -> CharacterVisualIdentity {
             accent: PAPER_BG,
             beam_variant: 3,
         },
+        _ => {
+            let [r, g, b] = os_core::striker_template(id).color_rgb;
+            let (secondary, beam_variant) = match id {
+                StrikerId::Juno => (Color::srgb(0.94, 0.55, 0.90), 1),
+                StrikerId::Asher => (Color::srgb(1.0, 0.82, 0.21), 0),
+                StrikerId::Atlas => (Color::srgb(0.33, 0.94, 0.96), 5),
+                StrikerId::Luna => (Color::srgb(1.0, 0.39, 0.13), 0),
+                StrikerId::Drekar => (Color::srgb(0.75, 1.0, 0.23), 3),
+                StrikerId::AiMi => (Color::srgb(0.17, 0.97, 0.95), 2),
+                StrikerId::Rune => (Color::srgb(0.92, 0.31, 0.80), 2),
+                StrikerId::Zentaro => (Color::srgb(1.0, 0.61, 0.22), 3),
+                StrikerId::Finii => (Color::srgb(1.0, 0.80, 0.23), 2),
+                StrikerId::Kazan => (Color::srgb(1.0, 0.52, 0.42), 3),
+                StrikerId::Mako => (Color::srgb(0.14, 0.96, 0.87), 5),
+                StrikerId::Nao => (Color::srgb(0.66, 1.0, 0.42), 1),
+                StrikerId::Octavia => (Color::srgb(0.92, 0.38, 1.0), 1),
+                StrikerId::Vyce => (Color::srgb(1.0, 0.22, 0.58), 2),
+                _ => (Color::srgb(0.89, 0.90, 0.36), 5),
+            };
+            CharacterVisualIdentity {
+                primary: Color::srgb_u8(r, g, b),
+                secondary,
+                accent: PAPER_BG,
+                beam_variant,
+            }
+        }
     }
 }
 

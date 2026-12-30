@@ -1,0 +1,26 @@
+{
+  "EstelleWarpShot": [
+    {
+      "stage": "Stride C",
+      "sha256": "0b04e59e6dc9fdf59507562c6ac462c5b9f3d1cfbdc54de6cd21256830a47dfd",
+      "reason": "The low lunge, abrupt casting wrist, compressed forearm and rear knee were rejected. Retire the whole pose. Begin with an independent pose decision and separate approval of the unrendered figure."
+    },
+    {
+      "stage": "Step C pencil",
+      "sha256": "d7fa1e55ae3678e298e719e069f96253e77cd15a09e470b9aef770177172dc8d",
+      "reason": "The earlier permission to color is withdrawn. The near and far legs do not describe a convincing landing. The rear knee, foreshortened shin and foot cannot be followed as one continuous motion."
+    },
+    {
+      "stage": "Step C color",
+      "sha256": "5d1def856d691e5999009f4ff80f7d749fb0e70466566033403a6c167ea5b4b4",
+      "reason": "The color pass carries the unresolved leg construction into the painted illustration. A change of crop cannot resolve the pose."
+    }
+  ],
+  "JulietteFireSurge": [
+    {
+      "stage": "Fire Surge K",
+      "sha256": "18461bb5a861ff800d536397193168424ca398bed11a5d8641ead0b76d84cf02",
+      "reason": "Approval withdrawn after comparison with the supplied splash art. The continuous dark edge around the pale hood, even piping on the raised sleeve and polished bands on the ponytail read too clean and heavy. Preserve the anatomy checks. A different crop cannot correct the painted finish."
+    }
+  ]
+}

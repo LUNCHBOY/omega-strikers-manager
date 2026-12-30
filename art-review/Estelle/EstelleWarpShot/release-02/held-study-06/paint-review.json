@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_dusk",
+  "sha256": "a69553eda557578f521e79a7379265425193fddcf345177818a9ee440061e667",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The whole figure reads as a collection of shaded cut shapes. Repaint across the approved drawing with broad linked light and shadow, then work back into selected edges with directional strokes. Adjusting gradients or adding surface texture alone will leave the mismatch intact.",
+    "Group the thumb, palm and curled fingers into the wrist with one continuous blue transition. Keep distinct luminous accents on the paired fingertips.",
+    "Subdue both shoulder spirals and the repeated bright thigh panels. Break up the mechanical ridges in the crown and soften selected cloth and metal transitions."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 5,
+      "reference": "At normal size the goal's broad dark sleeve sets off the chin and opens into one luminous hand. Blue hair sweeps past softer white drapery. The lit face and cast lead, with smaller, quieter turns of light on the suit.",
+      "observed": "The face and cyan release register, but the study looks like a different hand. The compact shaded hair curls, two sharply faceted white shoulder spirals and glossy outlined bodice read as separately finished pieces. The large paired lights at the thighs and shoulders pull attention down the central column."
+    },
+    "edges": {
+      "score": 6,
+      "reference": "At matched eye spacing the goal has a strong upper lash, a fine warm lower lid with a pointed black corner and a narrow violet plane above the lid. The temple hair meets the skin in short tapering points. The rose edges fade into their base cloth.",
+      "observed": "The upper lash dominates as intended and the mole, pearl and cheek guard remain distinct. The screen-right upper lid has a diffuse violet halo and the corner crowds the mole. The smooth, unbroken temple curve and sharply cut white zigzags across both roses give away the different edge treatment."
+    },
+    "values": {
+      "score": 5,
+      "reference": "The goal carries a broad dark sleeve through to a gradual rise in brightness across the hand. The concept and running painting let the far folds recede. In the ensemble the bright hair and face separate cleanly from the quiet body.",
+      "observed": "Light ends abruptly at the heel of the study palm. The curled digits carry bright separate chips. At 224 pixels the two extended fingers are clear, but the shoulder whites compete with the face. At 88 the blue hand still points right while the folded fingers merge, the brows and lids compress together and the thigh panels make the largest bright patch."
+    },
+    "palette": {
+      "score": 7,
+      "reference": "The goal places broad sky blue and periwinkle planes across the crown with deeper blue in recesses. Cool violet whites meet a rich berry lining. Cyan travels back from the fingertips through cobalt into navy.",
+      "observed": "The peach face, violet eyes, cool white cape, cyan tips and navy suit belong together. The crown turns darker and more purple at the part, with pale blue squeezed into narrower streaks. The left lining reads as a much duller plum and the knuckles shift into lavender bands with isolated turquoise wedges."
+    },
+    "brushwork": {
+      "score": 4,
+      "reference": "At equivalent widths the goal's rose petals turn in soft overlapping sweeps. Short strokes follow the long glove planes, hair breaks into uneven directional facets, and the dark silver trim catches thin occasional glints.",
+      "observed": "The shoulders use nested angular ribbons. A fan of parallel spokes in the screen-right cape meets a single sharp point. The crown repeats smooth arcs over blurred shading. The folded fingers repeat dark sockets around bright lozenges. The chest diamond and hip trim show hard bevels with inset shine. This repeated shape-and-gradient treatment needs a freehand paint pass across materials."
+    }
+  }
+}

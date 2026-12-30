@@ -1,0 +1,174 @@
+{
+  "reviewer": "independent_visual_examiner",
+  "subject": "JulietteFireSurge",
+  "artwork": "target/portrait-art/juliette/surge-j.png",
+  "sha256": "444D90E65A59303822748D7D8F65B092B5750C205BD2092B209A3BFBFC7B88AE",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "frame": [
+    0,
+    40,
+    980,
+    1536
+  ],
+  "scores": {
+    "anatomy": 9,
+    "movement": 9,
+    "perspective": 9,
+    "identity": 10,
+    "style": 9,
+    "acting": 9,
+    "readability": 9,
+    "execution": 9
+  },
+  "blocking": [],
+  "proceed": true,
+  "final_approved": false,
+  "anatomy_veto": false,
+  "decision": "PROCEED_TO_FINAL_REFINEMENT",
+  "thresholds": {
+    "minimum_each": 9,
+    "final_tens": [
+      "anatomy",
+      "identity",
+      "style",
+      "execution"
+    ],
+    "averaging": false,
+    "anatomical_defect_or_material_anatomical_ambiguity_veto": true
+  },
+  "final_blocking": [
+    "Anatomy 9. The bunched upper sleeve and broad near gauntlet imply the elbow convincingly, but the inner bend has limited articulation.",
+    "Style 9. The light is cohesive and the major color groups match. The hair and suit still use more even, repeated surface transitions than the supplied paintings.",
+    "Execution 9. Heavy arm and opposite sleeve come very close to the two vertical edges of the narrow Deck card. The support shadow is much less articulated than the shoe above it."
+  ],
+  "first_read": "The source image reads as a delighted athlete driving forward and slightly to screen right, with a strong flare pouring off the back of her torso toward the upper left. The high right knee and low right gauntlet are opposed by the pumping left fist. I read a rush with momentum rather than a contact strike. The subject name was known before the inspection.",
+  "move_check": "The supplied JulietteFireSurge entry describes a Mobility and Burn rush that continues through a hit. The picture establishes speed, forward travel and fire across the moving body. There is no depicted target from which to infer phase-through or count Burn. The visible rules line supplies these details. No extra enemy, Core or effect is required to identify the dash.",
+  "findings": {
+    "anatomy": "The two hips have separate plausible thigh origins, the near knee turns over the receding shin, and the planted shoe has a distinct heel, ankle and toe. The upper arms can be located under the sleeves, and the two hand shapes suit their equipment. The high armored elbow would benefit from a clearer inside fold. Its location and function remain intelligible. No anatomical defect or material ambiguity was found.",
+    "movement": "The supporting heel lifts over a forefoot planted right of center. The opposite thigh sweeps toward us, with the airborne shoe on the left. Offset torso, opposed fist drive and the broad trailing fire mass jointly describe acceleration. The airborne toe hangs low in projection, but its greater scale and clear gap from the contact shadow sustain its depth. A still cannot specify the exact instant or velocity.",
+    "perspective": "The foreshortened rising thigh has concentric curved wrap edges and a shield that overlaps the shin. The other knee is smaller and the far boot exposes a receding heel and a lateral wedge. These cues support the shortening of the far calf. The foreshortened white upper sleeve is the least explicit change of direction. The elongated face of the heavy arm is consistent with a deliberately long gauntlet held crosswise to the view.",
+    "identity": "The amber eyes, bright red forelock, tied dark ponytail, white headband tails, under-eye paint and single cheek strip fix the face. A red-lined short hood, asymmetric shoulder graphic, side zips, paired chest chevrons and gray-striped dark shorts hold the torso together. The right arm carries the one massive stepped red and silver gauntlet. The other fist shows four small pads. A single white right-thigh wrap, plasters on both thighs, faceted strapped knee shields, red shin protection and angular white boots with red edges all sit on the expected sides. The character remains distinctive in the small captures even without the roster portrait. No substantive model error found.",
+    "style": "The fire picks out the edge of the gauntlet, sleeve, side lock, upper thigh and shin. A cool blue edge turns the opposite metal planes. The head silhouette and expression are consistent with the supplied goal and running illustrations. The ponytail has repeated clean ribbon shapes and the shorts have fewer broken reflected planes than the original painting. The hard shell, fabric and hair are distinguishable but could be more differentiated at full size.",
+    "acting": "The eyes open toward the path, the mouth is wide with visible upper teeth, and the slight head tilt and pumping fist communicate excitement under effort. This fits the supplied acting direction. The brow is partly obscured by hair and headband. A particular teammate or pass cannot be inferred. Preserve the open grin and off-center attention.",
+    "readability": "The face, high glove and leading knee resolve separately. The fire occupies the negative space behind the shoulder and raised hip before continuing beyond the edge, which identifies a moving body even when the lower copy darkens the shoes. All eight views preserve the main action. The smallest views lose some ankle information and the two arms are close to the borders in the relatively narrow deck layout. Neither prevents recognition.",
+    "execution": "The jacket eyelets, zipper pulls, four distinct glove plates, bent knee straps and layered shoe heels survive full-size inspection. The strongest light wraps the surfaces adjacent to the flame. The contact shadow reads, though its broad hard-edged connection to the supporting shoe is comparatively simple. The very small space between the outer sleeve and the right card edge makes the narrow framing less deliberate than the strong top hair crop."
+  },
+  "joint_audit": [
+    "Screen left is her anatomical right. The eye axis, nose, jaw and neck agree in three-quarter tilt. The chin sits inside the hood without merging into the chest. The zipper and chest chevrons turn toward the waist and the shorts seam separates the two hip origins.",
+    "Her right shoulder leads into a shortened upper sleeve and a bunched bend above the metal mount. The gauntlet runs downward and slightly outward. Its paired chevrons lead to the enclosed dark striking end. No additional wrist or exposed fingers are required. The inside elbow can be made clearer without changing the arm path.",
+    "Her left upper arm leaves the marked sleeve down-right. The compressed fold turns back toward the high cuff, and the wrist meets the fist along a natural line. Four stacked pads, curved knuckles and the closed silhouette permit a tucked thumb.",
+    "Her right hip and thigh project toward the viewer. The broad wrap turns around the muscle, the bright plate covers the knee and the strap and calf recede to the lower left. A distinct dark ankle sits between the red guard and white upper. The toe extends down-left, with air beneath the shoe.",
+    "Her left thigh descends behind the forward mass. The smaller plate and bands turn toward the leg's rightward path. The red shin narrows to the raised heel and a visible side wall leads to forefoot contact. The far shoe has the same red corner treatment and segmented structure as the near one.",
+    "The mass of the pose is moving through the support rather than standing still. The near knee and opposite fist drive while the heavy elbow and rear foot load the other diagonal. Both arm and leg pairs can be read independently."
+  ],
+  "captures": [
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_deck_JulietteFireSurge-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9BC219A0E414065A1F06D98417857F842BDAF35A1C5E1126545B8C6B0C4501C4",
+      "layout": "deck",
+      "observation": "The first active card reads as a runner at the left of the icon row. The projected knee and separate support leg continue below the gauntlet and jacket. The title crosses the lower legs and the description crosses the shoes. Face, fire trail and counter-swing are legible without reading the name. The raised sleeve approaches the right border."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_deck_JulietteFireSurge-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "71D4395DB1C81D46F766DEAB3B6C93833BD57B1B2DE16149953B5EE055318ADF",
+      "layout": "deck",
+      "observation": "The foreground knee plate, gap between the heavy arm and hip, and lighter contact shoe are visible through the lower overlay. The shoulder flame remains distinct beneath the stamina badge. The gauntlet and outer sleeve run very close to opposite edges. No crucial joint or eye is covered by the badge."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_forge_JulietteFireSurge-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3171C208F2DBDCDF9C3A54AC40CBA2137BB9BB6C89BA646063E9C2183A4146BF",
+      "layout": "forge",
+      "observation": "Most demanding view. The first upgrade card shows a bright diagonal flame behind the hoodie, raised wrapped thigh, high fist, low gauntlet and grin. The title crosses the near knee plate and rules text breaks up the shins. Dim feet are still visible by the upgrade row. The upper silhouette alone communicates a fire-driven sprint."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_forge_JulietteFireSurge-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8A9ADB490126B1BB755BA41ED514D87A55A6C776D3D1F749569CE0E59E2D7AEA",
+      "layout": "forge",
+      "observation": "Both arms and the hair silhouette remain separate under the cost badge. The bright space between gauntlet and hip points back into the trail. The knee and leg divide survive behind the heading and description. The front shoe is near the action row, with lower details subordinate to the text."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_reward_JulietteFireSurge-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "E88B754DA2E618339802CC8D94C61736AB488E46AD7E29F61B1884CCE8A5F8EE",
+      "layout": "reward",
+      "observation": "The tag line overlaps the projected knee and the heading spans the upper shins. The face, whole gauntlet, bent small arm and flare behind the hip stay clear. The shoes frame the lower label in shadow. The full stride is recoverable without the copy."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_reward_JulietteFireSurge-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "9A165CEF3CEF19A4342CE1E307CF3B9F263F0B7C34CD71E1BA378B1327587E0A",
+      "layout": "reward",
+      "observation": "Strongest read. The selected outline leaves the eyes and hot rim of the shoulder clear. Glove pads, cheek strip, near leg wrap and plate separate. The stance and both shoes remain legible behind the softened lower field. The small push-off spark is secondary and does not need to carry the action."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_starter_JulietteFireSurge-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "73DA380492FD30842B1AD2081EA006B31BB58CE48F9A04121550560CEC9C1112",
+      "layout": "starter",
+      "observation": "In the lower-left selected choice, the magenta frame surrounds the moving figure. The bright flare between elbow and hip and the projected knee read before the name. The lower limbs continue behind the copy into the archetype strip. The adjacent kick shapes do not need to explain this pose. The distinct large roster portrait was excluded from the card assessment."
+    },
+    {
+      "path": "target/proofs/7092510F5353-C968ADD6F0BF/proof_starter_JulietteFireSurge-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "F73BB916127AB2D592692A6507C0ACEB349546068260943340051BB39E646DEC",
+      "layout": "starter",
+      "observation": "The red streak, amber eyes, leftward flames and leading knee are clear at this size. The high fist has a small blue interval against the head. Both feet are darkened under the rules, but the upward knee and opposing arms retain the running action. The selected strip lies below the card and leaves the gesture intact."
+    }
+  ],
+  "fixes": [
+    "Keep the pose, facial acting, large rearward flame and left-right equipment placement.",
+    "Clarify the inner fold of the short sleeve above the armored elbow. A small compression shadow and a better turn into the mount should suffice.",
+    "Break up one or two repeated hair highlights and carry a small cool reflection onto the dark suit. Sharpen the contact immediately under the loaded forefoot while keeping the farther shadow subordinate.",
+    "If adjusting the frame, check Deck at both resolutions for a small interval at the outer sleeve and gauntlet. Preserve the face and the bright opening between the gauntlet and hip. Recheck all eight screens after any change."
+  ],
+  "references": [
+    {
+      "path": "assets/ui/plays/juliette_concept.jpg",
+      "width": 1472,
+      "height": 2024,
+      "sha256": "804699B23FE53DEA89DEDF775A304775F90D265FEAC0BFC7A2C076CE6286D3FD"
+    },
+    {
+      "path": "assets/ui/plays/juliette_goal.jpg",
+      "width": 1920,
+      "height": 2087,
+      "sha256": "C4C4B73F5FFC6E2A8140D6CD49281F897C21158E314665C05E2688C40F5198E9"
+    },
+    {
+      "path": "docs/references/running.png",
+      "width": 1920,
+      "height": 1068,
+      "sha256": "D82C20076D7E0F4DB215A441989AF541F4E200AB36A2D6D4AF06DA81A4D8384E"
+    },
+    {
+      "path": "docs/ACTING.md",
+      "sha256": "31A73A5029B7CF5580B084FCA55320280726D4F5358C8E64DBADD71E230BE007",
+      "scope": "Juliette direction"
+    },
+    {
+      "path": "assets/data/strikers/juliette.json",
+      "sha256": "805AFF2E89947D6798089489BBAE510EB46F500F79498A70E7B01D4C18BD9942",
+      "scope": "JulietteFireSurge entry"
+    }
+  ],
+  "limitations": [
+    "One examiner reviewed this source and all eight supplied client PNGs. The source, reference and capture hashes identify this decision. No prior score was used.",
+    "The stated frame is recorded as supplied. The actual captures determined card visibility. Typography, frame and gradient were judged as part of the visible result.",
+    "This is an illustration progression decision. The higher final gate remains unmet. No game or release authorization is given."
+  ]
+}

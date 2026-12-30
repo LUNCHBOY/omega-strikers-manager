@@ -1732,7 +1732,7 @@ impl SidelineCoach {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct GoalCelebrationInfo {
     pub scoring_team: TeamSide,
     pub scorer_id: StrikerId,
@@ -1760,6 +1760,8 @@ pub struct KoCelebrationInfo {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ArenaState {
+    #[serde(default)]
+    pub venue: crate::Venue,
     pub core: CoreState,
     pub strikers: Vec<StrikerEntity>,
     pub barriers: Vec<GoalBarrier>,
@@ -1788,9 +1790,9 @@ pub struct ArenaState {
     pub player_sideline_coach: SidelineCoach,
     #[serde(default = "SidelineCoach::default_opponent")]
     pub opponent_sideline_coach: SidelineCoach,
-    #[serde(skip)]
+    #[serde(default)]
     pub last_goal_info: Option<GoalCelebrationInfo>,
-    #[serde(skip)]
+    #[serde(default)]
     pub last_ko_info: Option<KoCelebrationInfo>,
     pub hitstop_enabled: bool,
     pub hitstop_remaining: f32,
@@ -1858,6 +1860,7 @@ impl ArenaState {
         }
 
         let mut arena = Self {
+            venue: crate::Venue::Ahten,
             core: CoreState::default(),
             strikers,
             barriers: Vec::new(),

@@ -1,0 +1,30 @@
+{
+  "subject": "EstelleWarpShot",
+  "revision": "f67854c4b5b007f8b6f194be2258a2bebf03ada184463d9f4bd696936f815f42",
+  "sha256": "0b04e59e6dc9fdf59507562c6ac462c5b9f3d1cfbdc54de6cd21256830a47dfd",
+  "frame": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "artist": "estelle_exit",
+  "reviewer": "Club Manager director",
+  "source": "target/portrait-art/estelle/stride-c.png",
+  "captures": {
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_deck_EstelleWarpShot-1280x720.png": "a2dbd1110efa2f9c6b6354c120c0e82007496716297a2eca05610f7a20318a52",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_deck_EstelleWarpShot-1600x900.png": "ca46c3427e9cdc41c6ac58ddfab42de3607f117d16e1bf57cf1cf483763fc1a1",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_forge_EstelleWarpShot-1280x720.png": "83cac12c9fe851c0b4a4f9aaf4f465e755a287a331c9e31be0905707043d37e5",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_forge_EstelleWarpShot-1600x900.png": "be6a8c531e51af241946d7720def4d1ea7a5d5e58a50f0eef0cd443ea0d60549",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_reward_EstelleWarpShot-1280x720.png": "d653cff8db6e6f79180733c5feb455eb7978d39e61f0421334af0d2ceb4f32fb",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_reward_EstelleWarpShot-1600x900.png": "6d3cbadf9b8ea5a3162fca7d79b41adb42649c827efce110605d97efe1485f3c",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_starter_EstelleWarpShot-1280x720.png": "01b344009bcf12a3ce986ff216efbdc24a02f233446c03ec82722bd6b3cb0302",
+    "target/proofs/7092510F5353-5DA45DF3FDA4/proof_starter_EstelleWarpShot-1600x900.png": "1d8d2c5634e3ddec48786809ce5446d993448326556e0a5912738e76a1cdbe86"
+  },
+  "approved": false,
+  "blocking": [
+    "The right elbow is at the low left corner of a near right angle, but the tapered forearm rises only about 120 px to a hand approximately as long as that entire segment. No substantial near/far overlap explains the lost length. The fingers point out horizontally after an abrupt knuckle-like turn at the wrist.",
+    "On her left the arm emerges from behind the chest below the shoulder rose. At the far end the palm and five rays open toward us. The thumb is very high and its transition from the wrist is unclear. The hand is almost the width of the visible face despite belonging to the receding side of this stance.",
+    "The low wide lunge repeats an unsuccessful construction. The far knee plate sits on the lower contour with no clear knee-to-shin change of direction. A painted crease cannot establish the joint. Retire this pose and re-establish the shot through the shoulder and a long arm in the image plane, both knees comfortably flexed and near shoulder-width stance. Require a separate figure check before any full illustration."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_halo",
+  "sha256": "65959273561a67b6e2d81965a36c99318a0572279c6c4a1a51657e459905de10",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At the casting hand, carry the cyan through the knuckle planes into the palm in tapered strokes. Restore fine overlap accents where the curled fingers turn.",
+    "Break the continuous pale bands across the collar, chest and waist. Let shaded metal recede and confine bright reflections to the lit turns.",
+    "Regroup each shoulder into a broad cool white plane with selective petal ridges. Vary the edges and direction of the hair highlights at the crown and cheek.",
+    "Restore fine dark accents where the forelock crosses skin, around the pearl and at the glove silhouette. Preserve the heavier upper lashes."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "In the goal painting the illuminated hand and eyes hold against a broad shadow across the sleeve and ribcage. Hair and pale cloth turn in large planes with broken accents. Even in the small ensemble the trim sinks into the suit.",
+      "observed": "The face and paired cast read against white at full size and at 144 and 224 pixels wide. Smooth ribbons of light repeat from the forelock to both roses, breast panels, waist bars and hip. Clothing gets as much emphasis as the eyes. The overall finish reads as a different hand."
+    },
+    "edges": {
+      "score": 6,
+      "reference": "At equal eye spacing the goal painting has sharp black lash wedges over luminous irises, a fine dark interruption at the brow and pearl, and a blue edge beneath the forelock. The fine contour around the cyan glove changes weight in the finger clefts.",
+      "observed": "The upper lashes dominate and the mole, pearl and cheek guard separate. The brow, pearl and cheek curl lose their fine shadow edges. The clean cyan finger ends meet white almost without an edge. The near shoulder and trailing cloth have similarly even cut edges."
+    },
+    "values": {
+      "score": 6,
+      "reference": "Goal and concept group the abdomen into a single dark mass. The metal narrows to dim strokes between brighter fittings. One broad cloth light carries each rose, with just a few sharp white ridges.",
+      "observed": "The dark sleeve frames the bright hand well. Both waist chevrons, the sternum diamond and the raised hip edge stay conspicuously bright across shadow. At 144 pixels wide the four rings and bars make a second focal point below the face. Both shoulder spirals get closely spaced light and dark facets."
+    },
+    "palette": {
+      "score": 7,
+      "reference": "Goal uses pale blue silver over a near-neutral dark suit, with violet reflected at shadow edges. The running art and goal both distinguish the bright iris from the blue hair.",
+      "observed": "The warm skin, neighboring hair blues, plum lining and cyan tips belong together. The cool shift spreads too far through the materials. A shadowed waist sample at (413,922) is RGB 32,33,71 versus 34,30,53 at (1141,1283) in goal. The rose shadows turn lavender and metal reads pink across the chest. The irises lose the small, bright violet and white contrasts."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At matched palm width, angular blue strokes follow individual finger joints into the goal glove. Hair highlights split across locks and disappear. At equal shoulder width, thin, irregular white strokes turn over softer rose planes and terminate in broad folds.",
+      "observed": "All five cyan ends resolve into smooth rounded caps. Two nearly parallel bands lie on the curled fingers with little visible turning into the palm. The forelock is a continuous pale ribbon. The two roses repeat concentric angular strips, and the trailing white fold and thigh highlights use the same smooth tapered facets. Material differences rely heavily on color."
+    }
+  }
+}

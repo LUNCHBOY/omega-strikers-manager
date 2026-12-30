@@ -1,0 +1,24 @@
+{
+  "subject": "EstelleWarpShot",
+  "folder": "Estelle/EstelleWarpShot/release-02",
+  "author": "Club Manager director",
+  "anatomy": "release_anatomy",
+  "silhouette": "release_palm",
+  "model_artist": "release_drafter",
+  "layer_artists": [
+    "atelier_face",
+    "atelier_wardrobe",
+    "atelier_cast"
+  ],
+  "construction_window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "identity": "release_key",
+  "style": "paint_gale",
+  "study-anatomy": "figure_gale",
+  "study-identity": "identity_gale",
+  "lead": "warp_card_director"
+}

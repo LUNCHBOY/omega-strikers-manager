@@ -1,0 +1,45 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "warp_paint_ray",
+  "sha256": "ffa04d4cf33f95d167ed8ef44809c7bfbea2f5a5c5bba10cef286c95bd88b2f5",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "At full view the same crisp wedges repeat on the crown, shoulders, thighs and knees. Group the light across the head and casting arm first. Let the lower costume carry fewer sharp accents so the eye follows her gaze to the fingertips.",
+    "At the visible ear the collar reads as a narrow bright-edged sliver behind the blue curl. Keep the pearl and mole separate and recover the broad dark turn from the jaw toward the ear. Taper the heavy outer lash triangles into fine strokes and give the irises room for the bright cyan and violet facets.",
+    "On both shoulders break up the concentric white ribbons. Vary the thickness of the petal crests, lose their shadow ends into the cool cloth and carry a few broad folds down into the cape. Give the two shoulders different amounts of direct light.",
+    "At the casting hand carry several connected blue planes across the knuckles into the thumb and bent fingers. Soften the blue channels where they reach the light. Preserve the paired tips. Let the low glove fall farther into blue shadow so its cyan has less pull.",
+    "Along the upper left sweep of hair remove the isolated dark stroke below the pale lock. Carry the crown light along the length of the curl with overlapping neighboring blues. Vary the width and termination of the long bands in the trailing hair and cape.",
+    "Replace the bolt-shaped white accents over the soft spots on the upper thighs with light following the turn of each leg. Restrict the hard glints on the knee frames to the planes facing the light and subordinate the blue shoe fronts."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "At normal size estelle_goal.jpg links a broad cool crown, warm face and pale shoulder above a single dark arm. The saturated hand and the eyes receive the most specific small changes of color. The concept keeps this separation of large masses throughout the standing figure.",
+      "observed": "The face and long reaching arm read immediately. The finish looks like a different illustrator's work. Repeated pointed highlights over very smooth blends give the curls, cloth, gloves and hard fittings much the same surface. At 168 by 252 and 100 by 150 the arm direction survives, while the bright low glove by the cape and the pale thigh panels draw attention away from the small casting hand."
+    },
+    "edges": {
+      "score": 7,
+      "reference": "At equal eye spacing the goal lashes are the strongest strokes. Their tips narrow, the lower lid breaks and the dark collar sweeps up against the cheek. The bright parts of the rose lose edges into the shoulder. The glove separates the fingers with colored paint of varying breadth.",
+      "observed": "At roughly 172 pixels between iris centers in both views, the fine jaw, pearl, mole and pale lip glint stay distinct. The outer eyes end in solid dark triangles and the collar nearly vanishes under the screen-left curl. The shoulder top does lose its outline, but the lower petals have repeated clean cuts. An isolated dark line crosses the blue hair near x560 y290."
+    },
+    "values": {
+      "score": 7,
+      "reference": "In the goal the dark sleeve supports a broad rising light through the hand. One dominant luminous rose sits over a quieter lower fold. In the concept the fabric on the thighs has a broad light side with a narrow shadow under the hip fitting.",
+      "observed": "The torso and sleeve group well against the white ground. The two roses get very similar bright stripes, the two thighs get separate bright spots under sharp white slashes and both knees have bright angular crests. These repeated isolated peaks weaken the hierarchy seen in the originals."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal uses peach skin, lavender cloth shadows, periwinkle hair with near-icy turns and violet reflected light under the dark suit. Running.png and ensemble.png keep distinct pale blue lights and deeper blue turns close to the face. The goal gives the casting fingers a broad transition through cobalt to turquoise.",
+      "observed": "Skin, nose light, cool shoulder shadows, plum lining and navy suit are close. The near curl and crown stay more in the middle blues, with less pale light around the face. The strongest turquoise settles into nearly uniform areas at the ends of both gloves. The blue shoe fronts are conspicuous at small scale."
+    },
+    "brushwork": {
+      "score": 6,
+      "reference": "At equal shoulder width the goal shows short broken strokes around the rose center, longer dragged lights over the petals and broad translucent changes down the cloth. At equal wrist width blue strokes cross and then follow the finger joints. Hard, short reflections are concentrated on the fittings.",
+      "observed": "The rose centers read as tidy nested hooks with parallel arcs underneath. On the casting glove a rounded cyan thumb patch and two curved bands on the folded fingers sit over a smooth blend. Long unbroken stripes fill the far locks and cape. Angular cuts over soft oval highlights recur from the thighs down the shins. Material changes need distinct stroke direction and edge softness."
+    }
+  }
+}

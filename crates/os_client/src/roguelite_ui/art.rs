@@ -1,6 +1,6 @@
-//! Illustrated art lookup for roguelite screens (event scenes, card art, relic art).
+//! Icon art lookup for roguelite screens (event scenes, card art, relic art).
 //!
-//! Art lives under `assets/ui/art/{events,cards,relics}/<snake_case_id>.png`. Missing files
+//! Art lives under `assets/ui/art/{event_icons,cards,relics}/<snake_case_id>.png`. Missing files
 //! return `None` so screens can fall back to backdrops or category icons while art is produced.
 
 use std::path::PathBuf;
@@ -26,7 +26,7 @@ impl<'a> ArtCtx<'a> {
         }
     }
 
-    fn load_if_exists(&self, rel: String) -> Option<Handle<Image>> {
+    pub(super) fn load_if_exists(&self, rel: String) -> Option<Handle<Image>> {
         if !self.assets_root.join(&rel).exists() {
             return None;
         }
@@ -39,17 +39,24 @@ impl<'a> ArtCtx<'a> {
     }
 
     pub fn event(&self, ev: ClubEventId) -> Option<Handle<Image>> {
-        self.load_if_exists(format!("ui/art/events/{}.png", snake_case(&format!("{:?}", ev))))
+        self.load_if_exists(format!(
+            "ui/art/event_icons/{}.png",
+            snake_case(&format!("{:?}", ev))
+        ))
     }
 
-    #[allow(dead_code)]
     pub fn card(&self, id: CardId) -> Option<Handle<Image>> {
-        self.load_if_exists(format!("ui/art/cards/{}.png", snake_case(&format!("{:?}", id))))
+        self.load_if_exists(format!(
+            "ui/art/cards/{}.png",
+            snake_case(&format!("{:?}", id))
+        ))
     }
 
-    #[allow(dead_code)]
     pub fn relic(&self, r: CoachRelicId) -> Option<Handle<Image>> {
-        self.load_if_exists(format!("ui/art/relics/{}.png", snake_case(&format!("{:?}", r))))
+        self.load_if_exists(format!(
+            "ui/art/relics/{}.png",
+            snake_case(&format!("{:?}", r))
+        ))
     }
 }
 
@@ -72,6 +79,38 @@ pub fn snake_case(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::snake_case;
+
+    #[test]
+    fn required_art_and_optional_card_icons_are_valid() {
+        use os_core::{CardId, ClubEventId, CoachRelicId};
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/ui/art");
+        let check = |folder: &str, name: String| {
+            let file = root.join(folder).join(format!("{}.png", snake_case(&name)));
+            let (w, h) =
+                image::image_dimensions(&file).unwrap_or_else(|e| panic!("{} {e}", file.display()));
+            assert!(w >= 256 && h >= 160, "{}", file.display());
+        };
+        for id in CardId::ALL_BUILTINS {
+            // The plays module decodes and checks a distinct illustration
+            // for every built-in. The secondary badge is optional.
+            let name = format!("{id:?}");
+            if root.join("cards").join(format!("{}.png", snake_case(&name))).is_file() {
+                check("cards", name);
+            }
+        }
+        for id in ClubEventId::ALL {
+            check("event_icons", format!("{id:?}"));
+        }
+        for id in CoachRelicId::ALL {
+            check("relics", format!("{id:?}"));
+        }
+        for id in os_core::all_strikers()
+            .into_iter()
+            .flat_map(os_core::awakening_pool_for_striker)
+        {
+            check("awakenings", format!("{id:?}"));
+        }
+    }
 
     #[test]
     fn snake_case_matches_art_file_names() {

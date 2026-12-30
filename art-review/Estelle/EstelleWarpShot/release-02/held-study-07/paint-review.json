@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_quill",
+  "sha256": "9014ffe013cf8e956e25569f2e61b8dac3cc81faab781a39bab1448cdb6e2f97",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The shoulder roses, hanging cape and thigh panels all read as lavender midtones. Restore broad near-white planes and reserve periwinkle for the turns into shadow.",
+    "The eyes, forelock, casting fingers and abdominal metal lose the fine, selective edge accents that define the original at matching sizes. Reinstate those accents at overlaps and preserve open light planes.",
+    "The same layered strokes model hair, glove, petals and thigh fabric. Group the hair and fingertip lights, cut sharper petal folds and separate the narrow metal reflections from the diffuse cloth."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 5,
+      "reference": "In the full goal image the warm face and cyan cast sit against a broad dark sleeve. Pale hair sweeps behind a distinctly white rose and mantle. Sparse hard accents carry across large quiet areas. The small Estelle in ensemble.png retains this light shoulder against the navy torso.",
+      "observed": "I would attribute the study to a different painter. The face and paired cast remain clear at 224 and 88 px, but the hair, shoulder and hanging fabric form one blue-violet middle band. Softly rounded modeling spreads across the figure. At 88 px the shoulder spiral recedes and the dark chest and hips dominate the lower image."
+    },
+    "edges": {
+      "score": 6,
+      "reference": "At matched eye spacing the goal has a heavy upper lash, a separate tapered lower corner, a sharp white eye opening and a hairline accent beneath the forelock. Thin shadows isolate the pearl, finger edges and lower edges of the waist fittings. The running profile also preserves a crisp outer eye corner.",
+      "observed": "The study keeps the heavy lash and separates the pearl, mole and collar. The lower lid instead fades into reddish shading, the bright forelock rolls softly across the cheek and the cyan finger ends have little dark separation from white. The waist rings lose their fine lower shadows, leaving flat blue circles at 224 px."
+    },
+    "values": {
+      "score": 4,
+      "reference": "The goal and concept show near-white petal ridges, broad pale cape folds and white thigh panels. Median luma in the goal shoulder rose interior is about 211 of 255, sampled at x1250\u20131429, y530\u2013699 using 0.299R + 0.587G + 0.114B.",
+      "observed": "The exposed casting shoulder rose measures about 158 by the same method at x434\u2013534, y409\u2013493. Even the top folds look shaded. The lit thigh and cape below the extended arm repeat that muted range. The strongest white on the figure is now the tiny nose accent. The chest loses the broad blue reflection that separates it from the dark sleeve and trim."
+    },
+    "palette": {
+      "score": 6,
+      "reference": "In the goal the pale sky-blue crown turns through neighboring blues into deeper indigo below. The irises have a strong violet and turquoise split, the lips a cool glint, and the charcoal suit carries neutral silver fittings. The concept likewise separates the pale cloth from the plum lining.",
+      "observed": "The cyan tips, warm skin and plum lining survive. Indigo reaches high into the crown and the same violet cast affects fabric, metal and suit. The irises skew blue beneath purple lid shading and the lip turns pink. The four waist circles are duller blue against purple-gray bands, reducing the distinction between hardware and textile."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At matched widths the goal glove has broad uninterrupted cyan ends and short angular strokes at the knuckles. Long blue planes run through the hair with a few sudden light breaks. Thin broken white facets turn the rose petals above a broad quiet fold. Metal has short clean glints.",
+      "observed": "The glove uses rounded, individually shaded finger pads with small streaks running along each digit. Repeated nested strokes follow the crown, both rose spirals and the light across the near thigh. Broad soft ribbons replace the angular petal cuts. The chest trim catches light but the diamond and waist bands soften into the same diffuse shading as the suit."
+    }
+  }
+}

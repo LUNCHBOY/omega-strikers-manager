@@ -1,0 +1,184 @@
+{
+  "reviewer": "independent_visual_examiner",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "frame": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "thresholds": {
+    "minimum_each": 9,
+    "final_tens": [
+      "anatomy",
+      "identity",
+      "style",
+      "execution"
+    ],
+    "averaging": false,
+    "anatomical_defect_or_material_anatomical_ambiguity_veto": true
+  },
+  "subject": "EstelleWarpShot",
+  "artwork": "target/portrait-art/estelle/stride-a.png",
+  "sha256": "BDC15870B3FF3A4E5C1AD73B0A546F3823F645D34B2E984B2BECA04C89A6BE7A",
+  "scores": {
+    "anatomy": 7,
+    "movement": 8,
+    "perspective": 8,
+    "identity": 9,
+    "style": 9,
+    "acting": 10,
+    "readability": 7,
+    "execution": 8
+  },
+  "blocking": [
+    "The two arm paths require incompatible guesses about depth and elbow placement. The far hand has insufficient evidence of digit overlap.",
+    "Arrival and launch are difficult to distinguish from a held pose. The two identifying effects sit on opposing crop edges.",
+    "The hand construction, near wrist turn and edge effects need another finish pass."
+  ],
+  "proceed": false,
+  "final_approved": false,
+  "anatomy_veto": true,
+  "decision": "HOLD_FOR_REVISION",
+  "first_read": "An elegant long step left. A small horizontal blue crystal hovers just ahead of two fingers. The eye, pointed fingers and crystal are easy to connect. A slim dark pointed strip is visible at the right. I read poised aim first.",
+  "move_check": "EstelleWarpShot warps to a nearby location and fires a Charged Shot on landing. The clothing and weight change support arrival. The distant-edge slit and apparently stationary crystal leave both specific events uncertain without the copy.",
+  "findings": {
+    "anatomy": "The hips, knees and boots transfer load credibly. The arms and trailing hand are materially unresolved even at full size. See the joint audit. This veto stands independently of score.",
+    "movement": "Hair, lining and trailing heel agree on leftward movement. The front knee takes the weight and the level head stabilizes aim. A static balanced shard and tangential dark strip leave the phase of the shot vague.",
+    "perspective": "The stadium recedes convincingly. Shoe size, far foot placement higher in picture and leg overlap agree. The near sleeve needs a clearer end plane or overlap to justify the short projected forearm. The far upper arm disappears with little evidence of depth change.",
+    "identity": "The asymmetric cool blue forelock, sharp violet eye, cheek mark, stud, rose mantles, plum lining, four cyan rings and boot accents are distinctive. The flatter pale leg bands and reduced metal facets lose some of the model's layered tailoring. The goal shows a more clearly organized casting thumb.",
+    "style": "Tapered hair locks, clean colored contour, pale roses and warm face against cool shadows suit the supplied action art. The suit has softer uniform transitions and the stadium takes more edge contrast near the cast than in the strongly grouped goal portrait.",
+    "acting": "The level chin, relaxed shoulders, narrowed eye line extending beyond the fingers and slight unilateral smile communicate an experienced player who has already seen the opening. This matches the Estelle acting direction.",
+    "readability": "At every size the player and aim survive. The two tiny effects needed to distinguish this move from a conventional shot are the first things to disappear. Deck loses the leading tip, forge merges the cast, starter crowds both borders. Reward gives the most space.",
+    "execution": "Face, hair and boots are crisply finished. The unresolved mass of the trailing fingers remains visible at source size. The bright stadium rail behind the cast and narrow portal-to-edge spacing weaken the finished silhouette."
+  },
+  "joint_audit": [
+    "The head turns left above the collar without a broken neck. The shoulder line remains relaxed and the chest turns slightly against a pelvis opened toward the stride.",
+    "Image-left casting arm. Estimated shoulder beneath the mantle around (450,525), elbow near (257,593), wrist around (272,504) on the source. This suggests roughly 200 versus 90 pixels of projected length. The sleeve widens at the elbow but gives little cross-contour or hand enlargement to support such a strong turn in depth. The hand turns sharply to horizontal. These estimates describe the picture, not bone lengths.",
+    "Two extended fingers separate, a near digit crosses the bent pair and both folded end shapes can be read under magnification. The thumb root is tight against that folded mass. The unresolved part is the wrist-to-elbow transition.",
+    "Image-right arm. The breast and rose obscure the upper arm. A single uninterrupted taper emerges near (670,625) and ends at (818,716). The slight change in value at the chest exit could be the elbow, but there is no convincing point where the upper arm ends and the forearm begins.",
+    "The trailing palm terminates in three clear luminous tips. A short inner contour suggests a stack of fingers. It does not explain both occluded fingers or the knuckle arc with confidence. I cannot infer a literal missing digit count.",
+    "The near femur projects left to a bent armored knee, the shin tracks down to a loaded boot with both toe and block heel grounded. The far thigh travels down-right, the knee remains soft, the calf tapers and the heel rises over a flexed forefoot. Shadow contact supports both placements."
+  ],
+  "lezhin": {
+    "edition": "Taco, Point Character Drawing, Lezhin Entertainment, original two-volume set, ISBN 9791163988199",
+    "listing": "https://www.yes24.com/Product/Goods/103972774",
+    "inspected_pages": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "scope": "Applications of the illustrated studies visible in the public preview. The criteria and ratings are my own.",
+    "checks": [
+      "Vol. 1 pp. 63, 74. Comparing chest and pelvic axes explains the relaxed upper body over a much wider lower stance.",
+      "Vol. 1 p. 131. Testing reach from each shoulder through the proposed elbow shows where a forearm could come toward the viewer. Apparent lengths need not match. The near sleeve lacks a decisive turn and the far elbow is hard to locate.",
+      "Vol. 1 p. 184. Following fingertip and end-plane divisions distinguishes the near folded shapes. The same test stops at the far cyan cluster.",
+      "Vol. 2 pp. 82, 103. The small visible chin underside supports a level gaze. Following the curl masses from the crown explains the shortening of the inner blue wave.",
+      "Vol. 2 pp. 166, 170. Treating knee level, ankle turn and toe planes separately accounts for the raised rear heel and loaded front shoe. The seated leg study on p. 166 is only a joint comparison."
+    ]
+  },
+  "captures": [
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_deck_EstelleWarpShot-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0CAB1A58055CC34061B9A17D12C6EA80E0F4E9D2D13A497638206F104054EBBA",
+      "layout": "deck",
+      "observation": "The knee bend and both shoulder roses survive. The leading point of the crystal meets the left crop and the slit at the right folds into the frame."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_deck_EstelleWarpShot-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "D76FCC8CEFEF9959AE867E45CC7C659F4AE4A6FD7E866D2789A80E391146D338",
+      "layout": "deck",
+      "observation": "The face and pair of casting fingers improve in separation. The crystal still runs out of picture on the left and the narrow purple edge behind the cape has little independent shape."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_forge_EstelleWarpShot-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6AB6C3704431FD36DBE67924A70492D94536D8E937A4AA6D1473D13E73A10C1E",
+      "layout": "forge",
+      "observation": "First upgrade card. Face and white mantle survive. Fingertips and crystal resolve into a small cyan stroke above a tightly folded arm. Trailing tips fade into the blue behind the title."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_forge_EstelleWarpShot-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "A49DC0806B864D537760A3D6D895D27E3FED9358C43D89D01B3AA5C0EA30009D",
+      "layout": "forge",
+      "observation": "Forelock and eye are clearer, still very little distance from the pointed hand to the left edge. Text begins across the hips and the shadowed stance supplies little extra action information."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_reward_EstelleWarpShot-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "FB8907C887FDA506F10BA7CE05D146641EFF7B2E341CFC99093CF906402E1ED2",
+      "layout": "reward",
+      "observation": "Strongest view of the complete horizontal diamond. Its glow approaches the border. The tip of the dark slit rises behind the hair, but the cape cuts it into separate edge shapes. Lower lunge darkened by type."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_reward_EstelleWarpShot-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "8A0F22F08A53CB77ED163E5A365CB07492CD34D14D03C67AF0B8CCA525CA043D",
+      "layout": "reward",
+      "observation": "The shard has air at both tips, the fingers separate and the raised heel is still visible under copy. The slit is easiest to see here. Neither side of the picture shows an unequivocal launch or arrival."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_starter_EstelleWarpShot-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "563ADF4C0E1D736206557D00B1187F7105E355239A6F298154FCE728DB05BCB5",
+      "layout": "starter",
+      "observation": "Selected lower-left signature. The arm direction and bright hair hold. The pink selection line nearly touches the shot and competes with the thin right effect. Title and rules occupy the lower stance."
+    },
+    {
+      "path": "target/proofs/7092510F5353-32B7FF600363/proof_starter_EstelleWarpShot-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6826D916DAAB4E18D443A9DA68B75B0FEF9D5D83F1AF133E24A2B6C77966DB41",
+      "layout": "starter",
+      "observation": "More distinct wrist and eye. The separate large character portrait provides a clear comparison for the posed casting hand. Shard remains small and the right purple shape collapses against the selected edge."
+    }
+  ],
+  "references": [
+    {
+      "path": "assets/ui/plays/estelle_concept.jpg",
+      "width": 1500,
+      "height": 2000,
+      "sha256": "6D01CD4C6FABCCD945C175C0E5DCFCCD5034E12B0885175A4415BA3ED05D97DC"
+    },
+    {
+      "path": "assets/ui/plays/estelle_goal.jpg",
+      "width": 1920,
+      "height": 1825,
+      "sha256": "A8310DE6793A3F46FD0DB8F12D8FB20F39C17C41E489DBA178BB97C64A01E03C"
+    },
+    {
+      "path": "docs/references/running.png",
+      "width": 1920,
+      "height": 1068,
+      "sha256": "D82C20076D7E0F4DB215A441989AF541F4E200AB36A2D6D4AF06DA81A4D8384E"
+    },
+    {
+      "path": "docs/ACTING.md",
+      "sha256": "31A73A5029B7CF5580B084FCA55320280726D4F5358C8E64DBADD71E230BE007",
+      "scope": "Estelle direction"
+    },
+    {
+      "path": "assets/data/strikers/estelle.json",
+      "sha256": "7493C2E8DC22C5CE506AA60B34DC71B43DA87E91FD5329D34B8C02E453C1CEED",
+      "scope": "EstelleWarpShot"
+    }
+  ],
+  "fixes": [
+    "Drop the casting elbow or project the wrist farther toward the viewer. Describe the forearm turn with an overlapping sleeve fold and carry the palm smoothly through the wrist.",
+    "Show a short portion of the far upper arm leaving the mantle and a definite elbow turn. Stagger the far fingers with at least one additional knuckle or tip plane and a clear thumb web.",
+    "Leave space to the left of the cast. Give the crystal a directional launch silhouette and bring the warp opening inward so the trailing hair or cape overlaps a visible inner plane. Quiet the stadium directly behind the cast and recheck all eight layouts."
+  ],
+  "limitations": [
+    "One still cannot prove the warp timing or actual bone lengths. The arm ambiguity is visual and material to this shot.",
+    "The running reference supports profile and hair flow. The complete leg assessment uses the concept, source and client images. No gameplay or release approval."
+  ]
+}

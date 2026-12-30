@@ -1,0 +1,48 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "pose",
+  "reviewer": "release_anatomy",
+  "previous": null,
+  "sha256": "c780a5d5eac2934fdd6bfeb9df43b21992631695d002795661357a8f4beac318",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "Written pose and reference selection for unrendered construction only. A separate review must establish actual depth, joint orientation and occlusion before drawing.",
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA PDF sheets 9 and 12, printed pp. 16 and 22. Functional Reach first photograph. Estelle concept. TACO II pp. 166 and 170.",
+      "observed": "The instant follows absorption. Four shoe contacts, shallow knee bends tracking the toe axes and a pelvis inside the stance support the mild bias toward the near left leg. Establish both heel blocks and forefoot planes on a common floor. The seated TACO example illustrates foot rotation only."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. NFAA alignment drill. Estelle concept and goal.",
+      "observed": "Low shoulders and a modest rib turn allow the left socket to advance without shifting the head over the hand. The head turns toward the lane above the neck base. Preserve the neck and both clavicles under the broad shoulder roses, with clearance below the jaw."
+    },
+    "reach": {
+      "score": 9,
+      "reference": "Functional Reach standing photograph. TACO I p. 131. Estelle concept.",
+      "observed": "The free right elbow moves out to screen left while the relaxed hand drops alongside the far right hip. It leaves the abdomen clear and balances the near reach. The low left elbow makes a distinct change from descending upper arm to rising forearm. Keep the point beneath the fold and carry each arm at its full spatial length."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal glove. TACO I p. 184 showing distal planes. Oregon State section 9.6 figure 9.6.4.",
+      "observed": "The extended pair can follow the forearm with the left palm rolled down and partly toward us. That puts the thumb root on the upper side of the projected hand. Keep the turn in the forearm and show the thumb web clear of the staggered ring and little fingertip returns. The reach photograph establishes shoulder height only."
+    },
+    "projection": {
+      "score": 9,
+      "reference": "TACO I p. 131 and II p. 216. Estelle concept and goal.",
+      "observed": "In the 2:3 window the projected upper arm, forearm and extended hand measure approximately 0.105, 0.114 and 0.085 frame heights. Forearm and finger slopes agree and the crystal continues that ray. A stronger depth component in the upper arm permits this progression. Use a single camera for the full stance and crop, retaining the elbow turn and a clear gap at the crystal."
+    }
+  }
+}

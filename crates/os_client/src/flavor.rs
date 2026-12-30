@@ -111,6 +111,96 @@ pub fn striker_reaction(id: StrikerId, cat: ClubEventCategory) -> &'static str {
         (StrikerId::X, C::StrikerCards) => "A new way to break things. The next one gets to test it.",
         (StrikerId::X, C::CoachPlaybook) => "Plans end when the first hit lands. Then I take over.",
         (StrikerId::X, C::StoryChain) => "Another trial survived. Bring the next one.",
+        (StrikerId::Juno, C::StatTraining) => "We bounced higher that time. Again, please.",
+        (StrikerId::Juno, C::Relationship) => "My friends all found a friend today.",
+        (StrikerId::Juno, C::Credits) => "Do the little ones get pocket money too?",
+        (StrikerId::Juno, C::StrikerCards) => "I think this one wants to play.",
+        (StrikerId::Juno, C::CoachPlaybook) => "Pass to the one with the biggest grin. That's me.",
+        (StrikerId::Juno, C::StoryChain) => "I liked the part where everyone came back.",
+        (StrikerId::Asher, C::StatTraining) => "Another set. My arms can take it.",
+        (StrikerId::Asher, C::Relationship) => "You look after them, they look after you.",
+        (StrikerId::Asher, C::Credits) => "That should cover the next round of repairs.",
+        (StrikerId::Asher, C::StrikerCards) => "Let's see how this holds up under pressure.",
+        (StrikerId::Asher, C::CoachPlaybook) => "I've got the posts. You take the open lane.",
+        (StrikerId::Asher, C::StoryChain) => "We made it through together. That's enough for me.",
+        (StrikerId::Atlas, C::StatTraining) => "A fraction faster. Sometimes that is all we need.",
+        (StrikerId::Atlas, C::Relationship) => "I know where they'll be before I turn around.",
+        (StrikerId::Atlas, C::Credits) => "Our budget has a little more room for error.",
+        (StrikerId::Atlas, C::StrikerCards) => "Interesting. I can shorten the recovery window.",
+        (StrikerId::Atlas, C::CoachPlaybook) => "Give me the signal at the first sign of trouble.",
+        (StrikerId::Atlas, C::StoryChain) => "For once, I would keep the ending exactly as it is.",
+        (StrikerId::Luna, C::StatTraining) => "I shaved a whole second off the countdown.",
+        (StrikerId::Luna, C::Relationship) => "Fine, I'll let them hold the launch button.",
+        (StrikerId::Luna, C::Credits) => "That's enough for the good fuel.",
+        (StrikerId::Luna, C::StrikerCards) => "It's only experimental until it works.",
+        (StrikerId::Luna, C::CoachPlaybook) => "I've got the trajectory. Someone else catch the rebound.",
+        (StrikerId::Luna, C::StoryChain) => "That went almost exactly like my simulation.",
+        (StrikerId::Drekar, C::StatTraining) => "Even my shadow is getting quicker.",
+        (StrikerId::Drekar, C::Relationship) => "I trust them to keep my flank clear.",
+        (StrikerId::Drekar, C::Credits) => "Payment received. Where's the next job?",
+        (StrikerId::Drekar, C::StrikerCards) => "They won't know what hit them until the replay.",
+        (StrikerId::Drekar, C::CoachPlaybook) => "I'll take the route they forgot to cover.",
+        (StrikerId::Drekar, C::StoryChain) => "Good work. We left no trace.",
+        (StrikerId::AiMi, C::StatTraining) => "New personal best. Screenshot that.",
+        (StrikerId::AiMi, C::Relationship) => "I suppose we can stay in the same party.",
+        (StrikerId::AiMi, C::Credits) => "Finally, enough for a decent upgrade.",
+        (StrikerId::AiMi, C::StrikerCards) => "Already added it to my shortcuts.",
+        (StrikerId::AiMi, C::CoachPlaybook) => "I can work with this. Just keep the comms clear.",
+        (StrikerId::AiMi, C::StoryChain) => "Wait, is there a secret ending?",
+        (StrikerId::Rune, C::StatTraining) => "My shadow finally kept pace with me.",
+        (StrikerId::Rune, C::Relationship) => "It helps to have someone else around.",
+        (StrikerId::Rune, C::Credits) => "I'll put some aside for later.",
+        (StrikerId::Rune, C::StrikerCards) => "We can both feel this one.",
+        (StrikerId::Rune, C::CoachPlaybook) => "You take the light. We'll cover the rest.",
+        (StrikerId::Rune, C::StoryChain) => "I wish I knew which of us remembered that.",
+        (StrikerId::Zentaro, C::StatTraining) => "My footing held through the last turn.",
+        (StrikerId::Zentaro, C::Relationship) => "Our timing is starting to match.",
+        (StrikerId::Zentaro, C::Credits) => "Good. My blade needs a new wrap.",
+        (StrikerId::Zentaro, C::StrikerCards) => "I'd like to practice that draw once more.",
+        (StrikerId::Zentaro, C::CoachPlaybook) => "One opening is all I need. Show me where.",
+        (StrikerId::Zentaro, C::StoryChain) => "I'll remember what they taught me.",
+        (StrikerId::Rasmus, C::StatTraining) => "Excellent. A little more reach never hurts.",
+        (StrikerId::Rasmus, C::Relationship) => "How convenient to have such willing partners.",
+        (StrikerId::Rasmus, C::Credits) => "A respectable return on our investment.",
+        (StrikerId::Rasmus, C::StrikerCards) => "What a charming little surprise for our visitors.",
+        (StrikerId::Rasmus, C::CoachPlaybook) => "Leave that lane open. I want them to take it.",
+        (StrikerId::Rasmus, C::StoryChain) => "An intriguing result. Let's see if we can repeat it.",
+        (StrikerId::Finii, C::StatTraining) => "Did you see me switch hands? Good. You weren't supposed to.",
+        (StrikerId::Finii, C::Relationship) => "They agreed to get in the box a second time.",
+        (StrikerId::Finii, C::Credits) => "I found most of it behind your ear.",
+        (StrikerId::Finii, C::StrikerCards) => "Go on, pick a card. I already know which one.",
+        (StrikerId::Finii, C::CoachPlaybook) => "When I bow, check the other side of the pitch.",
+        (StrikerId::Finii, C::StoryChain) => "You kept the ticket stub? Here, I'll sign it.",
+        (StrikerId::Kazan, C::StatTraining) => "One hundred swings. The umbrella survived this time.",
+        (StrikerId::Kazan, C::Relationship) => "Room for two under here. Mind the tip.",
+        (StrikerId::Kazan, C::Credits) => "Set a little aside for repairs. You'll see why.",
+        (StrikerId::Kazan, C::StrikerCards) => "They flinch when it opens. Wait until it closes.",
+        (StrikerId::Kazan, C::CoachPlaybook) => "I'll take the crowded lane. I like company.",
+        (StrikerId::Kazan, C::StoryChain) => "We got out before the rain. Pity.",
+        (StrikerId::Mako, C::StatTraining) => "My left hand finally hits as hard as my right.",
+        (StrikerId::Mako, C::Relationship) => "They kept the beat even after I put the sticks down.",
+        (StrikerId::Mako, C::Credits) => "Get the big drum. We'll figure out the stairs.",
+        (StrikerId::Mako, C::StrikerCards) => "Listen for the pause just before the big hit.",
+        (StrikerId::Mako, C::CoachPlaybook) => "I'll count us in from the goal line.",
+        (StrikerId::Mako, C::StoryChain) => "Even the people outside were clapping along.",
+        (StrikerId::Nao, C::StatTraining) => "Again. I want to know if I can repeat that under pressure.",
+        (StrikerId::Nao, C::Relationship) => "I took tomorrow morning off the schedule. We earned it.",
+        (StrikerId::Nao, C::Credits) => "I negotiated a bonus for every clean sheet.",
+        (StrikerId::Nao, C::StrikerCards) => "I've already marked the best spots to deploy it.",
+        (StrikerId::Nao, C::CoachPlaybook) => "One adjustment. Give our forward a second exit.",
+        (StrikerId::Nao, C::StoryChain) => "Keep this one out of the minutes. Just between us.",
+        (StrikerId::Octavia, C::StatTraining) => "One more lap. I almost had the perfect loop.",
+        (StrikerId::Octavia, C::Relationship) => "I caught myself humming their part on the way home.",
+        (StrikerId::Octavia, C::Credits) => "That covers the studio until sunrise.",
+        (StrikerId::Octavia, C::StrikerCards) => "Hear that little skip? That's where I change direction.",
+        (StrikerId::Octavia, C::CoachPlaybook) => "Keep the Core coming back to me. I can build on this.",
+        (StrikerId::Octavia, C::StoryChain) => "I saved a recording. You can hear us laughing at the end.",
+        (StrikerId::Vyce, C::StatTraining) => "That last hit rattled the lights. Let's do it again.",
+        (StrikerId::Vyce, C::Relationship) => "You know what? They can have the solo.",
+        (StrikerId::Vyce, C::Credits) => "New strings, spare amp, and dinner's on me.",
+        (StrikerId::Vyce, C::StrikerCards) => "Try this with the volume all the way up.",
+        (StrikerId::Vyce, C::CoachPlaybook) => "Leave me a gap in the middle. I'll bring the thunder.",
+        (StrikerId::Vyce, C::StoryChain) => "I thought we were done. Then they started chanting our names.",
     }
 }
 
@@ -135,6 +225,21 @@ pub fn striker_tagline(id: StrikerId) -> &'static str {
         StrikerId::Kai => "Light 'em up. I'll handle the rest.",
         StrikerId::Era => "Fly with me, little butterfly. Or fall under my spell.",
         StrikerId::X => "Find me something strong. I'll break it.",
+        StrikerId::Juno => "One little blob. Then another. Then a whole team.",
+        StrikerId::Asher => "Stay behind my shields. I'll make room.",
+        StrikerId::Atlas => "Every shot gives us time to change the outcome.",
+        StrikerId::Luna => "Clear the launch pad. I did the math twice.",
+        StrikerId::Drekar => "They'll see the shot. They won't see me.",
+        StrikerId::AiMi => "Try to keep up. I already skipped the tutorial.",
+        StrikerId::Rune => "The two of us only need one opening.",
+        StrikerId::Zentaro => "One clean cut can change the whole match.",
+        StrikerId::Rasmus => "Step a little closer. That's far enough.",
+        StrikerId::Finii => "Keep your eyes on the Core. Both of them.",
+        StrikerId::Kazan => "Funny how fast a crowd clears when I open this.",
+        StrikerId::Mako => "On the fourth beat, hit it as hard as you can.",
+        StrikerId::Nao => "I know their formation. Let's give them a reason to change it.",
+        StrikerId::Octavia => "Give me a rhythm and a little room to move.",
+        StrikerId::Vyce => "Anyone in the front row need earplugs?",
     }
 }
 
@@ -275,6 +380,9 @@ pub fn card_flavor(id: CardId) -> &'static str {
         CardId::DuoFortressCounter => "Shields up together, then one shockwave clears the box.",
         // User-created moves have no authored flavor.
         CardId::Custom(_) => "",
+        _ => os_core::strikers::expansion::card_index(id)
+            .map(|(sid, _)| striker_tagline(sid))
+            .unwrap_or_default(),
     }
 }
 
@@ -306,14 +414,6 @@ mod tests {
     use super::*;
     use std::collections::HashSet;
 
-    const STRIKERS: [StrikerId; 6] = [
-        StrikerId::Juliette,
-        StrikerId::Dubu,
-        StrikerId::Kai,
-        StrikerId::Estelle,
-        StrikerId::Era,
-        StrikerId::X,
-    ];
     const CATS: [ClubEventCategory; 6] = [
         ClubEventCategory::StatTraining,
         ClubEventCategory::Relationship,
@@ -336,7 +436,7 @@ mod tests {
             check(event_flavor(ev), 150, ev.name());
         }
         let mut seen = HashSet::new();
-        for id in STRIKERS {
+        for id in os_core::all_strikers() {
             check(striker_tagline(id), 70, "tagline");
             for cat in CATS {
                 let line = striker_reaction(id, cat);

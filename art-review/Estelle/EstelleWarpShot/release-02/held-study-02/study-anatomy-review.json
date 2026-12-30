@@ -1,0 +1,49 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "figure_azure",
+  "sha256": "70e41f8a6087a782268e278c1340bf1dcd1453f035fa90a33c62b5f443fd0acf",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Casting elbow, x555-650 y455-599. Restore the turn of the proximal forearm over the upper sleeve independently of the chevrons. The underside overlap disappears into one dark shape.",
+    "Left ring and little fingers, x744-848 y423-508. Separate the two knuckle turns in depth and show how each finger bends back across the palm. The nearly parallel rounded bands lose the articulation of the model."
+  ],
+  "uncertainties": [
+    "At 192 pixels wide the start of the near forearm cannot be distinguished from the opening of the white shoulder drape.",
+    "The lower two fingertips are countable, but the location of the little finger's fold relative to the ring finger is unresolved even at source size."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "In construction.png the right heel and ball contact the grid farther back on screen left. The nearer left foot takes the forward load. The pelvis stays between the contacts.",
+      "observed": "The painted waist and pelvis retain the slight shift toward the broad screen-right thigh. The head stays over the stance and the free arm falls opposite the reach. The contact evidence comes from the wide drawing, with the feet outside the study."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "Window and model show the nearer left shoulder overlapping the ribs, a lower receding right shoulder and a modest turn from the pelvis. The concept and ensemble show the narrowing rib-to-waist transition.",
+      "observed": "The collar sits under the jaw, with the chest axis just left of the pelvic center and a continuous near flank into the hip. Both shoulders remain distinct from the jaw. The slight head turn and eyes direct attention to screen right."
+    },
+    "arms": {
+      "score": 8,
+      "reference": "In window.png and model.png the left forearm overlaps the upper arm in a rounded arc from the top fold to about (608,582). The goal and running illustrations distinguish the sleeve from the change of plane at the bend.",
+      "observed": "The right upper arm recedes behind the chest, changes direction near (125,818) and exits cleanly across the forearm. The left wrist rises from the low outer elbow contour. Inside that contour the forearm highlight runs into the curved sleeve trim and the lower arc has vanished. At 340 and 192 pixels wide the arm reads as one tapered section issuing from the rose."
+    },
+    "hands": {
+      "score": 8,
+      "reference": "Clunie slide 29, rotated with the fingers, places the left thumb above and to the left of the extended pair. Model.png shows separate folds and staggered returns for the two curled fingers. The goal glove retains distinct angled changes of plane at the curled digits.",
+      "observed": "The wrist continues the reach. The left thumb has the correct side and a broad root. Index and longer middle finger remain individually readable. Ring and little fingertips are separate, but their two right ends form nearly aligned round caps with continuous shading back to the tips. The small bend and offset of the lower finger in the model are lost. The wide drawing shows a relaxed right palm with radial thumb and four descending fingers beyond the crop."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Construction.png shows the far right thigh running down-left to the outward-facing knee above a nearly upright shin. The near left knee flexes ahead of its ankle, with the shin returning down-right. The standing concept establishes the hip and thigh masses.",
+      "observed": "The study retains the near thigh in front of the far inner thigh, the separation below their overlap and the different exit angles. Both lead into the wide drawing's respective knee and ankle chains. The bottom edge crosses the thighs above the visible kneecaps."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The 1024 by 1536 window selects the wide figure from (480,180). The nearer shoulder, shortened arm projection and larger near thigh establish the three-quarter view.",
+      "observed": "Eyes near (365,260), shoulder near (460,510), wrist near (728,462) and the two extended tips near (860,330) and (882,366) retain the model's projection. The far forearm crosses the left edge between about y920 and y1060, clear of its wrist. The entire cast remains inside the frame with space beyond the fingers."
+    }
+  }
+}

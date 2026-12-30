@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_opal",
+  "sha256": "dc1884683f56abcfcca2087f1c0da483e898a908109e6bef92220130a99e6619",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The whole study reads as a more graphic, segmented treatment than the supplied painting. Group the crown and trailing hair into broad turns and keep the sharpest contrasts at the eyes and release.",
+    "A dark crescent cuts across the casting wrist. Carry the blue transition from palm into sleeve and vary the edges of the finger shadows.",
+    "Both shoulder roses have hard nested bands that repeat down the pale drape. Let individual petal edges disappear into the fabric light and soften the long parallel highlights on the turn below the elbow.",
+    "Break up the continuous dark borders on the torso fittings and the angular white streaks on the upper thighs. Reserve the sharpest glints for metal facing the light."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "At normal size the goal painting groups the hair as a broad blue sweep around the warm face. The dark sleeve leads to a bright cyan release. Blended white shoulder folds sit behind that action. Even in the small ensemble Estelle's dark torso holds together beneath the eyes and hair.",
+      "observed": "I would attribute this to a different painter. The same large color families are present, but the crown, two bright rose spirals, chest, waist and thighs each have a separate set of crisp highlights. At 224 pixels the shoulder spirals and repeated waist accents draw attention down the figure. At 88 the face and paired cast remain legible, while the light thighs form a second large focus below the dark torso."
+    },
+    "edges": {
+      "score": 6,
+      "reference": "At matched eye spacing the goal has a strong upper lash with a warm, broken lower edge and a soft shadow under the brow. The running portrait also tapers the lower lid. The goal's sleeve diamonds fade in shadow and the metal beneath the chest picks up a few fine bright edges.",
+      "observed": "The upper lash correctly outweighs jaw and hair. The lower outer corners form solid black wedges on both eyes, especially at screen left. At matched fitting widths the chest diamond, waist rails and blue rings have persistent dark edging even across lit planes. The same hard separation encircles the heel of the palm where the goal loses the wrist edge."
+    },
+    "values": {
+      "score": 6,
+      "reference": "The goal carries bright finger light back across the knuckles through a broad middle blue into a dark sleeve. The shoulder rose lies within a relatively narrow pale range. The concept turns the white thigh fabric with large, quiet shadows.",
+      "observed": "The extended fingertips are bright and the sleeve is dark, but the transition is pinched into a narrow band at the wrist. Both roses alternate white crests and lavender troughs with nearly equal emphasis front to back. Bright angular patches on both thighs and a dark flat triangle under the raised elbow compete with the subtler modeling across the face."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal ties cyan fingertips, blue hair, violet irises, peach skin, cool white cloth and plum lining together with violet reflected light under the chest and across the lower sleeve. The concept also shows plum behind dark navy.",
+      "observed": "The local hues are close, especially the tips, eyes, pearl and collar. The forehead is warmer and creamier, the trailing hair leans deeper indigo, and the broad lining behind the screen-left arm is darker wine. Violet reflection beneath the chest is reduced to a short sliver. The navy torso feels less connected to the plum cloth."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At matched widths the goal uses broad blue marks following the forelock, soft crossed strokes where glove light rolls over the palm and irregular, partly lost petal strokes turning into drapery. Narrow metal glints change width as the trim curves.",
+      "observed": "Many narrow pointed strokes run in parallel across the crown and cheek lock. The glove repeats small curved joint marks over hard blue facets. Nested arcs in both rose centers become long clean ribbons along the screen-right drape. The hip trim and pale upper legs repeat the same pointed streaks over smooth gradients. These marks give hair, fabric and metal too similar a finish."
+    }
+  }
+}

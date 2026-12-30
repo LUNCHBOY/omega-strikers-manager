@@ -1,0 +1,50 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "warp_figure_pine",
+  "sha256": "724cb403e05978c505deade3bf265640e1911856892fec8ff86ed89682b04b83",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Casting glove, x1545–1775, y600–745. The thumb runs across the very shallow palm directly into the root of the folded fingers. The two lower fingers make nearly identical right-angle hooks with the nearer tip tangent to the far shaft. Establish a wider knuckle plane beyond the wrist, turn the thumb out of its own web, then fold ring and little finger back toward that plane at distinct depths. Show the last bend in each through overlap and taper.",
+    "Casting fingertips, x1620–1775. The index and middle share a low-contrast seam until the last few dozen pixels. At 180 × 270 the pair reads as one cyan wedge over a hook. Preserve the aim and stagger, but carry a tapered value break from the web through the two pads and test it again at card scale.",
+    "Free glove, x266–367, y1360–1580. The four narrow fingers fan out of a single smooth mass under the thumb. The interior contours converge almost at one point. Establish the sloping row of knuckles and vary the bend at each middle joint so the loose cascade has a visible palm behind it.",
+    "Knees, particularly the nearer one around x880, y1810. The near thigh runs straight into the shin through a flat frontal guard. At small scale the legs read as a held standing pose. Keep the approved centers and soles, but show the small forward turn of the knees with overlap of the lower thigh, guard and receding top of the calf, including the outward-facing far knee."
+  ],
+  "uncertainties": [
+    "The frontal guard and nearly continuous leg axes leave the amount of landing flexion unclear. I can verify lateral alignment and foot spacing, but cannot distinguish a softly loaded near knee from full extension."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "The concept puts both boots under a broad base. The standing release calls for slightly more load on the anatomical left leg and a nearer left sole.",
+      "observed": "The far boot turns toward screen left and shows a heel and forefoot. The near toe faces forward and finishes about 12 pixels lower. With ankles near x405 and x940, the pelvic center near x700 falls just to the near side of their midpoint. Neither leg crosses the support line."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept locates the rib cage over a short, narrowed waist. The goal and running originals show how the jaw clears the collar during a turn. The ensemble shows the offset of the chest and pelvis at small scale.",
+      "observed": "From the hips the center seam travels slightly left through the fasteners to the sternum. The fuller screen-right chest and receding opposite shoulder establish the turn. The head turns back toward the release with an unobstructed chin above the shoulder. The neck remains seated between the shoulders."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The concept shows the upper arm narrowing to the elbow and the forearm broadening below it. The goal carries the casting wrist through the line of the forearm. The standing pose opens that reach sideways.",
+      "observed": "The left shoulder under the rose leads to a shallow dip near (1250,700) and back to the wrist near (1550,655). The upper arm and forearm retain plausible relative lengths. On the right the elbow near (380,1030) clears the waist and the wrist near (310,1340) leaves a clear gap beside the thigh."
+    },
+    "hands": {
+      "score": 6,
+      "reference": "The goal separates the thumb at its base, carries the paired fingers forward from a broad hand and shows the folded digits turning back in depth. The concept shows staggered knuckles even on the small curled glove.",
+      "observed": "Five digits can be counted on each hand at full size. On the left the slightly shorter index sits above the middle, but their separation vanishes at 180 × 270. The thumb crosses the base of the ring finger. The ring and little end in parallel rounded bars after a single visible corner. On the right the thumb is distinct and the middle tip hangs lowest, yet the index, middle, ring and little have almost no separate knuckle structure."
+    },
+    "legs": {
+      "score": 8,
+      "reference": "The concept establishes long thighs, high calf volume and narrow ankles. The release needs relaxed knees tracking each second toe, with a little more weight on the left.",
+      "observed": "The far hip, knee and ankle descend through approximately x580, 450 and 405. The guard turns toward the outward toe. The near chain runs through x825, 885 and 940, with the toe almost straight ahead. Length and taper agree with the concept. The near knee has little visible depth change where the thigh and calf meet. Both legs read nearly straight at card size."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "The approved portrait uses a long lens near waist height and reserves upper-left space. The concept gives a full-length scale check. The goal uses a closer reach than this pose requires.",
+      "observed": "Hair to sole spans about 2532 of 3072 pixels, or 82 percent. Both hands and feet fit, the left hand remains above midframe and the reaching arm stays mostly in profile. Slightly different sole heights and shoulder overlap support the shallow perspective without enlarging the hand excessively."
+    }
+  }
+}

@@ -1,0 +1,949 @@
+{
+  "striker": {
+    "id": "Mako",
+    "name": "Mako",
+    "title": "The Percussion Perfectionist",
+    "archetype": "Rhythm Goalie",
+    "preferred_role": "Goalie",
+    "base_stats": {
+      "resilience": 71.0,
+      "power": 56.0,
+      "endurance": 67.0,
+      "speed": 51.0,
+      "wit": 76.0,
+      "radius": 29.0
+    },
+    "color_rgb": [
+      234,
+      101,
+      64
+    ],
+    "starter_cards": [
+      "MakoRimShot",
+      "MakoRimShot",
+      "MakoRimShot",
+      "MakoDrumRoll",
+      "MakoDrumRoll",
+      "MakoBackBeat",
+      "MakoBackBeat",
+      "MakoThunderDrum",
+      "MakoCountIn",
+      "MakoLowTom"
+    ],
+    "archetype_names": [
+      "Driving Beat",
+      "Drum Major",
+      "Bass Trap"
+    ],
+    "archetype_decks": [
+      [
+        "MakoRimShot",
+        "MakoRimShot",
+        "MakoRimShot",
+        "MakoDrumRoll",
+        "MakoDrumRoll",
+        "MakoDrumRoll",
+        "MakoBackBeat",
+        "MakoBackBeat",
+        "MakoThunderDrum",
+        "MakoThunderDrum"
+      ],
+      [
+        "MakoCountIn",
+        "MakoCountIn",
+        "MakoCountIn",
+        "MakoSyncopation",
+        "MakoSyncopation",
+        "MakoSyncopation",
+        "MakoMarchingBand",
+        "MakoMarchingBand",
+        "MakoFestivalRush",
+        "MakoFestivalRush"
+      ],
+      [
+        "MakoLowTom",
+        "MakoLowTom",
+        "MakoLowTom",
+        "MakoSoundCheck",
+        "MakoSoundCheck",
+        "MakoSoundCheck",
+        "MakoBreakBeat",
+        "MakoBreakBeat",
+        "MakoDrumCircle",
+        "MakoDrumCircle"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "MakoRimShot",
+      "name": "Rim Shot",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 177.0,
+              "half_width": 73.0,
+              "damage": 76.0,
+              "knockback": 202.0,
+              "core_speed": 839.0,
+              "is_radial": false,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Crack a drumstick across a wide arc."
+    },
+    {
+      "id": "MakoDrumRoll",
+      "name": "Drum Roll",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 2,
+              "burst_interval": 0.15,
+              "spread_rad": 0.0,
+              "speed": 1370.0,
+              "radius": 17.0,
+              "lifetime": 0.43,
+              "damage": 51.0,
+              "knockback": 106.0,
+              "core_speed": 757.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Fire two beats down one lane."
+    },
+    {
+      "id": "MakoBackBeat",
+      "name": "Back Beat",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 200.0,
+              "half_width": 78.0,
+              "damage": 122.0,
+              "knockback": 286.0,
+              "core_speed": 880.0,
+              "is_radial": false,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.38,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Stun rivals with an offbeat swing."
+    },
+    {
+      "id": "MakoThunderDrum",
+      "name": "Thunder Drum",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1330.0,
+              "radius": 54.0,
+              "lifetime": 0.75,
+              "damage": 175.0,
+              "knockback": 390.0,
+              "core_speed": 1120.0,
+              "pierce_players": true,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.29,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Smash a giant drum through a crowded lane."
+    },
+    {
+      "id": "MakoCountIn",
+      "name": "Count In",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 3.5,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Give one teammate 3.5s of Haste."
+    },
+    {
+      "id": "MakoSyncopation",
+      "name": "Syncopation",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 150.0,
+              "half_width": 81.0,
+              "damage": 65.0,
+              "knockback": 215.0,
+              "core_speed": 870.0,
+              "is_radial": false,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 40.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Clear the Core and gain 40 Guard."
+    },
+    {
+      "id": "MakoMarchingBand",
+      "name": "Marching Band",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 3.0,
+            "potency": 1.0,
+            "all_allies": true
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 66.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Drum up 3s of team Haste and gain 66 Guard."
+    },
+    {
+      "id": "MakoFestivalRush",
+      "name": "Festival Rush",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 216.0,
+              "half_width": 71.0,
+              "damage": 137.0,
+              "knockback": 362.0,
+              "core_speed": 962.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Empowered",
+            "duration": 3.0,
+            "potency": 1.0,
+            "all_allies": true
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Push rivals away and empower the team for 3s."
+    },
+    {
+      "id": "MakoLowTom",
+      "name": "Low Tom",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1110.0,
+              "radius": 32.0,
+              "lifetime": 0.52,
+              "damage": 69.0,
+              "knockback": 145.0,
+              "core_speed": 765.0,
+              "pierce_players": false,
+              "slow_on_hit": true,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Roll a slowing drum into the approach."
+    },
+    {
+      "id": "MakoSoundCheck",
+      "name": "Sound Check",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 52.0,
+            "unbreakable_stacks": 1,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Brace for the next hit and gain 52 Guard."
+    },
+    {
+      "id": "MakoBreakBeat",
+      "name": "Break Beat",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1520.0,
+              "radius": 27.0,
+              "lifetime": 0.45,
+              "damage": 109.0,
+              "knockback": 171.0,
+              "core_speed": 788.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.51,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": true,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Halt the Core or stun a rival with a heavy beat."
+    },
+    {
+      "id": "MakoDrumCircle",
+      "name": "Drum Circle",
+      "owner": {
+        "Striker": "Striker"
+      },
+      "striker_hint": "Mako",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "Combo"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 3,
+              "swing_interval": 0.27,
+              "range": 223.0,
+              "half_width": 66.0,
+              "damage": 63.0,
+              "knockback": 115.0,
+              "core_speed": 830.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.18,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Trap rivals in three stunning drum pulses."
+    }
+  ]
+}

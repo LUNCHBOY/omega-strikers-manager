@@ -5,7 +5,7 @@ use crate::interactions::UiHoverMat;
 use crate::pixel_art::PixelArtAssets;
 use crate::state::MatchResource;
 use crate::theme::{
-    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, ACCENT_RIVAL, ACCENT_VIOLET,
+    txt, UiFonts, ACCENT_CLUB, ACCENT_EMERALD, ACCENT_GOLD, ACCENT_VIOLET,
     AHTEN_BORDER, AHTEN_CARD, AHTEN_CARD_HOVER, AHTEN_INK, AHTEN_INK_SOFT, AHTEN_SHELL,
     AHTEN_SURFACE, COL_END, COL_PWR, COL_RES, COL_SPD, COL_WIT, PAPER_BG,
 };
@@ -25,6 +25,8 @@ use super::{
 #[derive(Component)]
 struct InertDeckCardMarker;
 
+const SHOP_CORAL: Color = Color::srgb(1.0, 0.62, 0.69);
+
 pub fn render_squad_decks(
     parent: &mut ChildBuilder,
     match_res: &MatchResource,
@@ -32,7 +34,7 @@ pub fn render_squad_decks(
     pixel_assets: &PixelArtAssets,
     ui_mats: &mut Assets<PersonaUiMaterial>,
 ) {
-    spawn_backdrop_layer(parent, pixel_assets.bg_clubhouse_lounge.clone(), 0.74);
+    spawn_backdrop_layer(parent, pixel_assets.bg_clubhouse_lounge.clone(), 0.14);
     spawn_season_top_nav(parent, match_res, fonts, pixel_assets, ui_mats);
 
     let club = &match_res.club;
@@ -89,7 +91,7 @@ pub fn render_squad_decks(
                     ))
                     .with_child((
                         Text::new(format!("{} ({})", sname, ps.deck.len())),
-                        txt(&fonts.display, 12.0),
+                        txt(&fonts.display, 17.0),
                         TextColor(if is_sel { DARK_TEXT } else { AHTEN_INK }),
                     ));
                 }
@@ -124,7 +126,7 @@ pub fn render_squad_decks(
                 ))
                 .with_child((
                     Text::new(format!("COACH ({})", club.manager_deck.len())),
-                    txt(&fonts.display, 12.0),
+                    txt(&fonts.display, 17.0),
                     TextColor(if coach_sel { DARK_TEXT } else { ACCENT_GOLD }),
                 ));
             });
@@ -193,7 +195,7 @@ fn render_striker_showcase_left(
                 height: Val::Percent(100.0),
                 padding: UiRect::axes(Val::Px(16.0), Val::Px(14.0)),
                 flex_direction: FlexDirection::Column,
-                justify_content: JustifyContent::SpaceBetween,
+                row_gap: Val::Px(32.),
                 overflow: Overflow::clip(),
                 ..default()
             },
@@ -227,7 +229,7 @@ fn render_striker_showcase_left(
                 .with_children(|meta| {
                     meta.spawn((
                         Text::new(slot.display_role_name().to_uppercase()),
-                        txt(&fonts.display, 11.5),
+                        txt(&fonts.display, 14.0),
                         TextColor(s_accent),
                     ));
                     meta.spawn((
@@ -242,7 +244,7 @@ fn render_striker_showcase_left(
                             ps.career_xp,
                             ps.xp_for_next_level()
                         )),
-                        txt(&fonts.display, 11.0),
+                        txt(&fonts.display, 14.0),
                         TextColor(ACCENT_GOLD),
                     ));
                     meta.spawn((
@@ -316,13 +318,13 @@ fn render_striker_showcase_left(
                                 ));
                                 l.spawn((
                                     Text::new(name),
-                                    txt(&fonts.bold, 10.5),
+                                    txt(&fonts.bold, 17.0),
                                     TextColor(AHTEN_INK),
                                 ));
                             });
                             lbl.spawn((
                                 Text::new(format!("{:.0} ({})", val, gr)),
-                                txt(&fonts.display, 11.0),
+                                txt(&fonts.display, 17.0),
                                 TextColor(grade_color(gr)),
                             ));
                         });
@@ -349,7 +351,7 @@ fn render_striker_showcase_left(
             .with_children(|bot| {
                 bot.spawn((
                     Text::new("AWAKENINGS & BONDS"),
-                    txt(&fonts.display, 11.5),
+                    txt(&fonts.display, 14.0),
                     TextColor(ACCENT_CLUB),
                 ));
                 for &aid in &ps.awakenings {
@@ -366,7 +368,7 @@ fn render_striker_showcase_left(
                     ))
                     .with_child((
                         Text::new(format!("{}: {}", def.name.to_uppercase(), def.summary)),
-                        txt(&fonts.bold, 9.5),
+                        txt(&fonts.bold, 14.0),
                         TextLayout::new_with_linebreak(LineBreak::WordBoundary),
                         TextColor(AHTEN_INK),
                     ));
@@ -393,12 +395,12 @@ fn render_striker_showcase_left(
                     .with_children(|br| {
                         br.spawn((
                             Text::new(pname),
-                            txt(&fonts.bold, 10.0),
+                            txt(&fonts.bold, 14.0),
                             TextColor(AHTEN_INK),
                         ));
                         br.spawn((
                             Text::new(format!("LV {}/3", bond.level)),
-                            txt(&fonts.display, 10.0),
+                            txt(&fonts.display, 14.0),
                             TextColor(if bond.level >= 3 {
                                 ACCENT_GOLD
                             } else {
@@ -422,26 +424,21 @@ fn render_striker_deck_gallery(
     let ps = &match_res.club.strikers[slot.index()];
     let arena_st = match_res.match_state.arena.striker(TeamSide::Player, slot);
 
-    let mut distinct_ids: Vec<CardId> = Vec::new();
-    for &cid in &ps.deck {
-        if !distinct_ids.contains(&cid) {
-            distinct_ids.push(cid);
-        }
-    }
-    distinct_ids.sort_by_key(|c| if c.is_starter_default() { 1 } else { 0 });
-
     let mut groups: Vec<(CardId, bool, usize)> = Vec::new();
-    for cid in distinct_ids {
-        let total = ps.deck.iter().filter(|&&c| c == cid).count();
-        let upg = ps.upgraded_count(cid).min(total);
-        if upg > 0 {
-            groups.push((cid, true, upg));
+    let mut add=|id,upgraded|{
+        if let Some(g)=groups.iter_mut().find(|g|g.0==id && g.1==upgraded){g.2+=1;}else{groups.push((id,upgraded,1));}
+    };
+    if match_res.reserve_open {
+        for &(id, upgraded) in &ps.reserve {add(id,upgraded);}
+    } else {
+        for (i,&id) in ps.deck.iter().enumerate(){
+            let n=ps.deck[..i].iter().filter(|&&c|c==id).count();
+            add(id,ps.is_copy_upgraded(id,n));
         }
-        if total > upg {
-            groups.push((cid, false, total - upg));
-        }
+        groups.sort_by_key(|g|g.0.is_starter_default());
     }
-
+    let pages=groups.len().div_ceil(10).max(1);
+    let page=match_res.deck_page.min(pages-1);
     parent
         .spawn((
             MaterialNode(ui_mats.add(sub_panel_material(
@@ -471,17 +468,21 @@ fn render_striker_deck_gallery(
                 ..default()
             })
             .with_children(|hdr| {
-                hdr.spawn((
-                    Text::new(format!(
-                        "{} · {} CARDS",
-                        os_core::striker_template(ps.id).name.to_uppercase(),
-                        ps.deck.len()
-                    )),
-                    txt(&fonts.display, 15.5),
-                    TextColor(AHTEN_INK),
-                ));
+                hdr.spawn((Text::new(format!("ACTIVE  {}/14     RESERVE  {}",ps.deck.len(),ps.reserve.len())),txt(&fonts.display,16.),TextColor(PAPER_BG)));
+                for (i,path) in os_core::striker_archetype_names(ps.id).iter().enumerate(){
+                    deck_button(hdr,fonts,&path.to_uppercase(),DeckAction::Path(i),i==ps.path);
+                }
+                if pages>1 {deck_button(hdr,fonts,&format!("PAGE  {}/{}  >",page+1,pages),DeckAction::Page((page+1)%pages),false);}
+                deck_button(hdr,fonts,if match_res.reserve_open{"VIEW ACTIVE"}else{"VIEW RESERVE"},DeckAction::Toggle,false);
             });
-
+            gal.spawn((
+                Text::new(if match_res.reserve_open {"Select a reserve card to return it to play. You can field up to four copies."}
+                    else {"Your selected path guides the first reward pick. Select a signature card to bench it. Cut basics at the shop."}),
+                txt(&fonts.bold,18.),TextColor(AHTEN_INK_SOFT),
+            ));
+            if groups.is_empty(){
+                gal.spawn((Text::new("No cards in reserve yet."),txt(&fonts.display,22.),TextColor(ACCENT_GOLD)));
+            }
             gal.spawn(Node {
                 width: Val::Percent(100.0),
                 flex_grow: 1.0,
@@ -496,28 +497,34 @@ fn render_striker_deck_gallery(
                 ..default()
             })
             .with_children(|grid| {
-                for (cid, upg, cnt) in groups {
+                // Five columns and two rows fit the full ten-card page. Give
+                // a single row more room for descriptions and artwork.
+                let card_height = if groups.len() <= 5 { 360.0 } else { 298.0 };
+                for (cid, upg, cnt) in groups.into_iter().skip(page*10).take(10) {
                     let mut spec = striker_move_ccg_spec(
                         pixel_assets,
                         cid,
                         CardOwner::Striker(slot),
                         Some(arena_st),
-                        166.0,
-                        226.0,
+                        224.0,
+                        card_height,
                         !cid.is_starter_default(),
                         upg,
                         cnt,
                         None,
                         false,
                     );
-                    spec.interactive = false;
+                    spec.interactive = if match_res.reserve_open {
+                        ps.deck.len()<14 && ps.deck.iter().filter(|&&id|id==cid).count()<4
+                    }else{!cid.is_starter_default() && ps.deck.len()>5};
+                    spec.disabled=match_res.reserve_open && !spec.interactive;
                     spawn_ccg_card(
                         grid,
                         fonts,
                         pixel_assets,
                         ui_mats,
                         spec,
-                        InertDeckCardMarker,
+                        DeckAction::Move(cid,upg),
                     );
                 }
             });
@@ -748,12 +755,17 @@ fn render_coach_playbook_gallery(
                 ..default()
             })
             .with_children(|grid| {
+                let (w, h) = match distinct.len() {
+                    0..=4 => (280.0, 360.0),
+                    5..=10 => (222.0, 300.0),
+                    _ => (180.0, 214.0),
+                };
                 for (cid, cnt) in distinct {
                     let mut spec = coach_card_ccg_spec(
                         pixel_assets,
                         cid,
-                        192.0,
-                        258.0,
+                        w,
+                        h,
                         true,
                         cnt,
                         None,
@@ -780,7 +792,7 @@ pub fn render_club_shop(
     pixel_assets: &PixelArtAssets,
     ui_mats: &mut Assets<PersonaUiMaterial>,
 ) {
-    spawn_backdrop_layer(parent, pixel_assets.bg_pro_shop.clone(), 0.72);
+    spawn_backdrop_layer(parent, pixel_assets.bg_pro_shop.clone(), 0.12);
     spawn_season_top_nav(parent, match_res, fonts, pixel_assets, ui_mats);
 
     let Some(ref run) = match_res.season_run else {
@@ -821,7 +833,7 @@ pub fn render_club_shop(
                 ))
                 .with_child((
                     Text::new(msg.clone()),
-                    txt(&fonts.bold, 10.5),
+                    txt(&fonts.bold, 16.0),
                     TextColor(ACCENT_GOLD),
                 ));
             }
@@ -856,12 +868,12 @@ pub fn render_club_shop(
                 .with_children(|hdr| {
                     hdr.spawn((
                         Text::new("PRO SHOP"),
-                        txt(&fonts.display, 15.0),
+                        txt(&fonts.display, 21.0),
                         TextColor(ACCENT_GOLD),
                     ));
                     hdr.spawn((
                         Text::new(format!("{} CR", club.club_funds)),
-                        txt(&fonts.display, 14.0),
+                        txt(&fonts.display, 19.0),
                         TextColor(ACCENT_EMERALD),
                     ));
                 });
@@ -878,6 +890,7 @@ pub fn render_club_shop(
                 })
                 .with_children(|row| {
                     for (idx, &(relic, price, sold)) in shop.relics.iter().enumerate() {
+                        let sold = sold || club.relics.contains(&relic);
                         let afford = in_progress && !sold && club.club_funds >= price;
                         let spec = relic_ccg_spec(
                             pixel_assets,
@@ -885,7 +898,7 @@ pub fn render_club_shop(
                             price,
                             sold,
                             afford,
-                            286.0,
+                            344.0,
                             278.0,
                         );
                         spawn_ccg_card(
@@ -905,12 +918,12 @@ pub fn render_club_shop(
                         } else if afford {
                             (format!("BUY {} CR", price), ACCENT_CLUB)
                         } else {
-                            (format!("{} CR", price), ACCENT_RIVAL)
+                            (format!("{} CR", price), SHOP_CORAL)
                         };
                         let mut spec = coach_card_ccg_spec(
                             pixel_assets,
                             cid,
-                            286.0,
+                            344.0,
                             278.0,
                             false,
                             1,
@@ -985,7 +998,7 @@ pub fn render_club_shop(
                         .with_children(|left| {
                             left.spawn((
                                 Text::new("FORGE"),
-                                txt(&fonts.display, 14.0),
+                                txt(&fonts.display, 19.0),
                                 TextColor(ACCENT_EMERALD),
                             ));
                             for role in RoleSlot::ALL {
@@ -1001,7 +1014,7 @@ pub fn render_club_shop(
                                         if sel { PAPER_BG } else { AHTEN_BORDER },
                                     ))),
                                     Node {
-                                        padding: UiRect::axes(Val::Px(10.0), Val::Px(4.0)),
+                                        padding: UiRect::axes(Val::Px(14.0), Val::Px(7.0)),
                                         ..default()
                                     },
                                     UiHoverMat {
@@ -1018,7 +1031,7 @@ pub fn render_club_shop(
                                 ))
                                 .with_child((
                                     Text::new(format!("{} ({})", sname, st.deck.len())),
-                                    txt(&fonts.display, 11.0),
+                                    txt(&fonts.display, 16.0),
                                     TextColor(if sel { DARK_TEXT } else { AHTEN_INK }),
                                 ));
                             }
@@ -1061,11 +1074,14 @@ pub fn render_club_shop(
                             ..default()
                         })
                         .with_children(|ucol| {
-                            ucol.spawn((
-                                Text::new("UPGRADE MOVE (+1 / WEEK)"),
-                                txt(&fonts.display, 12.0),
-                                TextColor(ACCENT_GOLD),
-                            ));
+                            let pages=upg_cands.len().div_ceil(4).max(1);
+                            let page=match_res.shop_page.min(pages-1);
+                            ucol.spawn(Node{height:Val::Px(31.),align_items:AlignItems::Center,column_gap:Val::Px(14.),..default()}).with_children(|hdr|{
+                                hdr.spawn((Text::new("UPGRADE MOVE   /   ONCE PER WEEK"),txt(&fonts.display,18.),TextColor(ACCENT_GOLD)));
+                                if pages>1 && !shop.upgrade_used {
+                                    for i in 0..pages{deck_button(hdr,fonts,&format!("{}",i+1),DeckAction::Page(i),page==i);}
+                                }
+                            });
                             ucol.spawn(Node {
                                 width: Val::Percent(100.0),
                                 flex_grow: 1.0,
@@ -1094,16 +1110,16 @@ pub fn render_club_shop(
                                         TextColor(ACCENT_EMERALD),
                                     ));
                                 } else {
-                                    for &cid in upg_cands.iter().take(4) {
+                                    for &cid in upg_cands.iter().skip(page * 4).take(4) {
                                         let can_upg =
                                             in_progress && club.club_funds >= shop.upgrade_price;
                                         let footer = if can_upg {
                                             (
-                                                format!("UPGRADE +{} CR", shop.upgrade_price),
+                                                format!("UPGRADE  {} CR", shop.upgrade_price),
                                                 ACCENT_GOLD,
                                             )
                                         } else {
-                                            (format!("{} CR", shop.upgrade_price), ACCENT_RIVAL)
+                                            (format!("{} CR", shop.upgrade_price), SHOP_CORAL)
                                         };
                                         let spec = striker_move_ccg_spec(
                                             pixel_assets,
@@ -1155,10 +1171,15 @@ pub fn render_club_shop(
                             BorderColor(AHTEN_BORDER),
                         ))
                         .with_children(|ccol| {
-                            ccol.spawn((
+                            ccol.spawn(Node {
+                                height: Val::Px(31.0),
+                                align_items: AlignItems::Center,
+                                ..default()
+                            })
+                            .with_child((
                                 Text::new("REMOVE BASIC CARD"),
-                                txt(&fonts.display, 12.0),
-                                TextColor(ACCENT_RIVAL),
+                                txt(&fonts.display, 18.0),
+                                TextColor(SHOP_CORAL),
                             ));
                             ccol.spawn(Node {
                                 width: Val::Percent(100.0),
@@ -1183,7 +1204,7 @@ pub fn render_club_shop(
                                             && ps.deck.len() > 6
                                             && club.club_funds >= shop.cut_base_price;
                                         let footer = if can_cut {
-                                            (format!("CUT {} CR", shop.cut_base_price), ACCENT_RIVAL)
+                                            (format!("CUT {} CR", shop.cut_base_price), SHOP_CORAL)
                                         } else {
                                             (format!("{} CR", shop.cut_base_price), AHTEN_INK_SOFT)
                                         };
@@ -1215,4 +1236,44 @@ pub fn render_club_shop(
                     });
             });
         });
+}
+
+#[derive(Component,Clone,Copy)]
+pub enum DeckAction { Path(usize), Toggle, Move(CardId,bool), Page(usize) }
+
+fn deck_button(parent:&mut ChildBuilder,f:&UiFonts,label:&str,action:DeckAction,active:bool){
+    parent.spawn((Button,action,Node{padding:UiRect::axes(Val::Px(12.),Val::Px(8.)),..default()},
+        BackgroundColor(if active{ACCENT_CLUB}else{AHTEN_SURFACE})))
+        .with_child((Text::new(label),txt(&f.display,16.),TextColor(if active{DARK_TEXT}else{PAPER_BG})));
+}
+
+pub fn handle_deck(mut s:ResMut<MatchResource>,q:Query<(&Interaction,&DeckAction),Changed<Interaction>>){
+    if s.app_screen == crate::state::AppScreen::ClubShop {
+        for (interaction, action) in &q {
+            if *interaction==Interaction::Pressed {
+                if let DeckAction::Page(page) = *action {s.shop_page=page; s.screen_dirty=true;}
+            }
+        }
+        return;
+    }
+    if s.app_screen!=crate::state::AppScreen::SquadDecks || s.deck_view_coach {return;}
+    for (interaction,a) in &q {
+        if *interaction!=Interaction::Pressed {continue;}
+        let slot=s.deck_builder_slot;
+        match *a{
+            DeckAction::Path(i)=>s.club.striker_mut(slot).path=i,
+            DeckAction::Toggle=>{s.reserve_open=!s.reserve_open;s.deck_page=0;}
+            DeckAction::Page(i)=>s.deck_page=i,
+            DeckAction::Move(id,upgrade)=>{
+                let reserve=s.reserve_open;
+                let ps=s.club.striker_mut(slot);
+                let changed=if reserve{
+                    ps.reserve.iter().position(|v|*v==(id,upgrade)).is_some_and(|i|ps.field_copy(i))
+                }else{ps.bench(id,upgrade)};
+                if changed{s.sync_season_match_from_club();}
+            }
+        }
+        s.screen_dirty=true;
+        break;
+    }
 }

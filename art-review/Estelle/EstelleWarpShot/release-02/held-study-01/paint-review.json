@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "release_paint",
+  "sha256": "4f32ba5d231118c2ef1fb8aa36cca6f26ab8c1cbc331deda80fcd880982962d6",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Carry the glove light across the knuckles and into the sleeve. Break the continuous dark seam around the heel of the palm and vary the edges of the curled fingers.",
+    "Regroup the crown and forelock highlights into fewer planes. Soften the inner turns of both shoulder roses and subordinate them to the face.",
+    "Restore sharper light and shadow changes in the eyes, metal trim and thigh panels. Reduce the uniform violet shading across those materials."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 7,
+      "reference": "In estelle_goal.jpg a broad blue hair mass, a single dark sweep from sleeve to body and cool white drapery frame sharp eyes and a luminous hand. Blends are concentrated in the suit and skin. Even the small Estelle in ensemble.png has large quiet planes around the face.",
+      "observed": "The face and two-finger cast read promptly on white, with a convincing dark torso between pale shoulders. At normal size the bright, stripe-like highlights along every turn of the forelock and the two deeply modeled rose spirals attract as much attention as the eyes. The glove looks rounded and separately shaded digit by digit. The finish reads smoother and more ornamental than the goal artist's work."
+    },
+    "edges": {
+      "score": 8,
+      "reference": "At equal face size the goal art and running.png give the upper lash priority. Fine, broken lower-lid strokes frame bright slivers of white. On the goal glove only the strongest overlaps hold a dark boundary, with blue facets joining the hand to the sleeve.",
+      "observed": "The lashes dominate the outer hair contour appropriately and the pearl, cheek guard and mole separate. Both lower lids are smooth dark sweeps around muted whites. At screen right, thumb, curled digits and heel of palm each have a continuous dark curved edge. The wrist reads like a cuff at 180 by 270."
+    },
+    "values": {
+      "score": 7,
+      "reference": "In the goal image cyan continues down several finger planes into a mid-blue hand and a fading blue wrist. The bodice alternates quiet shadow and a few directional reflections. The concept sheet shows a cool cast shadow under the dark suit on the inner thigh.",
+      "observed": "Two vivid cyan tips survive reduction, but the blue abruptly stops at the arc across the wrist. The chest gets two similar blue patches and the diamond and hip trim carry a broad pale bevel. Both thighs brighten almost to the suit edge, losing the shadow that seats the dark panel against the fabric."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal painting balances peach, sky blue, blue-black and plum. Its pale drapes have cool gray-blue shadow, the metal shifts between gray and near-white, and small warm accents cut into the dark suit.",
+      "observed": "The face, blue hair, saturated fingertips and plum lining are close. Across the rose recesses, hip piping, breastplate reflections and thigh shadows the same purple-blue cast recurs. Compared side by side, the silver looks mauve and the cloth and polished surfaces are less distinct."
+    },
+    "brushwork": {
+      "score": 7,
+      "reference": "The goal forelock has broad blue turns interrupted by short angular accents. The rose is traced with uneven white strokes, some lost into the light cloth. Small sharp metal glints alternate with longer flat sections.",
+      "observed": "Parallel tapered strokes repeat around the crown and down the near curl. The shoulder spirals repeat pale ridges over dark troughs all the way to the center. The lower chest diamond and hip bands receive the same softened bevel. The individual surfaces are tidy but lose the reference's variation in stroke size and finish."
+    }
+  }
+}

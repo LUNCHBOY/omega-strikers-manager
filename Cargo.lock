@@ -3261,6 +3261,7 @@ dependencies = [
  "glam",
  "image",
  "os_core",
+ "serde",
  "serde_json",
 ]
 

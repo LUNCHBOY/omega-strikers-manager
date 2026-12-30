@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod arena_view;
+mod career;
 mod editor;
 mod flavor;
 mod hud;
@@ -90,6 +91,9 @@ fn main() {
         .insert_resource(editor::DataDirResource(data_dir))
         .insert_resource(editor::EditorState::new())
         .insert_resource(initial_match_res)
+        .insert_resource(career::Career::load())
+        .add_systems(Update, career::adapt_ui.after(state::advance_match_system))
+        .add_systems(Update, career::checkpoint.after(state::advance_match_system).before(hud::sync_hud_feed_and_hand).before(roguelite_ui::sync_roguelite_screen))
         .add_plugins(
             DefaultPlugins
                 .set(AssetPlugin {
@@ -98,6 +102,7 @@ fn main() {
                 })
                 .set(ImagePlugin::default_nearest())
                 .set(WindowPlugin {
+                    close_when_requested: false,
                     primary_window: Some(Window {
                         title: "Omega Strikers: Club Manager".to_string(),
                         resolution: parse_window_size().into(),
@@ -117,6 +122,7 @@ fn main() {
                 pixel_art::load_pixel_art_assets,
                 vfx::setup_vfx_resources,
                 arena_view::setup_arena_scene,
+                arena_view::setup_fields,
                 hud::setup_hud,
                 roguelite_ui::setup_roguelite_ui,
             )
@@ -126,6 +132,8 @@ fn main() {
             Update,
             (
                 (
+                    roguelite_ui::desk::handle,
+                    roguelite_ui::decks_and_shop::handle_deck,
                     roguelite_ui::handle_nav_and_title_actions,
                     roguelite_ui::handle_clubhouse_and_shop_actions,
                     roguelite_ui::handle_matchflow_and_draft_actions,
@@ -155,6 +163,7 @@ fn main() {
             Update,
             (
                 arena_view::update_pitch_viewport,
+                arena_view::sync_fields,
                 arena_view::sync_arena_world_and_gizmos,
                 arena_view::sync_arena_pucks_and_popups,
                 arena_view::sync_sideline_coaches,

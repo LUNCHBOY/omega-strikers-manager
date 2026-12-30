@@ -1,5 +1,8 @@
 # Project Rules — Omega Strikers: Club Manager
 
+## Director review
+Follow [docs/DIRECTOR.md](docs/DIRECTOR.md) for the current visual brief and release gates. It supersedes the legacy menu treatment below. Sprite production is assigned externally. Keep it outside this workstream.
+
 ## Core Workflow Standards
 - **Apply requests literally**: Never invent unrequested mechanics (e.g., cast regen delays, artificial hand limits, extra telegraph lines/chrome, or generic teleports on grounded martial fighters). Present concise tradeoffs when tuning options are requested.
 - **Targeted reads only**: Large files (`arena.rs`, `cards.rs`, `vfx.rs`, etc.) span ~1,000–1,750 lines; monolithic subsystems are split into focused module directories (`ai/`, `physics/`, `match_suites/`, `arena_view/`, `hud/`, `editor/`, `bin/bake_pixel_assets/`). Search with `rg -n` first and read 80–150 line ranges around symbols.

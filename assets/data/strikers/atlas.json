@@ -1,0 +1,952 @@
+{
+  "striker": {
+    "id": "Atlas",
+    "name": "Atlas",
+    "title": "The Steadfast Protector",
+    "archetype": "Gravity Goalie",
+    "preferred_role": "Goalie",
+    "base_stats": {
+      "resilience": 74.0,
+      "power": 54.0,
+      "endurance": 70.0,
+      "speed": 49.0,
+      "wit": 79.0,
+      "radius": 31.0
+    },
+    "color_rgb": [
+      237,
+      188,
+      92
+    ],
+    "starter_cards": [
+      "AtlasMassShift",
+      "AtlasMassShift",
+      "AtlasMassShift",
+      "AtlasOrbitBrake",
+      "AtlasOrbitBrake",
+      "AtlasPressureRing",
+      "AtlasPressureRing",
+      "AtlasEventHorizon",
+      "AtlasGuidingLight",
+      "AtlasLaunchWindow"
+    ],
+    "archetype_names": [
+      "Gravity Well",
+      "Astral Guard",
+      "Orbital Drive"
+    ],
+    "archetype_decks": [
+      [
+        "AtlasMassShift",
+        "AtlasMassShift",
+        "AtlasMassShift",
+        "AtlasOrbitBrake",
+        "AtlasOrbitBrake",
+        "AtlasOrbitBrake",
+        "AtlasPressureRing",
+        "AtlasPressureRing",
+        "AtlasEventHorizon",
+        "AtlasEventHorizon"
+      ],
+      [
+        "AtlasGuidingLight",
+        "AtlasGuidingLight",
+        "AtlasGuidingLight",
+        "AtlasStarlight",
+        "AtlasStarlight",
+        "AtlasStarlight",
+        "AtlasCelestialCover",
+        "AtlasCelestialCover",
+        "AtlasConstellation",
+        "AtlasConstellation"
+      ],
+      [
+        "AtlasLaunchWindow",
+        "AtlasLaunchWindow",
+        "AtlasLaunchWindow",
+        "AtlasCometTail",
+        "AtlasCometTail",
+        "AtlasCometTail",
+        "AtlasSatellitePair",
+        "AtlasSatellitePair",
+        "AtlasSlingshot",
+        "AtlasSlingshot"
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "id": "AtlasMassShift",
+      "name": "Mass Shift",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 185.0,
+              "half_width": 59.0,
+              "damage": 76.0,
+              "knockback": 245.0,
+              "core_speed": 790.0,
+              "is_radial": false,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Repel an attacker with a gravity wave."
+    },
+    {
+      "id": "AtlasOrbitBrake",
+      "name": "Orbit Brake",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1300.0,
+              "radius": 24.0,
+              "lifetime": 0.49,
+              "damage": 71.0,
+              "knockback": 140.0,
+              "core_speed": 760.0,
+              "pierce_players": false,
+              "slow_on_hit": true,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Slow a rival with a dense orb."
+    },
+    {
+      "id": "AtlasPressureRing",
+      "name": "Pressure Ring",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 208.0,
+              "half_width": 62.0,
+              "damage": 123.0,
+              "knockback": 355.0,
+              "core_speed": 875.0,
+              "is_radial": true,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.28,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Pulse outward and briefly stun."
+    },
+    {
+      "id": "AtlasEventHorizon",
+      "name": "Event Horizon",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 332.0,
+              "half_width": 91.0,
+              "damage": 175.0,
+              "knockback": 435.0,
+              "core_speed": 1040.0,
+              "is_radial": false,
+              "is_beam": true,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.52,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Stun everyone in a broad gravity lane."
+    },
+    {
+      "id": "AtlasGuidingLight",
+      "name": "Guiding Light",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Haste",
+            "duration": 3.5,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Hasten one ally for 3.5s."
+    },
+    {
+      "id": "AtlasStarlight",
+      "name": "Starlight",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1450.0,
+              "radius": 19.0,
+              "lifetime": 0.45,
+              "damage": 78.0,
+              "knockback": 180.0,
+              "core_speed": 820.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 45.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Send a star forward and gain 45 Guard."
+    },
+    {
+      "id": "AtlasCelestialCover",
+      "name": "Celestial Cover",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "TempoPlay",
+      "tags": [
+        "Support"
+      ],
+      "target_rule": "AllyCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "ApplyAllyStatus": {
+            "status": "Shielded",
+            "duration": 4.0,
+            "potency": 1.0,
+            "all_allies": false
+          }
+        },
+        {
+          "GainGuard": {
+            "base": 100.0,
+            "per_combo": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Shield an ally for 4s and gain 100 Guard."
+    },
+    {
+      "id": "AtlasConstellation",
+      "name": "Constellation",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "StrikePlay",
+      "tags": [
+        "Strike",
+        "Support"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 238.0,
+              "half_width": 79.0,
+              "damage": 155.0,
+              "knockback": 365.0,
+              "core_speed": 980.0,
+              "is_radial": false,
+              "is_beam": false,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        },
+        {
+          "ApplyAllyStatus": {
+            "status": "Shielded",
+            "duration": 2.0,
+            "potency": 1.0,
+            "all_allies": true
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Repel a rush and shield the team for 2s."
+    },
+    {
+      "id": "AtlasLaunchWindow",
+      "name": "Launch Window",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "DefensePlay",
+      "tags": [
+        "Defense"
+      ],
+      "target_rule": "Untargeted",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": [
+              "CoreDynamo",
+              4.0,
+              1.0
+            ],
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Charge the next Core strike for 4s."
+    },
+    {
+      "id": "AtlasCometTail",
+      "name": "Comet Tail",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "Strike"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 10.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": null,
+            "melee": {
+              "swings": 1,
+              "swing_interval": 0.16,
+              "range": 255.0,
+              "half_width": 39.0,
+              "damage": 80.0,
+              "knockback": 170.0,
+              "core_speed": 815.0,
+              "is_radial": false,
+              "is_beam": true,
+              "shrink_secs": 0.0,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_hit": 0,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "stun_secs": 0.0,
+              "apply_mark_secs": 0.0,
+              "windup_charge_max": 0.0,
+              "max_charge_dmg_mult": 1.0,
+              "max_charge_kb_mult": 1.0,
+              "max_charge_core_mult": 1.0,
+              "blood_rage_lifesteal_max": 0.0,
+              "blood_rage_kb_mult": 0.0,
+              "edge_sweetspot_dmg_mult": 1.0,
+              "alternating_lateral_offset": 0.0,
+              "headhunter_range_per_ko": 0.0,
+              "headhunter_windup_speed_per_ko": 0.0,
+              "pull_first_target": false,
+              "unbreakable_on_any_hit": 0,
+              "close_sweetspot_dist": 0.0,
+              "close_sweetspot_kb_mult": 1.0,
+              "unbreakable_on_close_sweetspot": 0
+            },
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Slice through a narrow lane."
+    },
+    {
+      "id": "AtlasSatellitePair",
+      "name": "Satellite Pair",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 20.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 2,
+              "burst_interval": 0.0,
+              "spread_rad": 0.18,
+              "speed": 1590.0,
+              "radius": 20.0,
+              "lifetime": 0.48,
+              "damage": 92.0,
+              "knockback": 175.0,
+              "core_speed": 885.0,
+              "pierce_players": false,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Fire two diverging satellites."
+    },
+    {
+      "id": "AtlasSlingshot",
+      "name": "Slingshot",
+      "owner": {
+        "Striker": "Goalie"
+      },
+      "striker_hint": "Atlas",
+      "origin": "Signature",
+      "category": "RangedPlay",
+      "tags": [
+        "CoreCtrl"
+      ],
+      "target_rule": "CoreOrCharacter",
+      "stamina_cost": 30.0,
+      "take_aim": false,
+      "min_tempo_to_cast": 0,
+      "draw_on_play": 0,
+      "effects": [
+        {
+          "Blueprint": {
+            "projectile": {
+              "count": 1,
+              "burst_interval": 0.0,
+              "spread_rad": 0.0,
+              "speed": 1900.0,
+              "radius": 30.0,
+              "lifetime": 0.58,
+              "damage": 185.0,
+              "knockback": 365.0,
+              "core_speed": 1160.0,
+              "pierce_players": true,
+              "slow_on_hit": false,
+              "burn_stacks": 0.0,
+              "chill_stacks": 0.0,
+              "apply_mark_secs": 0.0,
+              "stun_secs": 0.0,
+              "seek_marked": false,
+              "per_marked_target": false,
+              "stop_core_dead": false,
+              "charge_windup_bonus": 0.0,
+              "pierce_core": false,
+              "curse_stacks_on_hit": 0,
+              "ally_empower_on_pass": 0,
+              "scale_radius_per_swarm": 0.0,
+              "scale_dmg_pct_per_swarm": 0.0,
+              "consume_all_swarm": false
+            },
+            "melee": null,
+            "dash": null,
+            "leap": null,
+            "spawn": null,
+            "self_status": null,
+            "ally_status": null,
+            "guard_gain": 0.0,
+            "unbreakable_stacks": 0,
+            "cleanse_status_immune_secs": 0.0,
+            "refill_stamina": false,
+            "requires_ko_ally": false,
+            "self_hp_drain_max_pct": 0.0,
+            "draw_cards": 0,
+            "headhunter_stat_buff_secs": 0.0,
+            "giant_growth_secs": 0.0,
+            "channel_windup_secs": 0.0,
+            "stop_core_on_cast": false,
+            "curse_all_enemies": 0,
+            "empower_all_allies": 0,
+            "add_self_swarm": 0,
+            "swarm_release_aoe_radius": 0.0,
+            "swarm_release_damage": 0.0,
+            "swarm_release_knockback": 0.0,
+            "swarm_release_core_speed": 0.0,
+            "swarm_flight_base_secs": 0.0,
+            "swarm_flight_per_stack_secs": 0.0
+          }
+        }
+      ],
+      "exhausts": false,
+      "summary": "Pierce an occupied lane for a long clear."
+    }
+  ]
+}

@@ -104,11 +104,21 @@ pub fn effective_stamina_cost_for_instance(
     inst: &CardInstance,
 ) -> f32 {
     let def = inst.def();
-    let mut cost = effective_stamina_cost_in_arena(arena, striker_idx, &def);
-    if inst.upgraded && def.stamina_cost > 0.0 {
-        cost = (cost - 2.0).max(6.0_f32.min(cost));
+    let cost = effective_stamina_cost_in_arena(arena, striker_idx, &def);
+    apply_upgrade_discount(cost, inst.upgraded && def.stamina_cost > 0.0)
+}
+
+/// The same per-copy discount is shown in the deck gallery and applied in play.
+pub fn apply_upgrade_discount(cost: f32, upgraded: bool) -> f32 {
+    if upgraded { (cost - 2.0).max(6.0_f32.min(cost)) } else { cost }
+}
+
+#[test]
+fn upgrade_discount_respects_floor_and_free_cards() {
+    for (base, discounted) in [(0.,0.),(4.,4.),(7.,6.),(10.,8.),(20.,18.),(30.,28.)] {
+        assert_eq!(apply_upgrade_discount(base, true), discounted);
+        assert_eq!(apply_upgrade_discount(base, false), base);
     }
-    cost
 }
 
 /// Applies kickoff / point-start Awakening and Relic triggers (MirageDrive, ImmovableObject, FiveStarChef, ConditioningShaker).
@@ -235,9 +245,24 @@ pub struct MatchState {
     pub rng_seed: u64,
     #[serde(default)]
     pub auto_player_coach: bool,
-    #[serde(skip, default = "default_rng")]
+    #[serde(default = "default_rng", with = "match_random_stream")]
     rng: ChaCha8Rng,
     sim_accumulator: f32,
+}
+
+// Persist the deal stream, including how far play has advanced through it.
+mod match_random_stream {
+    use super::*;
+    pub fn serialize<S: serde::Serializer>(rng: &ChaCha8Rng, serializer: S) -> Result<S::Ok,S::Error> {
+        (rng.get_seed(),rng.get_stream(),rng.get_word_pos()).serialize(serializer)
+    }
+    pub fn deserialize<'de,D: serde::Deserializer<'de>>(deserializer:D)->Result<ChaCha8Rng,D::Error>{
+        let (seed,stream,offset)=<([u8;32],u64,u128)>::deserialize(deserializer)?;
+        let mut rng=ChaCha8Rng::from_seed(seed);
+        rng.set_stream(stream);
+        rng.set_word_pos(offset);
+        Ok(rng)
+    }
 }
 
 fn default_rng() -> ChaCha8Rng {

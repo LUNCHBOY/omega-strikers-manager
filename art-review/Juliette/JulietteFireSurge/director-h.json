@@ -1,0 +1,36 @@
+{
+  "reviewer": "surge_h_director (independent AI visual reviewer)",
+  "sha256": "715c8e634e39c93d7d7322c2e672cc3910934be051f0a83a55a6d120c465cd0c",
+  "frame": [0, 110, 1024, 1536],
+  "scores": {
+    "anatomy": 9,
+    "movement": 9,
+    "perspective": 9,
+    "identity": 8,
+    "style": 8,
+    "acting": 10,
+    "readability": 9,
+    "execution": 9
+  },
+  "blocking": [
+    "The outside of the right housing changes the equipment design. At the lower end on image left, two nearly straight silver bars sit across a black oval. On the concept the two bent, nesting plates wrap into the flared shoulders of the housing and the red inset ends in a point between the rails. Restore those interlocking shapes while keeping both triangles aimed toward the bumper.",
+    "The finish differs visibly beside the draft portrait. The jacket has pale pink-purple shading and a dark continuous contour around the sleeve. The gauntlet rails have bright narrow bevels. The goal art groups white cloth into cooler, deeper grey planes, breaks the contour and reserves the strongest dark accents for the eyes. Regroup the jacket shadows, reduce the rail highlights and give the upper lashes more weight relative to the face and clothing outlines.",
+    "Both supplied season deck views omit this move. Verify a deck containing Fire Surge at both resolutions before final approval."
+  ],
+  "proceed": false,
+  "evidence": {
+    "anatomy": "The far left boot meets its shadow under the body. The shin rises to the smaller knee plate and the thigh leads into the receding side of the shorts. Her right hip comes forward into the wrapped thigh, larger kneecap and diagonal shin. Its suspended boot points down and outward in the direction of that shin. The jacket zipper and collar carry the chest forward and across the pelvis toward her left shoulder. There is room for the neck turn. Her left sleeve bends at the compressed inner fold opposite the low outside elbow. The cuff continues into the broad back of the glove. Four curled finger contours correspond to four tabs, with the little finger nearest the cuff and the thumb turned out of sight. On her right the upper sleeve extends outward and back, bunches over the elbow end of the housing, then changes direction down the two rails. The outside view explains the concealed hand. I see no broken or unexplained joint.",
+    "movement": "First read is a sprint at takeoff. The planted left foot, forward pitch, right knee drive and opposite small fist make the next step credible. The heavy arm swings back clear of the advancing knee. The ponytail and ribbons spread in opposite directions, weakening the travel cue slightly. The stride itself holds without the flames.",
+    "perspective": "The nearer wrapped thigh is short in projection, overlaps the shorts and broadens toward a large knee plate. The airborne boot shows much more of its upper than the smaller weight-bearing shoe. The right upper arm recedes relative to the long broadside casing. Its elbow-end cap overlaps the sleeve. The shell looks unusually flat because its end plates lack the turn around the bumper.",
+    "identity": "The warm skin, cheek dressing, two eye marks, high ponytail, single bright forelock, headband, jacket zips, right thigh wrap and small left glove locate Juliette immediately. The right device has the correct side, rounded end, rail direction and two red arrows pointing down to the striking end. The missing stepped plate and inset profiles are conspicuous because this outside view exposes the whole device.",
+    "style": "The amber eyes, red-brown hair mass and white ribbon shapes survive reduction. The tiny dark pupils, soft low-contrast nose patch and even outlines produce a different facial emphasis from the goal painting's richer iris shadows, bright angular nose highlight and dominant lash line. The rosy, glossy white equipment and clothing stand out most clearly against the cooler goal portrait in squad draft.",
+    "acting": "She has spotted a lane ahead and slightly to image right. Both eyes track it, the chin tips into the run, the mouth opens in a joyful grin and the raised fist drives toward the opening. The excitement and effort remain legible in the small cards.",
+    "readability": "At both 1280x720 and 1600x900 the first reward, first forge upgrade and lower-left squad signature show the candidate. The cost leaves the eyes, glove and elbow clear. Even at the smaller forge size the open smile, red streak, pumping arms and leading thigh read as a fiery dash. The gradient obscures the knee and removes the boot flare from the useful image, leaving the upper flame curl to carry the fire cue.",
+    "execution": "The full portrait has clean silhouettes and convincing ground contact. The gauntlet comes very close to the raised thigh and the left card edge, leaving little breathing space at forge size. Title, cost, effect and upgrade price remain readable in both captures."
+  },
+  "limitations": [
+    "The external housing naturally conceals the right wrist, fingers, transverse grip, lining and straps seen in running.png. Their actual construction cannot be inspected. The left thumb is on the far side of the fist.",
+    "The two season_decks captures show Fire Punch+, Fire Punch, Smack, Dash and Block. Neither provides evidence for this crop.",
+    "Adjacent moves use symbols, so a comparison with other finished illustrations from this kit was unavailable."
+  ]
+}

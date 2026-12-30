@@ -321,7 +321,7 @@ pub fn builtin_card_def(id: CardId, owner: CardOwner) -> Option<CardDef> {
                 duration: 5.7,
             }],
             exhausts: false,
-            summary: "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0Â°, Â±30Â°).".to_string(),
+            summary: "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0°, ±30°).".to_string(),
         },
         CardId::KaiSprint => CardDef {
             id,

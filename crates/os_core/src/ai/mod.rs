@@ -2,6 +2,7 @@ pub mod dubu;
 pub mod era;
 pub mod estelle;
 pub mod execution;
+mod expansion;
 pub mod juliette;
 pub mod kai;
 pub mod prediction;
@@ -160,6 +161,7 @@ pub(crate) fn should_hold_for_combo(
         StrikerId::Estelle => estelle::should_hold_for_combo(ctx, def, eff_cost, score),
         StrikerId::Era => era::should_hold_for_combo(ctx, def, eff_cost, score),
         StrikerId::X => x::should_hold_for_combo(ctx, def, eff_cost, score),
+        _ => false,
     }
 }
 
@@ -210,6 +212,7 @@ pub(crate) fn score_enemy_candidate_by_striker(
         StrikerId::Kai => kai::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
         StrikerId::Era => era::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
         StrikerId::X => x::score_enemy_candidate(arena, caster, def, e, take_aim_charge, ctx),
+        _ => expansion::score_enemy(arena, caster, def, e, ctx),
     }
 }
 
@@ -237,6 +240,7 @@ pub(crate) fn score_untargeted_for_striker(
         StrikerId::Dubu => dubu::score_untargeted(arena, side, enemy, slot, caster, def),
         StrikerId::Era => era::score_untargeted(arena, side, enemy, fwd, caster, def),
         StrikerId::X => x::score_untargeted(arena, side, enemy, slot, caster, def),
+        _ => expansion::score_self_buff(arena, caster, def),
     }
 }
 
@@ -258,6 +262,9 @@ pub(crate) fn score_ally_target_for_striker(
     check_reach: &dyn Fn(RoleSlot, MoveTarget) -> bool,
     score_candidate: &dyn Fn(MoveTarget, f32) -> f32,
 ) -> Option<Option<(MoveTarget, f32)>> {
+    if crate::strikers::expansion::card_index(def.id).is_some() {
+        return Some(expansion::score_support(arena, side, caster_slot?, def, check_reach, score_candidate));
+    }
     dubu::score_ally_target(
         arena,
         side,
@@ -378,6 +385,9 @@ pub(crate) fn adjust_core_score_post_for_striker(
     match ctx.caster.id {
         StrikerId::Kai => kai::adjust_core_score_post(ctx, def, core_base),
         StrikerId::X => x::adjust_core_score_post(ctx, def, core_base),
+        StrikerId::Finii | StrikerId::Nao | StrikerId::Vyce => {
+            expansion::adjust_marked_shot(ctx, def, core_base);
+        }
         _ => {}
     }
 }

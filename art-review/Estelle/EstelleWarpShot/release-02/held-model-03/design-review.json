@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "release_wardrobe",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "e65eb87f90f8cfd4d90140e723cfa957354ef75b87ccf1845f6ea2f99a9c2bde",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Rebuild the eye shapes against the goal face. The broad, round exposed iris on screen left and the small upright sliver against the opposite outer lash give the two eyes different degrees of focus. Carry the upper lids lower across both irises and preserve the long corners and lower lash points.",
+    "Trace each rose into the drape over its own arm. On screen left the lower petals collide with diagonal folds at about (211,521). On screen right the sweeping hem points in toward the sternum at (354,582) and the opposite end vanishes into the forearm at (599,456). Clarify the overlaps and carry the fabric behind the arm toward its trailing panel.",
+    "Resolve the chest and arm trim before inking. The casting-side breast seam ends just short of its outer contour at (449,640), the near collar stud is sliced by the shoulder edge, and the lowest band on screen left stops in a point partway across the arm. Draw the visible returns around the forms and make each occlusion explicit."
+  ],
+  "uncertainties": [
+    "I cannot trace the wedge of cloth behind the casting elbow back to a specific edge of the rose mantle. At reduced size the curled lower edge reads as another hair lock.",
+    "The release gesture is visible. The line study alone cannot establish passage through an opening, so the distinction between Warp Shot and a stationary cast remains to be verified when the planned crossing is shown."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 7,
+      "reference": "assets/ui/plays/estelle_goal.jpg and estelle_concept.jpg show a mature, tapered face, a long visible near eye beneath an angled lid, and a substantial rolled forelock. assets/ui/season/ensemble.png retains that shape at small scale.",
+      "observed": "The tapered waist, long torso and advanced arm follow window.png. At comparable eye spacing the model's hairline-to-chin distance is about two eye spacings. The goal face is closer to two and a quarter. The shorter forehead, triangular eye openings and thin cord of hair across the outer eye make her look younger. The goal forelock has considerably more width at eye level."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "In estelle_concept.jpg and docs/references/running.png the roses sit on broad cloth caps. The petals nest inside one another, then folds sweep down the outside of the sleeve. The high collar rises along the jaw below the pearl.",
+      "observed": "The high cheek pieces, bodice diamond, high hip panels and thigh chevrons are recognizable. The shoulder centers form pointed rotating blades, particularly on the casting side. The far rose has intersecting tips at its lower right edge. The inward curl under the near rose and the isolated wedge behind the elbow leave the cape construction unclear."
+    },
+    "equipment": {
+      "score": 8,
+      "reference": "estelle_concept.jpg and estelle_goal.jpg show pearl studs, a two-stud throat fastening, four pointed circular waist fittings, fitted sleeve trim and a spell cast directly through the hand. pose.md calls for a left-hand two-finger release.",
+      "observed": "Both pearls, the four waist fittings and the empty casting hand are present. The left index and middle fingers separate clearly. One throat stud barely peeks through the shoulder outline. The lowest free-arm band terminates in a point at (195,741) well inside the sleeve, unlike the wrap visible on the concept. The chest trim beneath the casting arm has a small break. These details lose their construction at compact scale."
+    },
+    "expression": {
+      "score": 8,
+      "reference": "docs/ACTING.md calls for anticipation, low shoulders, level chin and a slight smile after the shot. The goal and running faces direct a narrow, confident gaze down the lane with a subtle lift at one corner of the mouth.",
+      "observed": "The level chin, easy shoulder line and small closed smile fit the release. The pupils favor screen right, but the screen-right pupil runs into the lash while the other remains round and much nearer center. The result reads as a sidelong glance with a nearly symmetrical smile. Coordinate the lid coverage and pupil placement so both eyes settle on the departing shot."
+    }
+  }
+}

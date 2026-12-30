@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "release_form",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "607efa6f7968b55e716e2c8f99c7c07d3237fca379452f3f9dccc4041677de5a",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Rebuild the eye spacing and jaw against the goal face. The narrow, widely spaced eyes and long lower face change her likeness. Carry the front wave across the inner edge of the screen-left eye.",
+    "Turn the gaze toward the opening beyond the two fingertips. Both irises sit close to the centers of their eye openings and the face engages the viewer.",
+    "Restore the broad collar rise below the mole and pearl. Resolve the casting shoulder wrap into the trailing cape. Its lower point currently closes around the arm like a separate rigid shell.",
+    "Reconcile the chest fittings with the torso turn. The throat point, breastplate clasp and waist points drift sideways in opposite directions. Fit the paired waist fasteners to the same centerline as the clasp."
+  ],
+  "uncertainties": [
+    "The folded shape behind the casting elbow disappears into the waist. Its connection to the shoulder and continuation into a long cape return cannot be traced."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 7,
+      "reference": "estelle_goal.jpg and estelle_concept.jpg show a tapered lower face and long swept eyes. The unobscured lash span is roughly two thirds of eye-to-chin height. In ensemble.png a full front wave crosses the face.",
+      "observed": "The tall torso and narrow waist survive the framing in window.png. In model.png the screen-right eye spans about 65 pixels against about 130 pixels from eye to chin. The broad, rounded jaw and large gap between the eyes dominate the face. The wave turns outside the screen-left eye and exposes the bridge."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "estelle_goal.jpg and running.png show a broad cheek panel below the pearl and a soft rose-patterned shoulder drape continuing past the upper arm. estelle_concept.jpg shows both long cape returns.",
+      "observed": "The roses, sleeve bands, high hip trim and asymmetric thigh detail are present. On screen right the cheek panel narrows to a sliver, and the small concentric rose sits inside a closed, double-edged shoulder cap. The high-volume sweep of fabric into the cape is lost."
+    },
+    "equipment": {
+      "score": 8,
+      "reference": "estelle_concept.jpg and estelle_goal.jpg place the throat fitting, nested underbust chevrons and two pairs of pointed circular fasteners along the turning front of the suit. The cast is empty-handed.",
+      "observed": "The paired fingers are clear, the pearl and mole are distinct, and all four fasteners are present. The throat hardware centers near x342, the underbust diamond near x280 and the two waist tips near x339 and x363. The abrupt reversal at the diamond makes the fittings look displaced across the torso."
+    },
+    "expression": {
+      "score": 7,
+      "reference": "ACTING.md and pose.md describe a champion who has already seen the lane to screen right. running.png shows the eyes leading the action and estelle_goal.jpg shows the small confident smile.",
+      "observed": "The level chin, relaxed free shoulder and slight smile fit the beat. The eyes read almost straight out of the picture while the casting hand directs attention sharply right. The target of the smile reads as the spectator."
+    }
+  }
+}

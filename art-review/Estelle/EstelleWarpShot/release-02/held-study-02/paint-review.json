@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_azure",
+  "sha256": "70e41f8a6087a782268e278c1340bf1dcd1453f035fa90a33c62b5f443fd0acf",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Group the many bright ribbons across the crown and trailing hair into broad blue planes. Reserve the sharpest cyan accents for the eyes and casting fingers.",
+    "Carry the cyan through the finger joints into the palm in connected planes. The repeated rounded gradients obscure the bends of the two curled fingers.",
+    "Reduce the blue hotspot on the chest and break the continuous silver highlights at the waist and hips. Give the shoulder roses finer, interrupted lights and broader shadow folds."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "In estelle_goal.jpg a broad periwinkle hair mass and a dark, relatively quiet sleeve frame the bright face and cyan hand. Large areas of flat color carry the movement, with blending concentrated at turns. The same economy survives in ensemble.png.",
+      "observed": "The dark suit, pale shoulders and paired cast read at 160 by 240. At both scales, streaks across the crown, two sharply faceted roses and a blue chest flare compete with the eyes and hand. The pervasive polished finish reads as a different artist's treatment."
+    },
+    "edges": {
+      "score": 7,
+      "reference": "At equal eye spacing the goal's upper lash carries the darkest stroke. A thin lower lid separates from the lash at the outer corner. Internal glove edges fade from blue to cyan and several petal boundaries dissolve into the cape.",
+      "observed": "The upper lashes rightly outweigh the jaw and the cheek guard separates from the mole and pearl. The heavy lower wedges almost close both eyes. Dark seams bound each folded finger from tip to base, and the bright petal edges remain equally distinct well down the sleeve."
+    },
+    "values": {
+      "score": 6,
+      "reference": "The goal's glove has a broad, almost flat light across the extended fingers. Its forearm stays in a middle dark value. The goal and concept use short metal glints against dull trim and a few broad reflections on the suit.",
+      "observed": "Small light caps on the fingertips give way quickly to a dark palm. A concentrated blue shine just below the near shoulder and the long pale edges of the hip trim draw attention down. Both white thigh panels have smooth central lights with little of the concept's broken shadow under the hip."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal pairs vivid cyan and violet irises with muted blue hair midtones. The concept confirms the cool white drapes and plum lining. In running.png even the small profile eye keeps its bright blue accent.",
+      "observed": "Warm skin, plum returns and lilac cloth shadows are convincing. At matched eye spacing the irises read as subdued lavender and light gray-blue. Saturated aqua is more prominent on the long front curl, and the rear locks turn a deeper violet than the goal's open blue planes."
+    },
+    "brushwork": {
+      "score": 6,
+      "reference": "At matched shoulder width the goal has narrow, uneven white strokes across a broad lavender rose. Strokes change direction at finger joints, hair highlights cross groups of locks, and small irregular reflections interrupt the metal bands.",
+      "observed": "Both rose centers repeat nested angular light wedges that continue into the cape folds. Parallel tapered marks follow nearly every crest of hair. Similar smooth shading rounds each glove segment, while long even bevels trace the bust and hip fittings. These marks give cloth, hair and metal much the same gloss."
+    }
+  }
+}

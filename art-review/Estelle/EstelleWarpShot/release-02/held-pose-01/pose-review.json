@@ -1,0 +1,51 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "pose",
+  "reviewer": "release_anatomy",
+  "previous": null,
+  "sha256": "d7422d8b5571150d444dd2f586e495e025c7c119c038b6ca4eef3c1cf8278764",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The free arm runs by the near hip in the written direction. In the left-side view this would carry the right hand across the body. Choose a single path. For a screen-left exit, let the right elbow lead back and down beside the right (far) hip."
+  ],
+  "uncertainties": [
+    "The approximate wrist target puts the entire upper arm and forearm into a shorter projected chord than the hand. Open the span or explain the elbow offset and depth that keep the hinge readable with the hand aligned."
+  ],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Archery PDF sheets 9 and 12, printed 16 and 22. Functional Reach starting photograph. TACO II p. 170 and Estelle concept.",
+      "observed": "Planted stance after the landing, active shallow knees tracking the second toes and modest left load agree. Keep heel and forefoot contacts distinct even inside the pointed boots. The reach reference starts upright and does not require copying its terminal lean."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. Archery alignment drill. Estelle concept and goal.",
+      "observed": "An advanced left shoulder with modest turn above a planted pelvis can leave the head upright and free to sight along the lane. Preserve the collarbone span underneath each large rose and the space beneath the chin."
+    },
+    "reach": {
+      "score": 7,
+      "reference": "Functional Reach starting photograph and TACO I p. 131 showing arm excursions from the torso.",
+      "observed": "The relaxed free elbow can counter the forward cast. The arm following the near hip would need to pass in front of the belt from the opposite shoulder. A forearm exiting left implies the other path. Clarify this before selecting the elbow plane."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal. TACO I p. 184 showing terminal digit planes. Oregon State section 9.6 figure 9.6.4.",
+      "observed": "The two extended fingers and two staggered returns are compatible with an empty left hand. Carry the roll through the radius. A left palm turned down and partly toward us with fingers pointing right puts the thumb root on the upper edge of the hand. Preserve the two short, flexed end planes separately."
+    },
+    "projection": {
+      "score": 8,
+      "reference": "TACO I p. 131 and II p. 216. Estelle concept, shoulder through hanging glove.",
+      "observed": "For a 2:3 window the proposed shoulder to wrist displacement has length 0.104 frame heights and the wrist to tips 0.114. Perspective can compress the former, but the forearm and extended hand should recede along compatible axes. Allow more lateral run between shoulder, elbow and wrist. Preserve a clear hinge below the wrist and a gap between tips and crystal."
+    }
+  }
+}

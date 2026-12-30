@@ -1,0 +1,38 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "identity_azure",
+  "sha256": "70e41f8a6087a782268e278c1340bf1dcd1453f035fa90a33c62b5f443fd0acf",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Restore the angular neck yoke, small recessed fasteners and integrated underbust clasp. The study rounds the yoke into a fork, enlarges the studs and adds a separate silver peak over the diamond.",
+    "Restore the interlocking sleeve trim above both elbows. The exposed right sleeve at screen left shows three parallel ripples. The left sleeve inside the rose opening loses the diagonal connections.",
+    "Restore the blue-to-cyan planes across the casting fingers and into the palm. All five ends currently read as individually capped, rounded fingertips.",
+    "Restore the vivid cyan inner iris and sharp lateral glint in both eyes. At matched eye spacing the pale lavender-blue rings lose Estelle's distinctive eye design."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "The concept has just over three crown-to-chin heights down to the suit point. In the goal art the eyes sit about halfway between hairline and chin. The window advances her left shoulder and places the near thigh on screen right.",
+      "observed": "The study spans about 3.3 head heights to the suit point. The eye line, tapered jaw, long neck, narrow waist and larger near thigh hold against the construction and concept. At 160 by 240 and 88 by 132 the swept hair, upright head and projecting arm stay separate."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "Concept and running show a squared inner chevron over an angular pointed yoke with tiny studs and linked diagonal bands above the elbows. Goal and concept join the chest seams to a single broad diamond. Both also show a bright cyan iris crescent with a sharp pale lateral accent.",
+      "observed": "Both cool white roses, plum lining, dark cheek pieces, left cheek mole, pearls, blue forelock, four waist rings and the dark slash on the right white thigh are correctly placed. At the throat the curved fork and pearl-sized studs replace the angular assembly. An extra chevron floats above the chest diamond. The right arm bands run parallel. The pale irises lack the bright transverse accents."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The goal glove carries irregular blue and cyan facets from the finger ends across the joints into the hand. Concept shows this transition on both hands. Goal and model show diagonal braces joining the upper sleeve bands beneath the rose.",
+      "observed": "The left palm has the thumb on the correct side for the rightward pair and carries no prop. At matched hand width the thumb and folded fingers end in separate smooth cyan ovals, with a nearly solid dark palm. At card size the two curled tips read as two dots. The left sleeve trim is compressed to small nested ticks at the edge of the opening."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "Goal gives Estelle a small asymmetric smile below narrowed lids. Running shows her eyes fixed on the play. The pose calls for a confident rightward release after landing.",
+      "observed": "Both irises shift toward screen right under angled brows. The level chin and slight lift at the screen-right corner of the closed mouth convey a controlled, knowing release. The paired fingers still indicate the chosen lane at the smaller size."
+    }
+  }
+}

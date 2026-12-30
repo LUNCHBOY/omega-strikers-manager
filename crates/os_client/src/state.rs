@@ -1,3 +1,4 @@
+use serde::{Serialize, Deserialize};
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
@@ -13,7 +14,7 @@ use os_core::{
     ClubEventId, ClubEventOffer, ClubEventTargetMode,
 };
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SimSpeed {
     Slow05x,
     Normal1x,
@@ -48,7 +49,7 @@ impl SimSpeed {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ClubHubTab {
     Training,
     DeckBuilder,
@@ -81,9 +82,10 @@ impl ClubHubTab {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AppScreen {
     TitleMenu,
+    CareerDesk,
     SquadDraft,
     Clubhouse,
     SquadDecks,
@@ -95,7 +97,7 @@ pub enum AppScreen {
     RunSummary,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LastMatchReport {
     pub won: bool,
     pub player_score: u32,
@@ -111,15 +113,21 @@ pub struct LastMatchReport {
     pub leveled_notes: Vec<String>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum DraftPrompt {
     Awakening { slot: RoleSlot },
     Card { slot: RoleSlot },
     CoachCard,
 }
 
-#[derive(Resource)]
+#[derive(Resource, Serialize, Deserialize, Clone)]
 pub struct MatchResource {
+    pub division: u8,
+    #[serde(default)]
+    pub fixtures: Vec<(u32,u32)>,
+    #[serde(skip)]
+    pub return_requested:bool,
+    pub sponsor: usize,
     pub app_screen: AppScreen,
     pub screen_dirty: bool,
     pub club: ClubRoster,
@@ -129,7 +137,8 @@ pub struct MatchResource {
     pub lineup_index: usize,
     pub opponent_lineup: [StrikerId; 3],
     pub awakenings_enabled: bool,
-    pub striker_archetypes: [usize; 6],
+    #[serde(deserialize_with = "load_archetypes")]
+    pub striker_archetypes: Vec<usize>,
     pub player_focus_orders: [FocusOrder; 3],
     pub seen_event_count: usize,
     pub pending_card_uid: Option<u64>,
@@ -144,6 +153,10 @@ pub struct MatchResource {
     pub club_hub_tab: ClubHubTab,
     pub deck_builder_slot: RoleSlot,
     pub deck_view_coach: bool,
+    pub reserve_open: bool,
+    pub deck_page: usize,
+    #[serde(skip)]
+    pub shop_page: usize,
     pub setup_dirty: bool,
     pub scoreboard_open: bool,
     pub scoreboard_dirty: bool,
@@ -167,7 +180,7 @@ pub struct MatchResource {
 }
 
 /// Outcome of the last resolved Club Turn event, shown as a VN reaction beat.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TurnResultBeat {
     pub event: ClubEventId,
     /// Striker who reacts (first target); `None` means the coach speaks.
@@ -203,15 +216,15 @@ fn build_week1_starter_deck(starter_card: CardId) -> Vec<CardId> {
     ]
 }
 
+// Older career checkpoints only contain the first six or fifteen roster entries.
+fn load_archetypes<'de, D: serde::Deserializer<'de>>(de: D) -> Result<Vec<usize>, D::Error> {
+    let mut choices = Vec::<usize>::deserialize(de)?;
+    choices.resize(os_core::all_strikers().len(), 0);
+    Ok(choices)
+}
+
 pub fn striker_slot_idx(id: StrikerId) -> usize {
-    match id {
-        StrikerId::Juliette => 0,
-        StrikerId::Dubu => 1,
-        StrikerId::Kai => 2,
-        StrikerId::Estelle => 3,
-        StrikerId::Era => 4,
-        StrikerId::X => 5,
-    }
+    os_core::all_strikers().iter().position(|&sid| sid == id).expect("registered striker")
 }
 
 fn lcg_next(state: &mut u64) -> usize {
@@ -287,7 +300,7 @@ impl MatchResource {
     }
 
     fn apply_archetypes_to_club(&mut self) {
-        let archetypes = self.striker_archetypes;
+        let archetypes = &self.striker_archetypes;
         let awk_on = self.awakenings_enabled;
         for ps in &mut self.club.strikers {
             ps.unlock_all_tiers();
@@ -319,7 +332,7 @@ impl MatchResource {
     pub fn new() -> Self {
         let seed = 2026;
         let lineup_index = 0;
-        let striker_archetypes = [0_usize; 6];
+        let striker_archetypes = vec![0_usize; os_core::all_strikers().len()];
         let (player_ids, opp_ids) = lineups_for_index(lineup_index);
         let mut club = ClubRoster::new("Team SSR", player_ids);
         for ps in &mut club.strikers {
@@ -355,6 +368,10 @@ impl MatchResource {
 
         Self {
             app_screen: AppScreen::TitleMenu,
+            division: 0,
+            fixtures:Vec::new(),
+            return_requested:false,
+            sponsor: 0,
             screen_dirty: true,
             club,
             match_state,
@@ -378,6 +395,9 @@ impl MatchResource {
             club_hub_tab: ClubHubTab::Training,
             deck_builder_slot: RoleSlot::Striker,
             deck_view_coach: false,
+            reserve_open:false,
+            deck_page:0,
+            shop_page:0,
             setup_dirty: true,
             scoreboard_open: false,
             scoreboard_dirty: true,
@@ -440,6 +460,7 @@ impl MatchResource {
                         self.player_focus_orders[slot.index()],
                     );
                 }
+                next.arena.venue = os_core::Venue::for_round(run.run_seed, run.week, run.playoff_round);
                 next.arena.hitstop_enabled = self.sim_speed != SimSpeed::Instant;
                 self.seen_event_count = next.events.len();
                 self.match_state = next;
@@ -450,11 +471,12 @@ impl MatchResource {
     }
 
     pub fn start_new_season_run(&mut self) {
+        self.fixtures.clear();
         let prev_gender = self.club.coach_gender;
         let next_seed = if self.season_run.is_some() {
             self.seed.wrapping_add(101)
         } else {
-            2026
+            self.seed
         };
         self.seed = next_seed;
         self.lineup_index = 0;
@@ -517,6 +539,12 @@ impl MatchResource {
     }
 
     pub fn launch_season_match(&mut self) {
+        if self.season_run.as_ref().is_some_and(|r|r.pending_turn_draft.is_some()){
+            self.app_screen=AppScreen::Clubhouse;
+            self.screen_dirty=true;
+            return;
+        }
+        self.turn_result=None;
         self.sync_season_match_from_club();
         self.setup_open = false;
         self.draft_open = false;
@@ -569,6 +597,7 @@ impl MatchResource {
         let starter = choices[idx];
         {
             let ps = &mut self.club.strikers[slot.index()];
+            ps.choose_starter_path(starter);
             ps.deck = build_week1_starter_deck(starter);
             if !ps.unlocked_cards.contains(&starter) {
                 ps.unlocked_cards.push(starter);
@@ -776,7 +805,7 @@ impl MatchResource {
                 if let Ok(choices) =
                     run.reroll_hybrid_draft_choices(&self.club.strikers[slot.index()], salt)
                 {
-                    self.card_choices = choices;
+                    self.card_choices = self.club.striker(slot).guide_draft(choices,salt);
                     self.seed = self.seed.wrapping_add(1);
                     self.draft_dirty = true;
                     self.screen_dirty = true;
@@ -806,6 +835,13 @@ impl MatchResource {
         let won = player_score > opponent_score;
         let rival_name = run.upcoming_rival.club_name.clone();
         let was_in_playoffs = run.playoff_round.is_some();
+        let milestone_slot=match (run.week,run.playoff_round) {
+            (4,None)=>Some(RoleSlot::Midfield),
+            (8,None)=>Some(RoleSlot::Striker),
+            (_,Some(0))=>Some(RoleSlot::Goalie),
+            (_,Some(1))=>Some(RoleSlot::Striker),
+            _=>None
+        };
 
         let mut best_slot = RoleSlot::Striker;
         let mut best_rating = 0_u32;
@@ -858,6 +894,7 @@ impl MatchResource {
             }
         };
 
+        self.fixtures.push((player_score,opponent_score));
         let credits_earned = self.club.club_funds.saturating_sub(prev_funds);
         let mut bond_ups = Vec::new();
         for b in &self.club.bonds {
@@ -881,7 +918,7 @@ impl MatchResource {
         for (i, ps) in self.club.strikers.iter().enumerate() {
             if ps.level > prev_levels[i] {
                 let sname = os_core::striker_template(ps.id).name.to_uppercase();
-                leveled_notes.push(format!("{} -> LV {}", sname, ps.level));
+                leveled_notes.push(format!("{}   LV {}", sname, ps.level));
             }
         }
         for l in &logs {
@@ -910,6 +947,7 @@ impl MatchResource {
             && matches!(run.outcome, RunOutcome::InProgress | RunOutcome::Champion);
 
         if run.outcome == RunOutcome::InProgress {
+            run.upcoming_rival.stat_bonus_all += self.division as f32 * 4.0;
             self.seed = self.seed.wrapping_add(13);
             self.opponent_lineup = run.upcoming_rival.lineup;
             let mut next_ms = MatchState::new_from_club_and_rival(
@@ -925,6 +963,7 @@ impl MatchResource {
                     self.player_focus_orders[slot.index()],
                 );
             }
+            next_ms.arena.venue = os_core::Venue::for_round(run.run_seed, run.week, run.playoff_round);
             next_ms.arena.hitstop_enabled = self.sim_speed != SimSpeed::Instant;
             self.seen_event_count = next_ms.events.len();
             self.match_state = next_ms;
@@ -948,6 +987,9 @@ impl MatchResource {
                 self.coach_card_choices =
                     os_core::roll_coach_draft_choices(&self.club, self.seed + 37);
                 self.draft_queue.push_back(DraftPrompt::CoachCard);
+            }
+            if let Some(slot)=milestone_slot {
+                self.draft_queue.push_back(DraftPrompt::Awakening{slot});
             }
             self.setup_open = false;
             self.draft_open = false;
@@ -994,7 +1036,7 @@ impl MatchResource {
             DraftPrompt::Card { slot } => {
                 let ps = &self.club.strikers[slot.index()];
                 self.card_choices = if self.season_run.is_some() {
-                    roll_hybrid_draft_choices(ps, self.seed + salt)
+                    ps.guide_draft(roll_hybrid_draft_choices(ps, self.seed + salt),self.seed + salt)
                 } else {
                     roll_three_cards_for_striker(ps, self.seed + salt)
                 };
@@ -1011,7 +1053,8 @@ impl MatchResource {
         self.lineup_index = next_lineup;
         let (player_ids, default_opp_ids) = lineups_for_index(next_lineup);
         let opp_ids = if rebuild_club {
-            let prev_gender = self.club.coach_gender;
+            self.fixtures.clear();
+        let prev_gender = self.club.coach_gender;
             let club_name = if next_lineup % 2 == 0 {
                 "Team SSR"
             } else {
@@ -1208,6 +1251,9 @@ impl MatchResource {
         };
         if let Some(other) = other_slot {
             self.set_role_for_striker_slot(team, slot, other);
+            if self.app_screen == AppScreen::SquadDraft {
+                self.deck_builder_slot = slot;
+            }
             return;
         }
         if self.season_run.is_some() && team == TeamSide::Player {
@@ -1216,6 +1262,7 @@ impl MatchResource {
             let starter = week1_starter_choices(next_id)[0];
             {
                 let ps = &mut self.club.strikers[slot.index()];
+                ps.choose_starter_path(starter);
                 ps.deck = build_week1_starter_deck(starter);
                 if !ps.unlocked_cards.contains(&starter) {
                     ps.unlocked_cards.push(starter);
@@ -1231,6 +1278,7 @@ impl MatchResource {
                     run.playoff_round,
                     run.run_seed,
                 );
+                run.upcoming_rival.stat_bonus_all += self.division as f32 * 4.0;
                 self.opponent_lineup = run.upcoming_rival.lineup;
             }
             self.sync_season_match_from_club();
@@ -1523,6 +1571,16 @@ impl MatchResource {
     }
 
     pub fn pick_draft_choice(&mut self, choice_idx: usize) {
+        // A stale selection must not consume an unrelated pending reward.
+        let count = match self.draft_queue.front() {
+            Some(DraftPrompt::Card { .. }) => self.card_choices.len(),
+            Some(DraftPrompt::Awakening { .. }) => self.awakening_choices.len(),
+            Some(DraftPrompt::CoachCard) => self.coach_card_choices.len(),
+            None => 0,
+        };
+        if !self.draft_queue.is_empty() && choice_idx >= count {
+            return;
+        }
         let Some(prompt) = self.draft_queue.pop_front() else {
             self.draft_open = false;
             self.draft_dirty = true;
@@ -1659,6 +1717,98 @@ impl MatchResource {
         self.refresh_current_choices(self.match_state.step_number as u64 * 19 + 11);
         self.draft_dirty = true;
     }
+}
+
+// Deterministic review fixtures. Keep the real reward, standings, rival and
+// venue transitions together instead of editing the week counter in isolation.
+fn showcase_results(state: &mut MatchResource, games: usize, pending_rewards: bool) {
+    // Five regular-season victories, then three playoff victories.
+    let scores = [
+        (3, 1), (0, 3), (2, 3), (3, 0), (3, 1), (1, 3), (3, 2), (3, 0),
+        (3, 1), (3, 2), (3, 1),
+    ];
+    state.start_new_season_run();
+    for (i, &(home, away)) in scores[..games].iter().enumerate() {
+        state.launch_season_match();
+        let arena = &mut state.match_state.arena;
+        arena.player_score = home;
+        arena.opponent_score = away;
+        arena.striker_mut(TeamSide::Player, RoleSlot::Striker).contribution.goals = home;
+        arena.striker_mut(TeamSide::Opponent, RoleSlot::Striker).contribution.goals = away;
+        let keeper = &mut arena.striker_mut(TeamSide::Player, RoleSlot::Goalie).contribution;
+        keeper.saves = 7;
+        keeper.knockouts = 1;
+        state.complete_season_match_and_advance();
+        if pending_rewards && i + 1 == games {
+            return;
+        }
+        while !state.draft_queue.is_empty() {
+            state.pick_draft_choice(0);
+        }
+    }
+}
+
+// Render a selected play at real card sizes without changing live rewards
+// or having to roll a specific deck in a career save.
+fn proof_move(name: &str) -> (CardId, Option<StrikerId>) {
+    let id: CardId = serde_json::from_value(serde_json::Value::String(name.into()))
+        .expect("unknown card in illustration proof");
+    let owner = os_core::all_strikers()
+        .into_iter()
+        .find(|&s| os_core::strikers::striker_card_ids(s).contains(&id));
+    (id, owner)
+}
+
+fn showcase_play(state: &mut MatchResource, name: &str, forge: bool) {
+    let (id, owner) = proof_move(name);
+    if forge {
+        state.start_new_season_run();
+        state.club.club_funds = 185;
+        state.app_screen = AppScreen::ClubShop;
+        state.setup_open = false;
+        state.draft_open = false;
+    } else {
+        showcase_results(state, 1, true);
+    }
+    if id.is_coach_card() {
+        if forge {
+            // Coach cards use the shop row and the manager's playbook.
+            let shop = &mut state.season_run.as_mut().expect("proof season").shop;
+            shop.coach_cards.first_mut().expect("coach offer").0 = id;
+            state.club.manager_deck[0] = id;
+            state.deck_view_coach = true;
+        } else {
+            state.coach_card_choices[0] = id;
+            state.draft_queue = VecDeque::from([DraftPrompt::CoachCard]);
+        }
+        state.screen_dirty = true;
+        return;
+    }
+    let owner = owner.unwrap_or_else(|| state.club.striker(RoleSlot::Striker).id);
+    if !forge {
+        let pool = os_core::strikers::striker_card_ids(owner);
+        if let Some(start) = pool.iter().position(|&card| card == id) {
+            state.card_choices = std::array::from_fn(|i| pool[(start + i) % pool.len()]);
+        } else {
+            state.card_choices = [id, pool[0], pool[1]];
+        }
+    }
+    let slot = RoleSlot::ALL.into_iter()
+        .find(|&s| state.club.striker(s).id == owner)
+        .unwrap_or(RoleSlot::Striker);
+    let player = state.club.striker_mut(slot);
+    *player = PersistentStriker::from_starter(owner, slot);
+    if forge {
+        // Basic moves sort after all signatures in both gallery and forge.
+        if id.is_starter_default() {
+            player.deck.retain(|card| card.is_starter_default());
+        }
+        player.deck[0] = id;
+        state.shop_target_slot = slot;
+    } else {
+        state.draft_queue = VecDeque::from([DraftPrompt::Card { slot }]);
+    }
+    state.screen_dirty = true;
 }
 
 pub fn advance_match_system(
@@ -2137,6 +2287,29 @@ pub fn advance_match_system(
                     res.set_player_focus(RoleSlot::Striker, FocusOrder::Scoring);
                     res.hand_dirty = true;
                 }
+                "career" => {
+                    res.app_screen=AppScreen::CareerDesk;
+                    res.screen_dirty=true;
+                }
+                // The showcase career is memory-only. Give career::checkpoint
+                // one update to archive the pending decision or finished run
+                // before navigating to a menu that reads the archive.
+                "title_continue" if res.season_run.is_some() => {
+                    res.app_screen = AppScreen::TitleMenu;
+                    res.screen_dirty = true;
+                }
+                "career_returning" if res.app_screen == AppScreen::RunSummary => {
+                    res.app_screen = AppScreen::CareerDesk;
+                    res.screen_dirty = true;
+                }
+                "breakwater" | "summit" | "afterdark" => {
+                    res.exit_to_exhibition_sandbox();
+                    res.match_state.arena.venue=match mode.as_str() {
+                        "breakwater"=>os_core::Venue::Breakwater,
+                        "summit"=>os_core::Venue::Summit,
+                        _=>os_core::Venue::Afterdark,
+                    };
+                }
                 "title_menu" => {
                     res.setup_open = false;
                     res.draft_open = false;
@@ -2144,8 +2317,18 @@ pub fn advance_match_system(
                     res.app_screen = AppScreen::TitleMenu;
                     res.screen_dirty = true;
                 }
-                "squad_draft" => {
+                "squad_draft" | "squad_draft_full" => {
                     res.begin_season_squad_draft();
+                    if mode == "squad_draft_full" {
+                        for (slot, id) in [
+                            (RoleSlot::Goalie, StrikerId::Mako),
+                            (RoleSlot::Midfield, StrikerId::Finii),
+                            (RoleSlot::Striker, StrikerId::Vyce),
+                        ] {
+                            res.assign_slot_character(TeamSide::Player, slot, id);
+                        }
+                        res.deck_builder_slot = RoleSlot::Striker;
+                    }
                 }
                 "season_hub" => {
                     res.start_new_season_run();
@@ -2199,7 +2382,8 @@ pub fn advance_match_system(
                     res.setup_dirty = true;
                     res.hand_dirty = true;
                 }
-                "season_hub_duo" | "season_hub_result" | "season_hub_done" => {
+                "season_hub_duo" | "season_hub_result" | "season_hub_pending"
+                | "title_continue" | "season_hub_done" => {
                     res.start_new_season_run();
                     if let Some(ref mut run) = res.season_run {
                         run.current_turn_offers = vec![
@@ -2230,9 +2414,17 @@ pub fn advance_match_system(
                             res.schedule_target_a = RoleSlot::Midfield;
                             res.choose_selected_turn_event(0);
                         }
+                        "season_hub_pending" | "title_continue" => {
+                            res.schedule_target_a = RoleSlot::Striker;
+                            res.choose_selected_turn_event(2);
+                            if mode == "title_continue" {
+                                UI_SHOWCASE_DONE.store(false, Ordering::Relaxed);
+                            }
+                        }
                         _ => {
                             if let Some(ref mut run) = res.season_run {
                                 run.turns_remaining = 0;
+                                run.current_turn_offers.clear();
                             }
                         }
                     }
@@ -2273,9 +2465,9 @@ pub fn advance_match_system(
                     res.app_screen = AppScreen::SquadDecks;
                     res.screen_dirty = true;
                 }
-                "season_shop" => {
+                "season_shop" | "season_shop_unavailable" => {
                     res.start_new_season_run();
-                    res.club.club_funds = 185;
+                    res.club.club_funds = if mode == "season_shop" { 185 } else { 0 };
                     res.club.relics.push(CoachRelicId::GoldSponsorship);
                     res.sync_season_match_from_club();
                     res.setup_open = false;
@@ -2285,6 +2477,47 @@ pub fn advance_match_system(
                     res.setup_dirty = true;
                     res.hand_dirty = true;
                 }
+                "season_bracket" | "season_playoffs" | "season_decks_full" => {
+                    let games = match mode.as_str() {
+                        "season_bracket" => 3,
+                        "season_decks_full" => 4,
+                        _ => 10,
+                    };
+                    showcase_results(&mut res, games, false);
+                    res.app_screen = if mode == "season_decks_full" {
+                        // Post-match picks replace basics first. Exercise an
+                        // actually full deck, long titles and overflow to reserve.
+                        res.deck_builder_slot = RoleSlot::Striker;
+                        let player = res.club.striker_mut(RoleSlot::Striker);
+                        let mut pool: Vec<_> = (0..3)
+                            .flat_map(|path| os_core::archetype_cards_for_path(player.id, path))
+                            .collect();
+                        pool.sort_by_key(|&id| {
+                            std::cmp::Reverse(card_def(id, CardOwner::Striker(RoleSlot::Striker)).name.len())
+                        });
+                        for id in pool {
+                            if !player.deck.contains(&id) {
+                                player.receive_copy(id, false);
+                            }
+                            if player.deck.len() == 14 && !player.reserve.is_empty() {
+                                break;
+                            }
+                        }
+                        res.sync_season_match_from_club();
+                        AppScreen::SquadDecks
+                    } else {
+                        AppScreen::SeasonBracket
+                    };
+                    res.screen_dirty = true;
+                }
+                "season_summary" | "career_returning" => {
+                    showcase_results(&mut res, 11, false);
+                    res.app_screen = AppScreen::RunSummary;
+                    res.screen_dirty = true;
+                    if mode == "career_returning" {
+                        UI_SHOWCASE_DONE.store(false, Ordering::Relaxed);
+                    }
+                }
                 "season_vs" => {
                     res.start_new_season_run();
                     res.sync_season_match_from_club();
@@ -2293,45 +2526,30 @@ pub fn advance_match_system(
                     res.app_screen = AppScreen::PreMatchVs;
                     res.screen_dirty = true;
                 }
-                "season_rewards" => {
-                    res.start_new_season_run();
-                    let rival_name = res
-                        .season_run
-                        .as_ref()
-                        .map(|r| r.upcoming_rival.club_name.clone())
-                        .unwrap_or_else(|| "Clarion Corp".to_string());
-                    let mvp_id = res.club.striker(RoleSlot::Goalie).id;
-                    res.last_match_report = Some(LastMatchReport {
-                        won: true,
-                        player_score: 3,
-                        opponent_score: 1,
-                        rival_name,
-                        mvp_slot: RoleSlot::Goalie,
-                        mvp_id,
-                        goals: 0,
-                        saves: 7,
-                        kos: 1,
-                        credits_earned: 55,
-                        bond_ups: vec!["DUBU + JULIETTE REACHED BOND LV 1".to_string()],
-                        leveled_notes: vec!["JULIETTE -> LV 2".to_string()],
-                    });
-                    res.draft_queue = VecDeque::from([
-                        DraftPrompt::Card {
-                            slot: RoleSlot::Striker,
-                        },
-                        DraftPrompt::Card {
-                            slot: RoleSlot::Midfield,
-                        },
-                        DraftPrompt::Card {
-                            slot: RoleSlot::Goalie,
-                        },
-                    ]);
-                    res.refresh_current_choices(23);
-                    res.setup_open = false;
-                    res.draft_open = false;
-                    res.app_screen = AppScreen::PostMatchRewards;
-                    res.screen_dirty = true;
-                    res.draft_dirty = true;
+                "season_rewards" | "season_loss" => {
+                    showcase_results(&mut res, if mode == "season_loss" { 2 } else { 1 }, true);
+                }
+                name if name.starts_with("proof_reward_") => {
+                    showcase_play(&mut res, &name["proof_reward_".len()..], false);
+                }
+                name if name.starts_with("proof_forge_") => {
+                    showcase_play(&mut res, &name["proof_forge_".len()..], true);
+                }
+                name if name.starts_with("proof_deck_") => {
+                    showcase_play(&mut res, &name["proof_deck_".len()..], true);
+                    res.deck_builder_slot = res.shop_target_slot;
+                    res.app_screen = AppScreen::SquadDecks;
+                }
+                name if name.starts_with("proof_starter_") => {
+                    let (id, owner) = proof_move(&name["proof_starter_".len()..]);
+                    let owner = owner.expect("the opening draft requires a striker move");
+                    let index = week1_starter_choices(owner).iter().position(|&c| c == id)
+                        .expect("this move is not offered in the opening draft");
+                    res.begin_season_squad_draft();
+                    let slot = RoleSlot::Striker;
+                    res.assign_slot_character(TeamSide::Player, slot, owner);
+                    res.deck_builder_slot = slot;
+                    res.season_starter_indices[slot.index()] = index;
                 }
                 _ => {
                     res.app_screen = AppScreen::LiveMatch;
@@ -2614,6 +2832,87 @@ mod tests {
     use super::*;
 
     #[test]
+    fn common_play_proofs_resolve_to_their_real_card_views() {
+        let mut state = MatchResource::new();
+        let mut counts = (0, 0);
+        for &id in CardId::ALL_BUILTINS {
+            let label = format!("{id:?}");
+            let (resolved, owner) = proof_move(&label);
+            assert_eq!(id, resolved);
+            if owner.is_some() {
+                continue;
+            }
+            showcase_play(&mut state, &label, true);
+            if id.is_coach_card() {
+                counts.0 += 1;
+                assert!(state.deck_view_coach);
+                assert_eq!(state.club.manager_deck[0], id);
+                assert_eq!(state.season_run.as_ref().unwrap().shop.coach_cards[0].0, id);
+            } else {
+                counts.1 += 1;
+                let deck = &state.club.striker(state.shop_target_slot).deck;
+                assert_eq!(deck[0], id);
+                if id.is_starter_default() {
+                    assert!(deck.iter().all(|c| c.is_starter_default()));
+                }
+            }
+        }
+        assert_eq!(counts, (13, 9));
+        showcase_play(&mut state, "DuoTwinBlitz", false);
+        assert_eq!(state.draft_queue.front(), Some(&DraftPrompt::CoachCard));
+        assert_eq!(state.coach_card_choices[0], CardId::DuoTwinBlitz);
+        showcase_play(&mut state, "PowerStrike", false);
+        assert_eq!(state.card_choices[0], CardId::PowerStrike);
+    }
+
+    #[test]
+    fn draft_supports_each_new_kit_in_each_role_with_all_six_openers() {
+        let mut state = MatchResource::new();
+        state.begin_season_squad_draft();
+        for slot in RoleSlot::ALL {
+            for id in [
+                StrikerId::Finii,
+                StrikerId::Kazan,
+                StrikerId::Mako,
+                StrikerId::Nao,
+                StrikerId::Octavia,
+                StrikerId::Vyce,
+            ] {
+                state.assign_slot_character(TeamSide::Player, slot, id);
+                let choices = week1_starter_choices(id);
+                assert_eq!(choices.len(), 6, "{id:?}");
+                for (index, card) in choices.into_iter().enumerate() {
+                    state.select_week1_starter(slot, index);
+                    let player = &state.club.strikers[slot.index()];
+                    assert_eq!(player.id, id);
+                    assert_eq!(state.match_state.arena.striker(TeamSide::Player, slot).id, id);
+                    assert_eq!(state.week1_starter_card(slot), card);
+                    assert_eq!(player.deck, build_week1_starter_deck(card));
+                    assert!(os_core::archetype_cards_for_path(id, player.path).contains(&card));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn legacy_career_preserves_builds_and_extends_the_roster() {
+        let mut snapshot = serde_json::to_value(MatchResource::new()).unwrap();
+        snapshot["striker_archetypes"] = serde_json::json!([1, 0, 2, 1, 2, 0]);
+        let restored: MatchResource = serde_json::from_value(snapshot).unwrap();
+        assert_eq!(restored.archetype_index(StrikerId::Juliette), 1);
+        assert_eq!(restored.archetype_index(StrikerId::Era), 2);
+        for id in os_core::all_strikers().into_iter().skip(6) {
+            assert_eq!(restored.archetype_index(id), 0);
+        }
+        let mut previous = serde_json::to_value(restored).unwrap();
+        previous["striker_archetypes"] = serde_json::json!(vec![2; 15]);
+        let upgraded: MatchResource = serde_json::from_value(previous).unwrap();
+        for (index, id) in os_core::all_strikers().into_iter().enumerate() {
+            assert_eq!(upgraded.archetype_index(id), if index < 15 { 2 } else { 0 });
+        }
+    }
+
+    #[test]
     fn role_swap_updates_club_match_and_deck_slot() {
         let mut res = MatchResource::new();
         res.deck_builder_slot = RoleSlot::Goalie;
@@ -2653,25 +2952,25 @@ mod tests {
             StrikerId::Kai
         );
 
-        // Cycle Opponent Forward (X -> Juliette)
+        // Cycle across the original roster boundary (X -> Juno).
         res.cycle_slot_character(TeamSide::Opponent, RoleSlot::Striker, 1);
-        assert_eq!(res.opponent_lineup[RoleSlot::Striker.index()], StrikerId::Juliette);
+        assert_eq!(res.opponent_lineup[RoleSlot::Striker.index()], StrikerId::Juno);
         assert_eq!(
             res.match_state.arena.striker(TeamSide::Opponent, RoleSlot::Striker).id,
-            StrikerId::Juliette
+            StrikerId::Juno
         );
 
         // Rematch preserves custom lineups on both teams
         res.reset_match(res.seed + 1, res.lineup_index, false);
         assert_eq!(res.club.strikers[RoleSlot::Goalie.index()].id, StrikerId::Kai);
-        assert_eq!(res.opponent_lineup[RoleSlot::Striker.index()], StrikerId::Juliette);
+        assert_eq!(res.opponent_lineup[RoleSlot::Striker.index()], StrikerId::Juno);
         assert_eq!(
             res.match_state.arena.striker(TeamSide::Player, RoleSlot::Goalie).id,
             StrikerId::Kai
         );
         assert_eq!(
             res.match_state.arena.striker(TeamSide::Opponent, RoleSlot::Striker).id,
-            StrikerId::Juliette
+            StrikerId::Juno
         );
 
         // Swap matchup resets both lineups to the flipped trio
@@ -2750,6 +3049,32 @@ mod tests {
         assert_eq!(res.app_screen, AppScreen::LiveMatch);
         assert!(!res.setup_open);
         assert_eq!(res.club.strikers[RoleSlot::Striker.index()].deck.len(), 10);
+    }
+
+    #[test]
+    fn draft_swap_keeps_selected_position_and_lab_restores_career_stats() {
+        let mut s = MatchResource::new();
+        s.begin_season_squad_draft();
+        let position = RoleSlot::Striker;
+        let incoming = s.club.strikers[RoleSlot::Goalie.index()].id;
+        s.select_week1_starter(RoleSlot::Goalie, 1);
+        let card = s.week1_starter_card(RoleSlot::Goalie);
+        s.deck_builder_slot = position;
+        s.assign_slot_character(TeamSide::Player, position, incoming);
+        assert_eq!(s.deck_builder_slot, position);
+        assert_eq!(s.club.strikers[position.index()].id, incoming);
+        assert_eq!(s.week1_starter_card(position), card);
+
+        crate::career::sign_contract(&mut s);
+        s.launch_season_match();
+        for st in &mut s.match_state.arena.strikers { st.base_stats.power += 6.0; }
+        let powers = |s: &MatchResource| s.match_state.arena.strikers.iter()
+            .map(|st| st.base_stats.power).collect::<Vec<_>>();
+        let before = powers(&s);
+        let mut lab = crate::editor::EditorState::new();
+        crate::editor::setup_lab_arena(&mut lab, &mut s);
+        crate::editor::exit_lab_arena(&mut lab, &mut s);
+        assert_eq!(powers(&s), before);
     }
 
     #[test]

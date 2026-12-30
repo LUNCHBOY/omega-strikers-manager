@@ -306,7 +306,7 @@
         }
       ],
       "exhausts": false,
-      "summary": "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0Â°, Â±30Â°)."
+      "summary": "Lay a Fire Wall in front of Kai. Shots fired through it split into 3 (0°, ±30°)."
     },
     {
       "id": "KaiSprint",

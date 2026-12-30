@@ -1,0 +1,53 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "release_anatomy",
+  "previous": "76a6463bbeab2b9787866295c0b7f4046c92735749ba9e930fe152318fef4c56",
+  "sha256": "2930d97dcab15773d59bb4a55fabc4e7d5ac458a04fb0c0b431c4ce21b37a23a",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "scope": "The spatial figure supports a construction drawing. Silhouette, anatomical contours and legibility require separate inspection of that drawing. No drawing or render was produced for this decision.",
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA sheets 9 and 12. Functional Reach starting photo. Estelle concept.",
+      "observed": "Heel and ball centers and their inside and outside contacts lie on y=0. The minimum loft height is zero. Pelvis projects to ground x=19, z=0. A rough segment mass check places the body over x=23, z=24, inside both supports taken together and consistent with modest left loading. This is a balance estimate, not a force measurement."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO I pp. 63 and 74, II p. 82. NFAA alignment. Estelle concept and goal.",
+      "observed": "The leftward pelvic and collar axes turn 12 and 15 degrees in the ground plane. The upright head turns 68 degrees from chest forward with a further eye turn toward the lane. The gaze passes within one model unit of the line from the paired tips along the finger axis beyond release. The jaw remains above the casting upper arm. The far shoulder lies behind the trunk, with a continuous clavicle and upper arm."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Oregon State section 9.6 figure 9.6.4. Functional Reach.",
+      "observed": "Both chains measure 266 and 239. Elbows flex 18.2 and 17.9 degrees. The left wrist deviates two degrees from the forearm, the right just under ten. The roll is anatomically sided at each wrist. From this lens the near forearm covers the inside fold and the last third of the upper arm along its centerline. The outside turn is exposed near (613,620) and the forearm rises toward the wrist. Establish that overlap without drawing the hidden fold through it. The right upper arm emerges from behind the chest and the right elbow clears the waist."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184. Estelle goal. Oregon State section 9.6.",
+      "observed": "The thumb directions match opposite hands. All ten roots lie inside the lofted palms. The shallowest is each thumb base at 0.922 of its local ellipse radius. Carry the thenar mass through the wrist. The near ring and little fingers flex successively by about 34/63/36 and 47/70/36 degrees. Their projected edges overlap, with the ring finger in front. Rays to both distal centers are clear of the other digit. Retain the overlap line because the returns have little white space. The extended tips separate by 46 pixels center to center. The crystal lies directly on the hand axis from the middle tip."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept standing lengths. TACO II pp. 166 and 170. NFAA stance.",
+      "observed": "The matched 427 and 477 segments flex 24.8 and 24.2 degrees, with the patella directions within three degrees of their individual forefeet. The heel to ball axes differ by 28 degrees, in agreement with the outward turn of the right foot. The lateral ankles sit lower. Both kneecaps face clear of the other leg. Preserve the receding right boot and the distinct ankle and sole planes."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Estelle goal foreground overlap. Approved pose card window.",
+      "observed": "Reprojection from the camera position, normalized center-to-camera axis and offset principal point agrees with all joint positions to 0.001 px. The full figure fits the wide box down to y=2740.4. Crown y=26.7, eyes near (354,245), casting elbow (603,558), wrist (756,487) and release (945,393) are inside the portrait. Right forearm exits about 65 percent along its length, clear of both joints. Keep the crystal narrow to preserve the right margin."
+    }
+  }
+}

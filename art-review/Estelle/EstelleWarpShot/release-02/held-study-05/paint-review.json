@@ -1,0 +1,43 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "paint_air",
+  "sha256": "8ac52a592eaba74ad43ebacc52d083406d5675c4e9f6fdc12350a36c75e8fefb",
+  "previous": "95f0e1fab75e41ffca31ccb09515f054d2113234dc6c8e5c0cd79499c1f736d8",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The full figure reads as a different painter's work. Similar soft, centered highlights round the forelock, casting arm, bodice and pale thighs. Restore the large connected planes of light and the selective sharp turns in the goal art.",
+    "At matched size the casting fingers read as separate rounded pads. Carry the cyan across the lit finger planes and break the transition into the blue palm with directional strokes.",
+    "Both shoulder roses read as soft white spirals with stacked bands beneath. Define overlapping petals with varied, tapering edges and continue the broader folds through the drape.",
+    "The lower half loses the contrast between lit cloth, folded cloth and fitted metal. Establish a broad near-white thigh plane, a distinct cool turn and short changes of reflected light along the hip trim."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "In estelle_goal.jpg a broad blue hair mass and dark sleeve frame the warm face and brilliant hand. Selective angular lights describe the rose, suit and thigh within those large shapes. Estelle in ensemble.png also reads through a few connected planes of light at very small scale.",
+      "observed": "The full study preserves the face and rightward cast as the first read. Across the figure the eye then encounters a succession of separate glossy volumes from crown to shoulders to chest to thighs. The repeated soft modeling and exceptionally regular seams give a different hand to the painting. At 224 pixels the rose bands and paired chest highlights are conspicuous. At 88 the cast survives but the roses become pale discs and both thighs read as a second broad patch of lavender."
+    },
+    "edges": {
+      "score": 7,
+      "reference": "At matched eye spacing the goal's black upper lash dominates. The lower lid varies from a soft gray break into a sharp dark outer hook. The forelock crosses the cheek with a fine dark accent that gives way to neighboring blues. The shoulder petal edges alternate between crisp white points and lost edges.",
+      "observed": "The upper lashes have appropriate weight and the mole, collar and pearl remain separate. The screen-right lower lid has a long clean sweep against almost uninterrupted white. The fine dark edge around the cheek curl continues down its turn. On the near shoulder the inner spiral and lower bands share soft borders, while the cape opening has an abrupt, even white lip. The hierarchy of edges weakens away from the eyes."
+    },
+    "values": {
+      "score": 6,
+      "reference": "The goal's glove has a large, nearly continuous high-light area across the extended digits. Its dark sleeve stays broad and quiet. The near thigh turns from a broad, bright plane into a distinct lavender shadow. The concept likewise keeps most of the front thigh panels light, with occlusion concentrated under the hip trim.",
+      "observed": "The two tips are bright but the light tapers quickly to narrow streaks on a blue palm. A dark rounded pocket at the elbow and isolated blue highlights on the chest repeat the same light-to-dark roll. The light on each thigh shrinks to a soft streak within an expanse of mid-light lavender, close in value to the cape behind it. At card size the broad light and shadow break across the fabric is lost."
+    },
+    "palette": {
+      "score": 8,
+      "reference": "The goal pairs warm peach skin and violet-cyan eyes with light blue hair, periwinkle lower locks, navy clothing, cool white fabric and a saturated berry lining. The concept separates the pale fabric from the grayer metal. In running.png even the blue-lit shoulder retains a distinct brighter petal color.",
+      "observed": "The skin, eye accents, cyan fingertips, navy suit and plum returns belong to the reference palette. On the left the broad trailing hair settles early into deeper violet-blue, with less of the clear middle blue across its length. Lavender occupies most of the exposed thigh panels as well as the rear drape, and the muted purple-gray hip metal blends into the same cool range. The balance of white, blue and violet differs across the lower half."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At matched equipment widths the goal shows oblique blue strokes crossing the knuckles, short broken facets along the silver chest rim and interlocking irregular wedges that turn from the center of the rose into the cape. Tapered strokes follow the direction of each hair lock. The concept shows similar directional marks where the hip fitting meets cloth.",
+      "observed": "The palm has a soft diagonal smear toward the wrist and the two curled fingers carry almost parallel rounded highlights. The crown has some angular color shapes, but the long front curl is shaded like a smooth tube. The near rose winds inward in an even blurred spiral above repeated chevrons. The chest trim has a few convincing glints, then the waist fittings become flat, evenly filled strips. Long airbrushed fades replace most directional marks on the hip panels and back drape."
+    }
+  }
+}

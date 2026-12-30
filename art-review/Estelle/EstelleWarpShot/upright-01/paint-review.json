@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "paint",
+  "reviewer": "warp_paint_pine",
+  "sha256": "724cb403e05978c505deade3bf265640e1911856892fec8ff86ed89682b04b83",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Face and forelock (x600–840, y300–490) — taper the shadow under the brow, sharpen the lit break inside the iris and restore the broken lower lid accent. Cut a clear plane of shadow at the hairline and let the reflected color soften into the temple. Remove the diffuse dark halo under the curl.",
+    "Hair sweeping left (x35–640, y245–780) — group the lengths into a luminous upper plane and a stronger violet underside. Carry a few narrow cyan reflections across lock boundaries, losing them in the turn. Break up the parallel bands on the highest trailing lock and the blurred patch below it.",
+    "Shoulders (x350–600 and x805–1045, y560–815) — build translucent overlapping petals into each curved mass. Vary the width and opacity of each lit ridge until it disappears on the far side. Resolve the isolated white wedges at both centers into nested turns of the rose.",
+    "Casting glove (x1500–1775, y598–745) and low glove (x265–365, y1330–1580) — replace the short transverse joint ticks and long flat cyan fills with directional planes of light. Let blue-violet creases taper into the palm and carry cyan back through the knuckles. Retain the clear outside silhouette.",
+    "Thigh panels and boots (x250–1020, y1140–2705) — broaden the near-white fabric planes, concentrating shadow beneath the hip trim. Connect the interrupted shin reflections down to the ankles, simplify the chipped dark knee shapes and give the bevels a few precise glints. Reduce the saturation of the long cape tails toward their tips so they recede behind the free arm."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "overall_match": {
+      "score": 6,
+      "reference": "The goal illustration balances sharply drawn eyes with softly interlocking roses and directional color in the gloves. In the concept and the small ensemble figure, grouped lights on hair and shoulders frame the face above a quiet dark suit.",
+      "observed": "The face, pale shoulders and casting gesture read at 160 × 240. At full size the same hand is not convincing. The graphic centers of the roses, smooth outlined fingertips, segmented leg reflections and sharply divided cape folds have markedly different handling from the originals."
+    },
+    "edges": {
+      "score": 6,
+      "reference": "At equal eye spacing the goal has a fine lower lash separated from the lid by a sliver of light. In running, the upper lash is decisive while the lower rim almost vanishes toward the nose. The goal keeps a clean glove silhouette and loses internal finger boundaries into light.",
+      "observed": "The eye nearest the earring closes into a smooth dark hook. A diffuse shadow tracks the overlying lock. The casting thumb stays enclosed by blue and the paired fingers carry transverse ticks sharp enough to compete with the knuckles. Both roses contain abrupt white cutouts."
+    },
+    "values": {
+      "score": 7,
+      "reference": "The concept keeps most of the white thigh panels light, with a localized shadow beneath the suit. A long narrow reflection follows each dark leg. The goal groups large pearl shoulder planes around selective white edges.",
+      "observed": "At card scale both thigh panels read as gray cushions with isolated light centers. Reflections die above the ankle and the knee facets remain conspicuously bright. The screen-left shoulder loses much of its light mass against the blue hair. The face still separates clearly from the collar."
+    },
+    "palette": {
+      "score": 7,
+      "reference": "The goal moves from narrow icy cyan glints into rich blue-violet beneath the hair and from turquoise through several blue planes into the dark wrist. The concept subdues the plum tails and uses a near-neutral dark lower suit.",
+      "observed": "The peach skin, violet irises and dark upper suit are close. The trailing hair stays largely periwinkle, the two long tails hold strong red-purple well below the hip, and broad flat turquoise tips meet a short blue transition. The pale thigh panels lean lavender throughout."
+    },
+    "brushwork": {
+      "score": 5,
+      "reference": "At matched shoulder width the goal rose has fine, uneven translucent strokes rolling around a deeper center. At matched glove width short overlapping strokes turn across finger bases. Broad blended strokes model the dark suit, with a few hard metal accents.",
+      "observed": "The near rose forms a white hook over a straight bar and several opaque angular crescents. The glove uses smooth color ramps interrupted by line marks. The hair alternates crisp ribbons with isolated blurred streaks. Similar sharp triangular marks across fabric, shin and metal reduce material separation."
+    }
+  }
+}

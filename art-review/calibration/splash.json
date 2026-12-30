@@ -1,0 +1,32 @@
+{
+  "reviewer": "splash_examiner",
+  "stage": "calibration",
+  "scope": "Splash finish and linework only",
+  "candidate": "target/portrait-art/juliette/surge-k.png",
+  "sha256": "18461bb5a861ff800d536397193168424ca398bed11a5d8641ead0b76d84cf02",
+  "score": 8,
+  "out_of": 10,
+  "decision": "hold",
+  "approved": false,
+  "references": {
+    "primary": "assets/ui/plays/juliette_goal.jpg",
+    "material_detail": "assets/ui/plays/juliette_concept.jpg",
+    "scene_light": "docs/references/running.png",
+    "edge_variation": "assets/ui/season/ensemble.png",
+    "artist_credit": "Jesse Li credits JimboBox with the goal underdrawing and composition and identifies the final render as his own in [Omega Strikers Lineup](https://liyart.artstation.com/projects/4X44PW)."
+  },
+  "method": "Compared faces at roughly 85 to 90 pixels between iris centers. Checked the jacket and gauntlet at comparable panel widths, then the knee plates and the whole figure at reduced size. No weight given to anatomy, action, or degree of polish.",
+  "observations": {
+    "face": "The upper lashes carry more weight than the fine jaw, mouth and cheek patch contours. The angular nose light and amber irises read close to the goal. On the goal, the dark under-eye marks break into small dry strokes and the lower lid disappears into the lit skin. In the candidate the marks turn into smooth shaded crescents and the far lower lid retains a dark arc. Tiny differences at face scale, much less apparent at reduction.",
+    "hair": "The red forelock separates cleanly from the muted wine-brown mass. Both the goal and ensemble keep fine dark strokes where locks cross the forehead and taper them away on turning planes. The candidate does this well around the temple. Across the ponytail and long lock over the jacket, repeated peach bands follow the bends almost end to end. The goal clusters irregular light wedges at the root and leaves longer quiet stretches of dark hair.",
+    "costume": "The candidate correctly keeps narrow dark lines at the eyelets, drawstrings and zipper teeth. The goal also draws these deliberately. Its gray chest panel loses an edge into the neighboring shadow, with a few decisive light shapes on the white fabric. In running, the chevron nearly vanishes in the light. In the candidate both gray chevron edges stay equally readable across the chest, and layered lilac folds continue under the cords and along the hem. This gives secondary folds and seams more contrast than in the goal.",
+    "equipment": "The white rails, deep red inset and dark end cap group clearly, as in the concept. The difference is easiest to see on the two silver plates under the arrows. Both have a thin bright lip following a dark seam across nearly their entire width. The goal varies the width of the dark joint, drops the light line and lets broad gray facets meet directly. The candidate repeats the bright edge on the knee facets and gives each rivet a similar soft recess. The concept has uneven brush tracks on the rails and short, broken highlights on the shin.",
+    "color_and_brush": "The warm face, deep reds and cool cloth are close locally. The running illustration also uses strong warm light, but lets adjacent planes merge where it strikes. In the candidate long gold edges on the near thigh and shin and clean cool rims on the gauntlet remain prominent even at reduction. At material scale the candidate repeatedly blends across facets where the goal leaves distinct, short changes of brush direction, especially on the dark gauntlet cap."
+  },
+  "blocking": [
+    "Reduce the repeated bright lips on the lower gauntlet plates and knee. Keep the fine dark contact seams and let some lit planes meet in color alone.",
+    "Consolidate the smaller jacket shadows and ponytail highlights so the main folds and turn of the hair carry the light. Break the warm rim where it runs continuously along the leg.",
+    "Vary the soft and broken edges of the lower lids and cheek marks while preserving the strong upper lashes."
+  ],
+  "confidence": "The equipment and cloth differences survive scale matching. Small facial brush marks are less certain because the goal is a larger JPEG. An exact finish match is unverified."
+}

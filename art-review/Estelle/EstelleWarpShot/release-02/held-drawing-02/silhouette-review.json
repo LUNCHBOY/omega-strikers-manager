@@ -1,0 +1,42 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "silhouette",
+  "reviewer": "release_read",
+  "previous": "28274f8c5dd8baabbfbc8695a42fac9e8f741e9cdc49f69ed9c042dd86237784",
+  "sha256": "27f04168f33a5141f2581229c063a7b34d2b2e9277b93c847e839d62c9112b39",
+  "window_sha256": "cdbe764754cb83d5d94da2e1d731bd05fce40849d45145994febec2cc8b8c1d0",
+  "window": [
+    480,
+    180,
+    1024,
+    1536
+  ],
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "The high, fully extended thumb competes with the two aiming fingers. Fold it closer to the palm and group the two tips along one clear axis.",
+    "The casting elbow drops below both shoulder and wrist, making a deep bend. Carry the elbow farther along the reach and overlap the arm forms toward the viewer so the release reads in depth.",
+    "The upright trunk and nearly straight rear leg give little evidence of landing. Show weight settling through a flexed supporting knee and hip while retaining both sole contacts."
+  ],
+  "uncertainties": [
+    "The raised palm could be a held hand sign or an active cast.",
+    "The staggered feet could describe a relaxed stance or the end of a step."
+  ],
+  "checks": {
+    "hands": {
+      "score": 6,
+      "reference": "The paired fingers should dominate the cast at card scale. Both hands should connect clearly to their wrists.",
+      "observed": "Both wrists connect and five digits can be identified on each hand in the wide drawing. In the crop the thumb is the highest tip, creating a three-pronged fan. The little finger hooks below the palm edge, separated from the curled ring finger by a narrow sliver."
+    },
+    "silhouette": {
+      "score": 6,
+      "reference": "The standing release should project into the right foreground in both views, with a readable shoulder-to-fingertip path.",
+      "observed": "The hand clears the face and the far arm separates cleanly from the waist. The rounded near shoulder overlaps the chest, but the upper arm slopes down and the forearm turns sharply back up. This reads as presenting a palm beside the body. The intentional thigh crop preserves that ambiguity."
+    },
+    "balance": {
+      "score": 7,
+      "reference": "Both feet planted in the wide view, with a visible transfer of landing weight through the pelvis and knees.",
+      "observed": "The feet are staggered and the pelvis falls within their span. The near knee bends slightly inward, the far shin and thigh almost align vertically, and the pelvis stays high and level. Standing balance is plausible, but the landing beat is unclear."
+    }
+  }
+}

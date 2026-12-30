@@ -1,0 +1,37 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-identity",
+  "reviewer": "warp_identity_iris",
+  "sha256": "2ed29e7f1b46a64858acc10b22adc5ed39a533791bc4951bf1d7528cfb9c5a5a",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Restore the relaxed anatomical right hand on screen left from model.png. The color shapes merge two fingers and leave only three long fingertips plus the thumb. Preserve all four staggered finger ends and the shorter, separate thumb against the cape.",
+    "Return both irises to their positions in model.png and restore distinct pupils. Her gaze must land along the open lane to screen right, past the extended fingers.",
+    "Restore the small paired studs at the throat and the diagonal cyan points where each waist ring meets its seam. Follow the concept for their placement and the goal painting for the ring shapes."
+  ],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "estelle_concept.jpg gives a roughly seven-head standing figure with long legs, high waist and tapered ankles. model.png sets the planted stance and relative reach.",
+      "observed": "Crown to chin spans about 187 pixels in a 1268-pixel standing figure. Waist, knees, two planted soles and extended wrist align closely with the model. The adult face and long lower-leg silhouette hold."
+    },
+    "costume": {
+      "score": 7,
+      "reference": "estelle_concept.jpg and running.png show small studs beside the throat trim. The concept and estelle_goal.jpg show pointed cyan mounts along two V seams. ensemble.png retains the white shoulder masses and dark torso at small scale.",
+      "observed": "The rose shoulders, purple cape lining, asymmetric right thigh stripe and blue toe caps read clearly. The throat trim lacks its studs and the four waist mounts have become plain circles. The cheek collar, pearl and mole remain distinct."
+    },
+    "equipment": {
+      "score": 6,
+      "reference": "estelle_goal.jpg shows the unarmed paired cast and cyan gloves. pose.md and model.png specify the anatomical left release and the relaxed right hand with four cascading fingertips below the thumb.",
+      "observed": "The casting glove has two extended fingers, two curled ends and a thumb. The free glove at screen left has only three long ends below the thumb. The separate short outer fingertip in the model disappears into the longest cyan shape."
+    },
+    "expression": {
+      "score": 7,
+      "reference": "ACTING.md, running.png and pose.md call for a champion who has already found the opening. model.png places both pupils toward screen right. estelle_goal.jpg supplies the slight smile and sharply defined eyes.",
+      "observed": "The chin stays level, shoulders relaxed and smile restrained. The near iris has shifted left toward the middle of its opening, and the far iris is centered under its lid. The softened pupils make the stare read toward the viewer instead of down the lane."
+    }
+  }
+}

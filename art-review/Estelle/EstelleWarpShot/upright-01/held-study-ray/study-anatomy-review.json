@@ -1,0 +1,47 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "study-anatomy",
+  "reviewer": "warp_figure_ray",
+  "sha256": "ffa04d4cf33f95d167ed8ef44809c7bfbea2f5a5c5bba10cef286c95bd88b2f5",
+  "previous": "880e1e08a46a7b8179eb999915911080062f40419c27ee90539dd0d26c3077b9",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Anatomical left hand, approximately x1610-1700 y653-734 in study.png. The two curled digits end as broad round lobes. The ring finger runs from the web into a single bright oval at the bend. The little finger's inside edge curls straight into its own pad. The separate narrow lengths turning back down-left in both approved drawings are lost. Reestablish each bend and the two staggered returning segments, with a short dark overlap between them and distinct tip planes. Keep the extended pair and the thumb in place."
+  ],
+  "uncertainties": [
+    "The underside of the casting hand does not establish whether the two cyan ends are fingertips returning toward the palm or the knuckles seen end-on. The intended distal directions cannot be verified in the paint."
+  ],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "pose.md and construction.png place the nearer left foot a little forward, with the pelvis just to its side of the midpoint. The standing concept supports a wide two-foot base.",
+      "observed": "The right boot at screen left shows a separate rear landing edge and turned-out forefoot. The left boot comes forward under its ankle, toe about 12 px lower. Both have visible sole thickness. The pelvic center near x700 sits slightly to screen right of the ankle midpoint near x670. The chest stays between the supports. The stance reads as settled at 192 px wide. Ground shading is outside this white study."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "The concept and ensemble show the high neck rising between the shoulder masses. The running profile separates the chin from the active shoulder. The construction turns the chest farther than the pelvis.",
+      "observed": "Following the suit from the groin through both pairs of fittings to the breastbone gives a small screen-left shift above the hips. The broader screen-right chest plane leads into the lifted left arm. The neck turns back toward screen right, and the jaw clears the shoulder cap. Eye direction follows the extended arm, with the head nearly level."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "The standing concept places the low hand alongside the upper thigh. The approved drawing sets the casting elbow just below the shoulder-wrist chord and gives the other arm an easy bend.",
+      "observed": "On the left, the lower deltoid emerges below the cap. Both sleeve edges narrow at about (1240,698) before the forearm expands and tapers to (1545,655). The wrist carries that rise. On the right, the upper arm exits the other cap below the chest, with an outside corner and inner compression near (388,1020), then tapers to (310,1320). The hand clears the leg. The two shoulder-to-wrist paths project to roughly 650 and 670 px, consistent with modest shortening."
+    },
+    "hands": {
+      "score": 6,
+      "reference": "In estelle_goal.jpg the folded pair separate into two distinct angled masses with a dark division, and the thumb has its own root. The present palm angle is specified by construction.png and model.png. Both show the two bent fingers returning toward the palm. The fingertip plane test is described under Lezhin vol. 1 p. 184 in the supplied examination guide.",
+      "observed": "The left thumb comes across from the near side of the wrist. Index above and longer middle below point right with a sliver of air at their ends. The ring and little finger bases travel down-right, but the painted turns terminate in two hooked bulbs. The short inner notch no longer describes their two return paths. At 340 px wide the curled pair reads as a single scallop, and at 192 and 128 the outward point survives as a unit. On the free right hand the thumb overlaps the leading edge, index hangs on the near contour, middle reaches lowest, and ring and little tips successively lift toward the thigh. The four tips are separately traceable at source size."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "estelle_concept.jpg shows long shins, high calf fullness and narrow ankle shafts. The approved pose turns the anatomical right leg outward and keeps the left nearer frontal.",
+      "observed": "Viewed separately, the right ankle near x400 leads up and inward to the pinch behind the outward-facing plate near x460, then to the hip near x575. The toe turns with the knee. The left ankle near x940 rises to a nearly frontal knee near x890 and hip near x830. Both calves broaden below the hinge and taper into their boot shafts. The thigh and shin spans are comparable between sides, with a shallow bend most evident on the outward leg. Neither calf reverses behind its plate."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "pose.md specifies a waist-height long view. The approved drawings keep the shoulders and both feet in frame, with the nearer arm only moderately shortened.",
+      "observed": "The crown-to-sole span is about 2530 of 3072 px. The near arm retains a long projected reach without an enlarged fist. Foot tops and the side of the turned boot are visible while the head stays close to eye level in appearance. The gaze, free-hand gap, shoulder, casting direction and both feet remain in the 128, 192 and 340 px wide portrait reductions. These are source reductions on white, with no client overlays."
+    }
+  }
+}

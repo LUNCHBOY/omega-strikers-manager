@@ -1,0 +1,33 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "release_key",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "bbe7147a5d0ebe8f4149d3ae42020fd2c381c51a7898f12dd5347fce46438d12",
+  "approved": true,
+  "veto": false,
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "proportions": {
+      "score": 9,
+      "reference": "estelle_goal.jpg at matched eye spacing, estelle_concept.jpg and ensemble.png for the adult athlete's build.",
+      "observed": "Eye line to chin spans about 1.1 eye-center intervals in both faces. The low lids, tapering jaw, long waist and strong thighs retain her adult proportions. The raised arm projects toward us and the shoulder sits forward as in window.png. The forelock narrows more abruptly beside the eye than in the goal portrait, exposing more of the far brow."
+    },
+    "costume": {
+      "score": 9,
+      "reference": "estelle_concept.jpg front suit, running.png collar and shoulder, estelle_goal.jpg cape turn.",
+      "observed": "The high cheek returns leave the mole and pearl distinct. Both rose caps flow into cape folds. The neckline V, two studs, curved chest piping, center diamond, pointed hip trim and staggered thigh bands occupy the right panels. The screen-left forelock tip meets the cape edge almost tangentially. Keep their local colors distinct there. The near rose has tighter, more concentric petals than the broad facets in the concept."
+    },
+    "equipment": {
+      "score": 9,
+      "reference": "estelle_concept.jpg and estelle_goal.jpg for suit fittings, earrings and casting gloves. The release in pose.md calls for a left-hand cast.",
+      "observed": "Four pointed circular fittings follow two descending waist chevrons, with the far pair compressed by the turn. Both upper arms carry stepped bands. The sleeve continues into the empty left hand, thumb on the index side, two extended fingers and two folded returns. The free forearm exits the permitted edge. The pearl studs are slightly larger relative to eye width than in the goal art."
+    },
+    "expression": {
+      "score": 9,
+      "reference": "Estelle in docs/ACTING.md, pose.md, running.png and estelle_goal.jpg.",
+      "observed": "She has found the lane. Both irises track screen right above the release, the chin stays level, and the lifted mouth corner gives a restrained smile. The free shoulder stays down. The brow angles converge more sharply than in the goal art and add a competitive edge. The cast reads at reduced size. Warp effects are outside this ink decision."
+    }
+  }
+}

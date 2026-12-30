@@ -1,0 +1,46 @@
+{
+  "subject": "JulietteFireSurge",
+  "revision": "9367ee90cf21417c258e4be197bb84dacea3aa9ffa5045220b5acb357f7d8bc6",
+  "sha256": "b45047314b6dce593457cd9eee5a49e5b34e620bbab425d224a861c3effee130",
+  "frame": [0, 0, 1024, 1536],
+  "role": "identity",
+  "reviewer": "identity_examiner",
+  "approved": false,
+  "veto": true,
+  "uncertainties": [
+    "The right housing is seen from outside. The transverse grip, fingers, straps, red interior and sleeve seating are occluded. Their concealment is consistent with the concept.",
+    "Only three glove tabs are visible. The fist turns away at the far edge, so I cannot tell if the fourth is concealed or omitted.",
+    "The lifted left thigh hides most of the left side stripe. Its continuation under the hem is unverified."
+  ],
+  "blocking": [
+    "The exposed left knee plate at x750–910, y840–1030 carries six round studs and a continuous silver bottom edge. Match the concept's four corner fasteners, separate side hinge and dark lower center notch.",
+    "The left upper sleeve at x845–935, y405–495 has a wide solid forked graphic. Restore the narrow angular open mark shown on the concept and retain the separation between its strokes."
+  ],
+  "checks": {
+    "age_and_proportions": {
+      "score": 10,
+      "reference": "The official biography describes an ambitious rookie. The goal and running art give her a short lower face, large amber eyes, a tapered chin and a compact athletic build. The ensemble confirms her narrow red forelock against dark hair, white band, two under-eye marks and right cheek patch.",
+      "observed": "At matched eye spacing the open-mouth face has a similar eye-to-chin distance to the running and goal views. The warm complexion, amber eyes, paired cheek marks, right dressing, long face locks, high streaming ponytail, red streak and white tails all read as Juliette. The strong thighs and short jacket over the fitted torso sustain the same youthful athlete silhouette. The face stays recognizable beside the goal portrait in both starter captures."
+    },
+    "outfit": {
+      "score": 9,
+      "reference": "The concept and goal show a red-lined white crop hoodie, high dark neck, gray zip insert, red-tipped cords, separate shoulder grommets, a red-edged divided gray V continuing under the sleeves and two zipped hem vents. The concept has a thin angular left sleeve emblem, nested right shorts stripe, two small thigh dressings and a broad right wrap.",
+      "observed": "The hood, collar zip, cords, shoulder fittings, double gray chest panels, red sleeve piping, gathered cuff and vent pulls are present. The right shorts stripe turns back twice. The right wrap and both thigh patches are present. The exposed left sleeve graphic has widened into a solid taper with narrow white slits. Its shape differs from the open angular strokes on the sheet. The dark high socks, red shin shells and white insteps with red toe frames are on the expected sides."
+    },
+    "equipment": {
+      "score": 8,
+      "reference": "The concept has a broad right gauntlet about six pupil separations long, two silver plates marked with one triangle each toward the round bumper, stepped rails, a widened red inset and angular elbow block. The running view shows the inner grip and straps. The left glove has four light dorsal tabs. The concept knee shields each have four round fasteners, a separate side hinge and dark notches above and below.",
+      "observed": "The right shell measures about 650 pixels along its length against roughly 108 pixels between pupils. Its bumper, two correctly directed triangles, stepped rails, red inset, end fitting and elbow block agree with the sheet. The small left glove shows three light tabs on its back. The foreground left knee shield clearly has six round fasteners in three pairs. Its bottom is uninterrupted silver inside the dark rim, and a round stud occupies the stepped side where the reference has a separate hinge. That difference is clear in the source even though the card text area darkens the knee."
+    },
+    "expression": {
+      "score": 10,
+      "reference": "The Juliette biography and ACTING.md call for an eager competitor enjoying the effort. The running reference shows an open grin, raised brows, wide eyes and attention directed into the play.",
+      "observed": "She appears to have seen an opening ahead to screen right. Her eyes turn into that lane, her brows lift, and her open smile shows the small pointed upper teeth. The driving arms support the excitement. The eyes and mouth remain readable on the reward, deck, starter and forge cards at 1280 by 720 and 1600 by 900."
+    },
+    "move": {
+      "score": 9,
+      "reference": "JulietteFireSurge in the project move data is a 240-unit DashHit with Burn, Core ignition and continued motion through a hit. A launch should read through directional travel and a fiery push off the surface.",
+      "observed": "The full view shows a bright flare at the trailing right shoe, a lifted left knee, opposite arm drive, trailing hair and a continuous curling wake. This reads as the launch of a fiery dash before contact. The deck and reward views preserve the running silhouette. At both forge and starter sizes the title and rules obscure most of the takeoff and the bright arc remains beside the raised gauntlet. The upper crop alone gives the arm more emphasis than the dash."
+    }
+  }
+}

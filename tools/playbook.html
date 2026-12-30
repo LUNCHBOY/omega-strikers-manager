@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Manager / Playbook / Action illustrations</title>
+<style>
+@font-face{font-family:Kanit;src:url(../assets/fonts/Kanit-BlackItalic.ttf)}@font-face{font-family:Barlow;src:url(../assets/fonts/BarlowSemiCondensed-Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#101629;color:#f7f9ff;font:18px Barlow,system-ui,sans-serif}main{width:min(92%,1420px);margin:2rem auto 4rem}h1{margin:0;font:clamp(39px,5vw,66px)/1 Kanit,system-ui,sans-serif;letter-spacing:-.02em}h1 b{color:#74f7e2;font:18px Barlow,system-ui;letter-spacing:.06em;white-space:nowrap}header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}header{justify-content:space-between;border-bottom:2px solid #354365;padding:0 0 1rem}input,select,button{background:#202d4c;color:white;border:1px solid #516287;border-radius:6px;font:inherit;padding:.6rem .8rem;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#85f6e1;color:#0c1b32}button:focus-visible,input:focus,select:focus{outline:3px solid #ffcd51}h2{font:27px Kanit,sans-serif;text-transform:uppercase;margin:1.3rem 0 .6rem}dialog a{font:16px Barlow,system-ui;color:#85f6e1;text-decoration:none;margin-left:16px}section{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}section button{padding:0;overflow:hidden;border:none;text-align:left;max-width:464px}span{display:block;padding:.5rem .8rem}i{display:block;aspect-ratio:2/1;background-color:#15183c;background-repeat:no-repeat}dialog{width:min(95%,1160px);border:1px solid #627398;border-radius:12px;color:white;background:#161f39;padding:18px}dialog::backdrop{background:#070c1de6}dialog footer{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:1rem}dialog strong{overflow-wrap:anywhere}#grid.compact section{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}#grid.compact span{font-size:16px}
+dialog{width:min(96%,1590px);max-height:94vh;overflow:auto}
+dialog article{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;align-items:center}
+dialog figure{margin:0;min-width:0;text-align:center}
+dialog img{display:block;margin:auto;max-width:100%;max-height:65vh;object-fit:contain}
+dialog figure a{display:block;margin:0}dialog figure span{font-size:16px}
+dialog article>div{min-width:0}dialog article>div>i:first-child{margin:auto;max-width:100%;width:min(100%,48vh)}#mini{width:min(200px,100%);margin:12px auto 0}
+dialog article.solo{display:block;max-width:780px;margin:auto}
+dialog footer{flex-wrap:wrap}strong{font-size:21px}dialog aside{display:flex;align-items:center;gap:8px}
+dialog aside button{padding:.35rem .85rem}
+#acting,#finding{font:16px/1.35 Barlow,system-ui;margin:.8rem 0 0;color:#d1d9ee;max-width:65ch}
+#acting a{display:inline-block;margin:.25rem 0 0}#finding{color:#ffcf87}
+@media(max-width:930px){dialog article{grid-template-columns:1fr 1fr}dialog article>div{grid-column:1/-1}dialog img{max-height:45vh}}
+</style>
+<main><header><h1>PLAYBOOK <b id="total" aria-live="polite"></b></h1><nav><select id="filter" aria-label="Striker"><option value="">All strikers</option></select><input id="query" type=search placeholder="Find a play" aria-label="Find a play"><button id="compact" aria-pressed="false">Compact</button></nav></header><div id="grid"></div></main>
+<dialog id="zoom" aria-labelledby="current"><article><div><i></i><i id="mini" aria-label="Reduced source art"></i>
+<div id="acting" hidden><div id="attitude"></div><a id="bio" rel="noopener" target="_blank"></a>
+<div id="grip" hidden><a href="references/running.png" rel="noopener" target="_blank">Inner grip and straps ↗</a></div></div>
+<div id="finding"></div></div>
+<figure><a id="source" target="_blank" rel="noopener"><img id="model" alt=""><span>Model sheet &#8599;</span></a></figure>
+<figure id="second"><a id="original" target="_blank" rel="noopener"><img id="color" alt=""><span id="kind"></span></a></figure>
+</article>
+<footer><strong id="current"></strong>
+<aside><button id="prev" aria-label="Previous card">&#8592;</button><button id="next" aria-label="Next card">&#8594;</button><button id="close">Close</button></aside></footer></dialog>
+<script>
+const acting=__ACTING__;
+const data=__DATA__;
+const el=s=>document.getElementById(s), filter=el('filter'), query=el('query'), grid=el('grid'), zoom=el('zoom');
+for(const [name] of data)filter.add(new Option(name,name));
+let selected;
+function draw(){
+ grid.replaceChildren();
+ let count=0, approvedCount=0;
+ for(const [name,cards] of data){
+  if(filter.value && filter.value!==name)continue;
+  const section=document.createElement('section');
+
+  for(const [label,url,w,h,x,y,r,b,model,goal,note,approved] of cards){
+   if(!(name+' '+label).toLowerCase().includes(query.value.trim().toLowerCase()))continue;
+   const a=r-x,d=b-y;
+   const button=document.createElement('button'),img=document.createElement('i'),caption=document.createElement('span');
+   img.style.aspectRatio=a+' / '+d;
+   img.style.backgroundImage='url('+url+')';
+   img.style.backgroundPosition=approved===null?'center':100*x/(w-a||1)+'% '+100*y/(h-d||1)+'%';
+   img.style.backgroundSize=approved===null?'auto 72%':100*w/a+'% '+100*h/d+'%';
+   caption.textContent=label;button.append(img,caption);section.append(button);count++;
+   if(approved===true)approvedCount++;
+   button.onclick=()=>{
+    selected=button;
+    zoom.querySelector('i').style.cssText=el('mini').style.cssText=img.style.cssText;
+    zoom.querySelector('article').classList.toggle('solo',!model);
+    zoom.querySelector('figure').hidden=el('second').hidden=el('acting').hidden=!model;
+    if(model){
+     el('grip').hidden=name!=='Juliette';
+     const [bio,direction]=acting[name];
+     el('attitude').textContent=direction;
+     el('bio').href=bio;
+     el('bio').textContent=name+' on the official wiki ↗';
+     el('source').href=el('model').src=model;
+     el('original').href=el('color').src=goal;
+     const type=goal.endsWith('_goal.jpg')?'Goal art':'Portrait';
+     el('kind').textContent=type+' ↗';
+     el('model').alt=name+' model sheet';
+     el('color').alt=name+' '+type.toLowerCase();
+    }
+    el('finding').textContent=approved===null?'Illustration pending · icon only':note?'Revision needed — '+note:(approved?'Reviewed':'Awaiting signoff');
+    el('current').textContent=name+'   /   '+label;
+    if(!zoom.open)zoom.showModal();
+   };
+  }
+  if(!section.childElementCount)continue;
+  const title=document.createElement('h2');title.textContent=name;grid.append(title,section);
+ }
+ el('total').textContent=count+(count===1?' PLAY':' PLAYS')+' / '+approvedCount+' APPROVED';
+ if(!count)grid.textContent='No plays found. Try another search or choose all strikers.';
+}
+function step(n){
+ const items=[...grid.querySelectorAll('button')];
+ items[(items.indexOf(selected)+n+items.length)%items.length].click();
+}
+el('close').onclick=()=>zoom.close();
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+zoom.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+};
+zoom.onclose=()=>selected.focus();
+el('compact').onclick=e=>e.target.setAttribute('aria-pressed',grid.classList.toggle('compact'));
+filter.onchange=query.oninput=draw;draw();
+</script></html>

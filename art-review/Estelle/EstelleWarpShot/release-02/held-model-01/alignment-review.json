@@ -1,0 +1,56 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "alignment",
+  "reviewer": "release_anatomy",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "sha256": "34e575edcbc073e661c2fb569ed2929188a1ea50d55d82b3d8096f5e115ca8f5",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Restore the rib-to-waist outline from the approved portrait. At y=805 the window reaches x=532 on screen right, whereas even the outermost model line ends at x=470. At y=860 the waist spans approximately x=279–527 in the drawing and x=233–467 in the suit. Both sides have translated left by roughly 50 pixels. Fit the side panels and fasteners around the approved volume.",
+    "Restore the far hip and thigh origin. At y=1075 the far outer thigh begins near x=150 instead of x=184, and at y=1180 near x=109 instead of x=139. It widens toward screen left before rejoining the approved outline at the bottom. Preserve the gloved hand and frame while fitting the hip trims."
+  ],
+  "uncertainties": [],
+  "sources": {
+    "tacoRecord": "https://www.yes24.com/product/goods/103972774",
+    "tacoNumberedSample": "https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg",
+    "archery": "https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf",
+    "reach": "https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf",
+    "elbow": "https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/",
+    "concept": "assets/ui/plays/estelle_concept.jpg",
+    "goal": "assets/ui/plays/estelle_goal.jpg"
+  },
+  "scope": "Dressed portrait model.png compared with window.png, construction.png and the planted release pose. Coordinates refer to the 1024 by 1536 portrait.",
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "Full drawing on the contact grid, pose Whole figure. Functional Reach first photograph.",
+      "observed": "The broad stance and near receiving leg remain supported by the wide drawing. The model keeps the hip split near the same location, with the lower thigh edges converging to the approved crop positions. The knee centers and floor contacts lie outside this model and are assessed from the full construction."
+    },
+    "torso": {
+      "score": 7,
+      "reference": "TACO I pp. 63 and 74. Approved window and Estelle standing concept.",
+      "observed": "The collar meets the base of the jaw and the near shoulder projects forward. But the suit pulls the rib cage inward on screen right by more than 60 pixels at y=805. At y=860 the waist midpoint moves from x=403 to about x=350. This changes the side bend under a largely stationary chest and pelvis. Restore the approved body contour before placing the suit seams."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO I p. 131. Both approved views and Estelle goal.",
+      "observed": "The near rose covers the cap, leaving a distinct upper sleeve between the socket and forearm. The short overlap beside the chevron and low turn of the outer edge still lead into the rising wrist. Keep that overlap legible. The far elbow and forearm exit stay aligned at the waist and left edge."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "TACO I p. 184. Approved thumb, finger and wrist positions and Estelle goal.",
+      "observed": "The casting glove preserves the high thumb base, flexed tip, two aiming fingers and two separate returns across the palm. The lower little fingertip reaches the outside edge. The wrist continues the forearm. The relaxed hand is outside the portrait as approved."
+    },
+    "legs": {
+      "score": 8,
+      "reference": "Approved portrait thigh silhouettes and full leg chains. TACO II p. 216.",
+      "observed": "The near thigh retains its overlap and both legs approach the intended exit. The far thigh is about 30 pixels wider on its outer side at y=1180. Its garment contour follows the displaced waist instead of the approved far hip. Bring this edge back to the underlying thigh and blend to the retained lower exit."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO II p. 216. Approved 2:3 nested portrait.",
+      "observed": "The crown, chin, fingertip endpoints and free forearm exit preserve the camera and useful rightward space. The hip and waist deviations are localized. A global shift would disturb the registered casting hand."
+    }
+  }
+}

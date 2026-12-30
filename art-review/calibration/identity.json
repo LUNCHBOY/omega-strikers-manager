@@ -1,0 +1,127 @@
+{
+  "reviewer": "identity_examiner",
+  "stage": "calibration",
+  "scope": "Character design, costume, equipment and acting only. No anatomy, rendering or release decision.",
+  "card": "JulietteFireSurge",
+  "source": "target/portrait-art/juliette/surge-k.png",
+  "sha256": "18461bb5a861ff800d536397193168424ca398bed11a5d8641ead0b76d84cf02",
+  "references": [
+    "assets/ui/plays/juliette_concept.jpg",
+    "assets/ui/plays/juliette_goal.jpg",
+    "docs/references/running.png",
+    "assets/ui/season/ensemble.png",
+    "docs/DIRECTOR.md",
+    "docs/ACTING.md",
+    "https://omegastrikers.wiki.gg/wiki/Juliette#Lore",
+    "assets/data/strikers/juliette.json",
+    "crates/os_core/src/strikers/juliette.rs"
+  ],
+  "method": "Inspected the full sources and compared details at equal apparent eye spacing. Approximate pupil separations in source order, starting with the candidate, are 87, 84, 191, 71 and 108 pixels. Head turn and perspective limit comparisons away from the face. Left and right belong to Juliette. Locations use the candidate's 1024 by 1536 image from top left.",
+  "scores": {
+    "character_fidelity": 8,
+    "acting": 9,
+    "move": 8
+  },
+  "scale": "Each check is out of 10. A 10 covers the visible features only. Hidden surfaces remain unverified. Overall judgments are independent of rendering quality.",
+  "checks": [
+    {
+      "check": "Age and character proportions",
+      "score": 9,
+      "evidence": "The bright large eyes, compact nose, tapered jaw, athletic build and powerful thighs read as the young rookie in the running picture. At equal eye spacing the chin sits a little lower than in the neutral concept, close to the open-mouth running view. The forward knee and shoulders dominate the silhouette more than in the standing sheet.",
+      "uncertainty": "The raised leg and torso angle preclude a standing-height comparison. The official bio gives a height and a career stage. It does not establish a numerical age."
+    },
+    {
+      "check": "Facial identity and marks",
+      "score": 10,
+      "evidence": "Warm brown complexion, clear amber eyes, paired dark sweeps immediately beneath them, bright nose tip and angled white dressing on the right cheek agree with the goal and ensemble. The small upper canines also appear in the open smile in the goal art."
+    },
+    {
+      "check": "Hair, band and tails",
+      "score": 8,
+      "evidence": "The red forelock on her right, central dark fringe, paired long cheek locks, white brow band and high tied red-brown ponytail with a red underside are all present. The tail forms a compact fan above her left temple. The long taper and broad red stream seen in the concept and goal are abbreviated. The two fully visible ribbon tips end around x155–170 at head height. They lack the long red-edged sweep of the concept.",
+      "uncertainty": "The running view allows a curled ponytail and the goal uses plain light ribbons. Some hair length could recede in depth. The visible outer contour is the concern."
+    },
+    {
+      "check": "Hood, neckline, cords and shoulder hardware",
+      "score": 10,
+      "evidence": "White raised hood with red interior, dark high neck underneath, gray throat insert, short central metal zip and pull, two cord eyelets, white cords tipped red and two separate dark shoulder grommets match the front sheet. The red tips are thicker but occupy the correct ends."
+    },
+    {
+      "check": "Jacket panels, sleeves and cuffs",
+      "score": 7,
+      "evidence": "The chest carries the red-edged double gray V. In the concept and goal the gray band with its dividing seam turns under the shoulder and follows the inner sleeve. Here the V ends at the torso. On the exposed left upper sleeve below the angular insignia at x730–840, y540–620 only the curved red line crosses white fabric and folds. The right upper sleeve likewise shows red piping without a distinct divided gray insert. The left forearm still has the red stripe down to a broad turned white cuff.",
+      "uncertainty": "The left elbow fold hides the junction of the two red lines. Hair obscures part of each shoulder. The right cuff is inside the housing.",
+      "change": "Carry the stepped gray insert and its inner dividing seam from the chest around both visible upper sleeves beneath the red piping."
+    },
+    {
+      "check": "Crop, hem and vent fasteners",
+      "score": 8,
+      "evidence": "Both short bottom zips and dark triangular slits are visible. The hem sits close around the waist. The side openings barely spread and the two pull tabs read as small blocks. The goal and running views show a separate flared side panel, open wedges and distinct hanging pulls. The frontal concept is closer to the candidate in hem width.",
+      "uncertainty": "A high viewing angle can hide the inner red hem lining.",
+      "change": "Separate the side flaps at the zip openings and show the vent pulls clearly."
+    },
+    {
+      "check": "Undersuit, leg openings and asymmetric seam pattern",
+      "score": 8,
+      "evidence": "Dark fitted suit and short leg hems are correct. A pale stripe descends the left side. On the lifted right hip at x335–469, y672–711 a slim light line follows the hem, with no clear second nested angular return like the right thigh pattern in both the concept and goal.",
+      "uncertainty": "The lifted thigh hides much of the right shorts panel and the waist seam. The running illustration also varies the visible side of the angular motif. The full motif cannot be established as missing.",
+      "change": "Show the short angular return on the visible right outer hem where the pose permits."
+    },
+    {
+      "check": "Thigh dressings and base layers",
+      "score": 9,
+      "evidence": "Both thighs have a narrow adhesive strip. The broad white wrap is on her right above the dark stocking as in the concept. The right strip is long and extends well across the front of the thigh. The reference has a shorter patch set farther to the outside. The wrap reads as even parallel turns compared with the diagonal overlaps on the sheet.",
+      "uncertainty": "The right thigh is closer to the viewer. The running view shows a light band on the other leg as well, so the frontal concept governs sidedness here."
+    },
+    {
+      "check": "Right gauntlet placement and identifiers",
+      "score": 10,
+      "evidence": "The only large housing runs down her right forearm on screen left. The dark rounded bumper is at the free end below two separate silver chevron plates. Each carries one red triangle pointing toward the bumper. A red central inset, two pale longitudinal rails, red side edging and a small silver fitting at the elbow end are present."
+    },
+    {
+      "check": "Right gauntlet scale and outer construction",
+      "score": 7,
+      "evidence": "The shell spans roughly 420 pixels along its axis by about 180–200 across, against about 510 by 245–260 on the concept at similar eye spacing. The striking end stays narrow. In the concept the rails step sharply outward around a wider polygonal red shoulder behind the two plates, then continue into a square, layered elbow block. Here the red inset is almost straight down to the point, the pale rails flare only slightly and the proximal end is a smooth dark cap with an isolated raised silver stud. The dark bumper is visible, but the thick curved metallic surround from the angled goal view is hard to separate.",
+      "uncertainty": "Projection can shorten the housing. Its slim cross section, reduced stepped flare and changed elbow termination are more persuasive than length alone. The far side wall is turned away.",
+      "change": "Restore the broad stepped nose, wraparound edging, recessed elbow fitting and squared rail ends. Check width against the head before adjusting projected length."
+    },
+    {
+      "check": "Left glove",
+      "score": 9,
+      "evidence": "The small dark glove is on her left hand. Four bright rectangular tabs face outward on the closed fist beside her face. The concept also shows four tabs, each continuing into a narrow dark gray finger strip. The candidate has a plain uninterrupted glove back behind them.",
+      "uncertainty": "The red palm shown in running and the tucked thumb are obscured by the fist. There is no evidence that the tabs were duplicated on the palm."
+    },
+    {
+      "check": "Knees, straps and shin shells",
+      "score": 8,
+      "evidence": "Both knees have dark borders, angular silver guards, circular fasteners and paired red bands. The front knee shows four fasteners and a small side hinge. Its upper edge has a shallower notch than the sheet. The right shin has a side bulge but the long stepped seam separating the red outer calf plate from the central shell is lost. The trailing shin is a smooth taper.",
+      "uncertainty": "The rear knee is turned and smaller. The far rivet, hinge and outboard seam cannot all be verified there.",
+      "change": "Restore the dark top notch and the separate stepped calf panel on the exposed right guard."
+    },
+    {
+      "check": "Footwear",
+      "score": 8,
+      "evidence": "White insteps, dark ankle insets, red toe frames with dark ports, dark soles and the trailing red heel match the broad design. The raised right boot presents a single broad white face at x180–300, y1160–1320. The sheet has a center seam dividing that face down to the toe and a pointed dark ankle diamond. The candidate's ankle inset is elongated and the split ends above the toe.",
+      "uncertainty": "The planted shoe is viewed from the side and the raised heel is hidden.",
+      "change": "Continue the front boot's longitudinal panel split down the instep and define the separate ankle insert."
+    },
+    {
+      "check": "Acting and gaze",
+      "score": 9,
+      "evidence": "She appears to have spotted a lane ahead and slightly toward screen right. Open amber eyes, lifted cheeks, visible upper teeth, an open delighted grin and the pumping left fist convey the eager effort in the running and goal art. This fits the ambitious rookie in the official biography and the joyful effort in ACTING.md.",
+      "uncertainty": "The fringe covers most of the brows. The gaze is close to the viewer's line and no recipient or Core establishes precisely what she sees. There is no basis to claim a pass from Estelle."
+    },
+    {
+      "check": "Fire Surge action",
+      "score": 8,
+      "evidence": "An off-ground leading knee, rear shoe scraping off the floor, opposite arms pumping and a fiery wake read as an accelerating grounded rush. The gauntlet is being carried through the stride. This agrees with the mobility and Burn tags and the 240-unit DashHit. The fire concentrates behind the gauntlet and upper body. Without a target crossing the path, this instant also reads as an ordinary sprint with a burning arm.",
+      "uncertainty": "A pre-contact moment is plausible. Passage through a target and Core ignition are unverified. Neither is required to have occurred already.",
+      "change": "Make the fiery wake follow her entire travel path through the push-off so the body carries the surge."
+    }
+  ],
+  "unscored_occlusions": [
+    "The view is of the outside of the right housing. The transverse grip, gripping hand, two retaining straps, dark red interior, sleeve seating and knuckle clearance shown in running cannot be judged. Their absence from this view is appropriate.",
+    "The ensemble overlaps Juliette with the Core and other characters. It supports the head, facial markings, collar, glove and hair details only where visible."
+  ],
+  "conclusion": "The character and enthusiasm are recognizable. The outer gauntlet profile, sleeve panel construction and front boot split are concrete visible departures that prevent full fidelity."
+}

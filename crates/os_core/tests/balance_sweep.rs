@@ -34,9 +34,13 @@ fn run_108_match_balance_sweep() {
         ([StrikerId::Era, StrikerId::Juliette, StrikerId::Kai], [StrikerId::Dubu, StrikerId::X, StrikerId::Estelle]),
     ];
 
-    let mut striker_stats = vec![StatAccum::default(); 6];
-    let mut arch_stats = vec![vec![StatAccum::default(); 3]; 6];
-    let mut role_stats = vec![vec![StatAccum::default(); 3]; 6];
+    // Keep the original 108 seeded fixtures and their per-kit sample sizes.
+    let participants: Vec<_> = all_strikers().into_iter().filter(|id| {
+        matchups.iter().any(|(a, b)| a.contains(id) || b.contains(id))
+    }).collect();
+    let mut striker_stats = vec![StatAccum::default(); participants.len()];
+    let mut arch_stats = vec![vec![StatAccum::default(); 3]; participants.len()];
+    let mut role_stats = vec![vec![StatAccum::default(); 3]; participants.len()];
     let mut total_matches = 0_usize;
     let mut total_saves = 0_usize;
     let mut total_kos = 0_usize;
@@ -117,7 +121,7 @@ fn run_108_match_balance_sweep() {
                     }
                 };
 
-                let all = all_strikers();
+                let all = &participants;
                 let record_side = |s_idx: usize,
                                    arch_i: usize,
                                    role_i: usize,
@@ -187,7 +191,7 @@ fn run_108_match_balance_sweep() {
     let mut juliette_burn_wr = 0.0_f64;
     let mut failures = Vec::new();
     let mut arch_failures = Vec::new();
-    for (si, &sid) in all_strikers().iter().enumerate() {
+    for (si, &sid) in participants.iter().enumerate() {
         let st = &striker_stats[si];
         let wr = (st.wins as f64 / st.matches.max(1) as f64) * 100.0;
         println!(

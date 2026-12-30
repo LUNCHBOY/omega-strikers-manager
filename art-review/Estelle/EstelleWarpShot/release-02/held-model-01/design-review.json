@@ -1,0 +1,40 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "design",
+  "reviewer": "release_identity",
+  "sha256": "34e575edcbc073e661c2fb569ed2929188a1ea50d55d82b3d8096f5e115ca8f5",
+  "previous": "b09f66e4f58ecd7a92d7ebb12505d53cce9a822680254b3656e23f4e44ead40e",
+  "approved": false,
+  "veto": true,
+  "blocking": [
+    "Restore the ribcage, bust and waist over the supplied window. The fitted suit shifts the upper body toward screen left while the pelvis and reaching arm stay in place.",
+    "Build the mantle over both deltoids. Enlarge and turn the rose forms down the outside of the shoulders, carry the near cape edge behind the arm and show the far sleeve bands.",
+    "Restore the nested throat chevrons, pointed waist fittings and continuous cheek guards. Separate the forelock from the far guard and preserve the long lock past the cheek.",
+    "Direct both eyes and the face into the screen-right lane. Keep the level chin and slight smile."
+  ],
+  "uncertainties": [
+    "At the screen-left cheek the tip of the forelock intersects the upturned guard. The contours do not resolve which form continues to the shoulder."
+  ],
+  "checks": {
+    "proportions": {
+      "score": 7,
+      "reference": "window.png places the near bust apex along the lower contour near x330, y755 and the screen-right waist near x528 at y830. The concept and ensemble show a fitted suit following the athlete's ribcage into the hips.",
+      "observed": "The head, casting wrist and hips register closely. The bust is higher and expands left to about x140. At y830 the near side of the suit cuts inward to about x455, roughly 70 px inside the original waist. The two button rows center near x315 while the underlying torso centers around x400. This changes the figure's turn under the extended shoulder."
+    },
+    "costume": {
+      "score": 6,
+      "reference": "In estelle_concept.jpg the large rose mantle wraps over the deltoids and drops well down the upper arms. The raised arm in estelle_goal.jpg still has a deep rounded cap flowing into a broad cape. running.png shows the layered sleeve beneath it. The concept and goal both carry the front wave past the cheek.",
+      "observed": "The two flowers sit like small buds on top of narrow strips. The screen-right rose stops above the biceps and the mantle collapses to a thin strip behind that arm. The free upper arm has no corresponding sleeve bands in its exposed section. The broad forelock ends at the cheek instead of continuing in a long sweep. The hip trim and asymmetric thigh detail are recognizable."
+    },
+    "equipment": {
+      "score": 7,
+      "reference": "The concept and running illustration show a small inset V above a deeper V at the throat with studs flanking it. The goal shows a solid curved guard under the cheekbone and four waist discs with pointed extensions along angular seams. The paired cast is empty-handed.",
+      "observed": "The empty casting hand, mole, pearls and four-disc count read correctly. The throat has a single broad studded bridge. The discs are plain rings threaded on simple V lines, losing the pointed mounts and outer seam turns. Both cheek pieces curl into narrow hooked points, with the far one crossing the hair tip."
+    },
+    "expression": {
+      "score": 7,
+      "reference": "ACTING.md and pose.md call for a former champion who has found the opening and is releasing to screen right. running.png and the goal show a decisive sight line, sharply tapered eyes and a small confident smile.",
+      "observed": "The slight smile, level chin and weighted upper lashes work. The nose and chin remain almost centered between the pearls. The screen-left iris shifts inward while the screen-right iris stays close to the middle of its eye. Together they read as engaging the viewer despite the fingers pointing well off to the right."
+    }
+  }
+}

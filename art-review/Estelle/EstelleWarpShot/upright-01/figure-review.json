@@ -1,0 +1,44 @@
+{
+  "subject": "EstelleWarpShot",
+  "stage": "figure",
+  "reviewer": "estelle_anatomy",
+  "sha256": "a9486aa5bafb51d25be076038c65cbc358453e285a9ad85318bfc86a0e9a5d50",
+  "previous": "d55f4533e13cd4970d78a393839017ad10f979d2ad03b90bcae2f9b1f1a0c1b8",
+  "approved": true,
+  "veto": false,
+  "scope": "Approval covers only a private unpainted construction drawing for a separate visual inspection. No painted illustration, client asset or release is approved.",
+  "blocking": [],
+  "uncertainties": [],
+  "checks": {
+    "support": {
+      "score": 9,
+      "reference": "NFAA standing base, PDF p. 12 (https://www.faae.ee/wp/wp-content/uploads/2015/05/NFAALevel-1_Basic.pdf#page=12), upright start of the functional reach (https://fallssa.com.au/wp-content/uploads/2016/07/Functional_Reach_Easy_Reference_Sheet.pdf), EstelleWarpShot data.",
+      "observed": "The two flat heel pads and both forefeet reach y=0, with no point below the court. The left foot is 116 units closer. Integrating the individual lofts at uniform density puts the approximate center above (20.2,18.9) in floor coordinates, 51.4 units inside the polygon formed by the actual sole contacts. Overlaps make this an estimate. The slightly leftward load and flexion suit the two-foot landing at release."
+    },
+    "torso": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 1 pp. 63 and 74 and vol. 2 p. 210 (https://image.yes24.com/momo/TopCate3637/MidCate001/363603816%281%29.jpg), estelle_concept.jpg, estelle_goal.jpg, docs/references/running.png and docs/ACTING.md.",
+      "observed": "The pelvis turns about 12 degrees and the chest 25, with a slight shift toward her left. The head turns 60 degrees from the chest. The eyes continue 26 degrees toward the lane. Both eye points, ears, chin and nape lie on the head sections interpolated from the explicit centers. The nose reaches the surface of its own bridge, which enters the face. The neck connects the skull and trunk. The standing figure spans 7.01 crown-to-chin units against about 6.93 in the supplied concept."
+    },
+    "arms": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 1 p. 131, https://www.proko.com/course-lesson/anatomy-of-the-shoulder-bones and https://open.oregonstate.education/anatomy/chapter/9-6-anatomy-of-selected-synovial-joints/.",
+      "observed": "Both shoulder girdles enter neck, trunk and deltoid. Each acromion lies inside its cap. Approximately 90 percent of the left and 93 percent of the right proximal arm rim fit inside the caps. Both upper arms measure 266 and both forearms 239. A bend of 18.85 degrees leaves the casting elbow slightly below the shoulder and wrist with its fold facing up and forward. A 31.22-degree bend lets the free forearm settle forward. Wrist deflections are about 2 and 10 degrees."
+    },
+    "hands": {
+      "score": 9,
+      "reference": "Estelle goal paired release, TACO Lezhin vol. 1 p. 184, https://www.proko.com/course-lesson/how-to-draw-hand-bones-anatomy-for-artists/ and https://open.oregonstate.education/anatomy/chapter/1-4-anatomical-terminology/.",
+      "observed": "Both 89-unit palms contain the four knuckle centers at distances 83, 85, 81 and 73, plus the thumb roots at 23. The full middle-finger base rims are inside. Measured overlap along the five proximal centerlines in thumb-to-little order is 3.15, 1.49, 3.95, 8.08, 8.97 on the left and 3.87, 1.46, 3.97, 7.71, 11.21 on the right. Every corresponding segment matches, including thumb chains of 41, 31 and 22. The palm normal crossed with the finger axis gives the radial direction for her left and its negative for her right. The left thumb root is nearer and higher. The paired index and middle fingers aim along the shot while the ring and little fingers curl, and the right fingers relax toward the thigh. The connectivity check reaches all 55 volumes from the trunk."
+    },
+    "legs": {
+      "score": 9,
+      "reference": "Estelle concept, TACO Lezhin vol. 2 p. 170, TACO Japanese guide pp. 334–335 (https://pie.co.jp/wp/wp-content/uploads/2023/10/9784756256881.IN09-1-1000x666.jpg), Oregon State §9.6 knee and ankle.",
+      "observed": "The two femur segments measure 427 and the shins 477. Both knee fronts point along their respective feet within 0.25 degrees in plan. The creases lie behind them. Left flexion is 17.93 degrees and right flexion 17.14. Each lateral ankle is 15 units lower than its medial partner. Thigh, shin, ankle, boot and sole all connect. The projected lower legs retain the model's long taper on both sides."
+    },
+    "camera": {
+      "score": 9,
+      "reference": "TACO Lezhin vol. 2 p. 216, approved pose, PlayArt::face_uv, 224 by 360 deck and 300 by 410 reward crops.",
+      "observed": "Independently projecting all 107 points gives a maximum error below 0.001 source pixel. Crown and lowest sole fall at 6.17 and 87.85 percent height within the reward limit of 91.11 percent. Hands span 13.43 to 86.45 percent width within the deck bounds of 3.33 to 96.67 percent. Release lands at 90.7 percent across, 20.5 percent down, along the left middle-finger axis. The free hand clears the thigh by about 14 source pixels. The extended tips have an 18.3-pixel center separation but as little as 2.3 pixels of contour clearance near the distal segments. The next visual inspection should check the paired gesture and thumb overlap directly."
+    }
+  }
+}
